@@ -49,8 +49,8 @@
         "youtube": "zJSrABV2YBU"
       },
       "errors": {
-        "facebook": "422 Client Error: - for url: https://rupload.facebook.com/video-upload/v24.0/1892648345485051",
-        "instagram": "Instagram processing error"
+        "facebook": "Graph 1431521050041052/video_reels: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AESRuHnXUDBkryMhMoVV_FO\"}}",
+        "instagram": "Graph 17841475162339082/media: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":460,\"fbtrace_id\":\"AJxCESJduUB3J3DvEI57XIy\"}}"
       }
     },
     {
