@@ -473,7 +473,8 @@ let playTok=0;
 function playData(b64,rate=1){const tok=++playTok;return new Promise(res=>{try{AUD.pause();AUD.src='data:audio/mpeg;base64,'+b64;AUD.playbackRate=rate;AUD.preservesPitch=true;AUD.webkitPreservesPitch=true;
  AUD.onended=()=>res(tok===playTok);AUD.onerror=()=>res(false);const p=AUD.play();p&&p.catch(()=>res(false))}catch(e){res(false)}})}
 function stopAll(){playTok++;try{AUD.pause()}catch(e){};try{tts&&tts.stop()}catch(e){};try{speechSynthesis.cancel()}catch(e){}}
-function fallbackSay(text,rate=1){return new Promise(async res=>{if(tts){try{await tts.speak(text,{rate});return res(true)}catch(e){}}
+async function fallbackSay(text,rate=1){if(await cloudSay(text,rate))return true;return browserSay(text,rate)}
+function browserSay(text,rate=1){return new Promise(async res=>{if(tts){try{await tts.speak(text,{rate});return res(true)}catch(e){}}
  if('speechSynthesis' in window){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;let st=false;u.onstart=()=>st=true;u.onend=()=>res(true);u.onerror=()=>res(st);speechSynthesis.speak(u);setTimeout(()=>{if(!st&&!speechSynthesis.speaking)res(false)},2500);return}catch(e){}}res(false)})}
 async function play(packName,key,text,rate=1){const p=await pack(packName);const b=p&&p[key];let ok=false;
  if(b)ok=await playData(b,rate);else if(text)ok=await fallbackSay(text,rate);
@@ -492,7 +493,7 @@ const VIEWS=['home','talk','read','listen','words','progress','test'];
 function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';stopAll();
  $$('.view').forEach(s=>s.classList.toggle('hide',s.id!=='v-'+v));
  const tab=v==='progress'||v==='test'?'home':v;$$('nav.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+tab));
- if(v==='home')renderHome();if(v==='words')renderWords();if(v==='progress')renderProgress();if(v==='test')renderTest();if(v==='listen'){pack('listen');pack('wpairs')}
+ if(v==='home')renderHome();if(v==='words'){renderWords();setTimeout(()=>prefetchVoices(due().map(phraseText)),1500)}if(v==='progress')renderProgress();if(v==='test')renderTest();if(v==='listen'){pack('listen');pack('wpairs')}
  window.scrollTo(0,0)}
 addEventListener('hashchange',route);
 
@@ -551,6 +552,32 @@ $$('[data-sync]').forEach(b=>b.onclick=()=>syncNow(false));
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.syncOK&&S.lastOpen&&Date.now()-S.lastOpen<3*36e5)setTimeout(()=>syncNow(true),1500)});
 
 
+
+/* ---------- natural voice for any phrase (ElevenLabs reader, cached on the phone) ---------- */
+const READER_ID='agent_2701m9726f97e2t8rzyx460ha58q';
+const ttsKey=t=>'tts/'+encodeURIComponent(String(t).trim().toLowerCase().slice(0,400));
+function wav(chunks,rate){const parts=chunks.map(b=>{const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u});const n=parts.reduce((a,p)=>a+p.length,0),buf=new ArrayBuffer(44+n),v=new DataView(buf);
+ const w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n,true);
+ let o=44;parts.forEach(p=>{new Uint8Array(buf,o,p.length).set(p);o+=p.length});return new Blob([buf],{type:'audio/wav'})}
+function fetchSpeech(text){return new Promise(res=>{let ws,chunks=[],idle=null,done=false,rate=16000;
+ const finish=()=>{if(done)return;done=true;clearTimeout(idle);clearTimeout(hard);try{ws&&ws.close()}catch(e){}res(chunks.length?wav(chunks,rate):null)};
+ const hard=setTimeout(finish,20000);
+ try{ws=new WebSocket('wss://api.elevenlabs.io/v1/convai/conversation?agent_id='+READER_ID)}catch(e){return res(null)}
+ ws.onopen=()=>{try{ws.send(JSON.stringify({type:'conversation_initiation_client_data'}))}catch(e){}};
+ ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}
+  if(m.type==='conversation_initiation_metadata'){const f=(m.conversation_initiation_metadata_event||{}).agent_output_audio_format||'pcm_16000';rate=parseInt(f.split('_')[1])||16000;ws.send(JSON.stringify({type:'user_message',text:'READ: '+text}))}
+  else if(m.type==='ping'){try{ws.send(JSON.stringify({type:'pong',event_id:m.ping_event.event_id}))}catch(x){}}
+  else if(m.type==='audio'&&m.audio_event&&m.audio_event.audio_base_64){chunks.push(m.audio_event.audio_base_64);clearTimeout(idle);idle=setTimeout(finish,1500)}};
+ ws.onerror=finish;ws.onclose=finish})}
+async function speechBlob(text,fetchIt=true){const k=ttsKey(text);try{const c=await caches.open('banterly-voice');const r=await c.match(k);if(r)return await r.blob()}catch(e){}
+ if(!fetchIt||!navigator.onLine)return null;const b=await fetchSpeech(text);if(b){try{const c=await caches.open('banterly-voice');await c.put(k,new Response(b,{headers:{'content-type':'audio/wav'}}))}catch(e){}}return b}
+function playBlob(b,rate=1){const tok=++playTok;return new Promise(res=>{try{AUD.pause();AUD.src=URL.createObjectURL(b);AUD.playbackRate=rate;AUD.onended=()=>res(tok===playTok);AUD.onerror=()=>res(false);const p=AUD.play();p&&p.catch(()=>res(false))}catch(e){res(false)}})}
+async function cloudSay(text,rate=1){let t0=setTimeout(()=>{const pop=$('#wpop');pop.textContent='🔊 Getting the voice…';pop.classList.remove('hide');clearTimeout(pop._t);pop._t=setTimeout(()=>pop.classList.add('hide'),4000)},600);
+ const b=await speechBlob(text);clearTimeout(t0);$('#wpop').classList.add('hide');return b?playBlob(b,rate):false}
+let prefetching=false;
+async function prefetchVoices(list){if(prefetching||!navigator.onLine)return;prefetching=true;for(const t of list.slice(0,12)){if(!(await speechBlob(t,false)))await speechBlob(t,true)}prefetching=false}
+const phraseText=p=>p.p+(p.ex?'. '+p.ex:'');
+
 /* ---------- live talk inside the app ---------- */
 let conv=null,call=null,wake=null;
 const callEl=$('#call');
@@ -578,9 +605,9 @@ async function startCall(who,opt={}){if(call&&!call.done)return;stopReading();st
  const ctx=opt.reading?`READING ROOM. Osama can see this text on his screen in the app and will now read it out loud. Do not read it to him unless he asks. Title: ${opt.reading.title}. Text: ${opt.reading.text}`:opt.title?`APP: Osama tapped "${opt.title}" in the app (the same as saying "${opt.say}"). Start it right away.`:'';
  const me=call;me.pending=opt.reading?"I'm ready. I'll read the text on my screen out loud now.":opt.say||'';const sendPending=()=>{if(!me.pending||me.done||!conv)return;const s=me.pending;me.pending='';me.sent=s;try{conv.sendUserMessage(s)}catch(e){}};
  try{conv=await C.startSession({agentId:c.id,connectionType:'webrtc',
-  clientTools:{save_session_notes:p=>{me.notes=p;if(me.done){const r=applyNotes(p,me.who,dkey());save();if(call===me)summary(r)}return 'Saved in the app.'}},
+  clientTools:{save_session_notes:p=>{me.notes=p;me.closing=true;try{conv&&conv.setMicMuted(true)}catch(e){};if(call===me)callStatus('Saving your notes… ending the call');setTimeout(()=>autoEnd(me),9000);if(me.done){const r=applyNotes(p,me.who,dkey());save();if(call===me)summary(r)}return 'Saved in the app.'}},
   onMessage:m=>{if(call!==me||!m.message)return;const mine=(m.role||m.source)==='user';if(mine&&me.sent&&m.message.trim()===me.sent.trim())return;bubble(mine?'me':'ai',esc(m.message));if(mine&&me.opt.reading){me.heard+=' '+m.message;liveMark(me.heard)}},
-  onModeChange:({mode})=>{if(call!==me)return;if(mode==='speaking')me.spoke=true;else if(me.spoke)setTimeout(sendPending,300);$('#callAv').classList.toggle('playing',mode==='speaking');callStatus(mode==='speaking'?c.n+' is talking…':'Listening… go ahead')},
+  onModeChange:({mode})=>{if(call!==me)return;if(mode==='speaking')me.spoke=true;else{if(me.spoke)setTimeout(sendPending,300);if(me.closing)setTimeout(()=>autoEnd(me),1500)}$('#callAv').classList.toggle('playing',mode==='speaking');callStatus(mode==='speaking'?c.n+' is talking…':'Listening… go ahead')},
   onDisconnect:()=>finishCall(me),
   onError:(msg)=>{if(call===me)callStatus('Connection problem'+(msg?': '+String(msg).slice(0,120):'')+'. Tap End and try again.')}});
   me.t0=Date.now();setTimeout(sendPending,12000);if(ctx)try{conv.sendContextualUpdate(ctx)}catch(e){}
@@ -590,7 +617,7 @@ async function startCall(who,opt={}){if(call&&!call.done)return;stopReading();st
 function finishCall(me){me=me||call;if(!me||me.done)return;me.done=true;if(call===me)conv=null;try{wake&&wake.release()}catch(e){}wake=null;
  const mins=me.t0?(Date.now()-me.t0)/60000:0,date=dkey();
  if(mins>=0.5){S.sessions.push({id:'s'+Date.now(),agent:me.who,date,dur:Math.round(mins*10)/10,mode:String(val(me.notes,'mode')||me.opt.title||''),topic:String(val(me.notes,'topic')||(me.opt.reading?me.opt.reading.title:'')),fluency:+val(me.notes,'fluency_score')||null,level:String(val(me.notes,'level_estimate')).trim()});S.lastOpen=Date.now();mark('talk')}
- let r=null;if(me.notes)r=applyNotes(me.notes,me.who,date);
+ let r=null;if(me.notes){r=applyNotes(me.notes,me.who,date);setTimeout(()=>prefetchVoices(S.phrases.slice(-r.added).map(phraseText)),2500)}
  if(me.opt.reading&&me.heard.trim()&&cur)readResult(me.heard);
  save();if(call!==me)return;
  $('#callAv').classList.remove('playing');callStatus(mins>=0.5?'Ended · '+Math.max(1,Math.round(mins))+' min':'Ended');setEnd('Close');
@@ -600,6 +627,7 @@ function readResult(txt){const {ok}=lcs(cur.text,txt);let last=-1;ok.forEach((v,
  const u=[...new Set(miss)].slice(0,12);u.forEach(w=>addWord(w,''));mark('read');save();const all=k;
  $('#dOut').innerHTML=`<b>${Math.round(hits/(last+1)*100)}% heard right</b>${last+1<all?` (you read ${last+1} of ${all} words)`:''}. `+(u.length?'Practise the red words: '+u.map(w=>`<button class="chip" data-w="${esc(w)}">🔊 ${esc(w)}</button>`).join(''):'Excellent!');
  $$('#dOut .chip').forEach(c=>c.onclick=()=>sayWord(c.dataset.w))}
+function autoEnd(me){if(me.done||call!==me||!conv)return;const c=conv;try{c.endSession()}catch(e){}finishCall(me)}
 function closeCall(){callEl.className='hide';document.body.classList.remove('calling','docked');call=null;renderHome()}
 $('#callEnd').onclick=async()=>{if(call&&!call.done&&conv){const c=conv;$('#callEnd').disabled=true;try{await c.endSession()}catch(e){}$('#callEnd').disabled=false;finishCall(call)}else if(call&&!call.done&&!conv){call.done=true;closeCall()}else closeCall()};
 $('#callMute').onclick=()=>{if(!conv)return;const m=$('#callMute').dataset.m!=='1';try{conv.setMicMuted(m)}catch(e){}$('#callMute').dataset.m=m?'1':'';$('#callMute').textContent=m?'🔇':'🎤';callStatus(m?'Your microphone is off':'Listening… go ahead')};
@@ -700,7 +728,7 @@ function renderWords(){$$('#wTabs button').forEach(b=>b.classList.toggle('on',b.
  const q=due(),p=q[0];
  $('#flash').innerHTML=!p?`<div class="fcard"><div style="font-size:44px">🎉</div><div class="ph" style="font-size:24px">Nothing to review</div><p class="muted small">${S.phrases.length?'Come back tomorrow.':'Talk to Sam, then tap Sync on Today. Your new phrases will appear here.'}</p></div>`:
   `<p class="small muted">${q.length} left today</p><div class="fcard pop"><div class="ph">${esc(p.p)}</div><button class="chip" id="fHear">🔊 Hear it</button><p class="small muted" id="fHint">Say it out loud in your own sentence, then tap Show.</p><div id="fBack" class="hide"><p>${esc(p.m||'')}</p>${p.ex?`<p class="muted"><i>"${esc(p.ex)}"</i></p>`:''}</div></div><button class="main wide" id="fShow">Show meaning</button><div class="grade hide" id="fGrade"><button id="gA">😕 Again</button><button id="gH">🤔 Hard</button><button class="main" id="gG">😀 Easy</button></div>`;
- if(p){$('#fHear').onclick=()=>fallbackSay(p.p+(p.ex?'. '+p.ex:''),0.9).then(ok=>{if(!ok)toast('This phrase has no recording yet. Sam can say it for you.')});
+ if(p){$('#fHear').onclick=()=>fallbackSay(p.p+(p.ex?'. '+p.ex:''),0.9).then(ok=>{if(!ok)toast('Could not play the phrase. Check your internet and the volume, then tap again.')});
   $('#fShow').onclick=()=>{$('#fBack').classList.remove('hide');$('#fHint').classList.add('hide');$('#fShow').classList.add('hide');$('#fGrade').classList.remove('hide')};
   const k=dkey(),gr=g=>{p.box=g==='A'?0:g==='H'?Math.max(1,p.box||0):Math.min(6,(p.box||0)+1);p.due=addDays(k,g==='A'?1:Math.max(1,GAP[p.box]));mark('review');save();renderWords()};
   $('#gA').onclick=()=>gr('A');$('#gH').onclick=()=>gr('H');$('#gG').onclick=()=>gr('G')}
