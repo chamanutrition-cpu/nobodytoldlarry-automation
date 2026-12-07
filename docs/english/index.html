@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Banterly</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1c4a7a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Banterly">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="icon" href="img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm personal coach — one clear next step at a time, big friendly targets.
+   IDEA: a pocket coach app: Today's session is a 4-step path you walk through; every screen has one main button.
+   PICTURE: the session path with a progress ring on Home; the passage as a karaoke page with a player bar on Read.
+   COLOUR+TYPE: lake blue band, white cards, maple red for the one main action, green for done; Outfit + Atkinson Hyperlegible.
+   LAYOUT: phone-first single column, bottom tab bar, sticky player; wider screens centre a 760px column. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f5f8,#0d1014);--card:light-dark(#fff,#171b21);--ink:light-dark(#15171c,#eef1f5);--muted:light-dark(#5d6674,#9aa4b2);
+--line:light-dark(#e2e6ed,#29303a);--blue:light-dark(#1c4a7a,#5f9be0);--band:light-dark(#1c4a7a,#132c47);--sky:light-dark(#e8f0fa,#1a2838);
+--red:light-dark(#d01f3c,#ff5d71);--redsoft:light-dark(#fdebee,#3a1b21);--green:light-dark(#1d7a4c,#4fd08f);--greensoft:light-dark(#e3f4ea,#16301f);
+--chloe:light-dark(#b8233c,#ff7b8c);--shadow:0 2px 10px light-dark(#1c2a4014,#0006)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.12;margin:0 0 .35em;text-wrap:balance}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:18px}p{margin:.25em 0 .7em}
+button,.btn{font:600 17px/1.2 Outfit,system-ui,sans-serif;border:0;border-radius:16px;padding:13px 18px;min-height:50px;cursor:pointer;background:var(--sky);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s}
+button:active,.btn:active{transform:scale(.97)}
+button:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button:disabled{opacity:.55}
+.main{background:var(--red);color:#fff}.wide{width:100%}.ghost{background:transparent;border:1.5px solid var(--line)}
+input,textarea{font:17px "Atkinson Hyperlegible",system-ui;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.col{max-width:760px;margin:0 auto;padding:0 16px}
+.card{background:var(--card);border-radius:22px;padding:18px;margin:14px 0;box-shadow:var(--shadow)}
+.muted{color:var(--muted)}.small{font-size:15px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:var(--sky);font:600 15px Outfit;border:0;min-height:40px;margin:3px 4px 3px 0;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--blue);color:#fff}
+.pill{font:700 12px Outfit;padding:4px 9px;border-radius:999px;background:var(--sky);color:var(--muted);letter-spacing:.02em}
+.hide{display:none!important}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--sky);border-radius:14px;padding:4px;gap:4px}
+.seg button{min-height:42px;background:transparent;border-radius:11px;font-size:15px;padding:8px}
+.seg button.on{background:var(--card);box-shadow:var(--shadow)}
+@keyframes pop{0%{transform:scale(.9);opacity:0}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .25s ease-out}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #d01f3c55}50%{box-shadow:0 0 0 14px #d01f3c00}}
+.playing{animation:pulse 1.2s infinite}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--band);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 16px}
+.top .row{justify-content:space-between;flex-wrap:nowrap}
+.top h1{font-size:24px;margin:0}
+.badge{display:flex;align-items:center;gap:6px;background:#ffffff1f;border-radius:999px;padding:6px 12px;font:700 15px Outfit;white-space:nowrap}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 10px;text-decoration:none;font:600 12.5px Outfit;color:var(--muted)}
+nav.tabs a[aria-current=page]{color:var(--red)}
+nav.tabs svg{width:25px;height:25px}
+</style>
+<header class="top"><div class="col row">
+ <div><div class="small" style="opacity:.8" id="dateLine"></div><h1 id="hello">Hi Osama</h1></div>
+ <div class="row" style="gap:6px;flex-wrap:nowrap"><span class="badge" title="Day streak">🔥 <span id="stStreak">0</span></span><span class="badge" title="Your level"><span id="stLevel">?</span></span></div>
+</div></header>
+<nav class="tabs" aria-label="Sections">
+ <a href="#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11l8-7 8 7v9H4z"/></svg>Today</a>
+ <a href="#talk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>Talk</a>
+ <a href="#read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5c4-1 6 0 9 2 3-2 5-3 9-2v14c-4-1-6 0-9 2-3-2-5-3-9-2z"/><path d="M12 7v14"/></svg>Read</a>
+ <a href="#listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3" y="14" width="5" height="6" rx="2"/><rect x="16" y="14" width="5" height="6" rx="2"/></svg>Listen</a>
+ <a href="#words"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="13" height="15" rx="2"/><path d="M8 3h12v15"/></svg>Words</a>
+</nav>
+
+<main class="col">
+
+<!-- HOME -->
+<section id="v-home" class="view">
+<style>
+.hero{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center}
+.ring{width:96px;height:96px}
+.steps{list-style:none;padding:0;margin:10px 0 0}
+.step{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}
+.step .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:var(--sky)}
+.step.done .ic{background:var(--greensoft)}
+.step .st{font:700 14px Outfit;color:var(--muted)}
+.step.done .st{color:var(--green)}
+.step.next{background:linear-gradient(90deg,var(--redsoft),transparent);margin:0 -18px;padding:12px 18px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}
+.stats b{display:block;font:800 24px Outfit}
+.stats span{font-size:12.5px;color:var(--muted)}
+.sync{display:flex;gap:12px;align-items:center}
+</style>
+<div class="card">
+ <div class="hero">
+  <svg class="ring" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="40" fill="none" stroke="var(--sky)" stroke-width="10"/><circle id="ringArc" cx="48" cy="48" r="40" fill="none" stroke="var(--green)" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 252" transform="rotate(-90 48 48)"/><text id="ringTxt" x="48" y="55" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="22" fill="var(--ink)">0/4</text></svg>
+  <div><h2 style="margin:0">Today's session</h2><p class="muted small" style="margin:4px 0 0" id="heroSub">4 short steps, about 30 minutes. Do them in order.</p></div>
+ </div>
+ <ul class="steps" id="steps"></ul>
+ <a class="btn main wide" id="goNext" style="margin-top:6px">Start</a>
+</div>
+
+<div class="card hide" id="installCard">
+ <div class="sync"><div style="font-size:30px">📲</div>
+ <div style="flex:1"><h3 style="margin:0">Put Banterly on your phone</h3><p class="small muted" style="margin:2px 0 0" id="installTxt"></p></div></div>
+ <div class="row" style="margin-top:10px"><button class="main hide" id="installBtn" style="flex:1">Install</button><button class="ghost" id="installLater" style="flex:1">Later</button></div>
+</div>
+
+<div class="card" id="missionCard"></div>
+
+<div class="card">
+ <div class="stats">
+  <div><b id="hMin">0</b><span>minutes spoken</span></div>
+  <div><b id="hPh">0</b><span>phrases</span></div>
+  <div><b id="hWpm">–</b><span>reading speed</span></div>
+  <div><b id="hLvl">?</b><span>level</span></div>
+ </div>
+ <div class="row" style="margin-top:12px"><a class="btn ghost" href="#progress" style="flex:1">My progress</a><a class="btn ghost" href="#test" style="flex:1">Level test</a></div>
+</div>
+</section>
+
+<!-- TALK -->
+<section id="v-talk" class="view hide">
+<style>
+.coachhead{display:flex;gap:14px;align-items:center}
+.av{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font:800 24px Outfit;color:#fff;flex:none}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mode{background:var(--card);border-radius:18px;padding:14px;box-shadow:var(--shadow);text-align:left;display:block;border:0;min-height:120px;font:inherit;color:inherit;cursor:pointer;width:100%}
+.mode .e{font-size:26px}.mode b{display:block;font:700 16px Outfit;margin:6px 0 2px}.mode span{font-size:13.5px;color:var(--muted);line-height:1.35;display:block}
+.sheet{position:fixed;inset:0;background:#0007;z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.sheet .in{background:var(--card);width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));animation:pop .2s}
+.how{counter-reset:s;list-style:none;padding:0;margin:12px 0 16px}
+.how li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;margin:10px 0}
+.how li::before{content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--sky);display:grid;place-items:center;font:800 15px Outfit}
+.say{background:var(--sky);border-radius:14px;padding:12px 14px;font:700 20px Outfit;margin:4px 0}
+</style>
+<div class="card">
+ <div class="seg" role="tablist"><button id="cSam" class="on">Sam · English coach</button><button id="cChloe">Chloe · social coach</button></div>
+ <div class="coachhead" style="margin-top:14px"><div class="av" id="coachAv">S</div><div><h2 style="margin:0" id="coachName">Sam</h2><p class="small muted" style="margin:2px 0 0" id="coachDesc"></p></div></div>
+</div>
+<p class="small muted" style="margin:6px 2px">Tap what you want to practise.</p>
+<div class="modes" id="modes"></div>
+<div class="card small muted">Tip: tell Sam "strict mode" to fix every mistake, or "light mode" to just keep talking.</div>
+<div class="sheet hide" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="in">
+ <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2 id="shT" style="margin:0"></h2><button class="ghost" id="shX" aria-label="Close" style="min-height:42px;padding:8px 12px">✕</button></div>
+ <ol class="how">
+  <li><div>Tap <b>Start talking</b>. The first time, allow the microphone.</div></li>
+  <li><div>Your coach starts this practice right away. Just talk. Everything you both say appears on the screen.</div></li>
+  <li><div>Say <b>"wrap up"</b> when you're done. Your fixes and new phrases are saved in Words automatically.</div></li>
+ </ol>
+ <div class="hide" id="shSay"></div>
+ <button class="main wide" id="shGo">🎙 Start talking</button>
+</div></div>
+</section>
+
+<!-- READ -->
+<section id="v-read" class="view hide">
+<style>
+.plist{display:grid;gap:10px}
+.pitem{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border-radius:18px;padding:12px 14px;box-shadow:var(--shadow);border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}
+.pitem .n{width:44px;height:44px;border-radius:12px;background:var(--sky);display:grid;place-items:center;font:800 18px Outfit}
+.pitem.done .n{background:var(--greensoft);color:var(--green)}
+.player{position:sticky;top:0;z-index:10;background:var(--card);border-radius:0 0 20px 20px;padding:12px 14px;margin:0 -16px;box-shadow:var(--shadow)}
+.player .row{flex-wrap:nowrap;justify-content:space-between}
+.pbtn{width:64px;height:64px;border-radius:50%;padding:0;font-size:26px;flex:none}
+.rbtn{width:50px;height:50px;border-radius:50%;padding:0;font-size:20px;flex:none}
+.speed{display:flex;gap:4px}
+.speed button{min-height:40px;padding:6px 10px;font-size:14px;border-radius:12px}
+.speed button.on{background:var(--blue);color:#fff}
+.text{font:400 22px/1.8 "Atkinson Hyperlegible",system-ui;margin:6px 0}
+.text .s{border-radius:8px;padding:2px 0;transition:background .2s}
+.text .s.now{background:light-dark(#fff1b8,#4a3f12)}
+.text .w{cursor:pointer;border-bottom:1px dashed transparent}
+.text .w:active,.text .w.lit{background:var(--sky);border-radius:5px}
+.text .w.hit{background:var(--greensoft);border-radius:5px}
+.text .w.miss{background:var(--redsoft);color:var(--red);font-weight:700;border-radius:5px}
+.wpop{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:16px;padding:10px 16px;font:700 18px Outfit;z-index:30;display:flex;gap:10px;align-items:center;box-shadow:0 8px 30px #0005}
+.timerbig{font:800 40px Outfit}
+</style>
+<div id="readList">
+ <div class="card"><h2>Reading</h2><p class="small muted" style="margin:0">Pick a text. You can listen to it, tap any word to hear it, time yourself, then read it to Sam.</p></div>
+ <div class="plist" id="plist"></div>
+ <div class="card hide" id="genBox"><h3>Make a new text on any topic</h3><div class="row"><input id="genTopic" placeholder="e.g. Bitcoin, Guatemala, the gym"><button id="btnGen" class="wide">Make it</button></div><p class="small muted" id="genNote"></p></div>
+</div>
+<div id="reader" class="hide">
+ <div class="player">
+  <div class="row">
+   <button class="ghost rbtn" id="rBack" aria-label="Back to list">←</button>
+   <button class="rbtn" id="rPrev" aria-label="Previous sentence">⏮</button>
+   <button class="main pbtn" id="rPlay" aria-label="Play">▶</button>
+   <button class="rbtn" id="rNext" aria-label="Next sentence">⏭</button>
+   <div class="speed" id="speed"><button data-r="0.8">0.8×</button><button data-r="1" class="on">1×</button><button data-r="1.2">1.2×</button></div>
+  </div>
+ </div>
+ <div class="card">
+  <div class="row" style="justify-content:space-between"><span class="pill" id="rLevel"></span><span class="small muted">Tap any word to hear it</span></div>
+  <h2 id="rTitle" style="margin-top:8px"></h2>
+  <div class="text" id="rText"></div>
+ </div>
+ <div class="card">
+  <div class="seg" id="rTabs"><button class="on" data-t="time">⏱ Time it</button><button data-t="sam">🎙 Read with Sam</button><button data-t="hard">★ Hard words</button></div>
+  <div data-p="time" style="margin-top:14px">
+   <p class="small">Read the text at your normal speed, out loud or silently. Do it 3 times — you get faster each time.</p>
+   <div class="row"><button class="main" id="tBtn" style="flex:1">Start timer</button><span class="timerbig" id="tShow">0:00</span></div>
+   <p id="tOut" class="small"></p>
+  </div>
+  <div data-p="sam" class="hide" style="margin-top:14px">
+   <ol class="how" style="margin-top:4px">
+    <li><div>Tap <b>Read with Sam</b>. The text stays right here on your screen.</div></li>
+    <li><div>Read it out loud. Words turn <span style="background:var(--greensoft);padding:0 4px;border-radius:4px">green</span> as Sam hears them, <span style="background:var(--redsoft);color:var(--red);padding:0 4px;border-radius:4px">red</span> if he missed them.</div></li>
+    <li><div>Sam then helps you fix the hard words. Want to hear it first? Say <b>"Read it to me first"</b>.</div></li>
+   </ol>
+   <button class="main wide" id="rSam">🎙 Read with Sam</button>
+   <p id="dOut" class="small" style="margin-top:10px"></p>
+   <div class="hide"><div id="rSay"></div><div id="copyBox"></div><button id="rCopy"></button><div id="dictBox"></div><button id="dBtn"></button></div>
+  </div>
+  <div data-p="hard" class="hide" style="margin-top:14px"><div id="rHard"></div></div>
+ </div>
+</div>
+</section>
+
+<!-- LISTEN -->
+<section id="v-listen" class="view hide">
+<style>
+.game{text-align:center}
+.bigplay{width:110px;height:110px;border-radius:50%;font-size:40px;padding:0;margin:8px auto 6px}
+.prog{height:8px;border-radius:4px;background:var(--sky);overflow:hidden;margin:6px 0 14px}.prog i{display:block;height:100%;background:var(--green);transition:width .3s}
+.ans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:12px}
+.ans button{font-size:24px;min-height:72px}
+.ans button.right{background:var(--green);color:#fff}.ans button.wrong{background:var(--red);color:#fff}
+.diff span{padding:2px 4px;border-radius:6px;margin:1px;display:inline-block}.diff .hit{background:var(--greensoft)}.diff .miss{background:var(--redsoft);color:var(--red);font-weight:700}
+.fb{border-radius:16px;padding:12px 14px;margin-top:12px;text-align:left}
+.fb.ok{background:var(--greensoft)}.fb.no{background:var(--redsoft)}
+</style>
+<div class="seg" style="margin-top:14px"><button id="gDict" class="on">✍️ Type what you hear</button><button id="gPairs">👂 Hear the difference</button></div>
+<div class="card game" id="gameDict">
+ <div class="row" style="justify-content:space-between"><span class="pill" id="dRound">Sentence 1 of 5</span><span class="pill" id="dScore">0 perfect</span></div>
+ <div class="prog"><i id="dProg" style="width:0%"></i></div>
+ <button class="main bigplay" id="dPlay" aria-label="Play sentence">▶</button>
+ <div class="row" style="justify-content:center"><button class="chip" id="dSlow">🐢 Slower</button><button class="chip" id="dFast">🐇 Faster</button></div>
+ <textarea id="dIn" rows="2" placeholder="Type what you heard…" style="margin-top:12px" autocomplete="off" autocapitalize="sentences"></textarea>
+ <button class="main wide" id="dCheck" style="margin-top:10px">Check</button>
+ <div id="dFb"></div>
+</div>
+<div class="card game hide" id="gamePairs">
+ <div class="row" style="justify-content:space-between"><span class="pill" id="pRound">Word 1 of 10</span><span class="pill" id="pScore">0 right</span></div>
+ <div class="prog"><i id="pProg" style="width:0%"></i></div>
+ <p class="small muted">Sounds that Arabic and French speakers often mix up. Listen, then tap the word you heard.</p>
+ <button class="main bigplay" id="pPlay" aria-label="Play word">▶</button>
+ <div class="ans" id="pAns"></div>
+ <div id="pFb"></div>
+</div>
+<div class="card small muted">For more listening with a real voice, open Sam and say <b>"Listening drill"</b>.</div>
+</section>
+
+<!-- WORDS -->
+<section id="v-words" class="view hide">
+<style>
+.flash{text-align:center;padding:10px 0}
+.fcard{background:var(--sky);border-radius:22px;padding:28px 18px;margin:10px 0;min-height:180px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px}
+.fcard .ph{font:800 30px/1.15 Outfit}
+.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.mist{padding:11px 0;border-top:1px solid var(--line)}.mist s{color:var(--red)}.mist b{color:var(--green)}
+</style>
+<div class="seg" style="margin-top:14px" id="wTabs"><button class="on" data-t="rev">Review</button><button data-t="list">Phrases</button><button data-t="snd">Sounds</button><button data-t="mis">Mistakes</button></div>
+<div data-w="rev"><div class="card flash" id="flash"></div></div>
+<div data-w="list" class="hide">
+ <div class="card"><h3>Add a phrase</h3><form id="addForm"><input id="fP" placeholder="Phrase, e.g. fair enough" required><input id="fM" placeholder="Meaning in simple words" style="margin-top:8px"><input id="fE" placeholder="Example sentence" style="margin-top:8px"><button class="main wide" type="submit" style="margin-top:10px">Save</button></form></div>
+ <div class="card"><input id="pSearch" placeholder="Search my phrases"><div id="pList" style="margin-top:8px"></div></div>
+</div>
+<div data-w="snd" class="hide"><div class="card"><h3>Words to practise saying</h3><p class="small muted">Tap to hear. They come from Read and from your talks.</p><div id="wordBank"></div></div></div>
+<div data-w="mis" class="hide"><div class="card"><h3>Mistakes I keep making</h3><div id="mistTypes"></div><div id="mistList"></div></div></div>
+</section>
+
+<!-- PROGRESS -->
+<section id="v-progress" class="view hide">
+<style>.bars .b{display:grid;grid-template-columns:70px minmax(0,1fr) 46px;gap:8px;align-items:center;margin:7px 0;font-size:14px}.bars .bar{height:14px;border-radius:7px;background:var(--sky);overflow:hidden}.bars .bar i{display:block;height:100%;background:var(--blue)}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:9px 6px;border-top:1px solid var(--line);text-align:left}
+.mli{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}</style>
+<div class="card"><a href="#home" class="small">← Today</a><h2 style="margin-top:8px">My progress</h2>
+ <div class="stats" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+  <div class="card" style="margin:0;background:var(--sky);box-shadow:none"><b style="font:800 28px Outfit" id="pSes">0</b><div class="small muted">talk sessions</div></div>
+  <div class="card" style="margin:0;background:var(--sky);box-shadow:none"><b style="font:800 28px Outfit" id="pStr">0</b><div class="small muted">day streak</div></div>
+ </div></div>
+<div class="card"><h3>Speaking score</h3><p class="small muted">Sam's and Chloe's 1–10 rating after each talk.</p><div class="bars" id="fluBars"></div></div>
+<div class="card"><h3>Reading speed (words per minute)</h3><p class="small muted">Native adults read about 200–250. Aim for +10% a month.</p><div class="bars" id="wpmBars"></div></div>
+<div class="card"><h3>Level history</h3><div id="lvlTable"></div><div class="row" style="margin-top:10px"><a class="btn main" href="#test" style="flex:1">Level test</a><button style="flex:1" id="pInterview">Speaking test with Sam</button></div><p class="small muted">Do both once a month. Sam's test is recorded so you can hear yourself improve. Every month or two, also book 30 minutes with a real tutor.</p></div>
+<div class="card"><h3>Weekly missions</h3><div id="missionList"></div></div>
+</section>
+
+<!-- TEST -->
+<section id="v-test" class="view hide">
+<style>.q{padding:14px 0;border-top:1px solid var(--line)}.q .opts{display:grid;gap:8px;margin-top:10px}.q .opts button{justify-content:flex-start;text-align:left;font-weight:500}.q .opts button.sel{background:var(--blue);color:#fff}</style>
+<div class="card"><a href="#home" class="small">← Today</a><h2 style="margin-top:8px">Level test</h2><p class="small muted">About 10 minutes: 16 grammar and word questions, 4 listening questions and a timed reading. Then do the speaking test with Sam.</p><div id="testBody"></div><button class="main wide" id="testSubmit" style="margin-top:14px">See my level</button><div id="testOut"></div></div>
+</section>
+</main>
+
+<style>
+#toast{position:fixed;left:12px;right:12px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:50;background:var(--ink);color:var(--bg);border-radius:16px;padding:14px 16px;font-size:15px;box-shadow:0 8px 30px #0005;max-width:560px;margin:0 auto;display:flex;gap:10px;align-items:center}
+</style>
+<style>
+#call{position:fixed;z-index:60;left:0;right:0;bottom:0;background:var(--card);display:flex;flex-direction:column}
+#call.full{top:0;padding-top:env(safe-area-inset-top)}
+#call.dock{height:min(42vh,300px);border-radius:24px 24px 0 0;box-shadow:0 -8px 30px #0004}
+#call .chead{display:flex;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+#call .av{width:54px;height:54px;border-radius:50%;font-size:22px;background-size:cover;background-position:center}
+#call .chead button{min-height:46px;padding:10px 14px}
+.clog{flex:1;overflow-y:auto;padding:14px 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;max-width:760px;width:100%;margin:0 auto}
+.bub{max-width:85%;padding:10px 14px;border-radius:18px;font-size:17px;line-height:1.45}
+.bub.ai{background:var(--sky);align-self:flex-start;border-bottom-left-radius:6px}
+.bub.me{background:var(--blue);color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
+.bub.sum{background:var(--greensoft);align-self:stretch;max-width:none}
+.bub.sum a{color:inherit;font-weight:700}
+body.calling{overflow:hidden}
+body.docked{padding-bottom:calc(min(42vh,300px) + 20px)}
+.clog .hint{color:var(--muted);font-size:15px;text-align:center;margin:auto 0}
+</style>
+<div id="call" class="hide" role="dialog" aria-modal="false" aria-label="Talking with your coach">
+ <div class="chead"><div class="av" id="callAv">S</div><div style="flex:1;min-width:0"><b id="callName" style="font-family:Outfit;font-size:18px">Sam</b><div class="small muted" id="callStatus">Connecting…</div></div>
+ <button class="ghost" id="callMute" aria-label="Mute my microphone">🎤</button><button class="main" id="callEnd">End</button></div>
+ <div class="clog" id="callLog" aria-live="polite"></div>
+</div>
+<div id="toast" class="hide" role="status"><span id="toastMsg" style="flex:1"></span><button id="toastX" style="min-height:38px;padding:6px 12px;background:transparent;color:inherit;border:1.5px solid currentColor">OK</button></div>
+<div id="wpop" class="wpop hide" aria-live="polite"></div>
+
+<script src="elevenlabs-client.js"></script>
+<script>
+{
+const IMG={};
+const SAM_ID='agent_3401m96wspj0ewjbm856z109jq81', CHLOE_ID='agent_0601m96wsxe5efhb4ryp6jyrv3mh';
+const DC=['mode','topic','corrections','new_phrases','mispronounced_words','level_estimate','fluency_score'];
+const SILENT='data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//OEwAAAAAAAAAAAAEluZm8AAAAPAAAACQAABCAARUVFRUVFRUVFRUVdXV1dXV1dXV1dXXR0dHR0dHR0dHR0i4uLi4uLi4uLi4uioqKioqKioqKiorq6urq6urq6urq60dHR0dHR0dHR0dHo6Ojo6Ojo6Ojo6P//////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQD8AAAAAAAAAQgDeb0IwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NExAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExFMAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKYAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dkey=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const addDays=(k,n)=>{const [y,m,d]=k.split('-').map(Number);return dkey(new Date(y,m-1,d+n))};
+const isoWeek=(d=new Date())=>{const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const y0=new Date(Date.UTC(t.getUTCFullYear(),0,1));return Math.ceil(((t-y0)/864e5+1)/7)};
+const norm=s=>String(s).toLowerCase().replace(/[’]/g,"'").replace(/[^a-z0-9' ]+/g,' ').split(/\s+/).filter(Boolean);
+const wkey=w=>String(w).replace(/[^A-Za-z'’-]/g,'').toLowerCase().replace(/’/g,"'").replace(/^['-]+|['-]+$/g,'');
+
+const PASSAGES=[
+{n:1,level:"B1",title:"A Busy Morning",text:"Every morning I wake up at six. I drink a glass of water and check my messages. Then I go to the gym for about an hour. After my workout, I have a big breakfast with eggs, oatmeal and coffee. I usually start work at nine. Some days are quiet, but other days are very busy. I answer emails, talk to suppliers and plan new products. I try to take a short walk at lunch, even in winter. Fresh air helps me think clearly.",hard:["oatmeal","workout","usually","suppliers","clearly"]},
+{n:2,level:"B1",title:"Winter in Ontario",text:"Winter in Ontario can be beautiful and difficult at the same time. The snow makes everything look clean and quiet. But the roads become dangerous, and the temperature can drop to minus twenty. Canadians love to talk about the weather. A stranger at the bus stop might say, \"Cold enough for you?\" It is a simple way to start a conversation. Most people have good winter boots, a warm jacket and a scraper for the car windows.",hard:["temperature","dangerous","conversation","scraper","beautiful"]},
+{n:3,level:"B1+",title:"The First Coffee Shop",text:"Coffee shops have a long history. Some of the first ones opened hundreds of years ago in the Middle East. People did not only drink coffee there. They played games, listened to music and discussed the news. Later, coffee houses became popular in Europe. In London, England, merchants met in coffee houses to make business deals. Some of these meetings grew into famous companies. Today, many people still use coffee shops as offices.",hard:["history","discussed","Europe","merchants","famous"]},
+{n:4,level:"B1+",title:"Small Talk Is Not Small",text:"Many people think small talk is a waste of time. In fact, it builds trust. When you chat with a neighbour about the weather or a weekend plan, you show that you are friendly and safe. These short conversations often lead to bigger ones. A good trick is to ask open questions, which need more than a yes or no answer. For example, instead of asking \"Did you have a good weekend?\", try \"What did you get up to this weekend?\"",hard:["neighbour","weather","conversations","questions","instead"]},
+{n:5,level:"B2",title:"How Habits Work",text:"Psychologists describe a habit as a loop with three parts: a cue, a routine and a reward. The cue is the trigger, like feeling tired in the afternoon. The routine is the action, such as eating a snack. The reward is the good feeling that follows. To change a habit, you do not need to remove the cue. Instead, you can keep the same cue and reward but choose a different routine, for example a short walk instead of a chocolate bar.",hard:["psychologists","routine","reward","trigger","chocolate"]},
+{n:6,level:"B2",title:"Electric Cars from China",text:"In only a few years, Chinese car companies have become serious competitors in the electric vehicle market. They produce batteries at a lower cost and build new models very quickly. Some experts believe this could change the global auto industry, just as Japanese cars did in the nineteen seventies. Others warn about trade barriers and data security. For buyers, the result may be cheaper electric cars, but also difficult political questions.",hard:["competitors","vehicle","batteries","industry","security"]},
+{n:7,level:"B2",title:"Selling Online",text:"Running an online store looks simple from the outside, but the details matter. Customers compare prices in seconds, so your product page must be clear and honest. Good photos, a strong title and real reviews make a big difference. Shipping costs and delivery speed can decide whether someone buys or leaves. Many successful sellers spend more time studying their customers than designing new products. They listen to complaints because each complaint shows a problem they can fix.",hard:["customers","honest","shipping","successful","complaints"]},
+{n:8,level:"B2",title:"Lake Atitlan",text:"Lake Atitlan in Guatemala is surrounded by three volcanoes. Travellers often describe it as one of the most beautiful lakes in the world. Small villages sit along the shore, and each village has its own character. Some are quiet and traditional, while others are full of cafés and backpackers. Boats are the easiest way to travel between them. In the early morning the water is calm, but strong winds usually arrive in the afternoon.",hard:["Guatemala","surrounded","volcanoes","traditional","backpackers"]},
+{n:9,level:"B2+",title:"Why Empires Fall",text:"Historians have argued for centuries about why great empires collapse. Some point to military defeat, others to economic crisis or disease. However, many empires seem to weaken from the inside first. Leaders become disconnected from ordinary people, corruption grows, and the government spends more than it earns. When an outside shock finally arrives, the system is already fragile. The lesson is uncomfortable: strength on the surface can hide serious problems underneath.",hard:["historians","centuries","collapse","economic","fragile"]},
+{n:10,level:"B2+",title:"The Science of Sleep",text:"Sleep is not simply a pause in our day. While we sleep, the brain organizes memories, repairs tissues and balances hormones. Adults who regularly sleep fewer than seven hours may have more difficulty concentrating and controlling their mood. Interestingly, the quality of sleep matters as much as the quantity. A cool, dark bedroom, a regular schedule and less screen time in the evening can noticeably improve how rested we feel.",hard:["memories","hormones","concentrating","quantity","schedule"]},
+{n:11,level:"C1",title:"The Future of Work",text:"Artificial intelligence is changing not only which jobs exist but how we define valuable work. Tasks that require repetition are increasingly automated, while skills such as judgment, creativity and communication are becoming more precious. Some economists predict a period of disruption followed by new opportunities, as happened after previous technological revolutions. Nevertheless, the transition may be uneven, and people who continuously update their skills are likely to benefit the most.",hard:["artificial","automated","economists","disruption","nevertheless"]},
+{n:12,level:"C1",title:"Meditation and the Mind",text:"For thousands of years, contemplative traditions have taught that attention can be trained like a muscle. Modern researchers have begun to measure this idea. Studies suggest that regular meditation may reduce stress and improve emotional regulation, although scientists debate how large these effects are. What seems clear is that the practice is simple but not easy: sitting quietly and returning to the breath, again and again, requires patience and a willingness to be uncomfortable.",hard:["contemplative","traditions","researchers","regulation","willingness"]}];
+
+
+
+const MISSIONS=[
+['Coffee line hello','Say one small-talk line to a stranger in a coffee or grocery line (the weather is always safe).'],
+['Phone, not email','Make one phone call you would normally do by email or text.'],
+['Gym joke','Make one light joke at the gym or a store ("This snow is following me around").'],
+['Ask a follow-up','In 3 conversations this week, ask a second question after the first answer.'],
+['Compliment a choice','Compliment someone\'s choice (shoes, coffee order, car) and add one question.'],
+['Order with details','Order food or coffee with one special request and one friendly comment.'],
+['Neighbour chat','Have a 2-minute chat with a neighbour or someone in your building.'],
+['Say it again, please','When you miss something, use "Sorry, could you say that again?" instead of guessing.'],
+['Tell a short story','Tell someone a 1-minute story about your week, with a beginning, middle and end.'],
+['Customer service','Call a company with a real question and get it solved in English.'],
+['Event hello','Go to one event, meetup or class and start one conversation.'],
+['Disagree politely','Share an opinion and politely disagree once: "I see your point, but…"']];
+
+const DICT=[
+["What do you wanna do this weekend?","wanna = want to"],["I'm gonna grab a coffee, you want one?","gonna = going to"],["Did you get a chance to look at it?","did you → “didja”"],
+["It's kinda cold out there today, eh?","kinda = kind of; eh = right?"],["Let me know if you need anything else.",""],["I'll be there in like ten minutes.","like = about"],
+["Sorry, could you say that again?",""],["We should totally hang out sometime.","hang out = spend time together"],["I've been meaning to call you.","have been meaning to = wanted to for a while"],
+["What did you end up doing last night?","end up = finally do"],["Can I get a medium double double?","double double = 2 cream, 2 sugar"],["The traffic was crazy on the 401 this morning.",""],
+["It's not a big deal, don't worry about it.",""],["I'm just gonna run to the store real quick.","real quick = quickly"],["Have you been here before?","have you → “havya”"],
+["That makes sense, thanks for explaining.",""],["We're running a little behind today.","running behind = late"],["Would you mind holding the door?",""],
+["How's it going? Long time no see.",""],["I'll get back to you by the end of the day.","get back to you = reply later"],["What are you up to on Saturday?","up to = doing"],
+["Could you send me the invoice when you get a chance?",""],["I didn't catch your name.","catch = hear"],["It was nice meeting you, take care.",""],
+["Do you know if they're still open?",""],["I'm not sure, let me double check.","double check = check again"],["Are you guys ready to order?","you guys = all of you"],
+["It's supposed to snow all week.","supposed to = expected to"],["I could use a break, to be honest.","could use = need"],["Let's touch base next week.","touch base = talk briefly"]];
+
+const PAIRS=[["ship","sheep"],["pat","bat"],["very","berry"],["think","sink"],["live","leave"],["full","fool"],["pen","pan"],["fan","van"],["three","tree"],["cut","cat"],["bed","bad"],["peach","beach"],["vest","best"],["walk","work"],["hat","hut"],["pull","pool"],["copy","coffee"],["park","bark"]];
+
+const TEST=[
+["She ___ to the gym every morning.",["go","goes","going","gone"],1],
+["I ___ in London for three years now.",["live","am living","have lived","lived"],2],
+["There isn't ___ milk left.",["some","many","any","a"],2],
+["He's the ___ person I know.",["most funny","funniest","funnier","more funny"],1],
+["If I ___ more time, I would travel.",["have","had","will have","would have"],1],
+["She asked me where ___.",["do I live","I live","I lived","did I live"],2],
+["I'm looking forward ___ you.",["to see","seeing","to seeing","see"],2],
+["\"Could you give me a hand?\" means…",["clap for me","help me","shake my hand","pay me"],1],
+["By the time we arrived, the movie ___.",["already started","has already started","had already started","was starting already"],2],
+["\"Let's call it a day\" means…",["phone tomorrow","stop working for today","name the day","have a party"],1],
+["I wish I ___ that email yesterday.",["didn't send","hadn't sent","wouldn't send","don't send"],1],
+["The report needs ___ by Friday.",["finish","to finish","finishing","finished"],2],
+["\"I'm on the fence about it\" means…",["I'm undecided","I'm angry","I'm outside","I agree"],0],
+["Hardly ___ the meeting started when the power went out.",["did","had","was","has"],1],
+["Choose the most natural reply to \"Thanks so much!\"",["It's nothing to say","No problem, anytime","You are welcome to","Thank you too much"],1],
+["Which word means \"careful not to spend money\"?",["generous","frugal","lavish","flexible"],1]];
+const LTEST=[["I'm gonna head out early today.",["I'm going to leave early today.","I'm going ahead today.","I'm heading out early to stay."],0],
+["Did you end up buying it?",["Did you finally buy it?","Did you finish buying it at the end?","Did you buy the end?"],0],
+["We should catch up over coffee sometime.",["We should talk and share news over coffee.","We should run to get coffee.","We should pick up coffee for someone."],0],
+["Sorry, I didn't catch that.",["I didn't hear what you said.","I dropped something.","I didn't understand the game."],0]];
+
+
+
+const MODES={sam:[
+['💬','Daily Chat','Easy everyday talk','Daily chat'],
+['🏦','Real-Life Scenes','Bank, doctor, mechanic — with a twist','Real-life scene at the bank'],
+['📞','Phone Call','Booking, complaining, suppliers','Phone call practice'],
+['🧠','Deep Talk','Your topics, 3 levels deep','Deep talk about money and power'],
+['⚖️','Debate','Sam takes the other side','Debate: AI will take most jobs'],
+['👂','Listening Drill','Real-speed sentences to repeat','Listening drill'],
+['🗣️','Accent Drills','p/b, v/f, th, word stress','Accent drills'],
+['🛠️','Fix My Mistakes','3-minute mini-lesson','Fix my mistakes: articles'],
+['📖','Story Builder','Build a story together','Story builder'],
+['⏱️','Fluency 4-3-2','Same story, faster each time','Fluency four three two'],
+['🎯','Mission Debrief','How your weekly mission went','Mission debrief'],
+['📝','Speaking Test','8 minutes, gives your level','Placement interview']],
+chloe:[
+['☕','Small Talk','Coffee line, elevator, party','Small talk in a coffee line'],
+['😄','Humour Lab','Canadian humour, try your jokes','Humour lab'],
+['💛','Dating & Flirting','Start naturally, read signals','Dating practice at a friend\'s party'],
+['📱','Texting','Natural texts after you get her number','Dating practice: texting'],
+['🎉','Party Hello','Join a group conversation','Small talk at a house party'],
+['💈','Barbershop Chat','Chat while you wait','Small talk at the barbershop']]};
+const COACH={sam:{img:IMG.sam,n:'Sam',d:'English coach. Conversation, scenes, listening, pronunciation, reading.',c:'var(--blue)',id:SAM_ID},chloe:{img:IMG.chloe,n:'Chloe',d:'Social coach. Small talk, humour, dating and flirting.',c:'var(--chloe)',id:CHLOE_ID}};
+const IDEAS=['Daily chat — say "surprise me"','Deep talk about the future of society','A real-life scene at the mechanic','A phone call to a supplier about a late order','Debate: money buys happiness','Listening drill','Fluency 4-3-2: the story of your business'];
+
+/* ---------- state ---------- */
+let S={v:2,days:{},sessions:[],syncedIds:[],phrases:[],words:[],mistakes:[],reads:[],tests:[],listen:{done:0,ok:0},mp:{done:0,ok:0},missions:{},opened:{}};
+let db=null,docRef=null,saving=false,dirty=false,saveT=null;
+try{const j=localStorage.getItem('ec_state');if(j)S=Object.assign(S,JSON.parse(j));else S=Object.assign(S,{"days": {"2026-12-06": {"listen": 24, "read": 6, "talk": 5}}, "listen": {"done": 5, "ok": 4}, "missions": {}, "mistakes": [{"better": "I'm letting AI read my reports", "date": "2026-12-06", "said": "I'm letting AI to read my reports", "type": "other"}, {"better": "I'm getting better pictures", "date": "2026-12-06", "said": "I am getting a better pictures", "type": "plural/singular"}, {"better": "It's a very busy market", "date": "2026-12-06", "said": "It's very busy market", "type": "articles"}], "mp": {"done": 10, "ok": 9}, "phrases": [{"box": 0, "due": "2026-12-06", "ex": "How is the business going? So far, so good.", "id": "ydjy64jehkl", "m": "How things are progressing, generally well.", "p": "So far, so good", "src": "Sam"}, {"box": 0, "due": "2026-12-06", "ex": "One million dollars is an awesome goal to shoot for.", "id": "p3p1denh93q", "m": "To aim for a goal.", "p": "Shoot for", "src": "Sam"}, {"box": 0, "due": "2026-12-06", "ex": "It sounds like the AI is really paying off for you.", "id": "ptf7yhc7iwn", "m": "To give good results or benefits.", "p": "Pay off", "src": "Sam"}, {"box": 0, "due": "2026-12-06", "ex": "It sounds like you have a really solid workflow set up.", "id": "0bk3vm17ufpr", "m": "An efficient and reliable process.", "p": "Solid workflow", "src": "Sam"}, {"box": 0, "due": "2026-12-06", "ex": "Coffee is a very busy market.", "id": "brug9t34yyk", "m": "A competitive market with many sellers.", "p": "A busy market", "src": "Sam"}], "reads": [{"date": "2026-12-06", "n": 4, "wpm": 125}, {"date": "2026-12-06", "n": 1, "wpm": 145}, {"date": "2026-12-06", "n": 2, "wpm": 129}, {"date": "2026-12-06", "n": 2, "wpm": 144}, {"date": "2026-12-06", "n": 2, "wpm": 168}], "sessions": [{"agent": "sam", "date": "2026-12-06", "dur": 6.3, "fluency": 8, "id": "s1", "level": "", "mode": "Daily Chat", "topic": "Business and AI"}], "tests": [{"date": "2026-12-06", "g": 10, "l": 0, "level": "B1", "score": 49, "wpm": 125}], "words": [{"g": "", "n": 1, "w": "oatmeal"}, {"g": "", "n": 1, "w": "workout"}, {"g": "", "n": 1, "w": "usually"}, {"g": "", "n": 1, "w": "clearly"}, {"g": "", "n": 1, "w": "suppliers"}]})}catch(e){}
+function mark(kind){const k=dkey();S.days[k]=S.days[k]||{};if(!S.days[k][kind]){S.days[k][kind]=1;save();renderHome()}else{S.days[k][kind]++;save()}}
+function save(){try{localStorage.setItem('ec_state',JSON.stringify(S))}catch(e){};dirty=true;clearTimeout(saveT);saveT=setTimeout(flush,1500);renderHeader()}
+async function flush(){if(!docRef||saving||!dirty)return;saving=true;dirty=false;try{await docRef.set(JSON.parse(JSON.stringify(S)))}catch(e){}saving=false;if(dirty)flush()}
+
+/* ---------- capabilities ---------- */
+let tts=null,dict=null,sample=null,mcp=null;
+const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
+use('tts').then(t=>tts=t);use('sample').then(s=>{sample=s;if(s)$('#genBox').classList.remove('hide')});use('mcp').then(m=>mcp=m);
+use('dictation').then(d=>{dict=d;if(!d)return;$('#dictBox').classList.remove('hide');d.onFinal(({text})=>heard+=' '+text);d.onState(({state})=>{dOn=state==='listening';$('#dBtn').textContent=dOn?'⏹ Stop and check':'🎤 Check my reading here';if(!dOn&&heard.trim())checkReading()})});
+(async()=>{const [d,u]=await Promise.all([use('db'),use('user')]);if(!d||!u)return;let id=null;try{id=await u.id()}catch(e){}if(!id)return;db=d;docRef=db.doc('coach/state');
+ try{const snap=await docRef.get();let src=snap;if(!snap.exists){try{const o=await db.doc('data/users/'+id+'/coach').get();if(o.exists)src=o}catch(e){}}
+  if(src.exists){const r=JSON.parse(JSON.stringify(src.data()||{}));S=Object.assign(S,r);try{localStorage.setItem('ec_state',JSON.stringify(S))}catch(e){};dirty=src!==snap;renderAll();flush()}else{dirty=true;flush()}}catch(e){}})();
+
+/* ---------- sound ---------- */
+let toastT=null;
+function toast(msg,ms=7000){$('#toastMsg').textContent=msg;$('#toast').classList.remove('hide');clearTimeout(toastT);toastT=setTimeout(()=>$('#toast').classList.add('hide'),ms)}
+$('#toastX').onclick=()=>$('#toast').classList.add('hide');
+const AUD=new Audio();AUD.preload='auto';let unlocked=false;
+function unlock(){if(unlocked)return;unlocked=true;try{AUD.src=SILENT;const p=AUD.play();p&&p.catch(()=>{})}catch(e){}}
+document.addEventListener('pointerdown',unlock,{capture:true});document.addEventListener('touchstart',unlock,{capture:true,passive:true});
+const PACKS={};
+function pack(n){return PACKS[n]||(PACKS[n]=fetch('audio/'+n+'.json').then(r=>r.ok?r.json():{}).catch(()=>({})))}
+let playTok=0;
+function playData(b64,rate=1){const tok=++playTok;return new Promise(res=>{try{AUD.pause();AUD.src='data:audio/mpeg;base64,'+b64;AUD.playbackRate=rate;AUD.preservesPitch=true;AUD.webkitPreservesPitch=true;
+ AUD.onended=()=>res(tok===playTok);AUD.onerror=()=>res(false);const p=AUD.play();p&&p.catch(()=>res(false))}catch(e){res(false)}})}
+function stopAll(){playTok++;try{AUD.pause()}catch(e){};try{tts&&tts.stop()}catch(e){};try{speechSynthesis.cancel()}catch(e){}}
+function fallbackSay(text,rate=1){return new Promise(async res=>{if(tts){try{await tts.speak(text,{rate});return res(true)}catch(e){}}
+ if('speechSynthesis' in window){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;let st=false;u.onstart=()=>st=true;u.onend=()=>res(true);u.onerror=()=>res(st);speechSynthesis.speak(u);setTimeout(()=>{if(!st&&!speechSynthesis.speaking)res(false)},2500);return}catch(e){}}res(false)})}
+async function play(packName,key,text,rate=1){const p=await pack(packName);const b=p&&p[key];let ok=false;
+ if(b)ok=await playData(b,rate);else if(text)ok=await fallbackSay(text,rate);
+ if(!ok&&b&&AUD.error)toast('Sound could not play. Turn the volume up and check silent mode, then tap again.');return ok}
+function wordPack(w){for(const p of PASSAGES)if(p.text.toLowerCase().includes(w))return 'w'+p.n;return 'wpairs'}
+async function sayWord(w){w=wkey(w);if(!w)return;const pk=wordPack(w);let p=await pack(pk);if(!p[w]){p=await pack('wpairs');}
+ if(p[w])return playData(p[w],0.95);for(const q of PASSAGES){const pp=await pack('w'+q.n);if(pp[w])return playData(pp[w],0.95)}return fallbackSay(w,0.8)}
+
+/* ---------- header & routing ---------- */
+function streak(){let k=dkey(),n=0;if(!S.days[k])k=addDays(k,-1);while(S.days[k]){n++;k=addDays(k,-1)}return n}
+function level(){const t=S.tests.at(-1),s=[...S.sessions].reverse().find(x=>x.level);return (s&&(!t||s.date>t.date))?s.level:(t?t.level:'?')}
+function renderHeader(){$('#stStreak').textContent=streak();$('#stLevel').textContent=level()==='?'?'Level ?':level();
+ const h=new Date().getHours();$('#hello').textContent=(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+', Osama';
+ $('#dateLine').textContent=new Date().toLocaleDateString('en-CA',{weekday:'long',month:'long',day:'numeric'})}
+const VIEWS=['home','talk','read','listen','words','progress','test'];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';stopAll();
+ $$('.view').forEach(s=>s.classList.toggle('hide',s.id!=='v-'+v));
+ const tab=v==='progress'||v==='test'?'home':v;$$('nav.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+tab));
+ if(v==='home')renderHome();if(v==='words')renderWords();if(v==='progress')renderProgress();if(v==='test')renderTest();if(v==='listen'){pack('listen');pack('wpairs')}
+ window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+/* ---------- home ---------- */
+const STEPS=[['listen','👂','Listen','Type 5 sentences you hear','#listen'],['talk','🎙️','Speak','10 minutes with Sam or Chloe','#talk'],['read','📖','Read','Listen, then time yourself','#read'],['review','🔁','Review','Your phrases for today','#words']];
+function due(){const k=dkey();return S.phrases.filter(p=>(p.due||k)<=k)}
+function renderHome(){const d=S.days[dkey()]||{},done=STEPS.filter(s=>d[s[0]]).length;
+ $('#ringArc').setAttribute('stroke-dasharray',(done/4*251.3).toFixed(1)+' 252');$('#ringTxt').textContent=done+'/4';
+ $('#heroSub').textContent=done===4?'All done today. Great work!':'4 short steps, about 30 minutes. Today\'s talk idea: '+IDEAS[Math.floor(Date.now()/864e5)%IDEAS.length]+'.';
+ const nextI=STEPS.findIndex(s=>!d[s[0]]);
+ $('#steps').innerHTML=STEPS.map((s,i)=>`<li><a class="step ${d[s[0]]?'done':''} ${i===nextI?'next':''}" href="${s[4]}"><span class="ic">${d[s[0]]?'✅':s[1]}</span><span><b style="font-family:Outfit">${s[2]}</b><br><span class="small muted">${s[0]==='review'?due().length+' phrases waiting':s[3]}</span></span><span class="st">${d[s[0]]?'Done':i===nextI?'Next':''}</span></a></li>`).join('');
+ const g=$('#goNext');if(nextI<0){g.textContent='Free practice: talk to Chloe';g.href='#talk'}else{g.textContent=(done?'Continue: ':'Start: ')+STEPS[nextI][2];g.href=STEPS[nextI][4]}
+ const w=isoWeek(),mi=MISSIONS[w%MISSIONS.length],key='W'+w,md=S.missions[key];
+ $('#missionCard').innerHTML=`<span class="pill">🎯 This week's mission</span><h3 style="margin:10px 0 4px">${esc(mi[0])}</h3><p class="small">${esc(mi[1])}</p><div class="row"><button id="mDone" class="${md?'':'main'}" style="flex:1">${md?'Done ✓':'I did it'}</button><button id="mDeb" style="flex:1">Tell Sam</button></div>`;
+ $('#mDone').onclick=()=>{if(S.missions[key])delete S.missions[key];else S.missions[key]={t:mi[0],d:dkey()};save();renderHome()};
+ $('#mDeb').onclick=()=>openSheet('sam','Mission Debrief','Mission debrief');
+ $('#hMin').textContent=Math.round(S.sessions.reduce((a,s)=>a+(s.dur||0),0));$('#hPh').textContent=S.phrases.length;const lr=S.reads.at(-1);$('#hWpm').textContent=lr?lr.wpm:'–';$('#hLvl').textContent=level()}
+
+/* ---------- talk ---------- */
+let coach='sam';
+function renderTalk(){const c=COACH[coach];$('#cSam').classList.toggle('on',coach==='sam');$('#cChloe').classList.toggle('on',coach==='chloe');
+ $('#coachAv').textContent=c.n[0];$('#coachAv').style.background=c.c;$('#coachName').textContent=c.n;$('#coachDesc').textContent=c.d;
+ $('#modes').innerHTML=MODES[coach].map((m,i)=>`<button class="mode" data-i="${i}"><span class="e">${m[0]}</span><b>${esc(m[1])}</b><span>${esc(m[2])}</span></button>`).join('');
+ $$('#modes .mode').forEach(b=>b.onclick=()=>{const m=MODES[coach][+b.dataset.i];openSheet(coach,m[1],m[3])})}
+$('#cSam').onclick=()=>{coach='sam';renderTalk()};$('#cChloe').onclick=()=>{coach='chloe';renderTalk()};
+let sheetSel=null;
+function openSheet(who,title,sayTxt){sheetSel={who,title,say:sayTxt};$('#shT').textContent=title+' with '+COACH[who].n;$('#shSay').textContent='"'+sayTxt+'"';$('#sheet').classList.remove('hide');$('#shGo').focus()}
+$('#shX').onclick=()=>$('#sheet').classList.add('hide');$('#sheet').onclick=e=>{if(e.target.id==='sheet')$('#sheet').classList.add('hide')};
+function opened(){S.lastOpen=Date.now();mark('talk')}
+$('#shGo').addEventListener('click',()=>{$('#sheet').classList.add('hide');if(sheetSel)startCall(sheetSel.who,{title:sheetSel.title,say:sheetSel.say})});
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-agent]');if(a&&a.id!=='shGo')opened()});
+
+/* ---------- sync ---------- */
+const val=(dc,k)=>{let x=Array.isArray(dc)?dc.find(e=>e&&(e.data_collection_id===k||e.id===k)):dc?.[k];if(x&&typeof x==='object')x=x.value;return x==null?'':x};
+const setNote=t=>$$('[data-syncnote]').forEach(e=>e.textContent=t);
+let syncing=false;
+async function syncNow(quiet){if(syncing)return;if(!mcp){if(!quiet)setNote('Sync needs your ElevenLabs connector. Ask Claude in your chat: "sync my English sessions".');return}
+ syncing=true;$$('[data-sync]').forEach(b=>{b.disabled=true;b.textContent='…'});setNote('Syncing…');let added=0,sess=0,pending=0;
+ try{for(const [agent,id] of [['sam',SAM_ID],['chloe',CHLOE_ID]]){
+  const r=await mcp.callTool('ElevenLabs','agents_list_conversations',{agent_id:id,data_collection_ids:DC,page_size:30},{cache:false});
+  const list=(r.payload&&(r.payload.conversations||r.payload.items))||[];
+  for(const c of list){const cid=c.conversation_id;if(!cid||S.syncedIds.includes(cid))continue;
+   const dc=c.data_collection_results,started=(c.start_time_unix_secs||0)*1000;
+   if((!dc||!Object.keys(dc).length)&&Date.now()-started<864e5){pending++;continue}
+   const dur=Math.round((c.call_duration_secs||0)/6)/10,date=dkey(new Date(started||Date.now()));S.syncedIds.push(cid);if(dur<0.5)continue;
+   S.sessions.push({id:cid,agent,date,dur,mode:String(val(dc,'mode')),topic:String(val(dc,'topic')||c.call_summary_title||''),fluency:+val(dc,'fluency_score')||null,level:String(val(dc,'level_estimate')).trim()});sess++;
+   S.days[date]=S.days[date]||{};S.days[date].talk=(S.days[date].talk||0)+1;
+   String(val(dc,'new_phrases')).split('\n').forEach(l=>{const [p,m,e]=l.split('||').map(x=>(x||'').trim());const pp=p.replace(/[.]$/,'');if(pp&&pp.length<90&&!S.phrases.some(x=>x.p.toLowerCase()===pp.toLowerCase())){S.phrases.push({id:Math.random().toString(36).slice(2),p:pp,m,ex:e,box:0,due:dkey(),src:agent==='sam'?'Sam':'Chloe'});added++}});
+   String(val(dc,'corrections')).split('\n').forEach(l=>{const mt=l.match(/said:\s*(.+?)\s*=>\s*better:\s*(.+?)\s*(?:\|\s*type:\s*(.+))?$/i);if(mt)S.mistakes.push({said:mt[1],better:mt[2],type:(mt[3]||'other').trim().toLowerCase(),date})});
+   String(val(dc,'mispronounced_words')).split(/,(?![^()]*\))/).forEach(w=>{const mt=w.trim().match(/^([A-Za-z'’-]+)\s*(?:\(([^)]*)\))?/);if(mt)addWord(mt[1],mt[2]||'')});}}
+  S.syncedIds=S.syncedIds.slice(-500);S.mistakes=S.mistakes.slice(-300);S.syncOK=Date.now();save();
+  setNote(sess?`Synced ${sess} talk${sess>1?'s':''}: ${added} new phrase${added===1?'':'s'} in Words.`:pending?'Your last talk is still being analysed. Try again in a minute.':'Everything is up to date.');if(sess)toast(`✅ ${added} new phrases added to Words.`);renderHome();
+ }catch(e){const c=e&&e.code;setNote(c==='server_not_connected'?'Add ElevenLabs in claude.ai Settings → Connectors, then tap Sync.':c==='needs_reauth'?'Reconnect ElevenLabs in claude.ai Settings → Connectors.':c==='not_in_manifest'||c==='approval_required'?'Tap Sync again and choose Allow for ElevenLabs.':'Could not reach ElevenLabs. Try again in a minute.')}
+ syncing=false;$$('[data-sync]').forEach(b=>{b.disabled=false;b.textContent='Sync'})}
+$$('[data-sync]').forEach(b=>b.onclick=()=>syncNow(false));
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.syncOK&&S.lastOpen&&Date.now()-S.lastOpen<3*36e5)setTimeout(()=>syncNow(true),1500)});
+
+
+/* ---------- live talk inside the app ---------- */
+let conv=null,call=null,wake=null;
+const callEl=$('#call');
+const callStatus=t=>$('#callStatus').textContent=t;
+function setEnd(t){$('#callEnd').textContent=t;$('#callEnd').classList.toggle('main',t==='End');$('#callMute').classList.toggle('hide',t!=='End')}
+function bubble(cls,html){if(cls!=='hint')$$('#callLog .bub.hint').forEach(h=>h.remove());const d=document.createElement('div');d.className='bub '+cls;d.innerHTML=html;$('#callLog').appendChild(d);$('#callLog').scrollTop=1e9;return d}
+function avatar(el,who){const c=COACH[who];el.textContent=c.img?'':c.n[0];el.style.background=c.img?`center/cover url(${c.img})`:c.c}
+function applyNotes(dc,agent,date){let added=0,fixes=0;
+ String(val(dc,'new_phrases')).split('\n').forEach(l=>{const [p,m,e]=l.split('||').map(x=>(x||'').trim());const pp=p.replace(/[.]$/,'');if(pp&&pp.length<90&&!S.phrases.some(x=>x.p.toLowerCase()===pp.toLowerCase())){S.phrases.push({id:Math.random().toString(36).slice(2),p:pp,m,ex:e,box:0,due:dkey(),src:agent==='sam'?'Sam':'Chloe'});added++}});
+ String(val(dc,'corrections')).split('\n').forEach(l=>{const mt=l.match(/said:\s*(.+?)\s*=>\s*better:\s*(.+?)\s*(?:\|\s*type:\s*(.+))?$/i);if(mt){S.mistakes.push({said:mt[1],better:mt[2],type:(mt[3]||'other').trim().toLowerCase(),date});fixes++}});
+ String(val(dc,'mispronounced_words')).split(/,(?![^()]*\))/).forEach(w=>{const mt=w.trim().match(/^([A-Za-z'’-]+)\s*(?:\(([^)]*)\))?/);if(mt)addWord(mt[1],mt[2]||'')});
+ S.mistakes=S.mistakes.slice(-300);return {added,fixes}}
+function summary(r){bubble('sum',`✅ Saved: <b>${r.fixes}</b> fix${r.fixes===1?'':'es'} and <b>${r.added}</b> new phrase${r.added===1?'':'s'}. Find them in <a href="#words" data-close>Words</a>.`)}
+function liveMark(txt){if(!cur)return;const {ok}=lcs(cur.text,txt);let last=-1;ok.forEach((v,i)=>{if(v)last=i});let k=0;
+ $$('#rText .w').forEach(sp=>{if(!norm(sp.textContent)[0])return;sp.classList.toggle('hit',k<=last&&ok[k]);sp.classList.toggle('miss',k<=last&&!ok[k]);if(k===last){const r=sp.getBoundingClientRect(),bottom=innerHeight-callEl.offsetHeight-40;if(r.bottom>bottom||r.top<100)scrollBy({top:r.top-130,behavior:'smooth'})}k++})}
+async function startCall(who,opt={}){if(call&&!call.done)return;stopReading();stopAll();
+ const c=COACH[who],C=window.ElevenLabsClient&&window.ElevenLabsClient.Conversation;call={who,opt,t0:0,notes:null,heard:'',done:false};
+ avatar($('#callAv'),who);$('#callName').textContent=c.n+(opt.reading?' · Reading':opt.title?' · '+opt.title:'');$('#callLog').innerHTML='';
+ callEl.className=opt.reading?'dock':'full';document.body.classList.toggle('calling',!opt.reading);document.body.classList.toggle('docked',!!opt.reading);setEnd('End');
+ if(!opt.reading)bubble('hint','<span class="hint">Talk normally. Say <b>"wrap up"</b> to finish and save your fixes.</span>');
+ if(!C){callStatus('Voice could not load. Check your internet and try again.');setEnd('Close');call.done=true;return}
+ callStatus('Connecting… allow the microphone if asked');
+ try{const s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(t=>t.stop())}
+ catch(e){callStatus('The microphone is blocked. Allow it for Banterly in your phone settings, then try again.');setEnd('Close');call.done=true;return}
+ const first=opt.reading?"Hi Osama! I can see your text too. Read it out loud whenever you're ready.":opt.title?`Hey Osama! ${opt.title} it is. Ready?`:null;
+ const ctx=opt.reading?`READING ROOM. Osama can see this text on his screen in the app and will now read it out loud. Do not read it to him unless he asks. Title: ${opt.reading.title}. Text: ${opt.reading.text}`:opt.title?`APP: Osama tapped "${opt.title}" in the app (the same as saying "${opt.say}"). Start it as soon as he answers.`:'';
+ const me=call;
+ try{conv=await C.startSession({agentId:c.id,connectionType:'webrtc',...(first?{overrides:{agent:{firstMessage:first}}}:{}),
+  clientTools:{save_session_notes:p=>{me.notes=p;if(me.done){const r=applyNotes(p,me.who,dkey());save();if(call===me)summary(r)}return 'Saved in the app.'}},
+  onMessage:m=>{if(call!==me||!m.message)return;const mine=(m.role||m.source)==='user';bubble(mine?'me':'ai',esc(m.message));if(mine&&me.opt.reading){me.heard+=' '+m.message;liveMark(me.heard)}},
+  onModeChange:({mode})=>{if(call!==me)return;$('#callAv').classList.toggle('playing',mode==='speaking');callStatus(mode==='speaking'?c.n+' is talking…':'Listening… go ahead')},
+  onDisconnect:()=>finishCall(me),
+  onError:()=>{if(call===me)callStatus('Connection problem. Tap End and try again.')}});
+  me.t0=Date.now();if(ctx)try{conv.sendContextualUpdate(ctx)}catch(e){}
+  try{wake=await navigator.wakeLock?.request('screen')}catch(e){}
+  if(me.done){try{conv.endSession()}catch(e){}}
+ }catch(e){conv=null;callStatus('Could not connect. Check your internet and try again.');setEnd('Close');me.done=true}}
+function finishCall(me){me=me||call;if(!me||me.done)return;me.done=true;if(call===me)conv=null;try{wake&&wake.release()}catch(e){}wake=null;
+ const mins=me.t0?(Date.now()-me.t0)/60000:0,date=dkey();
+ if(mins>=0.5){S.sessions.push({id:'s'+Date.now(),agent:me.who,date,dur:Math.round(mins*10)/10,mode:String(val(me.notes,'mode')||me.opt.title||''),topic:String(val(me.notes,'topic')||(me.opt.reading?me.opt.reading.title:'')),fluency:+val(me.notes,'fluency_score')||null,level:String(val(me.notes,'level_estimate')).trim()});S.lastOpen=Date.now();mark('talk')}
+ let r=null;if(me.notes)r=applyNotes(me.notes,me.who,date);
+ if(me.opt.reading&&me.heard.trim()&&cur)readResult(me.heard);
+ save();if(call!==me)return;
+ $('#callAv').classList.remove('playing');callStatus(mins>=0.5?'Ended · '+Math.max(1,Math.round(mins))+' min':'Ended');setEnd('Close');
+ if(r)summary(r);else if(mins>=2)bubble('sum','Next time say <b>"wrap up"</b> before you end, so your fixes are saved.')}
+function readResult(txt){const {ok}=lcs(cur.text,txt);let last=-1;ok.forEach((v,i)=>{if(v)last=i});if(last<0)return;const miss=[];let k=0,hits=0;
+ $$('#rText .w').forEach(sp=>{const w=norm(sp.textContent)[0];if(!w)return;if(k<=last){if(ok[k])hits++;else miss.push(w)}k++});
+ const u=[...new Set(miss)].slice(0,12);u.forEach(w=>addWord(w,''));mark('read');save();const all=k;
+ $('#dOut').innerHTML=`<b>${Math.round(hits/(last+1)*100)}% heard right</b>${last+1<all?` (you read ${last+1} of ${all} words)`:''}. `+(u.length?'Practise the red words: '+u.map(w=>`<button class="chip" data-w="${esc(w)}">🔊 ${esc(w)}</button>`).join(''):'Excellent!');
+ $$('#dOut .chip').forEach(c=>c.onclick=()=>sayWord(c.dataset.w))}
+function closeCall(){callEl.className='hide';document.body.classList.remove('calling','docked');call=null;renderHome()}
+$('#callEnd').onclick=async()=>{if(call&&!call.done&&conv){const c=conv;$('#callEnd').disabled=true;try{await c.endSession()}catch(e){}$('#callEnd').disabled=false;finishCall(call)}else if(call&&!call.done&&!conv){call.done=true;closeCall()}else closeCall()};
+$('#callMute').onclick=()=>{if(!conv)return;const m=$('#callMute').dataset.m!=='1';try{conv.setMicMuted(m)}catch(e){}$('#callMute').dataset.m=m?'1':'';$('#callMute').textContent=m?'🔇':'🎤';callStatus(m?'Your microphone is off':'Listening… go ahead')};
+$('#callLog').addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeCall()});
+$('#rSam').onclick=()=>{if(cur){$('#dOut').textContent='';$$('#rText .w').forEach(w=>w.classList.remove('hit','miss'));startCall('sam',{reading:cur});setTimeout(()=>{const r=$('#rTitle').getBoundingClientRect();scrollBy({top:r.top-100,behavior:'smooth'})},60)}};
+
+/* ---------- install on the phone ---------- */
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+let deferredInstall=null;
+function installCard(){if(standalone||(S.installLater&&Date.now()-S.installLater<7*864e5))return $('#installCard').classList.add('hide');
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ $('#installTxt').innerHTML=deferredInstall?'Tap Install. Banterly gets its own icon on your home screen.':ios?'In <b>Safari</b>, tap the Share button <b>⬆︎</b>, then <b>Add to Home Screen</b>.':'In <b>Chrome</b>, tap <b>⋮</b>, then <b>Install app</b> or <b>Add to Home screen</b>.';
+ $('#installBtn').classList.toggle('hide',!deferredInstall);$('#installCard').classList.remove('hide')}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;installCard()});
+$('#installBtn').onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;installCard()};
+$('#installLater').onclick=()=>{S.installLater=Date.now();save();installCard()};
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
+/* ---------- read ---------- */
+let cur=null,sIdx=0,rRate=1,reading=false;
+const sentences=t=>t.match(/[^.!?]+[.!?]+["”]?\s*/g)||[t];
+const allP=()=>PASSAGES.concat(S.custom||[]);
+function renderPlist(){$('#plist').innerHTML=allP().map((p,i)=>{const best=S.reads.filter(r=>r.n===p.n).map(r=>r.wpm);return `<button class="pitem ${best.length?'done':''}" data-i="${i}"><span class="n">${typeof p.n==='number'?p.n:'★'}</span><span><b style="font-family:Outfit">${esc(p.title)}</b><br><span class="small muted">${esc(p.level)}${best.length?' · best '+Math.max(...best)+' wpm':''}</span></span><span class="pill">${esc(p.level)}</span></button>`}).join('');
+ $$('#plist .pitem').forEach(b=>b.onclick=()=>openReader(allP()[+b.dataset.i]))}
+function openReader(p){cur=p;sIdx=0;$('#readList').classList.add('hide');$('#reader').classList.remove('hide');$('#rTitle').textContent=p.title;$('#rLevel').textContent=p.level;
+ if(typeof p.n==='number'){pack('p'+p.n);pack('w'+p.n)}
+ $('#rText').innerHTML=sentences(p.text).map((s,i)=>`<span class="s" data-s="${i}">`+s.split(/(\s+)/).map(w=>/\S/.test(w)?`<span class="w">${esc(w)}</span>`:w).join('')+'</span>').join('');
+ $('#rSay').textContent=typeof p.n==='number'?`"Reading, passage ${p.n}"`:'"Reading coach"';$('#copyBox').classList.toggle('hide',typeof p.n==='number');
+ $('#rHard').innerHTML=(p.hard||[]).map(h=>`<button class="chip" data-w="${esc(h)}">🔊 ${esc(h)}</button>`).join('')||'<p class="muted small">None listed.</p>';
+ $('#tOut').textContent='';$('#dOut').textContent='';resetTimer();setPlayIcon(false);window.scrollTo(0,0)}
+$('#rCopy').onclick=async()=>{try{await navigator.clipboard.writeText(cur.text);toast('Copied. Paste it in the message box on Sam\'s page.')}catch(e){toast('Copy did not work. Press and hold the text to copy it.')}};
+$('#rBack').onclick=()=>{stopReading();$('#reader').classList.add('hide');$('#readList').classList.remove('hide');renderPlist()};
+$('#rText').addEventListener('click',e=>{const w=e.target.closest('.w');if(!w)return;stopReading();const k=wkey(w.textContent);if(!k)return;w.classList.add('lit');setTimeout(()=>w.classList.remove('lit'),700);
+ const pop=$('#wpop');pop.textContent='🔊 '+k+' — saved to Words';pop.classList.remove('hide');clearTimeout(pop._t);pop._t=setTimeout(()=>pop.classList.add('hide'),1800);sayWord(k);addWord(k,'');save()});
+$('#rHard').addEventListener('click',e=>{const c=e.target.closest('[data-w]');if(c){sayWord(c.dataset.w);addWord(c.dataset.w,'');save()}});
+function setPlayIcon(on){$('#rPlay').textContent=on?'⏸':'▶';$('#rPlay').classList.toggle('playing',on);$('#rPlay').setAttribute('aria-label',on?'Pause':'Play')}
+function hl(i){$$('#rText .s').forEach(s=>s.classList.toggle('now',+s.dataset.s===i));const el=$(`#rText .s[data-s="${i}"]`);if(el){const r=el.getBoundingClientRect();if(r.top<110||r.bottom>innerHeight-100)el.scrollIntoView({block:'center',behavior:'smooth'})}}
+async function readFrom(i){const ss=sentences(cur.text);reading=true;setPlayIcon(true);mark('read');
+ for(sIdx=i;sIdx<ss.length;sIdx++){hl(sIdx);const ok=await play(typeof cur.n==='number'?'p'+cur.n:'none','p'+cur.n+'s'+sIdx,ss[sIdx].trim(),rRate);if(!reading)return;if(!ok){toast('Sound did not play. Turn the volume up and check silent mode, then press ▶ again.');break}}
+ reading=false;setPlayIcon(false);if(sIdx>=ss.length){sIdx=0;hl(-1)}}
+function stopReading(){reading=false;stopAll();setPlayIcon(false)}
+$('#rPlay').onclick=()=>{if(reading){stopReading()}else readFrom(sIdx)};
+$('#rPrev').onclick=()=>{stopReading();sIdx=Math.max(0,sIdx-1);readFrom(sIdx)};
+$('#rNext').onclick=()=>{stopReading();sIdx=Math.min(sentences(cur.text).length-1,sIdx+1);readFrom(sIdx)};
+$$('#speed button').forEach(b=>b.onclick=()=>{rRate=+b.dataset.r;$$('#speed button').forEach(x=>x.classList.toggle('on',x===b));AUD.playbackRate=rRate});
+$$('#rTabs button').forEach(b=>b.onclick=()=>{$$('#rTabs button').forEach(x=>x.classList.toggle('on',x===b));$$('#reader [data-p]').forEach(p=>p.classList.toggle('hide',p.dataset.p!==b.dataset.t))});
+let t0=0,tInt=null;
+function resetTimer(){clearInterval(tInt);t0=0;$('#tShow').textContent='0:00';$('#tBtn').textContent='Start timer'}
+$('#tBtn').onclick=()=>{if(!t0){stopReading();t0=Date.now();$('#tBtn').textContent='I finished';tInt=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$('#tShow').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},250);return}
+ const secs=(Date.now()-t0)/1000;clearInterval(tInt);t0=0;$('#tBtn').textContent='Try again';if(secs<8){$('#tOut').textContent='That was very fast. Did you read it all? Try again.';return}
+ const wpm=Math.round(norm(cur.text).length/(secs/60)),prev=S.reads.filter(r=>r.n===cur.n).map(r=>r.wpm);S.reads.push({n:cur.n,wpm,date:dkey()});mark('read');
+ $('#tOut').innerHTML=`<b style="font:800 22px Outfit">${wpm} words per minute</b><br>`+(prev.length?(wpm>Math.max(...prev)?'🎉 New best for this text!':`Your best here is ${Math.max(...prev)}. Read it once more.`):'Now read it again and beat it.')};
+let dOn=false,heard='';
+$('#dBtn').onclick=()=>{if(!dict)return;if(dOn){dict.stop().catch(()=>{});return}heard='';stopReading();dict.start().catch(e=>$('#dOut').textContent=e&&e.code==='not_granted'?'The microphone is off for this page. Use "Read to Sam".':'Could not start the microphone.')};
+function lcs(target,got){const a=norm(target),b=norm(got),n=a.length,m=b.length,L=Array.from({length:n+1},()=>new Uint16Array(m+1));
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+ const ok=new Array(n).fill(false);let i=0,j=0;while(i<n&&j<m){if(a[i]===b[j]){ok[i]=true;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}return{words:a,ok}}
+function checkReading(){const {words,ok}=lcs(cur.text,heard);let k=0;const miss=[];$$('#rText .w').forEach(sp=>{if(!norm(sp.textContent)[0])return;sp.classList.toggle('miss',!ok[k]);if(!ok[k])miss.push(norm(sp.textContent)[0]);k++});
+ const u=[...new Set(miss)].slice(0,12);u.forEach(w=>addWord(w,''));mark('read');save();
+ $('#dOut').innerHTML=`<b>${Math.round(ok.filter(Boolean).length/Math.max(1,words.length)*100)}% matched.</b> `+(u.length?'Red words to practise: '+u.map(w=>`<button class="chip" data-w="${esc(w)}">🔊 ${esc(w)}</button>`).join(''):'Excellent!');
+ $$('#dOut .chip').forEach(c=>c.onclick=()=>sayWord(c.dataset.w))}
+$('#btnGen').onclick=async()=>{if(!sample)return;const topic=$('#genTopic').value.trim()||'everyday life in Canada';$('#genNote').textContent='Writing your text…';$('#btnGen').disabled=true;
+ try{const r=await sample.json(`Write an original reading text for an adult English learner at level ${level()==='?'?'B1+':level()}. Topic: ${topic}. 80-110 words, plain English, interesting, few idioms. Return JSON only: {"title": string (2-5 words), "text": string, "hard": array of 5 words from the text that are hard to pronounce}.`,{modelTier:'quick'});
+  if(!r||!r.text)throw 0;S.custom=(S.custom||[]).concat([{n:'c'+Date.now(),level:'New',title:String(r.title||topic).slice(0,40),text:String(r.text).slice(0,1200),hard:(r.hard||[]).map(String).slice(0,6)}]).slice(-10);save();renderPlist();openReader(S.custom.at(-1));$('#genNote').textContent=''}
+ catch(e){$('#genNote').textContent='Could not make a text right now.'}$('#btnGen').disabled=false};
+
+/* ---------- listen ---------- */
+let dSet=[],dI=0,dGood=0,dTries=0;
+function newDictSet(){const idx=[...DICT.keys()].sort(()=>Math.random()-.5).slice(0,5);dSet=idx;dI=0;dGood=0;dTries=0;showDict()}
+function showDict(){$('#dRound').textContent=`Sentence ${dI+1} of 5`;$('#dProg').style.width=(dI/5*100)+'%';$('#dScore').textContent=dGood+' perfect';$('#dIn').value='';$('#dFb').innerHTML='';$('#dCheck').textContent='Check';$('#dCheck').dataset.mode='check'}
+async function dPlay(rate){const b=$('#dPlay');b.classList.add('playing');mark('listen');const i=dSet[dI];await play('listen','d'+i,DICT[i][0],rate);b.classList.remove('playing')}
+$('#dPlay').onclick=()=>dPlay(1);$('#dSlow').onclick=()=>dPlay(0.75);$('#dFast').onclick=()=>dPlay(1.2);
+$('#dCheck').onclick=()=>{if($('#dCheck').dataset.mode==='next'){dI++;if(dI>=5){$('#dFb').innerHTML=`<div class="fb ok pop"><b style="font:800 22px Outfit">Set done: ${dGood}/5 perfect</b><p class="small">Nice work. Another set?</p><button class="main wide" id="dAgain">New set</button></div>`;$('#dProg').style.width='100%';$('#dAgain').onclick=newDictSet;return}showDict();dPlay(1);return}
+ const [s,tip]=DICT[dSet[dI]],{words,ok}=lcs(s,$('#dIn').value);if(!$('#dIn').value.trim()){toast('Type what you heard first. Tap ▶ to hear it again.');return}
+ const pct=Math.round(ok.filter(Boolean).length/words.length*100);S.listen.done++;if(pct===100){S.listen.ok++;dGood++}save();
+ $('#dFb').innerHTML=`<div class="fb ${pct===100?'ok':'no'} pop"><b style="font:800 20px Outfit">${pct===100?'Perfect! 🎉':pct>=70?'Close — '+pct+'%':pct+'%'}</b><p class="diff">${words.map((w,i)=>`<span class="${ok[i]?'hit':'miss'}">${esc(w)}</span>`).join(' ')}</p><p class="small">${esc(s)}${tip?'<br><b>Tip:</b> '+esc(tip):''}</p></div>`;
+ $('#dScore').textContent=dGood+' perfect';$('#dCheck').textContent=dI<4?'Next sentence →':'Finish set';$('#dCheck').dataset.mode='next'};
+let pI=0,pGood=0,pCur=null;
+function newPairs(){pI=0;pGood=0;nextPair()}
+function nextPair(){if(pI>=10){$('#pAns').innerHTML='';$('#pFb').innerHTML=`<div class="fb ok pop"><b style="font:800 22px Outfit">${pGood}/10 right</b><p class="small">Now say the hard pairs to Sam: "Accent drills".</p><button class="main wide" id="pAgain">Play again</button></div>`;$('#pProg').style.width='100%';$('#pAgain').onclick=newPairs;return}
+ const pr=PAIRS[Math.floor(Math.random()*PAIRS.length)];pCur={pr,ans:Math.random()<.5?0:1};
+ $('#pRound').textContent=`Word ${pI+1} of 10`;$('#pScore').textContent=pGood+' right';$('#pProg').style.width=(pI*10)+'%';$('#pFb').innerHTML='';
+ $('#pAns').innerHTML=pr.map((w,i)=>`<button data-i="${i}">${esc(w)}</button>`).join('');
+ $$('#pAns button').forEach(b=>b.onclick=async()=>{if(!pCur||pCur.done)return;pCur.done=true;const right=+b.dataset.i===pCur.ans;b.classList.add(right?'right':'wrong');if(!right)$(`#pAns button[data-i="${pCur.ans}"]`).classList.add('right');
+  S.mp.done++;if(right){S.mp.ok++;pGood++}save();$('#pScore').textContent=pGood+' right';
+  $('#pFb').innerHTML=`<div class="fb ${right?'ok':'no'} pop"><b>${right?'Right!':'It was "'+esc(pCur.pr[pCur.ans])+'"'}</b> ${right?'':'Listen to both.'}<button class="main wide" id="pNext" style="margin-top:10px">Next word →</button></div>`;
+  $('#pNext').onclick=()=>{pI++;nextPair();pPlay()};if(!right){await sayWord(pCur.pr[0]);await new Promise(r=>setTimeout(r,250));await sayWord(pCur.pr[1])}})}
+async function pPlay(){if(!pCur)return;const b=$('#pPlay');b.classList.add('playing');mark('listen');await sayWord(pCur.pr[pCur.ans]);b.classList.remove('playing')}
+$('#pPlay').onclick=pPlay;
+$('#gDict').onclick=()=>{$('#gDict').classList.add('on');$('#gPairs').classList.remove('on');$('#gameDict').classList.remove('hide');$('#gamePairs').classList.add('hide')};
+$('#gPairs').onclick=()=>{$('#gPairs').classList.add('on');$('#gDict').classList.remove('on');$('#gamePairs').classList.remove('hide');$('#gameDict').classList.add('hide')};
+
+/* ---------- words ---------- */
+const GAP=[0,1,3,7,14,30,60];let wTab='rev';
+function addWord(w,g){w=wkey(w);if(w.length<3)return;const x=S.words.find(o=>o.w===w);if(x){x.n=(x.n||1)+1;if(g&&!x.g)x.g=g}else S.words.push({w,g,n:1});S.words=S.words.slice(-300)}
+$$('#wTabs button').forEach(b=>b.onclick=()=>{wTab=b.dataset.t;renderWords()});
+function renderWords(){$$('#wTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===wTab));$$('#v-words [data-w]').forEach(p=>p.classList.toggle('hide',p.dataset.w!==wTab));
+ const q=due(),p=q[0];
+ $('#flash').innerHTML=!p?`<div class="fcard"><div style="font-size:44px">🎉</div><div class="ph" style="font-size:24px">Nothing to review</div><p class="muted small">${S.phrases.length?'Come back tomorrow.':'Talk to Sam, then tap Sync on Today. Your new phrases will appear here.'}</p></div>`:
+  `<p class="small muted">${q.length} left today</p><div class="fcard pop"><div class="ph">${esc(p.p)}</div><button class="chip" id="fHear">🔊 Hear it</button><p class="small muted" id="fHint">Say it out loud in your own sentence, then tap Show.</p><div id="fBack" class="hide"><p>${esc(p.m||'')}</p>${p.ex?`<p class="muted"><i>"${esc(p.ex)}"</i></p>`:''}</div></div><button class="main wide" id="fShow">Show meaning</button><div class="grade hide" id="fGrade"><button id="gA">😕 Again</button><button id="gH">🤔 Hard</button><button class="main" id="gG">😀 Easy</button></div>`;
+ if(p){$('#fHear').onclick=()=>fallbackSay(p.p+(p.ex?'. '+p.ex:''),0.9).then(ok=>{if(!ok)toast('This phrase has no recording yet. Sam can say it for you.')});
+  $('#fShow').onclick=()=>{$('#fBack').classList.remove('hide');$('#fHint').classList.add('hide');$('#fShow').classList.add('hide');$('#fGrade').classList.remove('hide')};
+  const k=dkey(),gr=g=>{p.box=g==='A'?0:g==='H'?Math.max(1,p.box||0):Math.min(6,(p.box||0)+1);p.due=addDays(k,g==='A'?1:Math.max(1,GAP[p.box]));mark('review');save();renderWords()};
+  $('#gA').onclick=()=>gr('A');$('#gH').onclick=()=>gr('H');$('#gG').onclick=()=>gr('G')}
+ renderPList();
+ $('#wordBank').innerHTML=S.words.length?[...S.words].sort((a,b)=>(b.n||1)-(a.n||1)).slice(0,80).map(w=>`<button class="chip" data-w="${esc(w.w)}">🔊 ${esc(w.w)}${w.g?' · '+esc(w.g):''}</button>`).join(''):'<p class="muted small">Tap words while reading and they appear here.</p>';
+ const types={};S.mistakes.forEach(m=>types[m.type]=(types[m.type]||0)+1);const top=Object.entries(types).sort((a,b)=>b[1]-a[1]);
+ $('#mistTypes').innerHTML=top.length?top.map(([t,n])=>`<div class="li"><span><b>${esc(t)}</b> <span class="muted small">×${n}</span></span>${n>=3?`<button class="main" style="min-height:42px;padding:8px 12px" data-lesson="${esc(t)}">Mini-lesson</button>`:''}</div>`).join(''):'<p class="muted small">Your mistakes from talks appear here after Sync. When one type shows up 3 times, you get a mini-lesson with Sam.</p>';
+ $$('[data-lesson]').forEach(b=>b.onclick=()=>openSheet('sam','Mini-lesson','Fix my mistakes: '+b.dataset.lesson));
+ $('#mistList').innerHTML=S.mistakes.slice(-10).reverse().map(m=>`<div class="mist"><s>${esc(m.said)}</s><br><b>${esc(m.better)}</b> <span class="pill">${esc(m.type)}</span></div>`).join('')}
+$('#wordBank').addEventListener('click',e=>{const c=e.target.closest('[data-w]');if(c)sayWord(c.dataset.w)});
+function renderPList(){const f=$('#pSearch').value.toLowerCase();$('#pList').innerHTML=S.phrases.filter(p=>!f||(p.p+p.m).toLowerCase().includes(f)).slice().reverse().map(p=>`<div class="li"><div><b>${esc(p.p)}</b><div class="small muted">${esc(p.m)}${p.src?' · '+esc(p.src):''}</div></div><button class="ghost" data-del="${esc(p.id)}" aria-label="Delete" style="min-height:42px;padding:8px 12px">✕</button></div>`).join('')||'<p class="muted small">No phrases yet.</p>';
+ $$('#pList [data-del]').forEach(b=>b.onclick=()=>{S.phrases=S.phrases.filter(p=>p.id!==b.dataset.del);save();renderPList()})}
+$('#pSearch').oninput=renderPList;
+$('#addForm').onsubmit=e=>{e.preventDefault();const p=$('#fP').value.trim();if(!p)return;S.phrases.push({id:Math.random().toString(36).slice(2),p,m:$('#fM').value.trim(),ex:$('#fE').value.trim(),box:0,due:dkey(),src:'Me'});['#fP','#fM','#fE'].forEach(s=>$(s).value='');save();toast('Saved. It will come up in Review.');renderPList()};
+
+/* ---------- progress ---------- */
+function bars(el,rows,max,fmt){el.innerHTML=rows.length?rows.map(([l,v])=>`<div class="b"><span class="muted">${esc(l)}</span><span class="bar"><i style="width:${Math.max(3,Math.round(v/max*100))}%"></i></span><b>${fmt(v)}</b></div>`).join(''):'<p class="muted small">Nothing yet.</p>'}
+function renderProgress(){$('#pSes').textContent=S.sessions.length;$('#pStr').textContent=streak();
+ bars($('#fluBars'),S.sessions.filter(s=>s.fluency).slice(-10).map(s=>[s.date.slice(5)+(s.agent==='sam'?' Sam':' Chloe'),s.fluency]),10,v=>v+'/10');
+ const rs=S.reads.slice(-10);bars($('#wpmBars'),rs.map(r=>[r.date.slice(5)+' #'+(typeof r.n==='number'?r.n:'★'),r.wpm]),Math.max(250,...rs.map(r=>r.wpm)),v=>v);
+ const lv=S.sessions.filter(s=>s.level).map(s=>({date:s.date,level:s.level,src:'Sam speaking test'})).concat(S.tests.map(t=>({date:t.date,level:t.level,src:'Level test '+t.score+'%'}))).sort((a,b)=>a.date<b.date?1:-1);
+ $('#lvlTable').innerHTML=lv.length?`<table><tr><th>Date</th><th>Level</th><th>From</th></tr>${lv.map(r=>`<tr><td>${esc(r.date)}</td><td><b>${esc(r.level)}</b></td><td class="muted">${esc(r.src)}</td></tr>`).join('')}</table>`:'<p class="muted small">No tests yet.</p>';
+ $('#pInterview').onclick=()=>openSheet('sam','Speaking Test','Placement interview');const w=isoWeek();
+ $('#missionList').innerHTML=MISSIONS.map((m,i)=>{const now=w%MISSIONS.length===i,dn=Object.values(S.missions).some(x=>x&&x.t===m[0]);return `<div class="mli"><span>${dn?'✅':now?'🎯':'⬜'}</span><div><b>${esc(m[0])}</b>${now?' <span class="pill">this week</span>':''}<div class="small muted">${esc(m[1])}</div></div></div>`}).join('')}
+
+/* ---------- test ---------- */
+let ans={},lans={},tRead=null;
+function renderTest(){ans={};lans={};tRead=null;$('#testOut').innerHTML='';pack('listen');const p=PASSAGES[3];
+ $('#testBody').innerHTML='<h3 style="margin-top:12px">Part 1 · Grammar and words</h3>'+TEST.map((q,i)=>`<div class="q"><b>${i+1}. ${esc(q[0])}</b><div class="opts">${q[1].map((o,j)=>`<button data-q="${i}" data-o="${j}">${esc(o)}</button>`).join('')}</div></div>`).join('')+
+ '<h3 style="margin-top:18px">Part 2 · Listening</h3><p class="small muted">Tap ▶, then pick what it means. No sound? Skip this part; it will not lower your score.</p>'+LTEST.map((q,i)=>`<div class="q"><button class="chip" data-play="${i}">▶ Play ${i+1}</button><div class="opts">${q[1].map((o,j)=>`<button data-l="${i}" data-o="${j}">${esc(o)}</button>`).join('')}</div></div>`).join('')+
+ `<h3 style="margin-top:18px">Part 3 · Reading speed</h3><p class="small muted">Tap Start, read the text at your normal speed, tap Done.</p><button id="trBtn" class="main">Start</button> <span id="trOut" class="small"></span><p class="text" style="font-size:19px">${esc(p.text)}</p>`;
+ $$('#testBody [data-q]').forEach(b=>b.onclick=()=>{ans[b.dataset.q]=+b.dataset.o;$$(`#testBody [data-q="${b.dataset.q}"]`).forEach(x=>x.classList.toggle('sel',x===b))});
+ $$('#testBody [data-l]').forEach(b=>b.onclick=()=>{lans[b.dataset.l]=+b.dataset.o;$$(`#testBody [data-l="${b.dataset.l}"]`).forEach(x=>x.classList.toggle('sel',x===b))});
+ $$('#testBody [data-play]').forEach(b=>b.onclick=async()=>{b.classList.add('playing');const i=+b.dataset.play;await play('listen','l'+i,LTEST[i][0],1);b.classList.remove('playing')});
+ let st=0;$('#trBtn').onclick=()=>{if(!st){st=Date.now();$('#trBtn').textContent='Done'}else{tRead=Math.round(norm(p.text).length/((Date.now()-st)/60000));$('#trOut').textContent=tRead+' words per minute';$('#trBtn').textContent='Again';st=0}}}
+$('#testSubmit').onclick=()=>{const g=TEST.reduce((a,q,i)=>a+(ans[i]===q[2]?1:0),0),l=LTEST.reduce((a,q,i)=>a+(lans[i]===q[2]?1:0),0);
+ if(Object.keys(ans).length<8){toast('Answer at least 8 grammar questions first.');return}
+ const skipL=!Object.keys(lans).length,rd=tRead?Math.min(1,tRead/220):0.5,score=Math.round((skipL?(g/TEST.length*.82+rd*.18):(g/TEST.length*.65+l/LTEST.length*.2+rd*.15))*100);
+ const lvl=score>=90?'C1':score>=78?'B2+':score>=65?'B2':score>=52?'B1+':score>=38?'B1':'A2';
+ S.tests.push({date:dkey(),score,level:lvl,g,l,wpm:tRead||null});if(tRead)S.reads.push({n:4,wpm:tRead,date:dkey()});save();
+ const weak=[];if(g/TEST.length<.75)weak.push('grammar (tenses and articles)');if(!skipL&&l/LTEST.length<.75)weak.push('understanding fast speech');if(tRead&&tRead<180)weak.push('reading speed');
+ $('#testOut').innerHTML=`<div class="fcard pop" style="margin-top:14px"><div class="ph" style="font-size:48px">${lvl}</div><p>Score ${score}% · grammar ${g}/${TEST.length} · listening ${skipL?'skipped':l+'/'+LTEST.length}${tRead?' · reading '+tRead+' wpm':''}</p>${weak.length?`<p><b>Focus on:</b> ${esc(weak.join(', '))}.</p>`:''}</div><button class="main wide" id="toInterview">Next: speaking test with Sam</button>`;
+ $('#toInterview').onclick=()=>openSheet('sam','Speaking Test','Placement interview');renderHeader()};
+
+function renderAll(){renderHeader();renderTalk();renderPlist();newDictSet();newPairs();route();installCard()}
+renderAll();
+}
+</script>
+</body>
+</html>

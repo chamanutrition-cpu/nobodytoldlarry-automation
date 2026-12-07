@@ -1,0 +1,16 @@
+{
+  "name": "Banterly",
+  "short_name": "Banterly",
+  "description": "Osama's English coach: talk, read, listen and review.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1c4a7a",
+  "theme_color": "#1c4a7a",
+  "icons": [
+    {"src": "img/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "img/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "img/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
