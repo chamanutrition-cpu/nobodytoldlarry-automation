@@ -500,7 +500,7 @@ addEventListener('hashchange',route);
 /* ---------- home ---------- */
 const STEPS=[['listen','👂','Listen','Type 5 sentences you hear','#listen'],['talk','🎙️','Speak','10 minutes with Sam or Chloe','#talk'],['read','📖','Read','Listen, then time yourself','#read'],['review','🔁','Review','Your phrases for today','#words']];
 function due(){const k=dkey();return S.phrases.filter(p=>(p.due||k)<=k).sort((a,b)=>(a.seen||0)-(b.seen||0))}
-function renderHome(){const d=S.days[dkey()]||{},done=STEPS.filter(s=>d[s[0]]).length;
+function renderHome(){const d=Object.assign({},S.days[dkey()]||{});d.review=S.phrases.length&&!due().length?1:0;const done=STEPS.filter(s=>d[s[0]]).length;
  $('#ringArc').setAttribute('stroke-dasharray',(done/4*251.3).toFixed(1)+' 252');$('#ringTxt').textContent=done+'/4';
  $('#heroSub').textContent=done===4?'All done today. Great work!':'4 short steps, about 30 minutes. Today\'s talk idea: '+IDEAS[Math.floor(Date.now()/864e5)%IDEAS.length]+'.';
  const nextI=STEPS.findIndex(s=>!d[s[0]]);
