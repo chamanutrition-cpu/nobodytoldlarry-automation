@@ -568,16 +568,15 @@ async function startCall(who,opt={}){if(call&&!call.done)return;stopReading();st
  callStatus('Connecting… allow the microphone if asked');
  try{const s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(t=>t.stop())}
  catch(e){callStatus('The microphone is blocked. Allow it for Banterly in your phone settings, then try again.');setEnd('Close');call.done=true;return}
- const first=opt.reading?"Hi Osama! I can see your text too. Read it out loud whenever you're ready.":opt.title?`Hey Osama! ${opt.title} it is. Ready?`:null;
- const ctx=opt.reading?`READING ROOM. Osama can see this text on his screen in the app and will now read it out loud. Do not read it to him unless he asks. Title: ${opt.reading.title}. Text: ${opt.reading.text}`:opt.title?`APP: Osama tapped "${opt.title}" in the app (the same as saying "${opt.say}"). Start it as soon as he answers.`:'';
- const me=call;
- try{conv=await C.startSession({agentId:c.id,connectionType:'webrtc',...(first?{overrides:{agent:{firstMessage:first}}}:{}),
+ const ctx=opt.reading?`READING ROOM. Osama can see this text on his screen in the app and will now read it out loud. Do not read it to him unless he asks. Title: ${opt.reading.title}. Text: ${opt.reading.text}`:opt.title?`APP: Osama tapped "${opt.title}" in the app (the same as saying "${opt.say}"). Start it right away.`:'';
+ const me=call;me.pending=opt.reading?"I'm ready. I'll read the text on my screen out loud now.":opt.say||'';const sendPending=()=>{if(!me.pending||me.done||!conv)return;const s=me.pending;me.pending='';me.sent=s;try{conv.sendUserMessage(s)}catch(e){}};
+ try{conv=await C.startSession({agentId:c.id,connectionType:'webrtc',
   clientTools:{save_session_notes:p=>{me.notes=p;if(me.done){const r=applyNotes(p,me.who,dkey());save();if(call===me)summary(r)}return 'Saved in the app.'}},
-  onMessage:m=>{if(call!==me||!m.message)return;const mine=(m.role||m.source)==='user';bubble(mine?'me':'ai',esc(m.message));if(mine&&me.opt.reading){me.heard+=' '+m.message;liveMark(me.heard)}},
-  onModeChange:({mode})=>{if(call!==me)return;$('#callAv').classList.toggle('playing',mode==='speaking');callStatus(mode==='speaking'?c.n+' is talking…':'Listening… go ahead')},
+  onMessage:m=>{if(call!==me||!m.message)return;const mine=(m.role||m.source)==='user';if(mine&&me.sent&&m.message.trim()===me.sent.trim())return;bubble(mine?'me':'ai',esc(m.message));if(mine&&me.opt.reading){me.heard+=' '+m.message;liveMark(me.heard)}},
+  onModeChange:({mode})=>{if(call!==me)return;if(mode==='speaking')me.spoke=true;else if(me.spoke)setTimeout(sendPending,300);$('#callAv').classList.toggle('playing',mode==='speaking');callStatus(mode==='speaking'?c.n+' is talking…':'Listening… go ahead')},
   onDisconnect:()=>finishCall(me),
-  onError:()=>{if(call===me)callStatus('Connection problem. Tap End and try again.')}});
-  me.t0=Date.now();if(ctx)try{conv.sendContextualUpdate(ctx)}catch(e){}
+  onError:(msg)=>{if(call===me)callStatus('Connection problem'+(msg?': '+String(msg).slice(0,120):'')+'. Tap End and try again.')}});
+  me.t0=Date.now();setTimeout(sendPending,12000);if(ctx)try{conv.sendContextualUpdate(ctx)}catch(e){}
   try{wake=await navigator.wakeLock?.request('screen')}catch(e){}
   if(me.done){try{conv.endSession()}catch(e){}}
  }catch(e){conv=null;callStatus('Could not connect. Check your internet and try again.');setEnd('Close');me.done=true}}
