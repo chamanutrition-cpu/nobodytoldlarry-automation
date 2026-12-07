@@ -11,8 +11,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Banterly">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="img/icon-180.png">
-<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="https://d8j0ntlcm91z4.cloudfront.net/user_3FohKdcf9NhijWIRCTsjqT5Oa7X/hf_20261207_012207_fee727fe-001f-43e4-a51a-a13ec55bd940.png">
+<link rel="icon" href="https://d8j0ntlcm91z4.cloudfront.net/user_3FohKdcf9NhijWIRCTsjqT5Oa7X/hf_20261207_012207_fee727fe-001f-43e4-a51a-a13ec55bd940.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -57,6 +57,9 @@ input,textarea{font:17px "Atkinson Hyperlegible",system-ui;padding:13px 14px;bor
 <body>
 
 <style>
+.banner{display:block;width:calc(100% + 32px);margin:0 -16px;aspect-ratio:16/7;object-fit:cover;background:var(--sky)}
+.banner+.card{margin-top:-28px;position:relative}
+.brand{display:flex;align-items:center;gap:8px;font:800 15px Outfit;letter-spacing:.02em;opacity:.95}.brand img{width:26px;height:26px;border-radius:8px}
 .top{background:var(--band);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 16px}
 .top .row{justify-content:space-between;flex-wrap:nowrap}
 .top h1{font-size:24px;margin:0}
@@ -67,7 +70,7 @@ nav.tabs a[aria-current=page]{color:var(--red)}
 nav.tabs svg{width:25px;height:25px}
 </style>
 <header class="top"><div class="col row">
- <div><div class="small" style="opacity:.8" id="dateLine"></div><h1 id="hello">Hi Osama</h1></div>
+ <div><div class="brand"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3FohKdcf9NhijWIRCTsjqT5Oa7X/hf_20261207_012207_fee727fe-001f-43e4-a51a-a13ec55bd940.png" alt="">Banterly · <span id="dateLine" style="font-weight:500;opacity:.85"></span></div><h1 id="hello">Hi Osama</h1></div>
  <div class="row" style="gap:6px;flex-wrap:nowrap"><span class="badge" title="Day streak">🔥 <span id="stStreak">0</span></span><span class="badge" title="Your level"><span id="stLevel">?</span></span></div>
 </div></header>
 <nav class="tabs" aria-label="Sections">
@@ -82,6 +85,7 @@ nav.tabs svg{width:25px;height:25px}
 
 <!-- HOME -->
 <section id="v-home" class="view">
+<img class="banner" src="https://d8j0ntlcm91z4.cloudfront.net/user_3FohKdcf9NhijWIRCTsjqT5Oa7X/hf_20261207_012126_30b113c6-294b-4f8a-ba61-49179380954b.png" alt="">
 <style>
 .hero{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center}
 .ring{width:96px;height:96px}
@@ -127,6 +131,7 @@ nav.tabs svg{width:25px;height:25px}
 
 <!-- TALK -->
 <section id="v-talk" class="view hide">
+<img class="banner" src="https://d8j0ntlcm91z4.cloudfront.net/user_3FohKdcf9NhijWIRCTsjqT5Oa7X/hf_20261207_012127_ae9b3b59-af9b-4874-906d-1b35c3dbb1c5.png" alt="">
 <style>
 .coachhead{display:flex;gap:14px;align-items:center}
 .av{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font:800 24px Outfit;color:#fff;flex:none}
@@ -184,6 +189,7 @@ nav.tabs svg{width:25px;height:25px}
 .timerbig{font:800 40px Outfit}
 </style>
 <div id="readList">
+ <img class="banner" src="https://d8j0ntlcm91z4.cloudfront.net/user_3FohKdcf9NhijWIRCTsjqT5Oa7X/hf_20261207_012127_fdbf26ac-a539-46b0-8caa-44e11a80aa6f.png" alt="">
  <div class="card"><h2>Reading</h2><p class="small muted" style="margin:0">Pick a text. You can listen to it, tap any word to hear it, time yourself, then read it to Sam.</p></div>
  <div class="plist" id="plist"></div>
  <div class="card hide" id="genBox"><h3>Make a new text on any topic</h3><div class="row"><input id="genTopic" placeholder="e.g. Bitcoin, Guatemala, the gym"><button id="btnGen" class="wide">Make it</button></div><p class="small muted" id="genNote"></p></div>
@@ -227,6 +233,7 @@ nav.tabs svg{width:25px;height:25px}
 
 <!-- LISTEN -->
 <section id="v-listen" class="view hide">
+<img class="banner" src="https://d8j0ntlcm91z4.cloudfront.net/user_3FohKdcf9NhijWIRCTsjqT5Oa7X/hf_20261207_012126_05d1939c-4909-4afe-9dba-507b2ce6ad2b.png" alt="">
 <style>
 .game{text-align:center}
 .bigplay{width:110px;height:110px;border-radius:50%;font-size:40px;padding:0;margin:8px auto 6px}
@@ -333,7 +340,7 @@ body.docked{padding-bottom:calc(min(42vh,300px) + 20px)}
 <script src="elevenlabs-client.js"></script>
 <script>
 {
-const IMG={};
+const IMG={"icon": "https://d8j0ntlcm91z4.cloudfront.net/user_3FohKdcf9NhijWIRCTsjqT5Oa7X/hf_20261207_012207_fee727fe-001f-43e4-a51a-a13ec55bd940.png", "logo": "https://d8j0ntlcm91z4.cloudfront.net/user_3FohKdcf9NhijWIRCTsjqT5Oa7X/hf_20261207_012125_abf93e18-b086-41a0-af85-9b7e35502dcc.svg", "sam": "https://d8j0ntlcm91z4.cloudfront.net/user_3FohKdcf9NhijWIRCTsjqT5Oa7X/hf_20261207_012126_e16cc09e-5cb6-48ad-9978-66594f825def.png", "chloe": "https://d8j0ntlcm91z4.cloudfront.net/user_3FohKdcf9NhijWIRCTsjqT5Oa7X/hf_20261207_012125_46de94a6-e917-4887-82af-06f4886f0714.png", "home": "https://d8j0ntlcm91z4.cloudfront.net/user_3FohKdcf9NhijWIRCTsjqT5Oa7X/hf_20261207_012126_30b113c6-294b-4f8a-ba61-49179380954b.png", "talk": "https://d8j0ntlcm91z4.cloudfront.net/user_3FohKdcf9NhijWIRCTsjqT5Oa7X/hf_20261207_012127_ae9b3b59-af9b-4874-906d-1b35c3dbb1c5.png", "read": "https://d8j0ntlcm91z4.cloudfront.net/user_3FohKdcf9NhijWIRCTsjqT5Oa7X/hf_20261207_012127_fdbf26ac-a539-46b0-8caa-44e11a80aa6f.png", "listen": "https://d8j0ntlcm91z4.cloudfront.net/user_3FohKdcf9NhijWIRCTsjqT5Oa7X/hf_20261207_012126_05d1939c-4909-4afe-9dba-507b2ce6ad2b.png"};
 const SAM_ID='agent_3401m96wspj0ewjbm856z109jq81', CHLOE_ID='agent_0601m96wsxe5efhb4ryp6jyrv3mh';
 const DC=['mode','topic','corrections','new_phrases','mispronounced_words','level_estimate','fluency_score'];
 const SILENT='data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//OEwAAAAAAAAAAAAEluZm8AAAAPAAAACQAABCAARUVFRUVFRUVFRUVdXV1dXV1dXV1dXXR0dHR0dHR0dHR0i4uLi4uLi4uLi4uioqKioqKioqKiorq6urq6urq6urq60dHR0dHR0dHR0dHo6Ojo6Ojo6Ojo6P//////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQD8AAAAAAAAAQgDeb0IwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NExAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExFMAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKYAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV';
@@ -507,7 +514,7 @@ function renderHome(){const d=S.days[dkey()]||{},done=STEPS.filter(s=>d[s[0]]).l
 /* ---------- talk ---------- */
 let coach='sam';
 function renderTalk(){const c=COACH[coach];$('#cSam').classList.toggle('on',coach==='sam');$('#cChloe').classList.toggle('on',coach==='chloe');
- $('#coachAv').textContent=c.n[0];$('#coachAv').style.background=c.c;$('#coachName').textContent=c.n;$('#coachDesc').textContent=c.d;
+ avatar($('#coachAv'),coach);$('#coachName').textContent=c.n;$('#coachDesc').textContent=c.d;
  $('#modes').innerHTML=MODES[coach].map((m,i)=>`<button class="mode" data-i="${i}"><span class="e">${m[0]}</span><b>${esc(m[1])}</b><span>${esc(m[2])}</span></button>`).join('');
  $$('#modes .mode').forEach(b=>b.onclick=()=>{const m=MODES[coach][+b.dataset.i];openSheet(coach,m[1],m[3])})}
 $('#cSam').onclick=()=>{coach='sam';renderTalk()};$('#cChloe').onclick=()=>{coach='chloe';renderTalk()};
