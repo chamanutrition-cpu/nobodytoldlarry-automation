@@ -493,7 +493,7 @@ const VIEWS=['home','talk','read','listen','words','progress','test'];
 function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';stopAll();
  $$('.view').forEach(s=>s.classList.toggle('hide',s.id!=='v-'+v));
  const tab=v==='progress'||v==='test'?'home':v;$$('nav.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+tab));
- if(v==='home')renderHome();if(v==='words'){renderWords();setTimeout(()=>prefetchVoices(due().map(phraseText)),1500)}if(v==='progress')renderProgress();if(v==='test')renderTest();if(v==='listen'){pack('listen');pack('wpairs')}
+ if(v==='home')renderHome();if(v==='words')renderWords();if(v==='progress')renderProgress();if(v==='test')renderTest();if(v==='listen'){pack('listen');pack('wpairs')}
  window.scrollTo(0,0)}
 addEventListener('hashchange',route);
 
@@ -609,7 +609,7 @@ async function startCall(who,opt={}){if(call&&!call.done)return;stopReading();st
   onMessage:m=>{if(call!==me||!m.message)return;const mine=(m.role||m.source)==='user';if(mine&&me.sent&&m.message.trim()===me.sent.trim())return;bubble(mine?'me':'ai',esc(m.message));if(mine&&me.opt.reading){me.heard+=' '+m.message;liveMark(me.heard)}},
   onModeChange:({mode})=>{if(call!==me)return;if(mode==='speaking')me.spoke=true;else{if(me.spoke)setTimeout(sendPending,300);if(me.closing)setTimeout(()=>autoEnd(me),1500)}$('#callAv').classList.toggle('playing',mode==='speaking');callStatus(mode==='speaking'?c.n+' is talking…':'Listening… go ahead')},
   onDisconnect:()=>finishCall(me),
-  onError:(msg)=>{if(call===me)callStatus('Connection problem'+(msg?': '+String(msg).slice(0,120):'')+'. Tap End and try again.')}});
+  onError:(msg)=>{if(call!==me)return;const s=String(msg||'');callStatus(/not available|quota|credit|limit/i.test(s)?c.n+" can't answer right now: your ElevenLabs credits are used up. Calls work again when credits are added.":'Connection problem'+(s?': '+s.slice(0,120):'')+'. Tap End and try again.')}});
   me.t0=Date.now();setTimeout(sendPending,12000);if(ctx)try{conv.sendContextualUpdate(ctx)}catch(e){}
   try{wake=await navigator.wakeLock?.request('screen')}catch(e){}
   if(me.done){try{conv.endSession()}catch(e){}}
