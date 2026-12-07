@@ -499,7 +499,7 @@ addEventListener('hashchange',route);
 
 /* ---------- home ---------- */
 const STEPS=[['listen','👂','Listen','Type 5 sentences you hear','#listen'],['talk','🎙️','Speak','10 minutes with Sam or Chloe','#talk'],['read','📖','Read','Listen, then time yourself','#read'],['review','🔁','Review','Your phrases for today','#words']];
-function due(){const k=dkey();return S.phrases.filter(p=>(p.due||k)<=k)}
+function due(){const k=dkey();return S.phrases.filter(p=>(p.due||k)<=k).sort((a,b)=>(a.seen||0)-(b.seen||0))}
 function renderHome(){const d=S.days[dkey()]||{},done=STEPS.filter(s=>d[s[0]]).length;
  $('#ringArc').setAttribute('stroke-dasharray',(done/4*251.3).toFixed(1)+' 252');$('#ringTxt').textContent=done+'/4';
  $('#heroSub').textContent=done===4?'All done today. Great work!':'4 short steps, about 30 minutes. Today\'s talk idea: '+IDEAS[Math.floor(Date.now()/864e5)%IDEAS.length]+'.';
@@ -726,11 +726,11 @@ function addWord(w,g){w=wkey(w);if(w.length<3)return;const x=S.words.find(o=>o.w
 $$('#wTabs button').forEach(b=>b.onclick=()=>{wTab=b.dataset.t;renderWords()});
 function renderWords(){$$('#wTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===wTab));$$('#v-words [data-w]').forEach(p=>p.classList.toggle('hide',p.dataset.w!==wTab));
  const q=due(),p=q[0];
- $('#flash').innerHTML=!p?`<div class="fcard"><div style="font-size:44px">🎉</div><div class="ph" style="font-size:24px">Nothing to review</div><p class="muted small">${S.phrases.length?'Come back tomorrow.':'Talk to Sam, then tap Sync on Today. Your new phrases will appear here.'}</p></div>`:
-  `<p class="small muted">${q.length} left today</p><div class="fcard pop"><div class="ph">${esc(p.p)}</div><button class="chip" id="fHear">🔊 Hear it</button><p class="small muted" id="fHint">Say it out loud in your own sentence, then tap Show.</p><div id="fBack" class="hide"><p>${esc(p.m||'')}</p>${p.ex?`<p class="muted"><i>"${esc(p.ex)}"</i></p>`:''}</div></div><button class="main wide" id="fShow">Show meaning</button><div class="grade hide" id="fGrade"><button id="gA">😕 Again</button><button id="gH">🤔 Hard</button><button class="main" id="gG">😀 Easy</button></div>`;
+ $('#flash').innerHTML=!p?`<div class="fcard"><div style="font-size:44px">🎉</div><div class="ph" style="font-size:24px">Nothing to review</div><p class="muted small">${S.phrases.length?(S.revToday&&S.revToday.d===dkey()?'You reviewed '+S.revToday.n+' card'+(S.revToday.n===1?'':'s')+' today. Come back tomorrow.':'Come back tomorrow.'):'Talk to Sam or Chloe and say \'wrap up\'. Your new phrases will appear here.'}</p></div>`:
+  `<p class="small muted">${q.length} left today · "Again" brings a card back later today</p><div class="fcard pop"><div class="ph">${esc(p.p)}</div><button class="chip" id="fHear">🔊 Hear it</button><p class="small muted" id="fHint">Say it out loud in your own sentence, then tap Show.</p><div id="fBack" class="hide"><p>${esc(p.m||'')}</p>${p.ex?`<p class="muted"><i>"${esc(p.ex)}"</i></p>`:''}</div></div><button class="main wide" id="fShow">Show meaning</button><div class="grade hide" id="fGrade"><button id="gA">😕 Again</button><button id="gH">🤔 Hard</button><button class="main" id="gG">😀 Easy</button></div>`;
  if(p){$('#fHear').onclick=()=>fallbackSay(p.p+(p.ex?'. '+p.ex:''),0.9).then(ok=>{if(!ok)toast('Could not play the phrase. Check your internet and the volume, then tap again.')});
   $('#fShow').onclick=()=>{$('#fBack').classList.remove('hide');$('#fHint').classList.add('hide');$('#fShow').classList.add('hide');$('#fGrade').classList.remove('hide')};
-  const k=dkey(),gr=g=>{p.box=g==='A'?0:g==='H'?Math.max(1,p.box||0):Math.min(6,(p.box||0)+1);p.due=addDays(k,g==='A'?1:Math.max(1,GAP[p.box]));mark('review');save();renderWords()};
+  const k=dkey(),gr=g=>{p.box=g==='A'?0:g==='H'?Math.max(1,p.box||0):Math.min(6,(p.box||0)+1);p.due=g==='A'?k:addDays(k,Math.max(1,GAP[p.box]));p.seen=Date.now();S.revToday=S.revToday&&S.revToday.d===k?S.revToday:{d:k,n:0};S.revToday.n++;if(!due().length)mark('review');save();renderWords()};
   $('#gA').onclick=()=>gr('A');$('#gH').onclick=()=>gr('H');$('#gG').onclick=()=>gr('G')}
  renderPList();
  $('#wordBank').innerHTML=S.words.length?[...S.words].sort((a,b)=>(b.n||1)-(a.n||1)).slice(0,80).map(w=>`<button class="chip" data-w="${esc(w.w)}">🔊 ${esc(w.w)}${w.g?' · '+esc(w.g):''}</button>`).join(''):'<p class="muted small">Tap words while reading and they appear here.</p>';
