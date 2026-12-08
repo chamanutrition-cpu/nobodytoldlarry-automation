@@ -19,7 +19,7 @@
 /* VOICE: a calm personal coach — one clear next step at a time, big friendly targets.
    IDEA: a pocket coach app: Today's session is a 4-step path you walk through; every screen has one main button.
    PICTURE: the session path with a progress ring on Home; the passage as a karaoke page with a player bar on Read.
-   COLOUR+TYPE: lake blue band, white cards, maple red for the one main action, green for done; Outfit + Atkinson Hyperlegible.
+   COLOUR+TYPE: lake blue band, white cards, maple red for the one main action, green for done; Outfit,system-ui,sans-serif + Atkinson Hyperlegible.
    LAYOUT: phone-first single column, bottom tab bar, sticky player; wider screens centre a 760px column. */
 :root{color-scheme:light dark;
 --bg:light-dark(#f3f5f8,#0d1014);--card:light-dark(#fff,#171b21);--ink:light-dark(#15171c,#eef1f5);--muted:light-dark(#5d6674,#9aa4b2);
@@ -40,9 +40,9 @@ input,textarea{font:17px "Atkinson Hyperlegible",system-ui;padding:13px 14px;bor
 .col{max-width:760px;margin:0 auto;padding:0 16px}
 .card{background:var(--card);border-radius:22px;padding:18px;margin:14px 0;box-shadow:var(--shadow)}
 .muted{color:var(--muted)}.small{font-size:15px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:var(--sky);font:600 15px Outfit;border:0;min-height:40px;margin:3px 4px 3px 0;cursor:pointer;color:var(--ink)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:var(--sky);font:600 15px Outfit,system-ui,sans-serif;border:0;min-height:40px;margin:3px 4px 3px 0;cursor:pointer;color:var(--ink)}
 .chip.on{background:var(--blue);color:#fff}
-.pill{font:700 12px Outfit;padding:4px 9px;border-radius:999px;background:var(--sky);color:var(--muted);letter-spacing:.02em}
+.pill{font:700 12px Outfit,system-ui,sans-serif;padding:4px 9px;border-radius:999px;background:var(--sky);color:var(--muted);letter-spacing:.02em}
 .hide{display:none!important}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--sky);border-radius:14px;padding:4px;gap:4px}
 .seg button{min-height:42px;background:transparent;border-radius:11px;font-size:15px;padding:8px}
@@ -59,18 +59,18 @@ input,textarea{font:17px "Atkinson Hyperlegible",system-ui;padding:13px 14px;bor
 <style>
 .banner{display:block;width:calc(100% + 32px);margin:0 -16px;aspect-ratio:16/7;object-fit:cover;background:var(--sky)}
 .banner+.card{margin-top:-28px;position:relative}
-.brand{display:flex;align-items:center;gap:8px;font:800 15px Outfit;letter-spacing:.02em;opacity:.95}.brand img{width:26px;height:26px;border-radius:8px}
+.brand{display:flex;align-items:center;gap:8px;white-space:nowrap;font:800 15px Outfit,system-ui,sans-serif;letter-spacing:.02em;opacity:.95}.brand img{width:26px;height:26px;border-radius:8px}
 .top{background:var(--band);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 16px}
 .top .row{justify-content:space-between;flex-wrap:nowrap}
 .top h1{font-size:24px;margin:0}
-.badge{display:flex;align-items:center;gap:6px;background:#ffffff1f;border-radius:999px;padding:6px 12px;font:700 15px Outfit;white-space:nowrap}
+.badge{display:flex;align-items:center;gap:6px;background:#ffffff1f;border-radius:999px;padding:6px 12px;font:700 15px Outfit,system-ui,sans-serif;white-space:nowrap}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));z-index:20;padding-bottom:env(safe-area-inset-bottom)}
-nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 10px;text-decoration:none;font:600 12.5px Outfit;color:var(--muted)}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 10px;text-decoration:none;font:600 12.5px Outfit,system-ui,sans-serif;color:var(--muted)}
 nav.tabs a[aria-current=page]{color:var(--red)}
 nav.tabs svg{width:25px;height:25px}
 </style>
 <header class="top"><div class="col row">
- <div><div class="brand"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3FohKdcf9NhijWIRCTsjqT5Oa7X/hf_20261207_012207_fee727fe-001f-43e4-a51a-a13ec55bd940.png" alt="">Banterly · <span id="dateLine" style="font-weight:500;opacity:.85"></span></div><h1 id="hello">Hi Osama</h1></div>
+ <div><div class="brand"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3FohKdcf9NhijWIRCTsjqT5Oa7X/hf_20261207_012207_fee727fe-001f-43e4-a51a-a13ec55bd940.png" alt="">Banterly<span id="dateLine" style="font-weight:500;opacity:.85;overflow:hidden;text-overflow:ellipsis"></span></div><h1 id="hello">Hi Osama</h1></div>
  <div class="row" style="gap:6px;flex-wrap:nowrap"><span class="badge" title="Day streak">🔥 <span id="stStreak">0</span></span><span class="badge" title="Your level"><span id="stLevel">?</span></span></div>
 </div></header>
 <nav class="tabs" aria-label="Sections">
@@ -93,17 +93,17 @@ nav.tabs svg{width:25px;height:25px}
 .step{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}
 .step .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:var(--sky)}
 .step.done .ic{background:var(--greensoft)}
-.step .st{font:700 14px Outfit;color:var(--muted)}
+.step .st{font:700 14px Outfit,system-ui,sans-serif;color:var(--muted)}
 .step.done .st{color:var(--green)}
 .step.next{background:linear-gradient(90deg,var(--redsoft),transparent);margin:0 -18px;padding:12px 18px}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}
-.stats b{display:block;font:800 24px Outfit}
+.stats b{display:block;font:800 24px Outfit,system-ui,sans-serif}
 .stats span{font-size:12.5px;color:var(--muted)}
 .sync{display:flex;gap:12px;align-items:center}
 </style>
 <div class="card">
  <div class="hero">
-  <svg class="ring" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="40" fill="none" stroke="var(--sky)" stroke-width="10"/><circle id="ringArc" cx="48" cy="48" r="40" fill="none" stroke="var(--green)" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 252" transform="rotate(-90 48 48)"/><text id="ringTxt" x="48" y="55" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="22" fill="var(--ink)">0/4</text></svg>
+  <svg class="ring" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="40" fill="none" stroke="var(--sky)" stroke-width="10"/><circle id="ringArc" cx="48" cy="48" r="40" fill="none" stroke="var(--green)" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 252" transform="rotate(-90 48 48)"/><text id="ringTxt" x="48" y="55" text-anchor="middle" font-family="Outfit,system-ui,sans-serif" font-weight="800" font-size="22" fill="var(--ink)">0/4</text></svg>
   <div><h2 style="margin:0">Today's session</h2><p class="muted small" style="margin:4px 0 0" id="heroSub">4 short steps, about 30 minutes. Do them in order.</p></div>
  </div>
  <ul class="steps" id="steps"></ul>
@@ -134,16 +134,16 @@ nav.tabs svg{width:25px;height:25px}
 <img class="banner" src="https://d8j0ntlcm91z4.cloudfront.net/user_3FohKdcf9NhijWIRCTsjqT5Oa7X/hf_20261207_012127_ae9b3b59-af9b-4874-906d-1b35c3dbb1c5.png" alt="">
 <style>
 .coachhead{display:flex;gap:14px;align-items:center}
-.av{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font:800 24px Outfit;color:#fff;flex:none}
+.av{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font:800 24px Outfit,system-ui,sans-serif;color:#fff;flex:none}
 .modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .mode{background:var(--card);border-radius:18px;padding:14px;box-shadow:var(--shadow);text-align:left;display:block;border:0;min-height:120px;font:inherit;color:inherit;cursor:pointer;width:100%}
-.mode .e{font-size:26px}.mode b{display:block;font:700 16px Outfit;margin:6px 0 2px}.mode span{font-size:13.5px;color:var(--muted);line-height:1.35;display:block}
+.mode .e{font-size:26px}.mode b{display:block;font:700 16px Outfit,system-ui,sans-serif;margin:6px 0 2px}.mode span{font-size:13.5px;color:var(--muted);line-height:1.35;display:block}
 .sheet{position:fixed;inset:0;background:#0007;z-index:40;display:flex;align-items:flex-end;justify-content:center}
 .sheet .in{background:var(--card);width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));animation:pop .2s}
 .how{counter-reset:s;list-style:none;padding:0;margin:12px 0 16px}
 .how li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;margin:10px 0}
-.how li::before{content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--sky);display:grid;place-items:center;font:800 15px Outfit}
-.say{background:var(--sky);border-radius:14px;padding:12px 14px;font:700 20px Outfit;margin:4px 0}
+.how li::before{content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--sky);display:grid;place-items:center;font:800 15px Outfit,system-ui,sans-serif}
+.say{background:var(--sky);border-radius:14px;padding:12px 14px;font:700 20px Outfit,system-ui,sans-serif;margin:4px 0}
 </style>
 <div class="card">
  <div class="seg" role="tablist"><button id="cSam" class="on">Sam · English coach</button><button id="cChloe">Chloe · social coach</button></div>
@@ -169,7 +169,7 @@ nav.tabs svg{width:25px;height:25px}
 <style>
 .plist{display:grid;gap:10px}
 .pitem{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border-radius:18px;padding:12px 14px;box-shadow:var(--shadow);border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}
-.pitem .n{width:44px;height:44px;border-radius:12px;background:var(--sky);display:grid;place-items:center;font:800 18px Outfit}
+.pitem .n{width:44px;height:44px;border-radius:12px;background:var(--sky);display:grid;place-items:center;font:800 18px Outfit,system-ui,sans-serif}
 .pitem.done .n{background:var(--greensoft);color:var(--green)}
 .player{position:sticky;top:0;z-index:10;background:var(--card);border-radius:0 0 20px 20px;padding:12px 14px;margin:0 -16px;box-shadow:var(--shadow)}
 .player .row{flex-wrap:nowrap;justify-content:space-between}
@@ -185,8 +185,8 @@ nav.tabs svg{width:25px;height:25px}
 .text .w:active,.text .w.lit{background:var(--sky);border-radius:5px}
 .text .w.hit{background:var(--greensoft);border-radius:5px}
 .text .w.miss{background:var(--redsoft);color:var(--red);font-weight:700;border-radius:5px}
-.wpop{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:16px;padding:10px 16px;font:700 18px Outfit;z-index:30;display:flex;gap:10px;align-items:center;box-shadow:0 8px 30px #0005}
-.timerbig{font:800 40px Outfit}
+.wpop{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:16px;padding:10px 16px;font:700 18px Outfit,system-ui,sans-serif;z-index:30;display:flex;gap:10px;align-items:center;box-shadow:0 8px 30px #0005}
+.timerbig{font:800 40px Outfit,system-ui,sans-serif}
 </style>
 <div id="readList">
  <img class="banner" src="https://d8j0ntlcm91z4.cloudfront.net/user_3FohKdcf9NhijWIRCTsjqT5Oa7X/hf_20261207_012127_fdbf26ac-a539-46b0-8caa-44e11a80aa6f.png" alt="">
@@ -270,20 +270,36 @@ nav.tabs svg{width:25px;height:25px}
 <section id="v-words" class="view hide">
 <style>
 .flash{text-align:center;padding:10px 0}
-.fcard{background:var(--sky);border-radius:22px;padding:28px 18px;margin:10px 0;min-height:180px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px}
-.fcard .ph{font:800 30px/1.15 Outfit}
+.fcard{background:var(--sky);border-radius:22px;padding:26px 18px;margin:12px 0;min-height:210px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;text-align:center}
+.fcard.ok{background:var(--greensoft)}
+.pbar{height:12px;border-radius:99px;background:var(--sky);overflow:hidden}.pbar i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .35s}
+.hear{width:56px;height:56px;min-height:56px;border-radius:50%;padding:0;font-size:24px;background:var(--card);box-shadow:var(--shadow)}
+.hear.sm{width:42px;height:42px;min-height:42px;font-size:18px;flex:none}
+.mean{font-size:19px;font-weight:700;margin:4px 0}.ex{color:var(--muted);font-style:italic;margin:0}
+.grade2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grade2 .again{background:var(--redsoft);color:var(--red)}.grade2 .got{background:var(--green);color:#fff}
+.center{text-align:center}
+.fix{background:var(--card);border-radius:18px;padding:14px 16px;margin:10px 0;box-shadow:var(--shadow)}
+.fix .lbl{display:block;font:700 12px Outfit,system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.fix .said{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--red)}
+.fix .better{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:8px}
+.fix .better b{color:var(--green);font-size:18px;line-height:1.35}
+.fix .lbl.ok{color:var(--green)}
+.dayh{font:700 14px Outfit,system-ui,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:18px 4px 0}
+.fcard .ph{font:800 28px/1.2 Outfit,system-ui,sans-serif}
 .grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
 .mist{padding:11px 0;border-top:1px solid var(--line)}.mist s{color:var(--red)}.mist b{color:var(--green)}
 </style>
-<div class="seg" style="margin-top:14px" id="wTabs"><button class="on" data-t="rev">Review</button><button data-t="list">Phrases</button><button data-t="snd">Sounds</button><button data-t="mis">Mistakes</button></div>
-<div data-w="rev"><div class="card flash" id="flash"></div></div>
+<div class="seg" style="margin-top:14px" id="wTabs"><button class="on" data-t="rev">Practise</button><button data-t="list">Phrases</button><button data-t="mis">Fixes</button><button data-t="snd">Sounds</button></div>
+<div data-w="rev"><div id="flash"></div></div>
 <div data-w="list" class="hide">
- <div class="card"><h3>Add a phrase</h3><form id="addForm"><input id="fP" placeholder="Phrase, e.g. fair enough" required><input id="fM" placeholder="Meaning in simple words" style="margin-top:8px"><input id="fE" placeholder="Example sentence" style="margin-top:8px"><button class="main wide" type="submit" style="margin-top:10px">Save</button></form></div>
- <div class="card"><input id="pSearch" placeholder="Search my phrases"><div id="pList" style="margin-top:8px"></div></div>
+ <div class="card"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h3 style="margin:0">My phrases <span class="muted small" id="pCount"></span></h3><button class="ghost" id="addTgl" style="min-height:42px;padding:8px 14px">+ Add</button></div>
+ <form id="addForm" class="hide" style="margin-top:12px"><input id="fP" placeholder="Phrase, e.g. fair enough" required><input id="fM" placeholder="Meaning in simple words" style="margin-top:8px"><input id="fE" placeholder="Example sentence" style="margin-top:8px"><button class="main wide" type="submit" style="margin-top:10px">Save phrase</button></form>
+ <input id="pSearch" placeholder="Search my phrases" style="margin-top:12px"><div id="pList" style="margin-top:4px"></div></div>
 </div>
-<div data-w="snd" class="hide"><div class="card"><h3>Words to practise saying</h3><p class="small muted">Tap to hear. They come from Read and from your talks.</p><div id="wordBank"></div></div></div>
-<div data-w="mis" class="hide"><div class="card"><h3>Mistakes I keep making</h3><div id="mistTypes"></div><div id="mistList"></div></div></div>
+<div data-w="mis" class="hide"><div id="mistTip"></div><div id="mistList"></div></div>
+<div data-w="snd" class="hide"><div class="card"><h3>Words to say better</h3><p class="small muted">Tap a word to hear it, then say it 3 times.</p><div id="wordBank"></div></div></div>
 </section>
 
 <!-- PROGRESS -->
@@ -293,8 +309,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:9px 6px;b
 .mli{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}</style>
 <div class="card"><a href="#home" class="small">← Today</a><h2 style="margin-top:8px">My progress</h2>
  <div class="stats" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
-  <div class="card" style="margin:0;background:var(--sky);box-shadow:none"><b style="font:800 28px Outfit" id="pSes">0</b><div class="small muted">talk sessions</div></div>
-  <div class="card" style="margin:0;background:var(--sky);box-shadow:none"><b style="font:800 28px Outfit" id="pStr">0</b><div class="small muted">day streak</div></div>
+  <div class="card" style="margin:0;background:var(--sky);box-shadow:none"><b style="font:800 28px Outfit,system-ui,sans-serif" id="pSes">0</b><div class="small muted">talk sessions</div></div>
+  <div class="card" style="margin:0;background:var(--sky);box-shadow:none"><b style="font:800 28px Outfit,system-ui,sans-serif" id="pStr">0</b><div class="small muted">day streak</div></div>
  </div></div>
 <div class="card"><h3>Speaking score</h3><p class="small muted">Sam's and Chloe's 1–10 rating after each talk.</p><div class="bars" id="fluBars"></div></div>
 <div class="card"><h3>Reading speed (words per minute)</h3><p class="small muted">Native adults read about 200–250. Aim for +10% a month.</p><div class="bars" id="wpmBars"></div></div>
@@ -330,10 +346,21 @@ body.docked{padding-bottom:calc(min(42vh,300px) + 20px)}
 .clog .hint{color:var(--muted);font-size:15px;text-align:center;margin:auto 0}
 </style>
 <div id="call" class="hide" role="dialog" aria-modal="false" aria-label="Talking with your coach">
- <div class="chead"><div class="av" id="callAv">S</div><div style="flex:1;min-width:0"><b id="callName" style="font-family:Outfit;font-size:18px">Sam</b><div class="small muted" id="callStatus">Connecting…</div></div>
+ <div class="chead"><div class="av" id="callAv">S</div><div style="flex:1;min-width:0"><b id="callName" style="font-family:Outfit,system-ui,sans-serif;font-size:18px">Sam</b><div class="small muted" id="callStatus">Connecting…</div></div>
  <button class="ghost" id="callMute" aria-label="Mute my microphone">🎤</button><button class="main" id="callEnd">End</button></div>
  <div class="clog" id="callLog" aria-live="polite"></div>
 </div>
+<style>
+#done{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;padding:calc(18px + env(safe-area-inset-top)) 0 calc(150px + env(safe-area-inset-bottom))}
+.dhero{text-align:center;padding:18px 0 6px}.dhero .dico{font-size:64px;line-height:1}.dhero h2{font-size:28px;margin:10px 0 4px}
+.dstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+.dstats div{background:var(--card);border-radius:16px;padding:12px 4px;text-align:center;box-shadow:var(--shadow)}
+.dstats b{display:block;font:800 24px Outfit,system-ui,sans-serif}.dstats span{font-size:13px;color:var(--muted)}
+.dfoot{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px 0 calc(12px + env(safe-area-inset-bottom));z-index:41}
+.dfoot .col{display:grid;gap:8px}
+.ph-row{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.ph-row:first-of-type{border-top:0}
+</style>
+<div id="done" class="hide" role="dialog" aria-label="Session complete"><div class="col" id="doneBody"></div><div class="dfoot"><div class="col"><button class="main wide" id="dPrac">Practise new phrases</button><button class="ghost wide" id="dClose">Done</button></div></div></div>
 <div id="toast" class="hide" role="status"><span id="toastMsg" style="flex:1"></span><button id="toastX" style="min-height:38px;padding:6px 12px;background:transparent;color:inherit;border:1.5px solid currentColor">OK</button></div>
 <div id="wpop" class="wpop hide" aria-live="polite"></div>
 
@@ -487,24 +514,24 @@ async function sayWord(w){w=wkey(w);if(!w)return;const pk=wordPack(w);let p=awai
 function streak(){let k=dkey(),n=0;if(!S.days[k])k=addDays(k,-1);while(S.days[k]){n++;k=addDays(k,-1)}return n}
 function level(){const t=S.tests.at(-1),s=[...S.sessions].reverse().find(x=>x.level);return (s&&(!t||s.date>t.date))?s.level:(t?t.level:'?')}
 function renderHeader(){$('#stStreak').textContent=streak();$('#stLevel').textContent=level()==='?'?'Level ?':level();
- const h=new Date().getHours();$('#hello').textContent=(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+', Osama';
- $('#dateLine').textContent=new Date().toLocaleDateString('en-CA',{weekday:'long',month:'long',day:'numeric'})}
+ const h=new Date().getHours(),v=location.hash.slice(1),T={talk:'Talk',read:'Read',listen:'Listen',words:'Words',progress:'My progress',test:'Level test'};$('#hello').textContent=T[v]||(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+', Osama';
+ $('#dateLine').textContent=T[v]?'':' · '+new Date().toLocaleDateString('en-CA',{weekday:'long',month:'long',day:'numeric'})}
 const VIEWS=['home','talk','read','listen','words','progress','test'];
-function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';stopAll();
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';stopAll();if(call&&call.done)closeCall();
  $$('.view').forEach(s=>s.classList.toggle('hide',s.id!=='v-'+v));
  const tab=v==='progress'||v==='test'?'home':v;$$('nav.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+tab));
  if(v==='home')renderHome();if(v==='words')renderWords();if(v==='progress')renderProgress();if(v==='test')renderTest();if(v==='listen'){pack('listen');pack('wpairs')}
- window.scrollTo(0,0)}
+ renderHeader();window.scrollTo(0,0)}
 addEventListener('hashchange',route);
 
 /* ---------- home ---------- */
-const STEPS=[['listen','👂','Listen','Type 5 sentences you hear','#listen'],['talk','🎙️','Speak','10 minutes with Sam or Chloe','#talk'],['read','📖','Read','Listen, then time yourself','#read'],['review','🔁','Review','Your phrases for today','#words']];
+const STEPS=[['listen','👂','Listen','Type 5 sentences you hear','#listen'],['talk','🎙️','Speak','10 minutes with Sam or Chloe','#talk'],['read','📖','Read','Listen, then time yourself','#read'],['review','🔁','Practise','Your phrases for today','#words']];
 function due(){const k=dkey();return S.phrases.filter(p=>(p.due||k)<=k).sort((a,b)=>(a.seen||0)-(b.seen||0))}
 function renderHome(){const d=Object.assign({},S.days[dkey()]||{});d.review=S.phrases.length&&!due().length?1:0;const done=STEPS.filter(s=>d[s[0]]).length;
  $('#ringArc').setAttribute('stroke-dasharray',(done/4*251.3).toFixed(1)+' 252');$('#ringTxt').textContent=done+'/4';
  $('#heroSub').textContent=done===4?'All done today. Great work!':'4 short steps, about 30 minutes. Today\'s talk idea: '+IDEAS[Math.floor(Date.now()/864e5)%IDEAS.length]+'.';
  const nextI=STEPS.findIndex(s=>!d[s[0]]);
- $('#steps').innerHTML=STEPS.map((s,i)=>`<li><a class="step ${d[s[0]]?'done':''} ${i===nextI?'next':''}" href="${s[4]}"><span class="ic">${d[s[0]]?'✅':s[1]}</span><span><b style="font-family:Outfit">${s[2]}</b><br><span class="small muted">${s[0]==='review'?due().length+' phrases waiting':s[3]}</span></span><span class="st">${d[s[0]]?'Done':i===nextI?'Next':''}</span></a></li>`).join('');
+ $('#steps').innerHTML=STEPS.map((s,i)=>`<li><a class="step ${d[s[0]]?'done':''} ${i===nextI?'next':''}" href="${s[4]}"><span class="ic">${d[s[0]]?'✅':s[1]}</span><span><b style="font-family:Outfit,system-ui,sans-serif">${s[2]}</b><br><span class="small muted">${s[0]==='review'?due().length+' phrases waiting':s[3]}</span></span><span class="st">${d[s[0]]?'Done':i===nextI?'Next':''}</span></a></li>`).join('');
  const g=$('#goNext');if(nextI<0){g.textContent='Free practice: talk to Chloe';g.href='#talk'}else{g.textContent=(done?'Continue: ':'Start: ')+STEPS[nextI][2];g.href=STEPS[nextI][4]}
  const w=isoWeek(),mi=MISSIONS[w%MISSIONS.length],key='W'+w,md=S.missions[key];
  $('#missionCard').innerHTML=`<span class="pill">🎯 This week's mission</span><h3 style="margin:10px 0 4px">${esc(mi[0])}</h3><p class="small">${esc(mi[1])}</p><div class="row"><button id="mDone" class="${md?'':'main'}" style="flex:1">${md?'Done ✓':'I did it'}</button><button id="mDeb" style="flex:1">Tell Sam</button></div>`;
@@ -585,12 +612,12 @@ const callStatus=t=>$('#callStatus').textContent=t;
 function setEnd(t){$('#callEnd').textContent=t;$('#callEnd').classList.toggle('main',t==='End');$('#callMute').classList.toggle('hide',t!=='End')}
 function bubble(cls,html){if(cls!=='hint')$$('#callLog .bub.hint').forEach(h=>h.remove());const d=document.createElement('div');d.className='bub '+cls;d.innerHTML=html;$('#callLog').appendChild(d);$('#callLog').scrollTop=1e9;return d}
 function avatar(el,who){const c=COACH[who];el.textContent=c.img?'':c.n[0];el.style.background=c.img?`center/cover url(${c.img})`:c.c}
-function applyNotes(dc,agent,date){let added=0,fixes=0;
- String(val(dc,'new_phrases')).split('\n').forEach(l=>{const [p,m,e]=l.split('||').map(x=>(x||'').trim());const pp=p.replace(/[.]$/,'');if(pp&&pp.length<90&&!S.phrases.some(x=>x.p.toLowerCase()===pp.toLowerCase())){S.phrases.push({id:Math.random().toString(36).slice(2),p:pp,m,ex:e,box:0,due:dkey(),src:agent==='sam'?'Sam':'Chloe'});added++}});
- String(val(dc,'corrections')).split('\n').forEach(l=>{const mt=l.match(/said:\s*(.+?)\s*=>\s*better:\s*(.+?)\s*(?:\|\s*type:\s*(.+))?$/i);if(mt){S.mistakes.push({said:mt[1],better:mt[2],type:(mt[3]||'other').trim().toLowerCase(),date});fixes++}});
+function applyNotes(dc,agent,date){let added=0,fixes=0;const ph=[],fx=[];
+ String(val(dc,'new_phrases')).split('\n').forEach(l=>{const [p,m,e]=l.split('||').map(x=>(x||'').trim());const pp=p.replace(/[.]$/,'');if(pp&&pp.length<90&&!S.phrases.some(x=>x.p.toLowerCase()===pp.toLowerCase())){const o={id:Math.random().toString(36).slice(2),p:pp,m,ex:e,box:0,due:dkey(),src:agent==='sam'?'Sam':'Chloe'};S.phrases.push(o);ph.push(o);added++}});
+ String(val(dc,'corrections')).split('\n').forEach(l=>{const mt=l.match(/said:\s*(.+?)\s*=>\s*better:\s*(.+?)\s*(?:\|\s*type:\s*(.+))?$/i);if(mt){const o={said:mt[1],better:mt[2],type:(mt[3]||'other').trim().toLowerCase(),date,src:agent==='sam'?'Sam':'Chloe'};S.mistakes.push(o);fx.push(o);fixes++}});
  String(val(dc,'mispronounced_words')).split(/,(?![^()]*\))/).forEach(w=>{const mt=w.trim().match(/^([A-Za-z'’-]+)\s*(?:\(([^)]*)\))?/);if(mt)addWord(mt[1],mt[2]||'')});
- S.mistakes=S.mistakes.slice(-300);return {added,fixes}}
-function summary(r){bubble('sum',`✅ Saved: <b>${r.fixes}</b> fix${r.fixes===1?'':'es'} and <b>${r.added}</b> new phrase${r.added===1?'':'s'}. Find them in <a href="#words" data-close>Words</a>.`)}
+ S.mistakes=S.mistakes.slice(-300);return {added,fixes,ph,fx}}
+function summary(r){bubble('sum',`✅ Saved <b>${r.fixes}</b> fix${r.fixes===1?'':'es'} and <b>${r.added}</b> new phrase${r.added===1?'':'s'}. You'll see them when the call ends, and in <a href="#words" data-close>Words</a>.`)}
 function liveMark(txt){if(!cur)return;const {ok}=lcs(cur.text,txt);let last=-1;ok.forEach((v,i)=>{if(v)last=i});let k=0;
  $$('#rText .w').forEach(sp=>{if(!norm(sp.textContent)[0])return;sp.classList.toggle('hit',k<=last&&ok[k]);sp.classList.toggle('miss',k<=last&&!ok[k]);if(k===last){const r=sp.getBoundingClientRect(),bottom=innerHeight-callEl.offsetHeight-40;if(r.bottom>bottom||r.top<100)scrollBy({top:r.top-130,behavior:'smooth'})}k++})}
 async function startCall(who,opt={}){if(call&&!call.done)return;stopReading();stopAll();
@@ -605,9 +632,11 @@ async function startCall(who,opt={}){if(call&&!call.done)return;stopReading();st
  const ctx=opt.reading?`READING ROOM. Osama can see this text on his screen in the app and will now read it out loud. Do not read it to him unless he asks. Title: ${opt.reading.title}. Text: ${opt.reading.text}`:opt.title?`APP: Osama tapped "${opt.title}" in the app (the same as saying "${opt.say}"). Start it right away.`:'';
  const me=call;me.pending=opt.reading?"I'm ready. I'll read the text on my screen out loud now.":opt.say||'';const sendPending=()=>{if(!me.pending||me.done||!conv)return;const s=me.pending;me.pending='';me.sent=s;try{conv.sendUserMessage(s)}catch(e){}};
  try{conv=await C.startSession({agentId:c.id,connectionType:'webrtc',
-  clientTools:{save_session_notes:p=>{me.notes=p;me.closing=true;try{conv&&conv.setMicMuted(true)}catch(e){};if(call===me)callStatus('Saving your notes… ending the call');setTimeout(()=>autoEnd(me),9000);if(me.done){const r=applyNotes(p,me.who,dkey());save();if(call===me)summary(r)}return 'Saved in the app.'}},
+  clientTools:{save_session_notes:p=>{if(me.applied)return 'Already saved.';me.notes=p;me.closing=true;try{conv&&conv.setMicMuted(true)}catch(e){};me.applied=applyNotes(p,me.who,dkey());save();
+   if(call===me){callStatus('Notes saved ✓ · '+c.n+' is finishing up');summary(me.applied)}
+   me.capT=setTimeout(()=>autoEnd(me),90000);return 'Saved in the app. Now give your short spoken recap and goodbye, then end the call.'}},
   onMessage:m=>{if(call!==me||!m.message)return;const mine=(m.role||m.source)==='user';if(mine&&me.sent&&m.message.trim()===me.sent.trim())return;bubble(mine?'me':'ai',esc(m.message));if(mine&&me.opt.reading){me.heard+=' '+m.message;liveMark(me.heard)}},
-  onModeChange:({mode})=>{if(call!==me)return;if(mode==='speaking')me.spoke=true;else{if(me.spoke)setTimeout(sendPending,300);if(me.closing)setTimeout(()=>autoEnd(me),1500)}$('#callAv').classList.toggle('playing',mode==='speaking');callStatus(mode==='speaking'?c.n+' is talking…':'Listening… go ahead')},
+  onModeChange:({mode})=>{if(call!==me)return;if(mode==='speaking'){me.spoke=true;if(me.closing){me.saidBye=true;clearTimeout(me.idleT)}}else{if(me.spoke)setTimeout(sendPending,300);if(me.closing){clearTimeout(me.idleT);me.idleT=setTimeout(()=>autoEnd(me),me.saidBye?6000:15000)}}$('#callAv').classList.toggle('playing',mode==='speaking');callStatus(me.closing?(mode==='speaking'?c.n+' is wrapping up…':'Notes saved ✓'):mode==='speaking'?c.n+' is talking…':'Listening… go ahead')},
   onDisconnect:()=>finishCall(me),
   onError:(msg)=>{if(call!==me)return;const s=String(msg||'');callStatus(/not available|quota|credit|limit/i.test(s)?c.n+" can't answer right now: your ElevenLabs credits are used up. Calls work again when credits are added.":'Connection problem'+(s?': '+s.slice(0,120):'')+'. Tap End and try again.')}});
   me.t0=Date.now();setTimeout(sendPending,12000);if(ctx)try{conv.sendContextualUpdate(ctx)}catch(e){}
@@ -617,18 +646,28 @@ async function startCall(who,opt={}){if(call&&!call.done)return;stopReading();st
 function finishCall(me){me=me||call;if(!me||me.done)return;me.done=true;if(call===me)conv=null;try{wake&&wake.release()}catch(e){}wake=null;
  const mins=me.t0?(Date.now()-me.t0)/60000:0,date=dkey();
  if(mins>=0.5){S.sessions.push({id:'s'+Date.now(),agent:me.who,date,dur:Math.round(mins*10)/10,mode:String(val(me.notes,'mode')||me.opt.title||''),topic:String(val(me.notes,'topic')||(me.opt.reading?me.opt.reading.title:'')),fluency:+val(me.notes,'fluency_score')||null,level:String(val(me.notes,'level_estimate')).trim()});S.lastOpen=Date.now();mark('talk')}
- let r=null;if(me.notes){r=applyNotes(me.notes,me.who,date);setTimeout(()=>prefetchVoices(S.phrases.slice(-r.added).map(phraseText)),2500)}
+ clearTimeout(me.capT);clearTimeout(me.idleT);let r=me.applied||null;if(!r&&me.notes)r=me.applied=applyNotes(me.notes,me.who,date);if(r&&r.ph.length)setTimeout(()=>prefetchVoices(r.ph.map(phraseText)),2500)
  if(me.opt.reading&&me.heard.trim()&&cur)readResult(me.heard);
  save();if(call!==me)return;
  $('#callAv').classList.remove('playing');callStatus(mins>=0.5?'Ended · '+Math.max(1,Math.round(mins))+' min':'Ended');setEnd('Close');
+ if(!me.opt.reading&&(r||mins>=1)){showDone(me,r,mins);return}
  if(r)summary(r);else if(mins>=2)bubble('sum','Next time say <b>"wrap up"</b> before you end, so your fixes are saved.')}
 function readResult(txt){const {ok}=lcs(cur.text,txt);let last=-1;ok.forEach((v,i)=>{if(v)last=i});if(last<0)return;const miss=[];let k=0,hits=0;
  $$('#rText .w').forEach(sp=>{const w=norm(sp.textContent)[0];if(!w)return;if(k<=last){if(ok[k])hits++;else miss.push(w)}k++});
  const u=[...new Set(miss)].slice(0,12);u.forEach(w=>addWord(w,''));mark('read');save();const all=k;
  $('#dOut').innerHTML=`<b>${Math.round(hits/(last+1)*100)}% heard right</b>${last+1<all?` (you read ${last+1} of ${all} words)`:''}. `+(u.length?'Practise the red words: '+u.map(w=>`<button class="chip" data-w="${esc(w)}">🔊 ${esc(w)}</button>`).join(''):'Excellent!');
  $$('#dOut .chip').forEach(c=>c.onclick=()=>sayWord(c.dataset.w))}
+function showDone(me,r,mins){const c=COACH[me.who],m=Math.max(1,Math.round(mins)),mode=String(val(me.notes,'mode')||me.opt.title||'Talk'),fl=+val(me.notes,'fluency_score')||0;
+ $('#doneBody').innerHTML=`<div class="dhero pop"><div class="dico">${r?'🎉':'👏'}</div><h2>${r?'Session complete!':'Nice talk!'}</h2><p class="muted">${esc(mode)} with ${esc(c.n)} · ${m} min</p></div>
+ <div class="dstats"><div><b>${m}</b><span>minutes</span></div><div><b>${r?r.fixes:0}</b><span>fixes</span></div><div><b>${r?r.added:0}</b><span>new phrases</span></div><div><b>${fl?fl+'<small style="font-size:14px">/10</small>':'–'}</b><span>fluency</span></div></div>
+ ${r&&r.fx.length?`<h3 style="margin-top:18px">Say it like this</h3>`+r.fx.map(fixCard).join(''):''}
+ ${r&&r.ph.length?`<div class="card"><h3>New phrases</h3>`+r.ph.map(p=>`<div class="ph-row"><button class="hear sm" data-say="${esc(p.p+(p.ex?'. '+p.ex:''))}" aria-label="Hear it">🔊</button><div style="flex:1"><b>${esc(p.p)}</b><div class="small muted">${esc(p.m||'')}</div></div></div>`).join('')+`</div>`:''}
+ ${r?'':`<div class="card">💡 Next time say <b>"wrap up"</b> before you end. ${esc(c.n)} will save your fixes and new phrases here.</div>`}`;
+ $('#dPrac').classList.toggle('hide',!(r&&r.added));callEl.className='hide';document.body.classList.remove('calling','docked');$('#done').classList.remove('hide');$('#done').scrollTop=0}
+$('#dClose').onclick=()=>{closeCall()};
+$('#dPrac').onclick=()=>{closeCall();wTab='rev';if(location.hash==='#words')renderWords();else location.hash='#words'};
 function autoEnd(me){if(me.done||call!==me||!conv)return;const c=conv;try{c.endSession()}catch(e){}finishCall(me)}
-function closeCall(){callEl.className='hide';document.body.classList.remove('calling','docked');call=null;renderHome()}
+function closeCall(){callEl.className='hide';$('#done').classList.add('hide');document.body.classList.remove('calling','docked');call=null;renderHome()}
 $('#callEnd').onclick=async()=>{if(call&&!call.done&&conv){const c=conv;$('#callEnd').disabled=true;try{await c.endSession()}catch(e){}$('#callEnd').disabled=false;finishCall(call)}else if(call&&!call.done&&!conv){call.done=true;closeCall()}else closeCall()};
 $('#callMute').onclick=()=>{if(!conv)return;const m=$('#callMute').dataset.m!=='1';try{conv.setMicMuted(m)}catch(e){}$('#callMute').dataset.m=m?'1':'';$('#callMute').textContent=m?'🔇':'🎤';callStatus(m?'Your microphone is off':'Listening… go ahead')};
 $('#callLog').addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeCall()});
@@ -650,7 +689,7 @@ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWor
 let cur=null,sIdx=0,rRate=1,reading=false;
 const sentences=t=>t.match(/[^.!?]+[.!?]+["”]?\s*/g)||[t];
 const allP=()=>PASSAGES.concat(S.custom||[]);
-function renderPlist(){$('#plist').innerHTML=allP().map((p,i)=>{const best=S.reads.filter(r=>r.n===p.n).map(r=>r.wpm);return `<button class="pitem ${best.length?'done':''}" data-i="${i}"><span class="n">${typeof p.n==='number'?p.n:'★'}</span><span><b style="font-family:Outfit">${esc(p.title)}</b><br><span class="small muted">${esc(p.level)}${best.length?' · best '+Math.max(...best)+' wpm':''}</span></span><span class="pill">${esc(p.level)}</span></button>`}).join('');
+function renderPlist(){$('#plist').innerHTML=allP().map((p,i)=>{const best=S.reads.filter(r=>r.n===p.n).map(r=>r.wpm);return `<button class="pitem ${best.length?'done':''}" data-i="${i}"><span class="n">${typeof p.n==='number'?p.n:'★'}</span><span><b style="font-family:Outfit,system-ui,sans-serif">${esc(p.title)}</b><br><span class="small muted">${esc(p.level)}${best.length?' · best '+Math.max(...best)+' wpm':''}</span></span><span class="pill">${esc(p.level)}</span></button>`}).join('');
  $$('#plist .pitem').forEach(b=>b.onclick=()=>openReader(allP()[+b.dataset.i]))}
 function openReader(p){cur=p;sIdx=0;$('#readList').classList.add('hide');$('#reader').classList.remove('hide');$('#rTitle').textContent=p.title;$('#rLevel').textContent=p.level;
  if(typeof p.n==='number'){pack('p'+p.n);pack('w'+p.n)}
@@ -679,7 +718,7 @@ function resetTimer(){clearInterval(tInt);t0=0;$('#tShow').textContent='0:00';$(
 $('#tBtn').onclick=()=>{if(!t0){stopReading();t0=Date.now();$('#tBtn').textContent='I finished';tInt=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$('#tShow').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},250);return}
  const secs=(Date.now()-t0)/1000;clearInterval(tInt);t0=0;$('#tBtn').textContent='Try again';if(secs<8){$('#tOut').textContent='That was very fast. Did you read it all? Try again.';return}
  const wpm=Math.round(norm(cur.text).length/(secs/60)),prev=S.reads.filter(r=>r.n===cur.n).map(r=>r.wpm);S.reads.push({n:cur.n,wpm,date:dkey()});mark('read');
- $('#tOut').innerHTML=`<b style="font:800 22px Outfit">${wpm} words per minute</b><br>`+(prev.length?(wpm>Math.max(...prev)?'🎉 New best for this text!':`Your best here is ${Math.max(...prev)}. Read it once more.`):'Now read it again and beat it.')};
+ $('#tOut').innerHTML=`<b style="font:800 22px Outfit,system-ui,sans-serif">${wpm} words per minute</b><br>`+(prev.length?(wpm>Math.max(...prev)?'🎉 New best for this text!':`Your best here is ${Math.max(...prev)}. Read it once more.`):'Now read it again and beat it.')};
 let dOn=false,heard='';
 $('#dBtn').onclick=()=>{if(!dict)return;if(dOn){dict.stop().catch(()=>{});return}heard='';stopReading();dict.start().catch(e=>$('#dOut').textContent=e&&e.code==='not_granted'?'The microphone is off for this page. Use "Read to Sam".':'Could not start the microphone.')};
 function lcs(target,got){const a=norm(target),b=norm(got),n=a.length,m=b.length,L=Array.from({length:n+1},()=>new Uint16Array(m+1));
@@ -700,14 +739,14 @@ function newDictSet(){const idx=[...DICT.keys()].sort(()=>Math.random()-.5).slic
 function showDict(){$('#dRound').textContent=`Sentence ${dI+1} of 5`;$('#dProg').style.width=(dI/5*100)+'%';$('#dScore').textContent=dGood+' perfect';$('#dIn').value='';$('#dFb').innerHTML='';$('#dCheck').textContent='Check';$('#dCheck').dataset.mode='check'}
 async function dPlay(rate){const b=$('#dPlay');b.classList.add('playing');mark('listen');const i=dSet[dI];await play('listen','d'+i,DICT[i][0],rate);b.classList.remove('playing')}
 $('#dPlay').onclick=()=>dPlay(1);$('#dSlow').onclick=()=>dPlay(0.75);$('#dFast').onclick=()=>dPlay(1.2);
-$('#dCheck').onclick=()=>{if($('#dCheck').dataset.mode==='next'){dI++;if(dI>=5){$('#dFb').innerHTML=`<div class="fb ok pop"><b style="font:800 22px Outfit">Set done: ${dGood}/5 perfect</b><p class="small">Nice work. Another set?</p><button class="main wide" id="dAgain">New set</button></div>`;$('#dProg').style.width='100%';$('#dAgain').onclick=newDictSet;return}showDict();dPlay(1);return}
+$('#dCheck').onclick=()=>{if($('#dCheck').dataset.mode==='next'){dI++;if(dI>=5){$('#dFb').innerHTML=`<div class="fb ok pop"><b style="font:800 22px Outfit,system-ui,sans-serif">Set done: ${dGood}/5 perfect</b><p class="small">Nice work. Another set?</p><button class="main wide" id="dAgain">New set</button></div>`;$('#dProg').style.width='100%';$('#dAgain').onclick=newDictSet;return}showDict();dPlay(1);return}
  const [s,tip]=DICT[dSet[dI]],{words,ok}=lcs(s,$('#dIn').value);if(!$('#dIn').value.trim()){toast('Type what you heard first. Tap ▶ to hear it again.');return}
  const pct=Math.round(ok.filter(Boolean).length/words.length*100);S.listen.done++;if(pct===100){S.listen.ok++;dGood++}save();
- $('#dFb').innerHTML=`<div class="fb ${pct===100?'ok':'no'} pop"><b style="font:800 20px Outfit">${pct===100?'Perfect! 🎉':pct>=70?'Close — '+pct+'%':pct+'%'}</b><p class="diff">${words.map((w,i)=>`<span class="${ok[i]?'hit':'miss'}">${esc(w)}</span>`).join(' ')}</p><p class="small">${esc(s)}${tip?'<br><b>Tip:</b> '+esc(tip):''}</p></div>`;
+ $('#dFb').innerHTML=`<div class="fb ${pct===100?'ok':'no'} pop"><b style="font:800 20px Outfit,system-ui,sans-serif">${pct===100?'Perfect! 🎉':pct>=70?'Close — '+pct+'%':pct+'%'}</b><p class="diff">${words.map((w,i)=>`<span class="${ok[i]?'hit':'miss'}">${esc(w)}</span>`).join(' ')}</p><p class="small">${esc(s)}${tip?'<br><b>Tip:</b> '+esc(tip):''}</p></div>`;
  $('#dScore').textContent=dGood+' perfect';$('#dCheck').textContent=dI<4?'Next sentence →':'Finish set';$('#dCheck').dataset.mode='next'};
 let pI=0,pGood=0,pCur=null;
 function newPairs(){pI=0;pGood=0;nextPair()}
-function nextPair(){if(pI>=10){$('#pAns').innerHTML='';$('#pFb').innerHTML=`<div class="fb ok pop"><b style="font:800 22px Outfit">${pGood}/10 right</b><p class="small">Now say the hard pairs to Sam: "Accent drills".</p><button class="main wide" id="pAgain">Play again</button></div>`;$('#pProg').style.width='100%';$('#pAgain').onclick=newPairs;return}
+function nextPair(){if(pI>=10){$('#pAns').innerHTML='';$('#pFb').innerHTML=`<div class="fb ok pop"><b style="font:800 22px Outfit,system-ui,sans-serif">${pGood}/10 right</b><p class="small">Now say the hard pairs to Sam: "Accent drills".</p><button class="main wide" id="pAgain">Play again</button></div>`;$('#pProg').style.width='100%';$('#pAgain').onclick=newPairs;return}
  const pr=PAIRS[Math.floor(Math.random()*PAIRS.length)];pCur={pr,ans:Math.random()<.5?0:1};
  $('#pRound').textContent=`Word ${pI+1} of 10`;$('#pScore').textContent=pGood+' right';$('#pProg').style.width=(pI*10)+'%';$('#pFb').innerHTML='';
  $('#pAns').innerHTML=pr.map((w,i)=>`<button data-i="${i}">${esc(w)}</button>`).join('');
@@ -724,25 +763,39 @@ $('#gPairs').onclick=()=>{$('#gPairs').classList.add('on');$('#gDict').classList
 const GAP=[0,1,3,7,14,30,60];let wTab='rev';
 function addWord(w,g){w=wkey(w);if(w.length<3)return;const x=S.words.find(o=>o.w===w);if(x){x.n=(x.n||1)+1;if(g&&!x.g)x.g=g}else S.words.push({w,g,n:1});S.words=S.words.slice(-300)}
 $$('#wTabs button').forEach(b=>b.onclick=()=>{wTab=b.dataset.t;renderWords()});
+const FTYPE={grammar:'grammar',vocabulary:'word choice',pronunciation:'pronunciation',naturalness:'sounding natural',articles:'a / the',article:'a / the','plural/singular':'plural forms',prepositions:'in / on / at',tense:'verb tenses',other:'other'};
+const ftype=t=>FTYPE[(t||'').toLowerCase()]||(t||'other');
+function dayLabel(k){const t=dkey();if(k===t)return 'Today';if(k===addDays(t,-1))return 'Yesterday';try{return new Date(k+'T12:00').toLocaleDateString('en-CA',{weekday:'long',month:'short',day:'numeric'})}catch(e){return k}}
+function fixCard(m){return `<div class="fix"><span class="lbl">You said</span><div class="said">${esc(m.said)}</div><div class="better"><div><span class="lbl ok">Say it like this</span><b>${esc(m.better)}</b></div><button class="hear sm" data-say="${esc(m.better)}" aria-label="Hear it">🔊</button></div></div>`}
 function renderWords(){$$('#wTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===wTab));$$('#v-words [data-w]').forEach(p=>p.classList.toggle('hide',p.dataset.w!==wTab));
- const q=due(),p=q[0];
- $('#flash').innerHTML=!p?`<div class="fcard"><div style="font-size:44px">🎉</div><div class="ph" style="font-size:24px">Nothing to review</div><p class="muted small">${S.phrases.length?(S.revToday&&S.revToday.d===dkey()?'You reviewed '+S.revToday.n+' card'+(S.revToday.n===1?'':'s')+' today. Come back tomorrow.':'Come back tomorrow.'):'Talk to Sam or Chloe and say \'wrap up\'. Your new phrases will appear here.'}</p></div>`:
-  `<p class="small muted">${q.length} left today · "Again" brings a card back later today</p><div class="fcard pop"><div class="ph">${esc(p.p)}</div><button class="chip" id="fHear">🔊 Hear it</button><p class="small muted" id="fHint">Say it out loud in your own sentence, then tap Show.</p><div id="fBack" class="hide"><p>${esc(p.m||'')}</p>${p.ex?`<p class="muted"><i>"${esc(p.ex)}"</i></p>`:''}</div></div><button class="main wide" id="fShow">Show meaning</button><div class="grade hide" id="fGrade"><button id="gA">😕 Again</button><button id="gH">🤔 Hard</button><button class="main" id="gG">😀 Easy</button></div>`;
+ const q=due(),p=q[0],k0=dkey(),doneN=S.revToday&&S.revToday.d===k0?S.revToday.n:0,total=doneN+q.length;
+ $('#flash').innerHTML=!p?`<div class="card center pop" style="padding:30px 18px"><div style="font-size:56px">${S.phrases.length?'🎉':'💬'}</div><h2>${S.phrases.length?(doneN?'Practice done!':'All caught up'):'No phrases yet'}</h2><p class="muted">${S.phrases.length?(doneN?'You practised '+doneN+' card'+(doneN===1?'':'s')+' today. New ones come back tomorrow.':'Nothing to practise right now. Come back tomorrow.'):'Talk to Sam or Chloe. When you say "wrap up", your new phrases land here.'}</p><a class="btn main wide" href="#talk" style="margin-top:8px">Talk to a coach</a></div>`:
+  `<div class="card"><div class="pbar"><i style="width:${Math.round(doneN/Math.max(1,total)*100)}%"></i></div><p class="small muted center" style="margin:8px 0 0">${doneN+1} of ${total}</p>
+  <div class="fcard pop" id="fCard"><div class="ph">${esc(p.p)}</div><button class="hear" id="fHear" aria-label="Hear it">🔊</button><div id="fBack" class="hide">${p.m?`<p class="mean">${esc(p.m)}</p>`:''}${p.ex?`<p class="ex">"${esc(p.ex)}"</p>`:''}</div></div>
+  <p class="small muted center" id="fHint">Say it out loud. Do you know what it means?</p>
+  <button class="main wide" id="fShow">Show answer</button><div class="grade2 hide" id="fGrade"><button class="again" id="gA">Not yet</button><button class="got" id="gG">I knew it ✓</button></div></div>`;
  if(p){$('#fHear').onclick=()=>fallbackSay(p.p+(p.ex?'. '+p.ex:''),0.9).then(ok=>{if(!ok)toast('Could not play the phrase. Check your internet and the volume, then tap again.')});
   $('#fShow').onclick=()=>{$('#fBack').classList.remove('hide');$('#fHint').classList.add('hide');$('#fShow').classList.add('hide');$('#fGrade').classList.remove('hide')};
-  const k=dkey(),gr=g=>{p.box=g==='A'?0:g==='H'?Math.max(1,p.box||0):Math.min(6,(p.box||0)+1);p.due=g==='A'?k:addDays(k,Math.max(1,GAP[p.box]));p.seen=Date.now();S.revToday=S.revToday&&S.revToday.d===k?S.revToday:{d:k,n:0};S.revToday.n++;if(!due().length)mark('review');save();renderWords()};
-  $('#gA').onclick=()=>gr('A');$('#gH').onclick=()=>gr('H');$('#gG').onclick=()=>gr('G')}
+  const k=dkey(),gr=g=>{p.box=g==='A'?0:Math.min(6,(p.box||0)+1);p.due=g==='A'?k:addDays(k,Math.max(1,GAP[p.box]));p.seen=Date.now();S.revToday=S.revToday&&S.revToday.d===k?S.revToday:{d:k,n:0};if(g!=='A')S.revToday.n++;if(!due().length)mark('review');save();
+   if(g!=='A'){$('#fCard').classList.add('ok');$('#fGrade').innerHTML='<p class="center" style="grid-column:1/-1;font:700 18px Outfit,system-ui,sans-serif;color:var(--green);margin:12px 0">Nice! ✓</p>';setTimeout(renderWords,550)}else renderWords()};
+  $('#gA').onclick=()=>gr('A');$('#gG').onclick=()=>gr('G')}
  renderPList();
- $('#wordBank').innerHTML=S.words.length?[...S.words].sort((a,b)=>(b.n||1)-(a.n||1)).slice(0,80).map(w=>`<button class="chip" data-w="${esc(w.w)}">🔊 ${esc(w.w)}${w.g?' · '+esc(w.g):''}</button>`).join(''):'<p class="muted small">Tap words while reading and they appear here.</p>';
- const types={};S.mistakes.forEach(m=>types[m.type]=(types[m.type]||0)+1);const top=Object.entries(types).sort((a,b)=>b[1]-a[1]);
- $('#mistTypes').innerHTML=top.length?top.map(([t,n])=>`<div class="li"><span><b>${esc(t)}</b> <span class="muted small">×${n}</span></span>${n>=3?`<button class="main" style="min-height:42px;padding:8px 12px" data-lesson="${esc(t)}">Mini-lesson</button>`:''}</div>`).join(''):'<p class="muted small">Your mistakes from talks appear here after Sync. When one type shows up 3 times, you get a mini-lesson with Sam.</p>';
- $$('[data-lesson]').forEach(b=>b.onclick=()=>openSheet('sam','Mini-lesson','Fix my mistakes: '+b.dataset.lesson));
- $('#mistList').innerHTML=S.mistakes.slice(-10).reverse().map(m=>`<div class="mist"><s>${esc(m.said)}</s><br><b>${esc(m.better)}</b> <span class="pill">${esc(m.type)}</span></div>`).join('')}
+ const ws=[...S.words].sort((a,b)=>(!!b.g-!!a.g)||(b.n||1)-(a.n||1)).slice(0,80),talkW=ws.filter(w=>w.g),readW=ws.filter(w=>!w.g),chips=l=>l.map(w=>`<button class="chip" data-w="${esc(w.w)}">🔊 ${esc(w.w)}${w.g?' <span class="muted">· '+esc(w.g)+'</span>':''}</button>`).join('');
+ $('#wordBank').innerHTML=ws.length?(talkW.length?`<p class="dayh" style="margin:8px 0 4px">From your talks</p>${chips(talkW)}`:'')+(readW.length?`<p class="dayh" style="margin:14px 0 4px">From reading</p>${chips(readW)}`:''):'<p class="muted small">Words you mispronounce in talks, and words you tap while reading, appear here.</p>';
+ const types={};S.mistakes.forEach(m=>{const t=(m.type||'other').toLowerCase();if(t!=='other')types[t]=(types[t]||0)+1});const top=Object.entries(types).sort((a,b)=>b[1]-a[1])[0];
+ $('#mistTip').innerHTML=top&&top[1]>=3?`<div class="card row" style="flex-wrap:nowrap;margin-top:14px"><div style="flex:1">💡 Your most common fix is <b>${esc(ftype(top[0]))}</b> (${top[1]} times).</div><button class="main" style="min-height:44px;padding:8px 14px" id="mLesson">3-min lesson</button></div>`:'';
+ if($('#mLesson'))$('#mLesson').onclick=()=>openSheet('sam','Mini-lesson','Fix my mistakes: '+top[0]);
+ const groups=[];S.mistakes.slice(-60).reverse().forEach(m=>{const g=groups[groups.length-1];if(g&&g.d===m.date)g.l.push(m);else groups.push({d:m.date,l:[m]})});
+ $('#mistList').innerHTML=groups.length?groups.map(g=>`<p class="dayh">${esc(dayLabel(g.d))}</p>`+g.l.map(fixCard).join('')).join(''):'<div class="card center"><div style="font-size:44px">✏️</div><p class="muted">Your fixes from talks appear here. End each talk by saying <b>"wrap up"</b>.</p></div>'}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)fallbackSay(b.dataset.say,0.9).then(ok=>{if(!ok)toast('Could not play it. Check your internet and the volume.')})});
 $('#wordBank').addEventListener('click',e=>{const c=e.target.closest('[data-w]');if(c)sayWord(c.dataset.w)});
-function renderPList(){const f=$('#pSearch').value.toLowerCase();$('#pList').innerHTML=S.phrases.filter(p=>!f||(p.p+p.m).toLowerCase().includes(f)).slice().reverse().map(p=>`<div class="li"><div><b>${esc(p.p)}</b><div class="small muted">${esc(p.m)}${p.src?' · '+esc(p.src):''}</div></div><button class="ghost" data-del="${esc(p.id)}" aria-label="Delete" style="min-height:42px;padding:8px 12px">✕</button></div>`).join('')||'<p class="muted small">No phrases yet.</p>';
- $$('#pList [data-del]').forEach(b=>b.onclick=()=>{S.phrases=S.phrases.filter(p=>p.id!==b.dataset.del);save();renderPList()})}
+function renderPList(){const f=$('#pSearch').value.toLowerCase();$('#pCount').textContent=S.phrases.length?'· '+S.phrases.length:'';
+ $('#pList').innerHTML=S.phrases.filter(p=>!f||(p.p+p.m).toLowerCase().includes(f)).slice().reverse().map(p=>`<div class="li"><button class="hear sm" data-say="${esc(p.p+(p.ex?'. '+p.ex:''))}" aria-label="Hear it">🔊</button><div style="flex:1"><b>${esc(p.p)}</b><div class="small muted">${esc(p.m||'')}</div></div><button class="ghost" data-del="${esc(p.id)}" aria-label="Delete" style="min-height:40px;padding:6px 10px;color:var(--muted)">✕</button></div>`).join('')||'<p class="muted small">No phrases yet.</p>';
+ $$('#pList [data-del]').forEach(b=>b.onclick=()=>{const x=S.phrases.find(p=>p.id===b.dataset.del);if(x&&!confirmDel(x))return;S.phrases=S.phrases.filter(p=>p.id!==b.dataset.del);save();renderPList()})}
+function confirmDel(x){const b=document.querySelector(`[data-del="${x.id}"]`);if(b&&b.dataset.sure)return true;if(b){b.dataset.sure=1;b.textContent='Delete?';b.style.color='var(--red)';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='✕';b.style.color='var(--muted)'}},3000)}return false}
+$('#addTgl').onclick=()=>{$('#addForm').classList.toggle('hide');if(!$('#addForm').classList.contains('hide'))$('#fP').focus()};
 $('#pSearch').oninput=renderPList;
-$('#addForm').onsubmit=e=>{e.preventDefault();const p=$('#fP').value.trim();if(!p)return;S.phrases.push({id:Math.random().toString(36).slice(2),p,m:$('#fM').value.trim(),ex:$('#fE').value.trim(),box:0,due:dkey(),src:'Me'});['#fP','#fM','#fE'].forEach(s=>$(s).value='');save();toast('Saved. It will come up in Review.');renderPList()};
+$('#addForm').onsubmit=e=>{e.preventDefault();const p=$('#fP').value.trim();if(!p)return;S.phrases.push({id:Math.random().toString(36).slice(2),p,m:$('#fM').value.trim(),ex:$('#fE').value.trim(),box:0,due:dkey(),src:'Me'});['#fP','#fM','#fE'].forEach(s=>$(s).value='');save();$('#addForm').classList.add('hide');toast('Saved. It will come up in Practise.');renderPList()};
 
 /* ---------- progress ---------- */
 function bars(el,rows,max,fmt){el.innerHTML=rows.length?rows.map(([l,v])=>`<div class="b"><span class="muted">${esc(l)}</span><span class="bar"><i style="width:${Math.max(3,Math.round(v/max*100))}%"></i></span><b>${fmt(v)}</b></div>`).join(''):'<p class="muted small">Nothing yet.</p>'}
