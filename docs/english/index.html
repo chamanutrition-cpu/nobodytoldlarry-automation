@@ -312,6 +312,10 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:9px 6px;b
 <div class="card"><h3>Reading speed (words per minute)</h3><p class="small muted">Native adults read about 200–250. Aim for +10% a month.</p><div class="bars" id="wpmBars"></div></div>
 <div class="card"><h3>Level history</h3><div id="lvlTable"></div><div class="row" style="margin-top:10px"><a class="btn main" href="#test" style="flex:1">Level test</a><button style="flex:1" id="pInterview">Speaking test with Sam</button></div><p class="small muted">Do both once a month. Sam's test is recorded so you can hear yourself improve. Every month or two, also book 30 minutes with a real tutor.</p></div>
 <div class="card"><h3>Weekly missions</h3><div id="missionList"></div></div>
+<div class="card" id="backupCard"><h3>💾 Back up your progress</h3><p class="small muted">Your progress is saved on this phone. Save a backup file now and then, so you never lose it if you change phones.</p>
+ <label class="small" style="display:flex;gap:8px;align-items:center;margin:6px 0 10px"><input type="checkbox" id="bkVoice" style="width:20px;height:20px"> Include my voice diary recordings (bigger file)</label>
+ <div class="row" style="gap:8px"><button class="main" id="bkSave" style="flex:1">Save backup</button><button class="ghost" id="bkLoad" style="flex:1">Restore</button></div>
+ <input type="file" id="bkFile" accept=".json,application/json" class="hide"><p class="small muted" id="bkMsg" style="margin:8px 0 0"></p></div>
 </section>
 
 <!-- TEST -->
@@ -515,7 +519,20 @@ const PASSAGES=[
 {n:9,level:"B2+",title:"Why Empires Fall",text:"Historians have argued for centuries about why great empires collapse. Some point to military defeat, others to economic crisis or disease. However, many empires seem to weaken from the inside first. Leaders become disconnected from ordinary people, corruption grows, and the government spends more than it earns. When an outside shock finally arrives, the system is already fragile. The lesson is uncomfortable: strength on the surface can hide serious problems underneath.",hard:["historians","centuries","collapse","economic","fragile"]},
 {n:10,level:"B2+",title:"The Science of Sleep",text:"Sleep is not simply a pause in our day. While we sleep, the brain organizes memories, repairs tissues and balances hormones. Adults who regularly sleep fewer than seven hours may have more difficulty concentrating and controlling their mood. Interestingly, the quality of sleep matters as much as the quantity. A cool, dark bedroom, a regular schedule and less screen time in the evening can noticeably improve how rested we feel.",hard:["memories","hormones","concentrating","quantity","schedule"]},
 {n:11,level:"C1",title:"The Future of Work",text:"Artificial intelligence is changing not only which jobs exist but how we define valuable work. Tasks that require repetition are increasingly automated, while skills such as judgment, creativity and communication are becoming more precious. Some economists predict a period of disruption followed by new opportunities, as happened after previous technological revolutions. Nevertheless, the transition may be uneven, and people who continuously update their skills are likely to benefit the most.",hard:["artificial","automated","economists","disruption","nevertheless"]},
-{n:12,level:"C1",title:"Meditation and the Mind",text:"For thousands of years, contemplative traditions have taught that attention can be trained like a muscle. Modern researchers have begun to measure this idea. Studies suggest that regular meditation may reduce stress and improve emotional regulation, although scientists debate how large these effects are. What seems clear is that the practice is simple but not easy: sitting quietly and returning to the breath, again and again, requires patience and a willingness to be uncomfortable.",hard:["contemplative","traditions","researchers","regulation","willingness"]}];
+{n:12,level:"C1",title:"Meditation and the Mind",text:"For thousands of years, contemplative traditions have taught that attention can be trained like a muscle. Modern researchers have begun to measure this idea. Studies suggest that regular meditation may reduce stress and improve emotional regulation, although scientists debate how large these effects are. What seems clear is that the practice is simple but not easy: sitting quietly and returning to the breath, again and again, requires patience and a willingness to be uncomfortable.",hard:["contemplative","traditions","researchers","regulation","willingness"]},
+{n:13,level:"B1",title:"A New Neighbour",text:"Last month, a young family moved into the house next to mine. At first, I only waved when I saw them. Then one evening, their little boy kicked a ball into my garden. I brought it back and we started talking. They had just arrived from another country and didn't know anyone. Now we share vegetables from the garden and sometimes have coffee on the weekend. It's funny how a lost ball can start a friendship.",hard:["neighbour","garden","arrived","vegetables","friendship"]},
+{n:14,level:"B1",title:"My First Job Interview",text:"I still remember my first job interview. I wore a jacket that was too big and I practised my answers all night. When the manager asked me to talk about myself, my mind went completely blank. I smiled, took a breath and said, \"Sorry, I'm a little nervous.\" She laughed and said, \"So am I.\" After that, everything felt easier. I didn't get that job, but I learned that being honest can calm everyone down.",hard:["interview","practised","completely","nervous","honest"]},
+{n:15,level:"B1+",title:"Why We Love Coffee Breaks",text:"In many offices, the coffee break is more than a drink. It's a chance to talk about the weekend, share news and solve small problems before they become big ones. Some companies even plan coffee breaks on purpose, because people who chat informally often work better together. If you are new at work, the coffee machine is a great place to practise small talk. A simple \"How's your week going?\" is enough to start.",hard:["informally","purpose","companies","machine","practise"]},
+{n:16,level:"B1+",title:"Learning to Cook",text:"For years, I lived on frozen pizza and takeout. Then I decided to learn three simple meals. I started with an omelette, a vegetable soup and a chicken curry. The first attempts were not pretty, but they tasted fine. Cooking slowly became my favourite way to relax after work. I save money, I eat better, and when friends visit, I finally have something to offer them besides crackers.",hard:["omelette","attempts","favourite","curry","crackers"]},
+{n:17,level:"B2",title:"The Power of Walking",text:"Walking might be the most underrated form of exercise. It requires no equipment, no membership and almost no planning. Research suggests that a daily walk can improve mood, lower stress and even help people think more creatively. Some managers now hold walking meetings, believing that ideas flow more easily when people move. If you struggle to exercise, try a ten-minute walk after lunch. Small habits are often the ones that last.",hard:["underrated","equipment","membership","creatively","struggle"]},
+{n:18,level:"B2",title:"Living in a Big City",text:"Big cities offer endless opportunities: new jobs, different cultures and something to do every night. But they can also feel lonely. It's possible to be surrounded by thousands of people and still not know your neighbours. Many city residents solve this by joining clubs, volunteering or becoming regulars at a local caf\u00e9. Over time, these small communities turn a huge, anonymous city into a place that feels like home.",hard:["opportunities","surrounded","residents","volunteering","anonymous"]},
+{n:19,level:"B2",title:"Why We Procrastinate",text:"Most people think procrastination is about laziness, but psychologists see it differently. We often delay tasks because they make us feel bored, anxious or unsure. Putting them off gives us quick relief, even though the stress returns later. One helpful trick is to make the first step ridiculously small: open the document, write one sentence, or set a timer for five minutes. Once we start, continuing is usually much easier.",hard:["procrastination","psychologists","anxious","ridiculously","continuing"]},
+{n:20,level:"B2",title:"Working From Home",text:"Working from home has changed how millions of people live. Without a daily commute, many workers have more time for family and exercise. However, the line between work and home can disappear. Some people answer emails late at night or feel isolated without colleagues around. Experts recommend a few simple rules: keep regular hours, create a separate workspace, and take real breaks away from the screen.",hard:["commute","disappear","isolated","colleagues","separate"]},
+{n:21,level:"B2+",title:"The Art of Listening",text:"Most of us think we are good listeners, but research shows we often listen just to reply. While the other person speaks, we are busy preparing our own story. Good listeners do something different: they ask follow-up questions, summarize what they heard and resist the urge to give advice immediately. People who feel truly heard tend to trust more and open up more. Listening, it turns out, is a skill that can be practised.",hard:["research","summarize","resist","immediately","truly"]},
+{n:22,level:"B2+",title:"Why Some Words Are Hard",text:"English spelling often seems to have no logic. Words like \"though\", \"through\" and \"tough\" look similar but sound completely different. This is partly because English borrowed words from many languages, and partly because pronunciation changed over centuries while spelling stayed the same. For learners, the best strategy is to learn new words by ear first and to notice which syllable is stressed, rather than trusting the spelling.",hard:["though","through","borrowed","pronunciation","syllable"]},
+{n:23,level:"C1",title:"The Science of Habits",text:"Researchers estimate that a large share of our daily actions are performed out of habit rather than conscious decision. Habits form when a behaviour is repeated in a stable context, gradually becoming automatic. This is why linking a new habit to an existing routine, such as practising after your morning coffee, is so effective. Motivation may get you started, but it is the environment and repetition that keep you going.",hard:["estimate","conscious","behaviour","gradually","environment"]},
+{n:24,level:"C1",title:"Confidence in a Second Language",text:"Many people feel like a different person when they speak a second language. Some feel shy and childish because they cannot express complex ideas; others feel freer, as if the new language allows them to leave old habits behind. Psychologists suggest that confidence grows less from perfect grammar and more from repeated success in real situations. Each conversation that goes reasonably well becomes evidence that you can do it again.",hard:["childish","psychologists","grammar","reasonably","evidence"]}
+];
 
 
 
@@ -1030,7 +1047,73 @@ const UNITS=[
  {p:"It's not that simple",m:'It is more complicated than it looks',ex:"Just quit? It's not that simple.",good:"It's not that simple.",bad:"It's not so much simple."},
  {p:"What I mean is...",m:'I want to explain my idea better',ex:"What I mean is, we need more time.",good:"What I mean is, it's too early.",bad:"What I want to mean is, it's too early."},
  {p:"I couldn't agree more",m:'I agree 100%',ex:"Health comes first. — I couldn't agree more.",good:"I couldn't agree more.",bad:"I couldn't agree with more."},
- {p:"That's a good point",m:'You said something smart',ex:"That's a good point. I didn't think about that.",good:"That's a good point.",bad:"That's a good pointing."}]}
+ {p:"That's a good point",m:'You said something smart',ex:"That's a good point. I didn't think about that.",good:"That's a good point.",bad:"That's a good pointing."}]},
+{id:'u7',t:'Travel & Getting Around',lv:'B1+',c:'#0EA5E9',c2:'#E0F2FE',img:'u2',d:'Airports, hotels and asking for help',items:[
+ {p:"I have a reservation under...",m:'I booked a room or table with this name',ex:"Hi, I have a reservation under Garcia.",good:"I have a reservation under Kim.",bad:"I have a reservation on the name Kim."},
+ {p:"Is breakfast included?",m:'Is breakfast part of the price?',ex:"Is breakfast included in the room rate?",good:"Is breakfast included?",bad:"Is included the breakfast?"},
+ {p:"How do I get to...?",m:'Which way should I go to reach...?',ex:"Excuse me, how do I get to the train station?",good:"How do I get to the museum?",bad:"How I can go to the museum?"},
+ {p:"Is it within walking distance?",m:'Can I walk there easily?',ex:"Is the beach within walking distance?",good:"Is it within walking distance?",bad:"Is it in walking distance far?"},
+ {p:"My flight got cancelled",m:'The airline stopped my flight',ex:"My flight got cancelled, so I need a new one.",good:"My flight got cancelled.",bad:"My flight was cancel."},
+ {p:"Could I get a window seat?",m:'Polite way to ask for a seat by the window',ex:"Could I get a window seat, please?",good:"Could I get a window seat, please?",bad:"Can you give me window seat?"},
+ {p:"What time is check-out?",m:'When must I leave the hotel room?',ex:"What time is check-out tomorrow?",good:"What time is check-out?",bad:"At what hour is the check out?"},
+ {p:"I think I'm lost",m:'I don\'t know where I am',ex:"Sorry, I think I'm lost. Is this Main Street?",good:"Sorry, I think I'm lost.",bad:"Sorry, I think I lost."},
+ {p:"Can you recommend a good place to eat?",m:'Ask a local for a restaurant idea',ex:"Can you recommend a good place to eat around here?",good:"Can you recommend a good place to eat?",bad:"Can you recommend me a good place for eat?"},
+ {p:"Is there a cheaper option?",m:'Ask for something that costs less',ex:"That's a bit much. Is there a cheaper option?",good:"Is there a cheaper option?",bad:"There is a more cheap option?"}]},
+{id:'u8',t:'Health & Appointments',lv:'B1+',c:'#22C55E',c2:'#DCFCE7',img:'u4',d:'Doctors, pharmacies and feeling unwell',items:[
+ {p:"I'm not feeling well",m:'I feel sick',ex:"I'm not feeling well, so I'll stay home today.",good:"I'm not feeling well today.",bad:"I'm not feeling good myself today."},
+ {p:"I've had a headache since...",m:'My head has hurt from that time until now',ex:"I've had a headache since yesterday morning.",good:"I've had a headache since Monday.",bad:"I have a headache since Monday."},
+ {p:"It hurts when I...",m:'I feel pain when I do this',ex:"It hurts when I walk up the stairs.",good:"It hurts when I bend my knee.",bad:"It is hurting me when I bend the knee."},
+ {p:"Do I need a prescription?",m:'Do I need a doctor\'s paper to buy this medicine?',ex:"Do I need a prescription for this?",good:"Do I need a prescription for this?",bad:"I need a prescription for this one?"},
+ {p:"How often should I take it?",m:'How many times a day do I use this medicine?',ex:"How often should I take it, and with food?",good:"How often should I take it?",bad:"How many often I should take it?"},
+ {p:"Is that the earliest you have?",m:'Ask for the first free time',ex:"Thursday at nine? Is that the earliest you have?",good:"Is that the earliest you have?",bad:"This is the most early you have?"},
+ {p:"I need to reschedule",m:'I need to change the time of my appointment',ex:"Hi, I need to reschedule my appointment.",good:"I need to reschedule my appointment.",bad:"I need to change the schedule of me."},
+ {p:"I'm allergic to...",m:'This makes my body react badly',ex:"I'm allergic to penicillin.",good:"I'm allergic to nuts.",bad:"I have allergic to nuts."},
+ {p:"I'm feeling a lot better",m:'My health has improved',ex:"Thanks for asking, I'm feeling a lot better.",good:"I'm feeling a lot better, thanks.",bad:"I'm feeling much more better."},
+ {p:"Take care of yourself",m:'A kind goodbye to someone who is sick or tired',ex:"Get some rest and take care of yourself.",good:"Take care of yourself.",bad:"Take care for yourself."}]},
+{id:'u9',t:'Making Friends',lv:'B2',c:'#EC4899',c2:'#FCE7F3',img:'u5',d:'Invite, connect and keep in touch',items:[
+ {p:"We should hang out sometime",m:'Let\'s spend time together in the future',ex:"It was fun talking. We should hang out sometime.",good:"We should hang out sometime.",bad:"We should hang sometime out."},
+ {p:"Are you free this weekend?",m:'Do you have time on Saturday or Sunday?',ex:"Are you free this weekend? There's a market downtown.",good:"Are you free this weekend?",bad:"You are free in this weekend?"},
+ {p:"Want to grab a coffee?",m:'A casual invitation to meet',ex:"Want to grab a coffee after work?",good:"Want to grab a coffee after work?",bad:"You want to take a coffee with me?"},
+ {p:"I'd love to, but...",m:'A polite way to say no',ex:"I'd love to, but I already have plans.",good:"I'd love to, but I'm busy tonight.",bad:"I would love, but I am busy tonight."},
+ {p:"Rain check?",m:'Can we do it another time?',ex:"I'm so tired today. Rain check?",good:"Can I take a rain check?",bad:"Can I take a rain cheque for later time?"},
+ {p:"How do you know...?",m:'How did you meet this person?',ex:"So how do you know Anna?",good:"How do you know Anna?",bad:"How you know Anna?"},
+ {p:"We have a lot in common",m:'We like many of the same things',ex:"I love hiking too! We have a lot in common.",good:"We have a lot in common.",bad:"We have many in common."},
+ {p:"Let's keep in touch",m:'Let\'s talk again in the future',ex:"Here's my number. Let's keep in touch.",good:"Let's keep in touch.",bad:"Let's keep in contact us."},
+ {p:"It was great catching up",m:'It was nice to talk after some time',ex:"It was great catching up. Let's do it again soon.",good:"It was great catching up.",bad:"It was great to catch up us."},
+ {p:"Count me in",m:'Yes, I want to join',ex:"A picnic on Sunday? Count me in!",good:"Count me in!",bad:"Count with me!"}]},
+{id:'u10',t:'Stories & Experiences',lv:'B2',c:'#F97316',c2:'#FFEDD5',img:'u1',d:'Tell stories people want to hear',items:[
+ {p:"You won't believe what happened",m:'A strong way to start a surprising story',ex:"You won't believe what happened at work today.",good:"You won't believe what happened.",bad:"You will not believe what was happened."},
+ {p:"So, long story short...",m:'Here is the end of the story, quickly',ex:"So, long story short, we missed the bus.",good:"Long story short, we missed the bus.",bad:"Short story long, we missed the bus."},
+ {p:"Out of nowhere...",m:'Suddenly, with no warning',ex:"Out of nowhere, a dog ran into the street.",good:"Out of nowhere, it started to rain.",bad:"From nowhere place, it started to rain."},
+ {p:"It turned out that...",m:'Later we learned that...',ex:"It turned out that the shop was closed.",good:"It turned out that he was right.",bad:"It turned that he was right."},
+ {p:"I've never been so...",m:'This was the most ... I have felt',ex:"I've never been so embarrassed in my life.",good:"I've never been so happy.",bad:"I never was so much happy."},
+ {p:"The funny thing is...",m:'This part is surprising or funny',ex:"The funny thing is, I didn't even want to go.",good:"The funny thing is, nobody noticed.",bad:"The funny is that, nobody noticed."},
+ {p:"Have you ever...?",m:'Ask about life experiences',ex:"Have you ever tried skydiving?",good:"Have you ever been to Mexico?",bad:"Did you ever been to Mexico?"},
+ {p:"Back when I was...",m:'In the past, at that time of my life',ex:"Back when I was a student, I worked in a café.",good:"Back when I was a kid, I loved soccer.",bad:"Back when I were a kid, I loved soccer."},
+ {p:"I was about to...",m:'I was going to do it very soon',ex:"I was about to leave when my phone rang.",good:"I was about to call you.",bad:"I was about calling you."},
+ {p:"Anyway...",m:'Use it to go back to the main point',ex:"Anyway, the trip was amazing.",good:"Anyway, where was I?",bad:"Anyways, where I was?"}]},
+{id:'u11',t:'Feelings & Reactions',lv:'B2',c:'#A855F7',c2:'#F3E8FF',img:'u6',d:'Say how you feel, kindly and clearly',items:[
+ {p:"I'm a bit overwhelmed",m:'There is too much and I feel stressed',ex:"I'm a bit overwhelmed with work this week.",good:"I'm a bit overwhelmed right now.",bad:"I'm a bit overwhelming right now."},
+ {p:"That must be hard",m:'Show you understand someone\'s problem',ex:"You're working two jobs? That must be hard.",good:"That must be really hard.",bad:"That must to be hard."},
+ {p:"I'm so happy for you!",m:'Celebrate good news',ex:"You got the job? I'm so happy for you!",good:"I'm so happy for you!",bad:"I'm so happy about you!"},
+ {p:"I didn't mean to...",m:'It was an accident, I\'m sorry',ex:"Sorry, I didn't mean to interrupt.",good:"I didn't mean to upset you.",bad:"I didn't mean upset you."},
+ {p:"It's not a big deal",m:'It is not important, don\'t worry',ex:"Don't worry about the cup. It's not a big deal.",good:"It's not a big deal.",bad:"It's not big deal."},
+ {p:"I'm fed up with...",m:'I am tired and annoyed by this',ex:"I'm fed up with this traffic.",good:"I'm fed up with the noise.",bad:"I'm fed up of the noise."},
+ {p:"That's a relief",m:'I feel better because a worry is gone',ex:"The test was negative? That's a relief.",good:"Oh, that's a relief.",bad:"Oh, that's a relieve."},
+ {p:"I'm looking forward to it",m:'I am excited about it in the future',ex:"The trip is next week. I'm looking forward to it!",good:"I'm really looking forward to it.",bad:"I'm looking forward to see it."},
+ {p:"I can't stand...",m:'I really don\'t like...',ex:"I can't stand waiting in long lines.",good:"I can't stand loud music.",bad:"I can't stand to the loud music."},
+ {p:"No hard feelings",m:'I am not angry with you',ex:"You chose the other team? No hard feelings.",good:"No hard feelings.",bad:"No hard feeling about."}]},
+{id:'u12',t:'Meetings & Interviews',lv:'B2+',c:'#1D4ED8',c2:'#DBEAFE',img:'u3',d:'Speak up, explain and impress',items:[
+ {p:"Could I add something?",m:'Polite way to join the discussion',ex:"Sorry, could I add something here?",good:"Could I just add something?",bad:"Can I to add something?"},
+ {p:"Just to build on that...",m:'I want to add to what you said',ex:"Just to build on that, we could also test it first.",good:"Just to build on what you said...",bad:"Just to build in that..."},
+ {p:"I'm not sure I follow",m:'I don\'t understand, please explain',ex:"Sorry, I'm not sure I follow. Could you explain?",good:"Sorry, I'm not sure I follow.",bad:"Sorry, I am not sure I'm following you."},
+ {p:"My main strength is...",m:'The best thing about me at work is...',ex:"My main strength is solving problems under pressure.",good:"My main strength is teamwork.",bad:"My main strong is teamwork."},
+ {p:"In my previous role...",m:'In my last job...',ex:"In my previous role, I managed a team of five.",good:"In my previous role, I led a small team.",bad:"In my before job, I led a small team."},
+ {p:"I'm working on...",m:'I am trying to improve this',ex:"I'm working on my public speaking.",good:"I'm working on my time management.",bad:"I'm working at my time management."},
+ {p:"That's a great question",m:'Buy time and sound positive in an interview',ex:"That's a great question. Let me think for a second.",good:"That's a great question.",bad:"That's a very good questioning."},
+ {p:"Let's circle back to...",m:'Let\'s return to this topic later',ex:"Let's circle back to the budget next week.",good:"Let's circle back to that later.",bad:"Let's circle again back to that."},
+ {p:"What are the next steps?",m:'What happens now?',ex:"Thanks for your time. What are the next steps?",good:"What are the next steps?",bad:"Which are the next steps?"},
+ {p:"I'd be happy to...",m:'I am willing and glad to do it',ex:"I'd be happy to send you more details.",good:"I'd be happy to help.",bad:"I would be happy for help."}]}
 ];
 
 S.xp=S.xp||{};S.goal=S.goal||30;S.path=S.path||{u:1,l:0,best:{}};S.onb=S.onb||0;
@@ -1130,11 +1213,116 @@ const QB=[
 ["Can you recommend a good place to eat?",["Sure, there's a great place near…","Hmm, it depends. What kind of food do you like?"]],
 ["What made you smile today?",["A friend sent me a funny video.","Honestly, the sun came out this morning."]],
 ["Sorry I'm late, did I miss anything?",["No worries, we just started.","Just the introductions, nothing important."]],
-["How was the traffic?",["Terrible! It took me forever.","Not bad at all, surprisingly."]]];
+["How was the traffic?",["Terrible! It took me forever.","Not bad at all, surprisingly."]],
+["Can you tell me a bit about your current job?",["Sure. I work in customer service, so I talk to people all day.","I'm a nurse. It's busy, but I really like helping people."],"work"],
+["What does a typical day look like for you at work?",["I usually start with emails, then I have a couple of meetings.","It depends, but most days I'm on the phone with clients."],"work"],
+["How do you handle stress at work?",["I make a list and do the most important things first.","I take a short walk. It helps me clear my head."],"work"],
+["Could you give me an update on the project?",["Sure. We're almost done, we just need to test it.","We're a bit behind, but we should finish by Friday."],"work"],
+["What's your biggest weakness?",["I sometimes take on too much, so I'm learning to say no.","I used to be nervous speaking in meetings, but I'm working on it."],"work"],
+["Why are you leaving your current job?",["I'm looking for new challenges and more room to grow.","I've learned a lot, but I want to move into a bigger role."],"work"],
+["Do you prefer working alone or in a team?",["I like both, but I'm at my best in a small team.","Alone for focused work, but I love team brainstorming."],"work"],
+["Can you work this Saturday?",["I'm afraid I can't this Saturday, but I can do Sunday.","Sure, no problem. What time do you need me?"],"work"],
+["Sorry, can you explain that again?",["Of course. Basically, we need to finish the report first.","Sure, let me put it another way."],"work"],
+["Where do you see yourself in five years?",["I'd like to be leading a small team by then.","Hopefully doing similar work, but with more responsibility."],"work"],
+["How was the meeting this morning?",["Pretty good, actually. We made some decisions.","Long! But at least we agreed on the next steps."],"work"],
+["Can you tell me about a problem you solved at work?",["Once a client was really upset, so I called them and fixed the order myself.","Our system crashed, so I organized everything on paper until it was fixed."],"work"],
+["Do you have any questions for us?",["Yes. What does success look like in this role?","Yes, what are the next steps in the process?"],"work"],
+["Could you send me that by end of day?",["Sure, I'll send it before five.","I'll try my best, but it might be tomorrow morning."],"work"],
+["What do you like most about your coworkers?",["They're really helpful when things get busy.","We laugh a lot, even on stressful days."],"work"],
+["Hey, I don't think we've met. I'm Sam.",["Nice to meet you, Sam. I'm new here.","Hi Sam! I'm a friend of Lisa's."],"social"],
+["How do you know the host?",["We work together, actually.","We met at the gym a few years ago."],"social"],
+["What do you like to do on weekends?",["I like going for long walks and trying new cafés.","Honestly, I mostly relax and see friends."],"social"],
+["Have you been living here long?",["Just about a year. I'm still exploring.","Yeah, around five years now. I love it."],"social"],
+["Do you want to join us for lunch?",["Sure, I'd love to! Where are you going?","Thanks! I've got a meeting, but next time for sure."],"social"],
+["What kind of music are you into?",["I'm into pretty much everything, but mostly pop.","I love old-school hip hop. What about you?"],"social"],
+["Did you watch the game last night?",["I did! What a crazy ending.","No, I missed it. Who won?"],"social"],
+["Are you from around here?",["No, I moved here a couple of years ago.","Kind of. I grew up about an hour away."],"social"],
+["Any plans for the summer?",["I'm hoping to go camping with some friends.","Nothing big yet. Maybe a short trip."],"social"],
+["What do you do when you're not working?",["I play soccer on Sundays and I'm learning to cook.","I read a lot and I'm trying to get into running."],"social"],
+["Do you have any pets?",["Yeah, I have a cat. She's kind of lazy.","No, but I'd love a dog one day."],"social"],
+["What's the best place you've ever lived?",["Probably here, honestly. People are friendly.","My hometown. It was small but really cozy."],"social"],
+["How was your weekend?",["Pretty relaxing, thanks. How about yours?","Busy! I helped a friend move."],"social"],
+["Have you tried the new café down the street?",["Not yet. Is it good?","Yes! The coffee is amazing."],"social"],
+["We should get together sometime.",["Definitely! Are you free next week?","I'd love that. Let's swap numbers."],"social"],
+["Hello, thanks for calling. How can I help you?",["Hi, I'm calling about my last bill.","Hi, I'd like to book an appointment, please."],"phone"],
+["Can I have your name, please?",["Sure, it's Maria Lopez. L-O-P-E-Z.","Yes, it's Ahmed. A-H-M-E-D."],"phone"],
+["What's the best number to reach you at?",["You can reach me at this number.","My cell is best. Should I spell it out?"],"phone"],
+["Can you hold for a moment?",["Sure, no problem.","Yes, but I don't have much time, sorry."],"phone"],
+["What seems to be the problem?",["My internet keeps cutting out.","I was charged twice for the same order."],"phone"],
+["When would you like to come in?",["Is Thursday afternoon possible?","As early as possible, please. Do you have anything tomorrow?"],"phone"],
+["Can I get your order number?",["Sure, it's 4-5-7-2-1.","Just a second, let me find it."],"phone"],
+["Is there anything else I can help you with?",["No, that's everything. Thanks a lot.","Actually, yes. Can you check my delivery date?"],"phone"],
+["Sorry, we don't have anything until next week.",["Okay. Could you put me on a waiting list?","Hmm, is there another location I could go to?"],"phone"],
+["Could you spell your email address?",["Sure. It's J-O-H-N dot S at mail dot com.","Of course. Do you want me to say it slowly?"],"phone"],
+["I'm sorry, the manager isn't available right now.",["No problem. Could you ask them to call me back?","Okay, when is a good time to call again?"],"phone"],
+["Your appointment is at 3 p.m. on Monday. Does that work?",["Yes, that works for me. Thank you.","Could we make it a bit later, maybe four?"],"phone"],
+["Can I leave a message?",["Yes, please tell her that Maria called.","Sure. Could you ask him to call me back today?"],"phone"],
+["Why are you calling today?",["I'd like to cancel my subscription.","I have a question about my account."],"phone"],
+["The line is breaking up. Can you hear me?",["Sorry, you're breaking up. Can you repeat that?","I can hear you now. Go ahead."],"phone"],
+["Where are you travelling to today?",["I'm flying to Toronto for a conference.","I'm going home to visit my family."],"travel"],
+["Do you have any bags to check?",["Yes, just one suitcase.","No, I only have this carry-on."],"travel"],
+["How many nights will you be staying?",["Three nights, until Friday.","Just one night, please."],"travel"],
+["What brings you here?",["I'm here on vacation for a week.","Business, but I'm hoping to see some of the city."],"travel"],
+["Would you like a table inside or outside?",["Outside, please. It's a nice day.","Inside, if possible. It's a bit windy."],"travel"],
+["Are you ready to order?",["Almost. Could you give us a minute?","Yes, I'll have the chicken, please."],"travel"],
+["Excuse me, can you help me? I'm looking for the subway.",["Sure, it's two blocks that way, on the left.","Sorry, I'm not from here. Maybe ask in the shop?"],"travel"],
+["Is this your first time here?",["Yes, and I love it so far!","No, I came here a few years ago."],"travel"],
+["How was your flight?",["Long, but I slept most of the time.","Not great. We had a two-hour delay."],"travel"],
+["Would you like to upgrade your room?",["How much extra would that be?","No, thank you. The standard room is fine."],"travel"],
+["Can I see your passport, please?",["Sure, here you go.","Of course. One second, it's in my bag."],"travel"],
+["What would you recommend we visit?",["You should definitely see the old town.","The market on Saturday morning is great."],"travel"],
+["Your room isn't ready yet. Is that okay?",["No problem. Can I leave my bags here?","Oh. Do you know how long it will take?"],"travel"],
+["Can you take a picture of us?",["Sure! Say cheese!","Of course. Do you want it vertical or horizontal?"],"travel"],
+["What did you think of the reading for today?",["Honestly, it was harder than I expected.","I found it really interesting, especially the end."],"study"],
+["Can you summarize your main idea in one sentence?",["Basically, I think cities need more green space.","My main point is that habits matter more than motivation."],"study"],
+["Do you agree with the author?",["Partly. I agree with the problem, but not the solution.","Yes, mostly. The examples were very convincing."],"study"],
+["Could you give an example?",["Sure. For example, in my country most people take the bus.","Let me think... One example is online shopping."],"study"],
+["What's your opinion on online classes?",["They're convenient, but I miss talking to people face to face.","I like them because I can study at my own pace."],"study"],
+["Describe a teacher who influenced you.",["My high school math teacher. She made hard things feel easy.","A music teacher who always believed in me."],"study"],
+["What's the hardest part of learning English for you?",["Speaking fast without stopping to translate.","Understanding people when they speak quickly."],"study"],
+["Can you compare your city with this one?",["My city is smaller, but the food is better.","This city is busier, but there's more to do."],"study"],
+["What would you change about your school system?",["I'd add more practical skills, like managing money.","Less memorizing and more discussion."],"study"],
+["Tell me about a book or film that changed your mind.",["A documentary about plastic made me stop using bottles.","A novel I read made me understand my parents better."],"study"],
+["How do you prepare for a test?",["I make short notes and test myself.","I study a little every day instead of one long night."],"study"],
+["Do you think technology helps students?",["Yes, if they use it for learning, not just social media.","It helps, but it can also be a big distraction."],"study"],
+["Is this seat free?",["Yes, go ahead!","Sorry, my friend is sitting there."],"dating"],
+["So, what made you swipe right?",["Your photos looked fun, and we both like hiking.","Honestly? Your dog."],"dating"],
+["What's your idea of a perfect date?",["Something simple, like a walk and good food.","Trying something new together, like a cooking class."],"dating"],
+["Do you come here often?",["Not really, my friend brought me tonight.","Yeah, I love the music here."],"dating"],
+["What do you do for fun?",["I like dancing and trying new restaurants.","I'm a big movie person. What about you?"],"dating"],
+["I had a really nice time tonight.",["Me too. We should do it again.","So did I. Can I text you tomorrow?"],"dating"],
+["Can I get you a drink?",["That's really nice of you. I'll have a sparkling water.","Thanks, but I'm okay for now."],"dating"],
+["Tell me something interesting about yourself.",["I lived in three countries before I was twenty.","I can cook a full meal in fifteen minutes."],"dating"],
+["What are you looking for these days?",["Honestly, I'm just open to meeting good people.","Something real. I'm done with small games."],"dating"],
+["Sorry, I'm seeing someone.",["Oh, no worries! Have a great night.","Fair enough. Nice talking to you!"],"dating"],
+["Would you like to get coffee sometime?",["I'd love that. How about Saturday?","That sounds nice. Here's my number."],"dating"],
+["What's the best trip you've ever taken?",["A road trip with friends along the coast.","Two weeks in Italy. The food was unreal."],"dating"],
+["Can you tell me how to get to the bus station?",["Sure. Go straight, then turn left at the lights.","Sorry, I'm not sure. Maybe check a map?"],"gen"],
+["Do you mind if I open the window?",["Not at all, go ahead.","Actually, I'm a bit cold. Is that okay?"],"gen"],
+["What's your favourite way to spend a rainy day?",["Staying home with a movie and tea.","Going to a museum or a big café."],"gen"],
+["Would you rather live in a big city or a small town?",["A big city, because there's always something to do.","A small town. I like quiet and nature."],"gen"],
+["What did you have for dinner last night?",["I made pasta with vegetables.","We ordered pizza. I was too tired to cook."],"gen"],
+["What's something that always makes you laugh?",["My little brother's jokes. They're so bad they're good.","Funny animal videos, every time."],"gen"],
+["How do you usually spend your mornings?",["Coffee first, then I check the news.","I go to the gym before work."],"gen"],
+["What's a skill you'd like to learn?",["I'd love to learn how to play the guitar.","Public speaking. I want to feel more confident."],"gen"],
+["Do you prefer texting or calling?",["Texting, because I can answer when I'm free.","Calling. It's faster and more personal."],"gen"],
+["What's the best advice you've ever received?",["Don't compare yourself to others.","Start before you feel ready."],"gen"],
+["Could you lend me a hand for a second?",["Sure, what do you need?","Give me one minute and I'll help."],"gen"],
+["What would your perfect day look like?",["Sleep in, a long breakfast, and a day at the beach.","A day with my family and no phone."],"gen"],
+["Excuse me, is anyone sitting here?",["No, go ahead.","Yes, sorry, someone's coming back."],"gen"],
+["What do you think about the weather lately?",["It's been crazy. Hot one day, cold the next.","Honestly, I'm enjoying all the sunshine."],"gen"],
+["Have you read anything good recently?",["Yes, a book about habits. It was really useful.","Not really, I've been watching more series."],"gen"],
+["Is it okay if I call you later?",["Sure, any time after six.","Of course. I'll keep my phone on."],"gen"],
+["What's the most useful app on your phone?",["Maps, for sure. I'd be lost without it.","My calendar. It keeps my life organized."],"gen"],
+["How do you stay healthy?",["I try to walk every day and cook at home.","I sleep eight hours and drink a lot of water."],"gen"],
+["What's one thing you can't live without?",["Coffee! Definitely coffee.","My phone, unfortunately."],"gen"],
+["Do you like cooking?",["I love it. It helps me relax.","Not really, but I'm trying to learn."],"gen"],
+["How was the traffic this morning?",["Terrible. I was stuck for half an hour.","Surprisingly good. I got here early."],"gen"],
+["What's a tradition from your culture you love?",["Big family dinners on holidays.","We celebrate the new year with music and food all night."],"gen"]];
 
 /* ---------- Quick Reply drill ---------- */
 function startQuick(again,prevAvg){const used=S.qrUsed||[];let pool=QB.map((x,i)=>i).filter(i=>!used.includes(i));if(pool.length<6){pool=QB.map((x,i)=>i);S.qrUsed=[]}
- const pick=again||shuffle(pool).slice(0,6);if(!again)S.qrUsed=(S.qrUsed||[]).concat(pick);save();
+ const g=S.future,mine=g?shuffle(pool.filter(i=>QB[i][2]===g)).slice(0,3):[],pick=again||mine.concat(shuffle(pool.filter(i=>!mine.includes(i)&&(!QB[i][2]||QB[i][2]==='gen'||QB[i][2]===g||Math.random()<.35)))).slice(0,6);if(!again)S.qrUsed=(S.qrUsed||[]).concat(pick);save();
  LS={kind:'qr',qi:pick,round:again?2:1,prevAvg:prevAvg||0,q:pick.map(i=>({t:'quick',qq:QB[i][0],ans:QB[i][1]})),i:0,done:0,errs:0,t0:Date.now(),total:6,rts:[],words:0,passed:0};
  LS.q.forEach(q=>speechBlob(q.qq,true));
  $('#lesson').classList.remove('hide');document.body.style.overflow='hidden';renderQ()}
@@ -1223,15 +1411,16 @@ function cmpWire(id,playNative,onRec){const el=document.getElementById(id);if(!e
   msg.textContent='Here you are 👇 Then tap ▶ Both to hear the difference.';await playBlob(me.blob)}}
 
 /* ---------- Shadowing drill ---------- */
-function startShadow(){const idx=shuffle([...DICT.keys()]).slice(0,5);
- LS={kind:'shadow',q:idx.map(i=>({t:'shadow',i,text:DICT[i][0],note:DICT[i][1]})),i:0,done:0,errs:0,t0:Date.now(),total:5,recs:0,close:0};
- pack('listen');$('#lesson').classList.remove('hide');document.body.style.overflow='hidden';renderQ()}
+const SHADOW=[["Could you give me a hand with this?", "give me a hand = help me"], ["I'll be with you in just a second.", ""], ["Do you know what time it closes?", ""], ["I was just about to call you!", ""], ["That's exactly what I was thinking.", ""], ["Let me think about it and get back to you.", ""], ["I'm not really a morning person.", ""], ["What do you feel like eating tonight?", "feel like = want"], ["It's been a while since we last talked.", ""], ["I didn't catch your name.", "catch = hear"], ["Would you mind closing the door?", ""], ["I'm so sorry to keep you waiting.", ""], ["Can we go over it one more time?", "go over = review"], ["I totally forgot about it, my bad.", "my bad = my mistake"], ["Honestly, it wasn't as bad as I thought.", ""], ["Let's play it by ear.", "play it by ear = decide later"], ["I'm heading out, see you tomorrow.", "heading out = leaving"], ["Do you want me to pick you up?", "pick up = get you in a car"], ["It took me forever to find a parking spot.", ""], ["I'm on the fence about it.", "on the fence = undecided"], ["That sounds like a great idea to me.", ""], ["Could you keep an eye on my bag?", "keep an eye on = watch"], ["We ran out of milk again.", "run out of = have none left"], ["I'll text you when I get there.", ""], ["You can't go wrong with pizza.", ""], ["It's up to you, I'm easy.", "I'm easy = I don't mind"], ["I've been meaning to ask you something.", ""], ["Sorry, I didn't mean to interrupt.", ""], ["Let's grab a bite after work.", "grab a bite = eat something quick"], ["I'm running a little behind today.", ""], ["What do you think we should do?", ""], ["It's not the end of the world.", ""], ["I couldn't have said it better myself.", ""], ["Thanks for having me.", ""], ["I'll take your word for it.", ""], ["Could you send me the details by email?", ""], ["I'm sorry, could you repeat the question?", ""], ["Let me check and I'll let you know.", ""], ["It really depends on the situation.", ""], ["I see what you mean, but I'm not so sure.", ""], ["That's not what I meant at all.", ""], ["Do you have a minute to talk?", ""], ["I'm really looking forward to the weekend.", ""], ["We should do this more often.", ""], ["I can't believe how fast this year went.", ""], ["Make yourself at home.", ""], ["It's on me this time.", "on me = I'll pay"], ["Better late than never.", ""], ["I'll keep that in mind.", ""], ["Where did you get that jacket? It looks great.", ""], ["Take your time, there's no rush.", ""], ["Sorry, I've got to run.", "got to run = must leave now"], ["What have you been up to lately?", "up to = doing"], ["I'm not sure I agree with that.", ""], ["Let's call it a day.", "call it a day = stop working"], ["You've got a point there.", ""], ["I wouldn't worry about it too much.", ""], ["Can I ask you a quick question?", ""], ["Thanks so much, I really appreciate it.", ""], ["It was really nice meeting you.", ""]];
+function startShadow(){const all=DICT.map((d,i)=>({t:'shadow',pk:'listen',key:'d'+i,text:d[0],note:d[1]})).concat(SHADOW.map((d,i)=>({t:'shadow',pk:'shadow',key:'s'+i,text:d[0],note:d[1]}))),seen=S.shSeen||[];let pool=all.filter(x=>!seen.includes(x.key));if(pool.length<5){pool=all;S.shSeen=[]}const qs=shuffle(pool).slice(0,5);S.shSeen=(S.shSeen||[]).concat(qs.map(x=>x.key));save();
+ LS={kind:'shadow',q:qs,i:0,done:0,errs:0,t0:Date.now(),total:5,recs:0,close:0};
+ pack('listen');pack('shadow');$('#lesson').classList.remove('hide');document.body.style.overflow='hidden';renderQ()}
 function shadowRender(q,B){$('#lPbar').style.width=(LS.i/LS.total*100)+'%';
  B.innerHTML=`<p class="lq">Shadowing 🦜</p><p class="small muted" style="margin-top:-6px">Listen, then say it <b>right away</b> — same speed, same rhythm, same melody. Don't worry about every word.</p>
  <div class="lph"><b>${esc(q.text)}</b></div>${q.note?`<p class="small muted center" style="margin:-6px 0 12px">💡 ${esc(q.note)}</p>`:''}
  ${cmpHtml('cmpS','Listen → record → compare')}
  <div class="row hide" id="shRate" style="margin-top:12px;gap:10px"><button class="ghost" style="flex:1" data-r="0">Not yet</button><button class="ghost" style="flex:1" data-r="1">Sounds close 👍</button></div>`;
- const nat=()=>play('listen','d'+q.i,q.text,1);
+ const nat=()=>play(q.pk,q.key,q.text,1);
  cmpWire('cmpS',nat,()=>{q.rec=1;$('#shRate').classList.remove('hide');setBtn('Next',false,shadowNext)});
  $$('#shRate [data-r]').forEach(b=>b.onclick=()=>{q.close=+b.dataset.r;$$('#shRate button').forEach(x=>x.classList.toggle('main',x===b));if(q.close)sfx.ok()});
  setBtn('Skip',false,shadowNext);setTimeout(nat,350)}
@@ -1380,9 +1569,19 @@ function onboard(step=0,pick={}){const O=$('#onb'),I=$('#onbIn');O.classList.rem
 
 function renderAll(){if($('#sheet').parentNode!==document.body)document.body.appendChild($('#sheet'));renderHeader();renderTalk();renderPlist();newDictSet();newPairs();route();installCard();$$('[data-sq]').forEach(e=>e.setAttribute('style',sq(e.dataset.sq)));$$('[data-wd]').forEach(e=>e.setAttribute('style',wd(e.dataset.wd)))}
 $('#goQuick').onclick=()=>startQuick();
+const b64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});
+$('#bkSave').onclick=async()=>{const out={app:'banterly',v:1,saved:new Date().toISOString(),state:S,voice:[]};if($('#bkVoice').checked){try{for(const x of await VDB.all())out.voice.push(Object.assign({},x,{blob:await b64(x.blob)}))}catch(e){}}
+ const blob=new Blob([JSON.stringify(out)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='banterly-backup-'+dkey()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
+ S.lastBackup=dkey();save();$('#bkMsg').textContent='Saved ✓ Keep the file in your Files app, iCloud or Google Drive.'};
+$('#bkLoad').onclick=()=>$('#bkFile').click();
+$('#bkFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.app!=='banterly'||!d.state||!d.state.days)throw 0;
+ if(!confirm('Replace the progress on this phone with the backup from '+String(d.saved||'').slice(0,10)+'?'))return;
+ localStorage.setItem('ec_state',JSON.stringify(d.state));for(const x of d.voice||[]){try{const r=await fetch(x.blob);x.blob=await r.blob();await VDB.put(x)}catch(_){}}
+ $('#bkMsg').textContent='Restored ✓ Reloading…';setTimeout(()=>location.reload(),600)}catch(_){$('#bkMsg').textContent='That file is not a Banterly backup.'}e.target.value=''};
 $('#tileShadow').onclick=e=>{e.preventDefault();startShadow()};$('#tileDiary').onclick=e=>{e.preventDefault();openDiary()};
 $('#chgLevel').onclick=()=>{S.onb=0;onboard(0,{})};
 setTimeout(()=>{if(!S.onb)onboard()},300);
+setTimeout(()=>{const ago=k=>k?(Date.now()-new Date(k+'T12:00'))/864e5:999;if(S.onb&&Object.keys(S.days||{}).length>=7&&ago(S.lastBackup)>30&&ago(S.bkNudge)>30){S.bkNudge=dkey();save();toast('💾 Tip: save a backup of your progress (My progress → Back up), so you never lose it.',9000)}},4000);
 renderAll();
 }
 </script>
