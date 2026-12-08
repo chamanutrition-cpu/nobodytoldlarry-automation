@@ -93,6 +93,7 @@ nav.tabs svg{width:25px;height:25px}
 <div class="unit" id="unitCard"></div>
 <div class="path" id="path"></div>
 <button class="main wide" id="goLesson" style="margin-top:18px;min-height:58px;font-size:19px">Start lesson</button>
+<button class="qrcard" id="goQuick"><span class="qi">⚡</span><span><b>Quick Reply</b><span>Hear a question, answer in 5 seconds. 2 minutes.</span></span></button>
 <p class="h3sec">Practice more</p>
 <div class="tiles">
  <a class="tile" href="#talk"><div class="wd" style="background-image:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3FohKdcf9NhijWIRCTsjqT5Oa7X/98aec4d8-7d42-4801-902e-028a19da4c27.webp);background-size:cover;background-position:center;aspect-ratio:4/3"></div><b>Talk</b><span>Real conversations with Sam and Chloe</span></a>
@@ -147,7 +148,8 @@ nav.tabs svg{width:25px;height:25px}
   <li><div>Say <b>"wrap up"</b> when you're done. Your fixes and new phrases are saved in Words automatically.</div></li>
  </ol>
  <div class="hide" id="shSay"></div>
- <button class="main wide" id="shGo">🎙 Start talking</button>
+ <div id="shWarmBox"><p class="small" style="margin:14px 0 8px"><b>Warm-up:</b> phrases to try in this call. Tap to hear them.</p><div class="warms" id="shWarm"></div></div>
+ <button class="main wide" id="shGo" style="margin-top:16px">🎙 Start talking</button>
 </div></div>
 </section>
 
@@ -322,7 +324,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:9px 6px;b
 #call.dock{height:min(42vh,300px);border-radius:24px 24px 0 0;box-shadow:0 -8px 30px #0004}
 #call .chead{display:flex;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
 #call .av{width:54px;height:54px;border-radius:50%;font-size:22px;background-size:cover;background-position:center}
-#call .chead button{min-height:46px;padding:10px 14px}
+#call .chead button{min-height:44px;padding:8px 12px}#call .chead>div{min-width:0}#callName,#callStatus{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.helpfab{white-space:nowrap;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:4;min-height:48px;padding:10px 20px;border-radius:999px;border:0;background:#FEF3C7;color:#92400E;font-weight:800;box-shadow:0 4px 14px #0002}#call.dock .helpfab{display:none}#call.full .clog{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .clog{flex:1;overflow-y:auto;padding:14px 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;max-width:760px;width:100%;margin:0 auto}
 .bub{max-width:85%;padding:10px 14px;border-radius:18px;font-size:17px;line-height:1.45}
 .bub.ai{background:var(--sky);align-self:flex-start;border-bottom-left-radius:6px}
@@ -337,6 +340,11 @@ body.docked{padding-bottom:calc(min(42vh,300px) + 20px)}
  <div class="chead"><div class="av" id="callAv">S</div><div style="flex:1;min-width:0"><b id="callName" style="font-family:Outfit,system-ui,sans-serif;font-size:18px">Sam</b><div class="small muted" id="callStatus">Connecting…</div></div>
  <button class="ghost" id="callSpk" aria-label="Use the loud speaker">🔊</button><button class="ghost" id="callMute" aria-label="Mute my microphone">🎤</button><button class="main" id="callEnd">End</button></div>
  <div class="clog" id="callLog" aria-live="polite"></div>
+ <button id="callHelp" class="helpfab" aria-label="Help me answer">💡 Help me answer</button>
+ <div class="helpp hide" id="helpP" role="dialog" aria-label="Help me answer"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><b style="font:800 19px Outfit,system-ui,sans-serif">Stuck? Try one of these</b><button class="ghost" id="helpX" aria-label="Close" style="min-height:40px;padding:6px 12px">✕</button></div>
+ <button class="main wide" id="helpAsk" style="margin:10px 0 12px"><span>💡 Ask <span id="helpWho">Sam</span> for 2 example answers</span></button>
+ <p class="small muted" style="margin:6px 0">Phrases for this practice</p><div class="warms" id="helpWarm"></div>
+ <p class="small muted" style="margin:14px 0 6px">Rescue phrases</p><div class="warms" id="helpRes"></div></div>
 </div>
 <style>
 #done{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;padding:calc(18px + env(safe-area-inset-top)) 0 calc(150px + env(safe-area-inset-bottom))}
@@ -436,7 +444,14 @@ nav.tabs a[aria-current=page] svg{background:light-dark(#EEEAFE,#2A2552);border-
 .wt{background:var(--card);border:2px solid var(--line);box-shadow:0 3px 0 var(--line);border-radius:14px;padding:8px 12px;min-height:44px;font:700 17px Outfit,system-ui,sans-serif;color:var(--ink)}
 .wt.used{visibility:hidden}
 .mic{width:120px;height:120px;border-radius:50%;font-size:46px;margin:10px auto;display:flex;background:var(--coral);color:#fff;box-shadow:0 6px 0 #C2410C}
-.mic.rec{animation:pulse 1.2s infinite}
+.mic.rec{animation:pulse 1.2s infinite}.mic.pulse{animation:pulse 1s infinite}.mic:disabled{opacity:.45;animation:none}
+.heardbox{background:#fff;border:2px dashed #C9BFFF;border-radius:16px;padding:10px 14px;margin:10px 0 0;font-size:16px;text-align:left}.heardbox .lbl,.bub .heard{display:block;font-size:12px;font-weight:700;letter-spacing:.02em;opacity:.75;margin-bottom:2px}
+.warms{display:flex;flex-direction:column;gap:8px}.warm{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:#F4F1FF;border:0;border-radius:14px;padding:10px 14px;min-height:0;box-shadow:none;color:var(--ink)}.warm b{font-size:16px}.warm span{font-size:13px;color:var(--muted);font-weight:500}
+.qrrow{display:flex;align-items:center;justify-content:center;gap:22px;margin:6px 0 10px}.qrrow .bigplay2{margin:0;width:84px;height:84px;font-size:34px}
+.qtimer{position:relative;width:76px;height:76px}.qtimer svg{width:76px;height:76px}.qtimer b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 26px Outfit,system-ui,sans-serif;color:var(--ink)}
+.helpp{position:absolute;left:0;right:0;bottom:0;max-height:72%;overflow-y:auto;background:var(--card);border-radius:24px 24px 0 0;box-shadow:0 -10px 30px #0002;padding:18px 18px calc(18px + env(safe-area-inset-bottom));z-index:5}
+.qrcard{display:flex;align-items:center;gap:14px;width:100%;margin-top:12px;padding:14px 16px;border-radius:22px;border:0;text-align:left;color:#fff;background:linear-gradient(135deg,#F97316,#F59E0B);box-shadow:0 6px 0 #C2410C}.qrcard .qi{font-size:34px}.qrcard b{display:block;font:800 19px Outfit,system-ui,sans-serif}.qrcard span{font-size:14px;opacity:.95}
+.sheet .in{max-height:92vh;overflow-y:auto}
 .saidw span{font:700 20px Outfit,system-ui,sans-serif;margin-right:6px}.saidw .g{color:var(--green)}.saidw .r{color:var(--red);text-decoration:underline}
 .lfoot{padding:14px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--card)}
 .lfoot .col{padding:0}
@@ -549,8 +564,8 @@ const LTEST=[["I'm gonna head out early today.",["I'm going to leave early today
 const MODES={sam:[
 ['💬','Daily Chat','Easy everyday talk','Daily chat'],
 ['🏦','Real-Life Scenes','Bank, doctor, mechanic — with a twist','Real-life scene at the bank'],
-['📞','Phone Call','Booking, complaining, suppliers','Phone call practice'],
-['🧠','Deep Talk','Your topics, 3 levels deep','Deep talk about money and power'],
+['📞','Phone Call','Booking, complaining, customer service','Phone call practice'],
+['🧠','Deep Talk','Your topics, 3 levels deep','Deep talk about technology and the future'],
 ['⚖️','Debate','Sam takes the other side','Debate: AI will take most jobs'],
 ['👂','Listening Drill','Real-speed sentences to repeat','Listening drill'],
 ['🗣️','Accent Drills','p/b, v/f, th, word stress','Accent drills'],
@@ -561,19 +576,19 @@ const MODES={sam:[
 ['📝','Speaking Test','8 minutes, gives your level','Placement interview']],
 chloe:[
 ['☕','Small Talk','Coffee line, elevator, party','Small talk in a coffee line'],
-['😄','Humour Lab','Canadian humour, try your jokes','Humour lab'],
+['😄','Humour Lab','Light humour, try your jokes','Humour lab'],
 ['💛','Dating & Flirting','Start naturally, read signals','Dating practice at a friend\'s party'],
-['📱','Texting','Natural texts after you get her number','Dating practice: texting'],
+['📱','Texting','Natural texts after you swap numbers','Dating practice: texting'],
 ['🎉','Party Hello','Join a group conversation','Small talk at a house party'],
 ['💈','Barbershop Chat','Chat while you wait','Small talk at the barbershop']]};
 const COACH={sam:{img:IMG.sam,n:'Sam',d:'English coach. Conversation, scenes, listening, pronunciation, reading.',c:'var(--blue)',id:SAM_ID},chloe:{img:IMG.chloe,n:'Chloe',d:'Social coach. Small talk, humour, dating and flirting.',c:'var(--chloe)',id:CHLOE_ID}};
-const IDEAS=['Daily chat — say "surprise me"','Deep talk about the future of society','A real-life scene at the mechanic','A phone call to a supplier about a late order','Debate: money buys happiness','Listening drill','Fluency 4-3-2: the story of your business'];
+const IDEAS=['Daily chat — say "surprise me"','Deep talk about the future of society','A real-life scene at the mechanic','A phone call about a late delivery','Debate: money buys happiness','Listening drill','Fluency 4-3-2: your best trip'];
 
 /* ---------- state ---------- */
 let S={v:2,days:{},sessions:[],syncedIds:[],phrases:[],words:[],mistakes:[],reads:[],tests:[],listen:{done:0,ok:0},mp:{done:0,ok:0},missions:{},opened:{}};
 let db=null,docRef=null,saving=false,dirty=false,saveT=null;
 try{const j=localStorage.getItem('ec_state');if(j)S=Object.assign(S,JSON.parse(j));}catch(e){}
-function mark(kind){const k=dkey();S.days[k]=S.days[k]||{};if(!S.days[k][kind]){S.days[k][kind]=1;if(['read','listen','review'].includes(kind)&&typeof addXP==='function')addXP(10);save();renderHome()}else{S.days[k][kind]++;save()}}
+function mark(kind){const k=dkey();S.days[k]=S.days[k]||{};if(!S.days[k][kind]){S.days[k][kind]=1;if(['read','listen','review'].includes(kind)&&typeof addXP==='function')addXP(kind==='read'?10:5);save();renderHome()}else{S.days[k][kind]++;save()}}
 function save(){try{localStorage.setItem('ec_state',JSON.stringify(S))}catch(e){};dirty=true;clearTimeout(saveT);saveT=setTimeout(flush,1500);renderHeader()}
 async function flush(){if(!docRef||saving||!dirty)return;saving=true;dirty=false;try{await docRef.set(JSON.parse(JSON.stringify(S)))}catch(e){}saving=false;if(dirty)flush()}
 
@@ -635,10 +650,10 @@ function renderTalk(){const c=COACH[coach];$('#cSam').classList.toggle('on',coac
  $$('#modes .mode').forEach(b=>b.onclick=()=>{const m=MODES[coach][+b.dataset.i];openSheet(coach,m[1],m[3])})}
 $('#cSam').onclick=()=>{coach='sam';renderTalk()};$('#cChloe').onclick=()=>{coach='chloe';renderTalk()};
 let sheetSel=null;
-function openSheet(who,title,sayTxt){sheetSel={who,title,say:sayTxt};$('#shT').textContent=title+' with '+COACH[who].n;$('#shSay').textContent='"'+sayTxt+'"';$('#sheet').classList.remove('hide');$('#shGo').focus()}
+function openSheet(who,title,sayTxt,warm){sheetSel={who,title,say:sayTxt,warm:warm||warmFor(title)};$('#shWarm').innerHTML=warmHtml(sheetSel.warm);$('#shT').textContent=title+' with '+COACH[who].n;$('#shSay').textContent='"'+sayTxt+'"';$('#sheet').classList.remove('hide');$('#shGo').focus()}
 $('#shX').onclick=()=>$('#sheet').classList.add('hide');$('#sheet').onclick=e=>{if(e.target.id==='sheet')$('#sheet').classList.add('hide')};
 function opened(){S.lastOpen=Date.now();mark('talk')}
-$('#shGo').addEventListener('click',()=>{$('#sheet').classList.add('hide');if(sheetSel)startCall(sheetSel.who,{title:sheetSel.title,say:sheetSel.say})});
+$('#shGo').addEventListener('click',()=>{$('#sheet').classList.add('hide');if(sheetSel)startCall(sheetSel.who,{title:sheetSel.title,say:sheetSel.say,warm:sheetSel.warm})});
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-agent]');if(a&&a.id!=='shGo')opened()});
 
 /* ---------- sync ---------- */
@@ -701,7 +716,7 @@ function spkKick(){aSess('auto');aSess('play-and-record');$$('audio').forEach(a=
 function spkReset(){aSess('playback');aSess('auto')}
 const callEl=$('#call');
 const callStatus=t=>$('#callStatus').textContent=t;
-function setEnd(t){$('#callEnd').textContent=t;$('#callEnd').classList.toggle('main',t==='End');$('#callMute').classList.toggle('hide',t!=='End')}
+function setEnd(t){$('#callEnd').textContent=t;$('#callHelp').classList.toggle('hide',t!=='End');if(t!=='End')$('#helpP').classList.add('hide');$('#callEnd').classList.toggle('main',t==='End');$('#callMute').classList.toggle('hide',t!=='End')}
 function bubble(cls,html){if(cls!=='hint')$$('#callLog .bub.hint').forEach(h=>h.remove());const d=document.createElement('div');d.className='bub '+cls;d.innerHTML=html;$('#callLog').appendChild(d);$('#callLog').scrollTop=1e9;return d}
 function avatar(el,who){el.textContent='';el.setAttribute('style',sq(who)+';background-size:500% 400%;border-radius:50%')}
 function applyNotes(dc,agent,date){let added=0,fixes=0;const ph=[],fx=[];
@@ -713,10 +728,10 @@ function summary(r){bubble('sum',`✅ Saved <b>${r.fixes}</b> fix${r.fixes===1?'
 function liveMark(txt){if(!cur)return;const {ok}=lcs(cur.text,txt);let last=-1;ok.forEach((v,i)=>{if(v)last=i});let k=0;
  $$('#rText .w').forEach(sp=>{if(!norm(sp.textContent)[0])return;sp.classList.toggle('hit',k<=last&&ok[k]);sp.classList.toggle('miss',k<=last&&!ok[k]);if(k===last){const r=sp.getBoundingClientRect(),bottom=innerHeight-callEl.offsetHeight-40;if(r.bottom>bottom||r.top<100)scrollBy({top:r.top-130,behavior:'smooth'})}k++})}
 async function startCall(who,opt={}){if(call&&!call.done)return;stopReading();stopAll();
- const c=COACH[who],C=window.ElevenLabsClient&&window.ElevenLabsClient.Conversation;call={who,opt,t0:0,notes:null,heard:'',done:false};
+ const c=COACH[who],C=window.ElevenLabsClient&&window.ElevenLabsClient.Conversation;call={who,opt,t0:0,notes:null,heard:'',done:false,warm:opt.warm||warmFor(opt.title||'')};$('#helpP').classList.add('hide');
  avatar($('#callAv'),who);$('#callName').textContent=c.n+(opt.reading?' · Reading':opt.title?' · '+opt.title:'');$('#callLog').innerHTML='';
  callEl.className=opt.reading?'dock':'full';document.body.classList.toggle('calling',!opt.reading);document.body.classList.toggle('docked',!!opt.reading);setEnd('End');
- if(!opt.reading)bubble('hint','<span class="hint">Talk normally. Say <b>"wrap up"</b> to finish and save your fixes.</span>');
+ if(!opt.reading)bubble('hint','<span class="hint">Talk normally. Your words appear in blue — exactly what '+c.n+' heard. Stuck? Tap 💡. Say <b>"wrap up"</b> to finish and save your fixes.</span>');
  if(!C){callStatus('Voice could not load. Check your internet and try again.');setEnd('Close');call.done=true;return}
  callStatus('Connecting… allow the microphone if asked');
  aSess('play-and-record');try{gumHold=await navigator.mediaDevices.getUserMedia({audio:true})}
@@ -727,7 +742,7 @@ async function startCall(who,opt={}){if(call&&!call.done)return;stopReading();st
   clientTools:{save_session_notes:p=>{if(me.applied)return 'Already saved.';me.notes=p;me.closing=true;try{conv&&conv.setMicMuted(true)}catch(e){};me.applied=applyNotes(p,me.who,dkey());save();
    if(call===me){callStatus('Notes saved ✓ · '+c.n+' is finishing up');summary(me.applied)}
    me.capT=setTimeout(()=>autoEnd(me),90000);return 'Saved in the app. Now give your short spoken recap and goodbye, then end the call.'}},
-  onMessage:m=>{if(call!==me||!m.message)return;const mine=(m.role||m.source)==='user';if(mine&&me.sent&&m.message.trim()===me.sent.trim())return;bubble(mine?'me':'ai',esc(m.message));if(mine&&me.opt.reading){me.heard+=' '+m.message;liveMark(me.heard)}},
+  onMessage:m=>{if(call!==me||!m.message)return;const mine=(m.role||m.source)==='user';if(mine&&me.sent&&m.message.trim()===me.sent.trim())return;bubble(mine?'me':'ai',(mine?'<span class="heard">🎧 '+c.n+' heard</span>':'')+esc(m.message));if(mine)me.words=(me.words||0)+wcount(m.message);if(mine&&me.opt.reading){me.heard+=' '+m.message;liveMark(me.heard)}},
   onModeChange:({mode})=>{if(call!==me)return;if(mode==='speaking'){if(!me.kicked){me.kicked=1;setTimeout(spkKick,150)}me.spoke=true;if(me.closing){me.saidBye=true;clearTimeout(me.idleT)}}else{if(me.spoke)setTimeout(sendPending,300);if(me.closing){clearTimeout(me.idleT);me.idleT=setTimeout(()=>autoEnd(me),me.saidBye?6000:15000)}}$('#callAv').classList.toggle('playing',mode==='speaking');callStatus(me.closing?(mode==='speaking'?c.n+' is wrapping up…':'Notes saved ✓'):mode==='speaking'?c.n+' is talking…':'Listening… go ahead')},
   onDisconnect:()=>finishCall(me),
   onError:(msg)=>{if(call!==me)return;const s=String(msg||'');callStatus(/not available|quota|credit|limit/i.test(s)?c.n+" can't answer right now: your ElevenLabs credits are used up. Calls work again when credits are added.":'Connection problem'+(s?': '+s.slice(0,120):'')+'. Tap End and try again.')}});
@@ -737,7 +752,7 @@ async function startCall(who,opt={}){if(call&&!call.done)return;stopReading();st
  }catch(e){try{gumHold&&gumHold.getTracks().forEach(t=>t.stop())}catch(_){}gumHold=null;spkReset();conv=null;callStatus('Could not connect. Check your internet and try again.');setEnd('Close');me.done=true}}
 function finishCall(me){me=me||call;if(!me||me.done)return;me.done=true;try{gumHold&&gumHold.getTracks().forEach(t=>t.stop())}catch(e){}gumHold=null;setTimeout(spkReset,300);if(call===me)conv=null;try{wake&&wake.release()}catch(e){}wake=null;
  const mins=me.t0?(Date.now()-me.t0)/60000:0,date=dkey();
- if(mins>=0.5&&typeof addXP==='function')addXP(Math.min(30,Math.round(mins)*2)+(me.applied||me.notes?5:0),false);
+ addSpeak((me.words||0)/2.2);if(mins>=0.5&&typeof addXP==='function')addXP(Math.min(60,Math.round((me.words||0)/10))+(me.applied||me.notes?5:0),false);
  if(mins>=0.5){S.sessions.push({id:'s'+Date.now(),agent:me.who,date,dur:Math.round(mins*10)/10,mode:String(val(me.notes,'mode')||me.opt.title||''),topic:String(val(me.notes,'topic')||(me.opt.reading?me.opt.reading.title:'')),fluency:+val(me.notes,'fluency_score')||null,level:String(val(me.notes,'level_estimate')).trim()});S.lastOpen=Date.now();mark('talk')}
  clearTimeout(me.capT);clearTimeout(me.idleT);let r=me.applied||null;if(!r&&me.notes)r=me.applied=applyNotes(me.notes,me.who,date);if(r&&r.ph.length)setTimeout(()=>prefetchVoices(r.ph.map(phraseText)),2500)
  if(me.opt.reading&&me.heard.trim()&&cur)readResult(me.heard);
@@ -762,6 +777,9 @@ $('#dPrac').onclick=()=>{closeCall();wTab='rev';if(location.hash==='#words')rend
 function autoEnd(me){if(me.done||call!==me||!conv)return;const c=conv;try{c.endSession()}catch(e){}finishCall(me)}
 function closeCall(){callEl.className='hide';$('#done').classList.add('hide');document.body.classList.remove('calling','docked');call=null;renderHome()}
 $('#callSpk').onclick=()=>{spkKick();callStatus('Speaker on 🔊 — if it is still quiet, turn up the volume buttons');};
+$('#callHelp').onclick=()=>{const p=$('#helpP');p.classList.toggle('hide');if(!p.classList.contains('hide')){$('#helpWho').textContent=COACH[(call&&call.who)||'sam'].n;$('#helpWarm').innerHTML=warmHtml((call&&call.warm)||WARM['Daily Chat'],true);$('#helpRes').innerHTML=warmHtml(RESCUE,true)}};
+$('#helpX').onclick=()=>$('#helpP').classList.add('hide');
+$('#helpAsk').onclick=()=>{$('#helpP').classList.add('hide');if(!call||call.done||!conv)return;const t='APP: The learner tapped Help. Give two short example answers they could say to your last question, then wait for them to try.';call.sent=t;try{conv.sendUserMessage(t)}catch(e){};callStatus(COACH[call.who].n+' is giving you ideas…')};
 $('#callEnd').onclick=async()=>{if(call&&!call.done&&conv){const c=conv;$('#callEnd').disabled=true;try{await c.endSession()}catch(e){}$('#callEnd').disabled=false;finishCall(call)}else if(call&&!call.done&&!conv){call.done=true;closeCall()}else closeCall()};
 $('#callMute').onclick=()=>{if(!conv)return;const m=$('#callMute').dataset.m!=='1';try{conv.setMicMuted(m)}catch(e){}$('#callMute').dataset.m=m?'1':'';$('#callMute').textContent=m?'🔇':'🎤';callStatus(m?'Your microphone is off':'Listening… go ahead')};
 $('#callLog').addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeCall()});
@@ -1012,7 +1030,7 @@ function curUnit(){return UNITS[Math.min(S.path.u,UNITS.length-1)]}
 function renderHome(){const u=curUnit(),L=S.path.l,x=xpToday(),g=S.goal,pct=Math.min(1,x/g),st=streak();
  $('#gRing').setAttribute('stroke-dasharray',(pct*251.3).toFixed(1)+' 252');$('#gTxt').textContent=x>=g?'✓':Math.round(pct*100)+'%';
  $('#gTitle').textContent=x>=g?'Daily goal done! 🎉':'Daily goal';$('#gSub').textContent=x+' / '+g+' XP today';
- $('#gChips').innerHTML=`<span>🔥 ${st} day${st===1?'':'s'}</span><span>⭐ ${Object.values(S.xp).reduce((a,b)=>a+b,0)} XP</span><span>🎓 ${esc(level())==='?'?'B1':esc(level())}</span>`;
+ $('#gChips').innerHTML=`<span>🎙 ${fmtMin(speakToday())} min spoken</span><span>🔥 ${st} day${st===1?'':'s'}</span><span>⭐ ${Object.values(S.xp).reduce((a,b)=>a+b,0)} XP</span><span>🎓 ${esc(level())==='?'?'B1':esc(level())}</span>`;
  $('#gFlame').setAttribute('style',sq('flame')+';width:64px');
  const un=$('#unitCard');un.style.background=`linear-gradient(135deg,${u.c},${u.c}cc 60%,${u.c}99)`;
  un.innerHTML=`<div><div class="lv">Unit ${S.path.u+1} · ${u.lv}</div><h2>${esc(u.t)}</h2><p>${esc(u.d)}</p><div class="ubar"><i style="width:${Math.min(5,L)/5*100}%"></i></div></div><div class="wd" style="${wd(u.img)}"></div>`;
@@ -1027,9 +1045,126 @@ function renderHome(){const u=curUnit(),L=S.path.l,x=xpToday(),g=S.goal,pct=Math
  $('#missionCard').innerHTML=`<div class="row" style="flex-wrap:nowrap;gap:14px"><div class="sq" style="${sq('m_mission')};width:64px"></div><div style="flex:1"><span class="pill">This week's mission</span><h3 style="margin:6px 0 2px">${esc(mi[0])}</h3><p class="small muted" style="margin:0">${esc(mi[1])}</p></div></div><div class="row" style="margin-top:12px"><button id="mDone" class="${md?'':'main'}" style="flex:1">${md?'Done ✓':'I did it'}</button><button id="mDeb" class="ghost" style="flex:1">Tell Sam</button></div>`;
  $('#mDone').onclick=()=>{if(S.missions[key])delete S.missions[key];else{S.missions[key]={t:mi[0],d:dkey()};addXP(20);confetti()}save();renderHome()};
  $('#mDeb').onclick=()=>openSheet('sam','Mission Debrief','Mission debrief');
- $('#hMin').textContent=Math.round(S.sessions.reduce((a,s)=>a+(s.dur||0),0));$('#hPh').textContent=S.phrases.length;const lr=S.reads.at(-1);$('#hWpm').textContent=lr?lr.wpm:'–';$('#hLvl').textContent=level()}
-function talkChallenge(u){const ps=u.items.map(i=>core(i.p)).join(', ');openSheet('sam','Unit '+(S.path.u+1)+' talk challenge',`Unit challenge: ${u.t}. Use these phrases with me in a real scene: ${ps}`)}
+ $('#hMin').textContent=fmtMin(speakTotal());$('#hPh').textContent=S.phrases.length;const lr=S.reads.at(-1);$('#hWpm').textContent=lr?lr.wpm:'–';$('#hLvl').textContent=level()}
+function talkChallenge(u){const ps=u.items.map(i=>core(i.p)).join(', ');openSheet('sam','Unit '+(S.path.u+1)+' talk challenge',`Unit challenge: ${u.t}. Use these phrases with me in a real scene: ${ps}`,u.items.slice(0,6).map(i=>[core(i.p),i.m]))}
 /* ---------- lessons ---------- */
+/* ---------- speaking time ---------- */
+function wcount(t){return String(t||'').trim().split(/\s+/).filter(Boolean).length}
+function addSpeak(sec){if(!(sec>0))return;const k=dkey();S.speak=S.speak||{};S.speak[k]=Math.round((S.speak[k]||0)+sec);save()}
+function speakToday(){return (S.speak&&S.speak[dkey()])||0}
+function speakTotal(){return Object.values(S.speak||{}).reduce((a,b)=>a+b,0)}
+function fmtMin(sec){const m=sec/60;return m<1&&sec>0?'<1':String(Math.round(m))}
+
+/* ---------- warm-up phrases (before a call + Help panel) ---------- */
+const RESCUE=[["Sorry, could you say that again?","When you didn't catch it"],["Could you say it more slowly, please?","When it's too fast"],["What do you mean by…?","When one word is new"],["Give me a second to think.","When you need time"],["How do you say … in English?","When a word is missing"]];
+const WARM={
+'Daily Chat':[["Not much, just the usual.","Answer to 'What's up?'"],["It's been a long day, honestly.","Talk about your day"],["I'm thinking about…","Share a plan"],["What about you?","Keep it going"]],
+'Real-Life Scenes':[["I was wondering if you could help me.","Polite start"],["I'd like to…","Say what you need"],["Is there any way to…?","Ask for a solution"],["That doesn't seem right to me.","Polite complaint"]],
+'Phone Call':[["Hi, I'm calling about…","Open the call"],["Could you spell that for me?","Names and emails"],["Sorry, you're breaking up.","Bad connection"],["Let me make sure I got that right.","Check details"]],
+'Deep Talk':[["The way I see it…","Give your view"],["On the other hand…","Show the other side"],["That depends on…","Add nuance"],["Let me put it this way…","Explain again"]],
+'Debate':[["I see your point, but…","Disagree politely"],["That's true to some extent.","Agree a little"],["Here's the thing…","Make a strong point"],["Can you give me an example?","Push back"]],
+'Listening Drill':[["Could you play that once more?","Ask to repeat"],["I caught the first part.","Say what you heard"],["Wanna = want to","Fast speech"],["Gonna = going to","Fast speech"]],
+'Accent Drills':[["very / berry","v and b"],["think / sink","th and s"],["ship / sheep","short and long i"],["PHO-to-graph","Word stress"]],
+'Fix My Mistakes':[["I've lived here for two years.","Present perfect"],["I'm good at it.","Preposition 'at'"],["She told me to wait.","tell + to"],["Can you tell me where it is?","Question word order"]],
+'Story Builder':[["So, it all started when…","Start a story"],["All of a sudden…","Surprise"],["After that…","Next event"],["In the end…","Finish the story"]],
+'Fluency 4-3-2':[["Let me tell you about…","Start"],["The main thing is…","Key point"],["Long story short…","Shorten it"],["Anyway…","Move on"]],
+'Mission Debrief':[["It went better than I expected.","Positive"],["I got a bit nervous when…","Be honest"],["I didn't know what to say when…","Ask for help"],["Next time I'll…","Plan"]],
+'Speaking Test':[["Let me think for a second.","Buy time"],["If I had the chance, I'd…","Hypothetical"],["What I mean is…","Rephrase"],["In my experience…","Give examples"]],
+'Small Talk':[["Busy day today, huh?","Easy opener"],["How's your day going?","Friendly question"],["Oh nice! How was it?","Keep it going"],["Well, nice chatting with you!","Polite exit"]],
+'Humour Lab':[["I'm not a morning person, clearly.","Light self-joke"],["This line is moving slower than my Wi-Fi.","Friendly exaggeration"],["Ha, fair enough!","React to a joke"],["You're not wrong!","Play along"]],
+'Dating & Flirting':[["Is this seat taken?","Easy opener"],["I like your style.","Light compliment"],["Want to grab a coffee sometime?","Ask someone out"],["No worries, nice talking to you!","Handle a 'no'"]],
+'Texting':[["Hey, it was great meeting you!","First text"],["Are you free this weekend?","Suggest a plan"],["Haha, that's hilarious","React"],["Sounds good, see you then!","Confirm"]],
+'Party Hello':[["Mind if I join you?","Join a group"],["How do you all know each other?","Group question"],["Wait, what happened next?","Show interest"],["I'm gonna grab a drink, catch you later.","Exit"]],
+'Barbershop Chat':[["Just a trim, please.","Ask for a cut"],["Busy today?","Easy opener"],["Got any plans for the weekend?","Small talk"],["Looks great, thanks!","Finish"]]};
+function warmFor(title){for(const k in WARM)if(title&&title.toLowerCase().startsWith(k.toLowerCase()))return WARM[k];return WARM['Daily Chat']}
+function warmHtml(list,quiet){return list.map(([p,m])=>`<button class="warm" ${quiet?'':`data-say="${esc(p.replace(/…/g,'...'))}"`}><b>${esc(p)}</b><span>${esc(m)}</span></button>`).join('')}
+
+/* ---------- Quick Reply bank ---------- */
+const QB=[
+["What did you do last weekend?",["Not much, I just relaxed at home and saw some friends.","I went out for dinner and watched a movie."]],
+["How was your day so far?",["Pretty busy, but it's going well, thanks.","Honestly, a bit tiring. I've been running around all day."]],
+["What are you doing tonight?",["Nothing special, probably just cooking and watching something.","I'm meeting a friend for coffee."]],
+["Do you have any plans for the holidays?",["I'm not sure yet, maybe a short trip.","I'm just going to rest and spend time with family."]],
+["Where are you from originally?",["I'm originally from … but I've been here for a few years.","I grew up in a small town, but I live in the city now."]],
+["What do you do for work?",["I work in … It keeps me pretty busy.","I'm between jobs right now, so I'm studying."]],
+["What kind of food do you like?",["I love spicy food, especially…","I'm pretty easy. I'll eat almost anything."]],
+["Have you been here before?",["No, it's my first time. It looks great!","Yeah, a couple of times. The coffee is really good."]],
+["Can I help you find something?",["Yes, please. I'm looking for…","I'm just looking, thanks."]],
+["Would you like anything else?",["No, that's all, thanks.","Actually, could I get a glass of water too?"]],
+["Is everything okay with your order?",["Yes, everything's great, thanks.","Actually, I think there's a small mistake here."]],
+["How long have you lived here?",["About three years now.","Not long, just a few months."]],
+["What's the best part of your job?",["The people I work with, for sure.","I like that every day is different."]],
+["What do you usually do to relax?",["I go for a walk or listen to music.","Honestly, I just watch a show and switch off."]],
+["Did you see the news today?",["No, I didn't have time. What happened?","Yeah, I saw something about…"]],
+["What's your favourite season and why?",["Summer, because the days are long and warm.","Fall. I love the colours and the cool air."]],
+["If you could travel anywhere, where would you go?",["I'd love to go to Japan. The food and culture look amazing.","Probably somewhere with a beach and no phone signal."]],
+["What's something you're learning right now?",["I'm working on my English, especially speaking.","I'm trying to learn how to cook better."]],
+["Sorry, is this seat taken?",["No, go ahead!","Sorry, I'm saving it for a friend."]],
+["Can you tell me about yourself?",["Sure. I'm … and I work in … In my free time I like…","Well, I'm pretty easygoing. I love meeting new people."]],
+["Why do you want this job?",["I think my experience fits really well, and I want to grow.","I like what your company does, and I want to be part of it."]],
+["What would you do with a free day tomorrow?",["Sleep in, then go for a long walk.","I'd catch up with friends I haven't seen in a while."]],
+["What's the weather like today?",["It's freezing out there!","Pretty nice actually, sunny and warm."]],
+["Do you prefer cooking or eating out?",["Cooking, it's cheaper and healthier.","Eating out, I'm not a great cook to be honest."]],
+["How do you usually get to work?",["I drive, but traffic is terrible.","I take the bus. It gives me time to read."]],
+["What's a movie you really liked?",["I really liked … The story was amazing.","I don't watch many movies, but I love series."]],
+["Do you think phones make us less social?",["In a way, yes. People look at screens instead of each other.","Not really. They help me stay in touch with family."]],
+["What's one goal you have this year?",["I want to speak English with more confidence.","I'd like to save money and travel more."]],
+["Can you recommend a good place to eat?",["Sure, there's a great place near…","Hmm, it depends. What kind of food do you like?"]],
+["What made you smile today?",["A friend sent me a funny video.","Honestly, the sun came out this morning."]],
+["Sorry I'm late, did I miss anything?",["No worries, we just started.","Just the introductions, nothing important."]],
+["How was the traffic?",["Terrible! It took me forever.","Not bad at all, surprisingly."]]];
+
+/* ---------- Quick Reply drill ---------- */
+function startQuick(){const used=S.qrUsed||[];let pool=QB.map((x,i)=>i).filter(i=>!used.includes(i));if(pool.length<6){pool=QB.map((x,i)=>i);S.qrUsed=[]}
+ const pick=shuffle(pool).slice(0,6);S.qrUsed=(S.qrUsed||[]).concat(pick);save();
+ LS={kind:'qr',q:pick.map(i=>({t:'quick',qq:QB[i][0],ans:QB[i][1]})),i:0,done:0,errs:0,t0:Date.now(),total:6,rts:[],words:0,passed:0};
+ LS.q.forEach(q=>speechBlob(q.qq,true));
+ $('#lesson').classList.remove('hide');document.body.style.overflow='hidden';renderQ()}
+let qrT=null,qrStart=0;
+function quickRender(q,B){clearInterval(qrT);q.rt=null;q.heard='';q.words=0;sel=null;
+ B.innerHTML=`<p class="lq">Quick reply ⚡</p><p class="small muted" style="margin-top:-6px">Answer out loud in a full sentence. Start within 5 seconds — don't translate, just talk.</p>
+ <div class="qrrow"><button class="bigplay2" id="qPlay" aria-label="Hear the question again">🔊</button><div class="qtimer" id="qTimer"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="none" stroke="#E4DEFF" stroke-width="7"/><circle id="qArc" cx="32" cy="32" r="28" fill="none" stroke="#10B981" stroke-width="7" stroke-linecap="round" stroke-dasharray="176 176" transform="rotate(-90 32 32)"/></svg><b id="qSec">5</b></div></div>
+ <div class="lph hide" id="qTxt"><b>${esc(q.qq)}</b></div><button class="ghost sm" id="qShow" style="margin:0 auto 6px;display:block">Show the question</button>
+ <button class="mic" id="lMic" disabled>🎙️</button><p class="center small muted" id="lMicT">Listen to the question…</p><div class="heardbox hide" id="qHeard"></div>`;
+ const skip=document.createElement('button');skip.className='ghost wide';skip.style.marginTop='10px';skip.textContent="I can't speak now";skip.onclick=()=>{sel='skip';check()};B.appendChild(skip);
+ setBtn('I answered ✓',true,check);
+ $('#qShow').onclick=()=>{$('#qTxt').classList.remove('hide');$('#qShow').remove()};
+ $('#qPlay').onclick=()=>say(q.qq,1);
+ $('#lMic').onclick=()=>quickListen(q);
+ setTimeout(async()=>{await say(q.qq,1);if(!LS||LS.q[LS.i]!==q)return;quickClock(q)},300)}
+function quickClock(q){const m=$('#lMic');if(!m)return;m.disabled=false;m.classList.add('pulse');$('#lMicT').textContent='Tap the mic and answer now!';setBtn('I answered ✓',false,()=>{sel='self';check()});
+ qrStart=performance.now();clearInterval(qrT);qrT=setInterval(()=>{const left=Math.max(0,5-(performance.now()-qrStart)/1000),a=$('#qArc'),s=$('#qSec');if(!a){clearInterval(qrT);return}
+  a.setAttribute('stroke-dasharray',(left/5*176).toFixed(1)+' 176');a.setAttribute('stroke',left>2?'#10B981':left>0?'#F59E0B':'#EF4444');s.textContent=q.rt!=null?'✓':Math.ceil(left);
+  if(left<=0&&q.rt==null){s.textContent='!';$('#lMicT').textContent=rec?'Keep going, finish your answer.':'Time is up — answer anyway, it still counts as practice.'}
+  if(left<=0||q.rt!=null)clearInterval(qrT)},100)}
+function quickListen(q){const SR=window.SpeechRecognition||window.webkitSpeechRecognition,m=$('#lMic'),T=$('#lMicT');
+ if(rec){finishRec();return}
+ m.classList.remove('pulse');
+ if(!SR){T.textContent='Answer out loud, then tap "I answered".';sel='self';return}
+ let heard='',done=false,t1=null,t2=null,sp0=0,sp1=0;rec=new SR();const r=rec;r.lang='en-US';r.interimResults=true;r.continuous=true;r.maxAlternatives=1;
+ m.classList.add('rec');T.textContent='Listening… tap the mic when you finish';
+ const end=()=>{if(done)return;done=true;setTimeout(spkReset,200);clearTimeout(t1);clearTimeout(t2);m.classList.remove('rec');if(r._x)return;if(rec===r)rec=null;try{r.stop()}catch(e){}
+  if(heard){q.heard=heard;q.words=wcount(heard);addSpeak(Math.max(q.words/2.2,(sp1-sp0)/1000));sel='heard';check()}
+  else{q.miss=(q.miss||0)+1;T.textContent=q.miss>1?'I could not hear you. That is OK — tap "I answered" to go on.':'I could not hear you. Tap the mic and try again.'}};
+ finishRec=end;
+ r.onresult=e=>{const now=performance.now();if(q.rt==null){q.rt=Math.max(0,(now-qrStart)/1000-0.4);sp0=now}sp1=now;heard=[...e.results].map(x=>x[0].transcript).join(' ').trim();
+  const hb=$('#qHeard');if(hb){hb.classList.remove('hide');hb.innerHTML='<span class="lbl">🎧 I heard</span>“'+esc(heard)+'”'}clearTimeout(t2);t2=setTimeout(end,2200)};
+ r.onerror=end;r.onend=end;t1=setTimeout(end,20000);
+ try{r.start()}catch(e){end()}}
+function quickCheck(q){clearInterval(qrT);const a=q.ans.map(x=>`<div class="ph-row"><button class="hear sm" data-say="${esc(x.replace(/…/g,''))}">🔊</button><div style="flex:1">${esc(x)}</div></div>`).join('');
+ if(sel==='skip'){LS.errs++;foot('bad','Skipped','A natural answer:'+a);return}
+ if(sel==='self'){LS.done++;sfx.ok();foot('ok','Marked as done','Not scored: the app did not hear you. A natural answer:'+a);return}
+ const rt=q.rt==null?99:q.rt,fast=rt<=5,full=q.words>=4;LS.rts.push(rt);LS.words+=q.words;
+ if(fast&&full){LS.done++;LS.passed++;sfx.ok();foot('ok',rt<=2?'Lightning fast! ⚡':'Nice and natural!',`Started in <b>${rt.toFixed(1)} s</b> · <b>${q.words}</b> words. Another way to say it:`+a)}
+ else{LS.errs++;sfx.bad();foot('bad',!fast?'A bit slow — that\'s okay':'Try a longer answer',`${!fast?`You started after <b>${rt.toFixed(1)} s</b>. Aim for under 5 — start with "Well…" or "Hmm, let me think…" to buy time.`:`Only <b>${q.words}</b> word${q.words===1?'':'s'}. Add a reason or a detail: "…because…"`} Try one of these:`+a)}}
+function finishQuick(){const n=LS.q.length,avg=LS.rts.length?LS.rts.filter(x=>x<99).reduce((a,b)=>a+b,0)/Math.max(1,LS.rts.filter(x=>x<99).length):0,xp=LS.passed*3+5;LS.fin=1;
+ S.qr=S.qr||[];S.qr.push({d:dkey(),passed:LS.passed,n,avg:+avg.toFixed(1),words:LS.words});mark('quick');addXP(xp,false);save();sfx.win();confetti();$('#lPbar').style.width='100%';
+ const prev=S.qr.length>1?S.qr[S.qr.length-2]:null,better=prev&&prev.avg&&avg&&avg<prev.avg;
+ $('#lBody').innerHTML=`<div class="fin pop"><div class="sq" style="${sq('trophy')}"></div><h1>Round done!</h1><p class="muted">${better?'Faster than last time 🚀':'Fast answers build real fluency.'}</p>
+ <div class="fstats"><div style="background:linear-gradient(135deg,#F5B700,#F59E0B)">TOTAL XP<b>+${xp}</b></div><div style="background:linear-gradient(135deg,#10B981,#059669)">ANSWERED<b>${LS.passed}/${n}</b></div><div style="background:linear-gradient(135deg,#6246EA,#8B5CF6)">AVG START<b>${avg?avg.toFixed(1)+'s':'–'}</b></div></div>
+ <div class="card" style="text-align:left"><b>Tip</b><p class="small muted" style="margin:4px 0 0">Native speakers buy time with short fillers: "Well…", "Hmm, good question…", "Let me think…". Use them instead of staying silent.</p></div></div>`;
+ foot('');setBtn('Continue',false,closeLesson)}
+
 let LS=null;window.__ls=()=>LS;window.__rq=()=>renderQ();
 function buildLesson(ui,li){const u=UNITS[ui],its=u.items,A=its[li*2],B=its[li*2+1],pool=li>0?its.slice(0,li*2):(ui>0?UNITS[ui-1].items:its.slice(2)),R=pool[Math.floor(Math.random()*pool.length)];
  return [{t:'mean',it:A},{t:'listen',it:B},{t:'gap',it:A},{t:'natural',it:B},{t:'build',it:A},{t:'say',it:B},{t:Math.random()<.5?'mean':'natural',it:R}].map(q=>Object.assign(q,{u}))}
@@ -1043,14 +1178,14 @@ let sel=null,built=[],rec=null;
 function foot(state,title,sub){const f=$('#lFoot');f.className='lfoot'+(state?' '+state:'');$('#lFb').innerHTML=title?`<p class="fbt">${title}</p>${sub?`<p class="small" style="margin:0 0 10px">${sub}</p>`:''}`:''}
 function setBtn(txt,dis,fn){const b=$('#lBtn');b.textContent=txt;b.disabled=dis;b.onclick=fn}
 function say(t,r=.95){return fallbackSay(t,r)}
-function renderQ(){const q=LS.q[LS.i];sel=null;built=[];stopRec();$('#lPbar').style.width=(LS.done/LS.total*100)+'%';foot('');const B=$('#lBody');let h='';const it=q.it;
+function renderQ(){const q=LS.q[LS.i];sel=null;built=[];stopRec();$('#lPbar').style.width=(LS.done/LS.total*100)+'%';foot('');const B=$('#lBody');let h='';const it=q.it;if(q.t==='quick'){$('#lPbar').style.width=(LS.i/LS.total*100)+'%';quickRender(q,B);return}
  if(q.t==='mean'){const o=shuffle([it.m,...distract(q,'m')]);q.ans=it.m;h=`<p class="lq">What does this mean?</p><div class="lph"><b>${esc(it.p)}</b><button class="hear sm" data-say="${esc(it.p)}">🔊</button></div><div class="opts">${o.map(x=>`<button class="opt" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>`}
  else if(q.t==='listen'){const o=shuffle([it.p,...distract(q,'p')]);q.ans=it.p;h=`<p class="lq">Tap what you hear</p><button class="bigplay2" id="lPlay">🔊</button><div class="opts">${o.map(x=>`<button class="opt" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;setTimeout(()=>say(it.p),350)}
  else if(q.t==='gap'){const c=core(it.p),re=new RegExp(c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'),ok=re.test(it.ex);if(!ok){q.t='natural';return renderQ()}
   const o=shuffle([c,...distract(q,'p').map(core)]);q.ans=c;h=`<p class="lq">Complete the sentence</p><div class="gapline">${esc(it.ex).replace(re,'<u>&nbsp;?&nbsp;</u>')}</div><div class="opts">${o.map(x=>`<button class="opt" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>`}
  else if(q.t==='natural'){const o=shuffle([it.good,it.bad]);q.ans=it.good;h=`<p class="lq">Which one sounds natural?</p><div class="opts">${o.map(x=>`<button class="opt" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>`}
  else if(q.t==='build'){const w=it.good.split(/\s+/);q.ans=it.good;q.words=shuffle(w.map((x,i)=>({x,i})));h=`<p class="lq">Build the sentence you hear</p><div class="row" style="justify-content:center;margin-bottom:12px"><button class="bigplay2" style="width:84px;height:84px;font-size:34px;margin:0" data-say="${esc(it.good)}">🔊</button></div><div class="built" id="lBuilt"></div><div class="bank" id="lBank">${q.words.map((o,k)=>`<button class="wt" data-k="${k}">${esc(o.x)}</button>`).join('')}</div>`;setTimeout(()=>say(it.good),350)}
- else if(q.t==='say'){q.ans=it.good;h=`<p class="lq">Say it out loud</p><div class="lph"><b>${esc(it.good)}</b><button class="hear sm" data-say="${esc(it.good)}">🔊</button></div><button class="mic" id="lMic">🎙️</button><p class="center small muted" id="lMicT">Tap the mic and read the sentence.</p><div class="saidw center" id="lSaid"></div>`}
+ else if(q.t==='say'){q.ans=it.good;h=`<p class="lq">Say it out loud</p><div class="lph"><b>${esc(it.good)}</b><button class="hear sm" data-say="${esc(it.good)}">🔊</button></div><button class="mic" id="lMic">🎙️</button><p class="center small muted" id="lMicT">Tap the mic and read the sentence.</p><div class="saidw center" id="lSaid"></div><div class="heardbox hide" id="lHeard"></div>`}
  B.innerHTML=h;B.scrollTop=0;
  $$('#lBody .opt').forEach(b=>b.onclick=()=>{$$('#lBody .opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b.dataset.v;setBtn('Check',false,check)});
  if($('#lPlay'))$('#lPlay').onclick=()=>say(it.p);
@@ -1066,7 +1201,7 @@ function listenSay(q){const SR=window.SpeechRecognition||window.webkitSpeechReco
  m.classList.add('rec');T.textContent='Listening… read the sentence, then tap the mic to stop';
  sel='self';setBtn('I said it ✓',false,check);
  const end=()=>{if(done)return;done=true;setTimeout(spkReset,200);if(r._x){clearTimeout(t1);clearTimeout(t2);m.classList.remove('rec');return}clearTimeout(t1);clearTimeout(t2);m.classList.remove('rec');if(rec===r)rec=null;try{r.stop()}catch(e){}
-  if(heard){sel=heard;showSaid(q,heard);setBtn('Check',false,check);T.textContent='Tap the mic to try again, or tap Check.'}
+  if(heard){sel=heard;showSaid(q,heard);addSpeak(wcount(heard)/2.2);setBtn('Check',false,check);T.textContent='Tap the mic to try again, or tap Check.'}
   else{q.miss=(q.miss||0)+1;T.textContent=q.miss>1?'I could not hear you. That is OK — tap "I said it" to go on.':'I could not hear you. Tap the mic and try again.';sel='self';setBtn('I said it ✓',false,check)}};
  finishRec=end;
  r.onresult=e=>{heard=[...e.results].map(x=>x[0].transcript).join(' ').trim();showSaid(q,heard);clearTimeout(t2);
@@ -1074,14 +1209,15 @@ function listenSay(q){const SR=window.SpeechRecognition||window.webkitSpeechReco
  r.onerror=end;r.onend=end;t1=setTimeout(end,9000);
  try{r.start()}catch(e){end()}}
 let finishRec=()=>{};
-function showSaid(q,heard){const target=nrm(q.ans).split(' '),got=new Set(nrm(heard).split(' '));q.score=target.filter(w=>got.has(w)).length/target.length;$('#lSaid').innerHTML=q.ans.split(/\s+/).map((w,i)=>`<span class="${got.has(nrm(w))?'g':'r'}">${esc(w)}</span>`).join('')}
+function showSaid(q,heard){const target=nrm(q.ans).split(' '),got=new Set(nrm(heard).split(' '));q.hit=target.filter(w=>got.has(w)).length;q.tot=target.length;q.score=q.hit/q.tot;const hb=$('#lHeard');if(hb){hb.classList.remove('hide');hb.innerHTML='<span class="lbl">🎧 I heard</span>“'+esc(heard)+'”'}$('#lSaid').innerHTML=q.ans.split(/\s+/).map((w,i)=>`<span class="${got.has(nrm(w))?'g':'r'}">${esc(w)}</span>`).join('')}
 function check(){const q=LS.q[LS.i];let ok;if(q.t==='say')stopRec();
+ if(q.t==='quick'){stopRec();quickCheck(q);$('#lPbar').style.width=((LS.i+1)/LS.total*100)+'%';setBtn('Continue',false,()=>{LS.i++;if(LS.i>=LS.q.length)finishQuick();else renderQ()});return}
  if(q.t==='build')ok=nrm(built.map(k=>q.words[k].x).join(' '))===nrm(q.ans);
  else if(q.t==='say')ok=sel==='skip'||sel==='self'||(q.score||0)>=.7;
  else ok=sel===q.ans;
  $$('#lBody .opt').forEach(b=>{if(b.dataset.v===q.ans)b.classList.add('ok');else if(b.classList.contains('sel')&&!ok)b.classList.add('bad');b.disabled=true});
- if(ok){LS.done++;sfx.ok();const praise=['Great!','Nice!','Perfect!','You got it!','Excellent!'];foot('ok',praise[Math.floor(Math.random()*praise.length)],q.t==='mean'||q.t==='listen'?`<b>${esc(q.it.p)}</b> — ${esc(q.it.m)}`:q.t==='say'&&sel!=='skip'&&sel!=='self'?'Clear and natural.':'')}
- else{LS.errs++;sfx.bad();LS.q.push(Object.assign({},q,{score:0}));LS.total=Math.max(LS.total,LS.done+(LS.q.length-LS.i-1));foot('bad',q.t==='say'?'Almost! Try once more later.':'Correct answer:',`<b>${esc(q.ans)}</b>`)}
+ if(ok){LS.done++;sfx.ok();const praise=['Great!','Nice!','Perfect!','You got it!','Excellent!'];if(q.t==='say'&&sel==='self')foot('ok','Marked as done','Not scored: the app did not hear you.');else if(q.t==='say'&&sel==='skip')foot('ok','Skipped for now','');else foot('ok',praise[Math.floor(Math.random()*praise.length)],q.t==='mean'||q.t==='listen'?`<b>${esc(q.it.p)}</b> — ${esc(q.it.m)}`:q.t==='say'?`Clear: <b>${q.hit}</b> of <b>${q.tot}</b> words.`:'')}
+ else{LS.errs++;sfx.bad();LS.q.push(Object.assign({},q,{score:0}));LS.total=Math.max(LS.total,LS.done+(LS.q.length-LS.i-1));foot('bad',q.t==='say'?'Almost!':'Correct answer:',q.t==='say'?`<b>${q.hit||0}</b> of <b>${q.tot||0}</b> words were clear. You will try it again at the end.`:`<b>${esc(q.ans)}</b>`)}
  $('#lPbar').style.width=(LS.done/LS.total*100)+'%';
  setBtn('Continue',false,()=>{LS.i++;if(LS.i>=LS.q.length)finishLesson();else renderQ()})}
 function finishLesson(){const s=Math.round((Date.now()-LS.t0)/1000),acc=Math.round(LS.done/(LS.done+LS.errs)*100),xp=15+(LS.errs?0:5),u=UNITS[LS.ui];LS.fin=1;
@@ -1103,6 +1239,7 @@ function onboard(step=0,pick={}){const O=$('#onb'),I=$('#onbIn');O.classList.rem
   $('#onbBtn').onclick=()=>{S.goal=pick.g||30;if(pick.name!==undefined)S.name=pick.name;if(pick.lv&&!S.onb)S.path={u:pick.lv.u,l:0,best:{}};S.onb=1;save();O.classList.add('hide');document.body.style.overflow='';$('#onbBtn').disabled=false;renderHome();confetti()}}}
 
 function renderAll(){renderHeader();renderTalk();renderPlist();newDictSet();newPairs();route();installCard();$$('[data-sq]').forEach(e=>e.setAttribute('style',sq(e.dataset.sq)));$$('[data-wd]').forEach(e=>e.setAttribute('style',wd(e.dataset.wd)))}
+$('#goQuick').onclick=()=>startQuick();
 $('#chgLevel').onclick=()=>{S.onb=0;onboard(0,{})};
 setTimeout(()=>{if(!S.onb)onboard()},300);
 renderAll();
