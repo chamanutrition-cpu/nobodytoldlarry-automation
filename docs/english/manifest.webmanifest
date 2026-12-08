@@ -1,7 +1,7 @@
 {
   "name": "Banterly",
   "short_name": "Banterly",
-  "description": "Osama's English coach: talk, read, listen and review.",
+  "description": "Speak English with confidence: daily lessons and real conversations with AI coaches.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
