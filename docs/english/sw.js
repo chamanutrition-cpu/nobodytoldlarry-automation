@@ -1,10 +1,10 @@
 // Network first for the app, so updates show up right away; pictures are kept after the first load.
-const CACHE='banterly-v4';
+const CACHE='banterly-v5';
 self.addEventListener('install',e=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
-  if(u.hostname==='d8j0ntlcm91z4.cloudfront.net'){
+  if(u.hostname==='d8j0ntlcm91z4.cloudfront.net'||u.hostname==='d2ol7oe51mr4n9.cloudfront.net'){
     e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>{const c=res.clone();caches.open(CACHE).then(k=>k.put(r,c));return res})));return}
   if(u.origin!==location.origin)return;
   e.respondWith(fetch(r).then(res=>{if(res.ok){const c=res.clone();caches.open(CACHE).then(k=>k.put(r,c))}return res}).catch(()=>caches.match(r).then(m=>m||caches.match('./'))));
