@@ -100,6 +100,8 @@ nav.tabs svg{width:25px;height:25px}
  <a class="tile" href="#words" id="tileRev"><div class="wd" data-wd="words"></div><b>Review</b><span>Phrases waiting</span></a>
  <a class="tile" href="#read"><div class="wd" data-wd="read"></div><b>Read</b><span>Read aloud, get feedback</span></a>
  <a class="tile" href="#listen"><div class="wd" data-wd="listen"></div><b>Listen</b><span>Train your ear</span></a>
+ <a class="tile" href="#" id="tileShadow"><div class="tico" style="background:linear-gradient(135deg,#14B8A6,#0EA5E9)">🦜</div><b>Shadowing</b><span>Copy a native, hear yourself</span></a>
+ <a class="tile" href="#" id="tileDiary"><div class="tico" style="background:linear-gradient(135deg,#EC4899,#8B5CF6)">🎙️</div><b>Voice diary</b><span id="diarySub">1 minute a week</span></a>
 </div>
 <div class="card hide" id="installCard">
  <div class="sync"><div style="font-size:30px">📲</div>
@@ -197,6 +199,8 @@ nav.tabs svg{width:25px;height:25px}
   <div class="row" style="justify-content:space-between"><span class="pill" id="rLevel"></span><span class="small muted">Tap any word to hear it</span></div>
   <h2 id="rTitle" style="margin-top:8px"></h2>
   <div class="text" id="rText"></div>
+  <button class="ghost wide" id="rRec" style="margin-top:12px">🎙 Record yourself &amp; compare with the native</button>
+  <div id="rCmp"></div>
  </div>
  <div class="card">
   <div class="seg" id="rTabs"><button class="on" data-t="time">⏱ Time it</button><button data-t="sam">🎙 Read with Sam</button><button data-t="hard">★ Hard words</button></div>
@@ -450,6 +454,8 @@ nav.tabs a[aria-current=page] svg{background:light-dark(#EEEAFE,#2A2552);border-
 .qrrow{display:flex;align-items:center;justify-content:center;gap:22px;margin:6px 0 10px}.qrrow .bigplay2{margin:0;width:84px;height:84px;font-size:34px}
 .qtimer{position:relative;width:76px;height:76px}.qtimer svg{width:76px;height:76px}.qtimer b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 26px Outfit,system-ui,sans-serif;color:var(--ink)}
 .helpp{position:absolute;left:0;right:0;bottom:0;max-height:72%;overflow-y:auto;background:var(--card);border-radius:24px 24px 0 0;box-shadow:0 -10px 30px #0002;padding:18px 18px calc(18px + env(safe-area-inset-bottom));z-index:5}
+.cmp{background:#fff;border-radius:20px;padding:14px;margin-top:14px;box-shadow:var(--shadow)}.cmpT{margin:0 0 10px;font-weight:700;font-size:15px}.cmprow{display:flex;gap:8px;margin-bottom:10px}.cbtn{flex:1;min-height:46px;padding:8px;border-radius:14px;background:#F4F1FF;border:0;font-weight:700;color:var(--pri)}.cbtn:disabled{opacity:.4}.crec.recing{background:var(--red,#EF4444);box-shadow:0 5px 0 #B91C1C}.cmsg{margin:8px 0 0;text-align:center;font-size:14px;color:var(--muted)}
+.card .cmp{box-shadow:none;padding:0;margin-top:8px}.tico{aspect-ratio:4/3;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:52px;margin-bottom:8px}
 .qrcard{display:flex;align-items:center;gap:14px;width:100%;margin-top:12px;padding:14px 16px;border-radius:22px;border:0;text-align:left;color:#fff;background:linear-gradient(135deg,#F97316,#F59E0B);box-shadow:0 6px 0 #C2410C}.qrcard .qi{font-size:34px}.qrcard b{display:block;font:800 19px Outfit,system-ui,sans-serif}.qrcard span{font-size:14px;opacity:.95}
 .sheet .in{max-height:92vh;overflow-y:auto}
 .saidw span{font:700 20px Outfit,system-ui,sans-serif;margin-right:6px}.saidw .g{color:var(--green)}.saidw .r{color:var(--red);text-decoration:underline}
@@ -525,9 +531,9 @@ const MISSIONS=[
 
 const DICT=[
 ["What do you wanna do this weekend?","wanna = want to"],["I'm gonna grab a coffee, you want one?","gonna = going to"],["Did you get a chance to look at it?","did you → “didja”"],
-["It's kinda cold out there today, eh?","kinda = kind of; eh = right?"],["Let me know if you need anything else.",""],["I'll be there in like ten minutes.","like = about"],
+["It's kinda cold out there today, isn't it?","kinda = kind of"],["Let me know if you need anything else.",""],["I'll be there in like ten minutes.","like = about"],
 ["Sorry, could you say that again?",""],["We should totally hang out sometime.","hang out = spend time together"],["I've been meaning to call you.","have been meaning to = wanted to for a while"],
-["What did you end up doing last night?","end up = finally do"],["Can I get a medium double double?","double double = 2 cream, 2 sugar"],["The traffic was crazy on the 401 this morning.",""],
+["What did you end up doing last night?","end up = finally do"],["Can I get a medium coffee with milk, no sugar?",""],["The traffic was crazy on the highway this morning.",""],
 ["It's not a big deal, don't worry about it.",""],["I'm just gonna run to the store real quick.","real quick = quickly"],["Have you been here before?","have you → “havya”"],
 ["That makes sense, thanks for explaining.",""],["We're running a little behind today.","running behind = late"],["Would you mind holding the door?",""],
 ["How's it going? Long time no see.",""],["I'll get back to you by the end of the day.","get back to you = reply later"],["What are you up to on Saturday?","up to = doing"],
@@ -803,14 +809,20 @@ const sentences=t=>t.match(/[^.!?]+[.!?]+["”]?\s*/g)||[t];
 const allP=()=>PASSAGES.concat(S.custom||[]);
 function renderPlist(){$('#plist').innerHTML=allP().map((p,i)=>{const best=S.reads.filter(r=>r.n===p.n).map(r=>r.wpm);return `<button class="pitem ${best.length?'done':''}" data-i="${i}"><span class="n">${typeof p.n==='number'?p.n:'★'}</span><span><b style="font-family:Outfit,system-ui,sans-serif">${esc(p.title)}</b><br><span class="small muted">${esc(p.level)}${best.length?' · best '+Math.max(...best)+' wpm':''}</span></span><span class="pill">${esc(p.level)}</span></button>`}).join('');
  $$('#plist .pitem').forEach(b=>b.onclick=()=>openReader(allP()[+b.dataset.i]))}
-function openReader(p){cur=p;sIdx=0;$('#readList').classList.add('hide');$('#reader').classList.remove('hide');$('#rTitle').textContent=p.title;$('#rLevel').textContent=p.level;
+function openReader(p){cur=p;sIdx=0;$('#rCmp').innerHTML='';$('#rRec').classList.remove('hide');$('#readList').classList.add('hide');$('#reader').classList.remove('hide');$('#rTitle').textContent=p.title;$('#rLevel').textContent=p.level;
  if(typeof p.n==='number'){pack('p'+p.n);pack('w'+p.n)}
  $('#rText').innerHTML=sentences(p.text).map((s,i)=>`<span class="s" data-s="${i}">`+s.split(/(\s+)/).map(w=>/\S/.test(w)?`<span class="w">${esc(w)}</span>`:w).join('')+'</span>').join('');
  $('#rSay').textContent=typeof p.n==='number'?`"Reading, passage ${p.n}"`:'"Reading coach"';$('#copyBox').classList.toggle('hide',typeof p.n==='number');
  $('#rHard').innerHTML=(p.hard||[]).map(h=>`<button class="chip" data-w="${esc(h)}">🔊 ${esc(h)}</button>`).join('')||'<p class="muted small">None listed.</p>';
  $('#tOut').textContent='';$('#dOut').textContent='';resetTimer();setPlayIcon(false);window.scrollTo(0,0)}
 $('#rCopy').onclick=async()=>{try{await navigator.clipboard.writeText(cur.text);toast('Copied. Paste it in the message box on Sam\'s page.')}catch(e){toast('Copy did not work. Press and hold the text to copy it.')}};
-$('#rBack').onclick=()=>{stopReading();$('#reader').classList.add('hide');$('#readList').classList.remove('hide');renderPlist()};
+function readerCmp(i){const ss=sentences(cur.text);i=Math.max(0,Math.min(ss.length-1,i));sIdx=i;hl(i);const t=ss[i].trim();
+ $('#rCmp').innerHTML=`<div class="card" style="margin-top:12px"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><b>Record &amp; compare</b><span class="small muted">Sentence ${i+1} of ${ss.length}</span></div><p style="font-size:18px;line-height:1.5;margin:8px 0">${esc(t)}</p><div class="row" style="gap:8px;margin-bottom:8px"><button class="ghost sm" id="rcP" ${i?'':'disabled'}>‹ Previous</button><button class="ghost sm" id="rcN" ${i<ss.length-1?'':'disabled'}>Next ›</button><button class="ghost sm" id="rcX" style="margin-left:auto">Close</button></div>${cmpHtml('cmpR','Native vs you')}</div>`;
+ cmpWire('cmpR',()=>typeof cur.n==='number'?play('p'+cur.n,'p'+cur.n+'s'+i,t,1):fallbackSay(t,1));
+ $('#rcP').onclick=()=>readerCmp(i-1);$('#rcN').onclick=()=>readerCmp(i+1);$('#rcX').onclick=()=>{stopVoice();$('#rCmp').innerHTML='';$('#rRec').classList.remove('hide')};$('#rRec').classList.add('hide');
+ $('#rCmp').scrollIntoView({behavior:'smooth',block:'center'})}
+$('#rRec').onclick=()=>{stopReading();readerCmp(sIdx||0)};
+$('#rBack').onclick=()=>{stopReading();stopVoice();$('#rCmp').innerHTML='';$('#reader').classList.add('hide');$('#readList').classList.remove('hide');renderPlist()};
 $('#rText').addEventListener('click',e=>{const w=e.target.closest('.w');if(!w)return;stopReading();const k=wkey(w.textContent);if(!k)return;w.classList.add('lit');setTimeout(()=>w.classList.remove('lit'),700);
  const pop=$('#wpop');pop.textContent='🔊 '+k+' — saved to Words';pop.classList.remove('hide');clearTimeout(pop._t);pop._t=setTimeout(()=>pop.classList.add('hide'),1800);sayWord(k);addWord(k,'');save()});
 $('#rHard').addEventListener('click',e=>{const c=e.target.closest('[data-w]');if(c){sayWord(c.dataset.w);addWord(c.dataset.w,'');save()}});
@@ -968,7 +980,7 @@ const UNITS=[
  {p:"I'd like to return this",m:'I want to give this back to the store',ex:"Hi, I'd like to return this. It doesn't fit.",good:"I'd like to return this, please.",bad:"I want to make return of this."},
  {p:"It's on sale",m:'It has a lower price right now',ex:"Grab it now, it's on sale this week.",good:"These boots are on sale.",bad:"These boots are in sale."},
  {p:"Keep the change",m:'You can keep the extra money',ex:"Here's twenty. Keep the change.",good:"Thanks, keep the change.",bad:"Thanks, keep the rest money."},
- {p:"Have a good one",m:'A friendly Canadian way to say goodbye',ex:"Thanks a lot. Have a good one!",good:"Thanks, have a good one!",bad:"Thanks, have a good one day!"}]},
+ {p:"Have a good one",m:'A friendly, casual way to say goodbye',ex:"Thanks a lot. Have a good one!",good:"Thanks, have a good one!",bad:"Thanks, have a good one day!"}]},
 {id:'u3',t:'Work & Business',lv:'B1+',c:'#3B82F6',c2:'#DBEAFE',img:'u3',d:'Emails, calls and meetings',items:[
  {p:"I wanted to follow up on...",m:'I am checking again about something',ex:"Hi Sue, I wanted to follow up on my last order.",good:"I wanted to follow up on our call.",bad:"I wanted to follow our call."},
  {p:"Let me get back to you",m:'I will answer you later',ex:"Good question. Let me get back to you tomorrow.",good:"Let me get back to you on that.",bad:"Let me come back to you on that."},
@@ -1040,7 +1052,7 @@ function renderHome(){const u=curUnit(),L=S.path.l,x=xpToday(),g=S.goal,pct=Math
  $$('#path [data-l]').forEach(b=>b.onclick=()=>{const i=+b.dataset.l;if(i<=L)startLesson(S.path.u,i);else toast('Finish lesson '+(L+1)+' first.',3000)});
  $('#path [data-talk]').onclick=()=>{if(L<5)return toast('Finish the 5 lessons to unlock the talk challenge with Sam.',3500);talkChallenge(u)};
  const go=$('#goLesson');go.textContent=L>=5?'Talk challenge with Sam 🎙':'Start lesson '+(L+1);go.onclick=()=>L>=5?talkChallenge(u):startLesson(S.path.u,L);
- $('#tileRev').querySelector('span').textContent=due().length?due().length+' phrases waiting':'All caught up';
+ $('#diarySub').textContent=S.days&&Object.keys(S.days).some(k=>S.days[k].diary&&isoWeek(new Date(k+'T12:00'))===isoWeek())?'This week: done ✓':'1 minute a week';$('#tileRev').querySelector('span').textContent=due().length?due().length+' phrases waiting':'All caught up';
  const w=isoWeek(),mi=MISSIONS[w%MISSIONS.length],key='W'+w,md=S.missions[key];
  $('#missionCard').innerHTML=`<div class="row" style="flex-wrap:nowrap;gap:14px"><div class="sq" style="${sq('m_mission')};width:64px"></div><div style="flex:1"><span class="pill">This week's mission</span><h3 style="margin:6px 0 2px">${esc(mi[0])}</h3><p class="small muted" style="margin:0">${esc(mi[1])}</p></div></div><div class="row" style="margin-top:12px"><button id="mDone" class="${md?'':'main'}" style="flex:1">${md?'Done ✓':'I did it'}</button><button id="mDeb" class="ghost" style="flex:1">Tell Sam</button></div>`;
  $('#mDone').onclick=()=>{if(S.missions[key])delete S.missions[key];else{S.missions[key]={t:mi[0],d:dkey()};addXP(20);confetti()}save();renderHome()};
@@ -1165,20 +1177,106 @@ function finishQuick(){const n=LS.q.length,avg=LS.rts.length?LS.rts.filter(x=>x<
  <div class="card" style="text-align:left"><b>Tip</b><p class="small muted" style="margin:4px 0 0">Native speakers buy time with short fillers: "Well…", "Hmm, good question…", "Let me think…". Use them instead of staying silent.</p></div></div>`;
  foot('');setBtn('Continue',false,closeLesson)}
 
+/* ---------- record your own voice ---------- */
+const VREC={ok:!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder)};
+let vr=null;
+async function recVoice({max=15,auto=true,onTick}={}){if(!VREC.ok)return null;stopAll();aSess('play-and-record');
+ let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){toast('Allow the microphone so Banterly can record your voice.',4000);return null}
+ const type=['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg'].find(t=>{try{return MediaRecorder.isTypeSupported(t)}catch(e){return false}})||'';
+ let mr;try{mr=new MediaRecorder(stream,type?{mimeType:type}:undefined)}catch(e){stream.getTracks().forEach(t=>t.stop());return null}
+ const chunks=[];mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+ let ac=null,an=null;try{ac=new (window.AudioContext||window.webkitAudioContext)();an=ac.createAnalyser();an.fftSize=1024;ac.createMediaStreamSource(stream).connect(an)}catch(e){an=null}
+ const t0=performance.now();let spoke=!an,lastLoud=t0,raf=0,tm=0,done=false;
+ return new Promise(res=>{
+  const fin=()=>{stream.getTracks().forEach(t=>t.stop());try{ac&&ac.close()}catch(e){}vr=null;setTimeout(spkReset,150);const dur=(performance.now()-t0)/1000;
+   res(chunks.length?{blob:new Blob(chunks,{type:mr.mimeType||type||'audio/mp4'}),dur,spoke}:null)};
+  const stop=()=>{if(done)return;done=true;cancelAnimationFrame(raf);clearTimeout(tm);try{if(mr.state!=='inactive')mr.stop();else fin()}catch(e){fin()}};
+  mr.onstop=fin;vr={stop};
+  const buf=an?new Uint8Array(an.fftSize):null;
+  const tick=()=>{const now=performance.now();if(an){an.getByteTimeDomainData(buf);let s=0;for(let i=0;i<buf.length;i++){const x=(buf[i]-128)/128;s+=x*x}const rms=Math.sqrt(s/buf.length);if(rms>0.035){spoke=true;lastLoud=now}}
+   onTick&&onTick((now-t0)/1000);
+   if(auto&&spoke&&an&&now-lastLoud>1500)return stop();if(auto&&!spoke&&now-t0>8000)return stop();raf=requestAnimationFrame(tick)};
+  tm=setTimeout(stop,max*1000);try{mr.start(250)}catch(e){return stop()}tick()})}
+function stopVoice(){if(vr)vr.stop()}
+
+/* compare widget: native vs me */
+function cmpHtml(id,label){return `<div class="cmp" id="${id}"><p class="cmpT">🎧 ${label||'Hear yourself next to the native speaker'}</p>
+ <div class="cmprow"><button class="cbtn" data-c="nat">▶ Native</button><button class="cbtn" data-c="me" disabled>▶ Me</button><button class="cbtn" data-c="both" disabled>▶ Both</button></div>
+ <button class="main wide crec" data-c="rec">🎙 Record &amp; compare</button><p class="cmsg"></p></div>`}
+function cmpWire(id,playNative,onRec){const el=document.getElementById(id);if(!el)return;let me=null;
+ const B=c=>el.querySelector(`[data-c="${c}"]`),msg=el.querySelector('.cmsg');
+ if(!VREC.ok){B('rec').disabled=true;msg.textContent='Recording is not available in this browser.'}
+ B('nat').onclick=()=>{stopVoice();playNative()};
+ B('me').onclick=()=>me&&playBlob(me.blob);
+ B('both').onclick=async()=>{if(!me)return;msg.textContent='Native first, then you…';await playNative();await new Promise(r=>setTimeout(r,300));await playBlob(me.blob);msg.textContent='Did you hear a difference? Record again to get closer.'};
+ B('rec').onclick=async()=>{if(vr){stopVoice();return}const b=B('rec');b.textContent='⏹ Stop';b.classList.add('recing');msg.textContent='Recording… say it now. It stops when you stop talking.';
+  const r=await recVoice({max:15,onTick:s=>{msg.textContent='Recording… '+Math.floor(s)+'s'}});b.classList.remove('recing');b.textContent='🎙 Record again';
+  if(!r||!r.spoke){msg.textContent='I could not hear anything. Try again a bit louder.';return}
+  me=r;B('me').disabled=false;B('both').disabled=false;addSpeak(Math.max(1,r.dur-1.5));onRec&&onRec(r);
+  msg.textContent='Here you are 👇 Then tap ▶ Both to hear the difference.';await playBlob(me.blob)}}
+
+/* ---------- Shadowing drill ---------- */
+function startShadow(){const idx=shuffle([...DICT.keys()]).slice(0,5);
+ LS={kind:'shadow',q:idx.map(i=>({t:'shadow',i,text:DICT[i][0],note:DICT[i][1]})),i:0,done:0,errs:0,t0:Date.now(),total:5,recs:0,close:0};
+ pack('listen');$('#lesson').classList.remove('hide');document.body.style.overflow='hidden';renderQ()}
+function shadowRender(q,B){$('#lPbar').style.width=(LS.i/LS.total*100)+'%';
+ B.innerHTML=`<p class="lq">Shadowing 🦜</p><p class="small muted" style="margin-top:-6px">Listen, then say it <b>right away</b> — same speed, same rhythm, same melody. Don't worry about every word.</p>
+ <div class="lph"><b>${esc(q.text)}</b></div>${q.note?`<p class="small muted center" style="margin:-6px 0 12px">💡 ${esc(q.note)}</p>`:''}
+ ${cmpHtml('cmpS','Listen → record → compare')}
+ <div class="row hide" id="shRate" style="margin-top:12px;gap:10px"><button class="ghost" style="flex:1" data-r="0">Not yet</button><button class="ghost" style="flex:1" data-r="1">Sounds close 👍</button></div>`;
+ const nat=()=>play('listen','d'+q.i,q.text,1);
+ cmpWire('cmpS',nat,()=>{q.rec=1;$('#shRate').classList.remove('hide');setBtn('Next',false,shadowNext)});
+ $$('#shRate [data-r]').forEach(b=>b.onclick=()=>{q.close=+b.dataset.r;$$('#shRate button').forEach(x=>x.classList.toggle('main',x===b));if(q.close)sfx.ok()});
+ setBtn('Skip',false,shadowNext);setTimeout(nat,350)}
+function shadowNext(){stopVoice();const q=LS.q[LS.i];if(q.rec){LS.recs++;LS.done++}if(q.close)LS.close++;LS.i++;if(LS.i>=LS.q.length)finishShadow();else renderQ()}
+function finishShadow(){const xp=LS.recs*2+(LS.recs?5:0);LS.fin=1;mark('shadow');if(xp)addXP(xp,false);save();sfx.win();if(LS.recs)confetti();$('#lPbar').style.width='100%';foot('');
+ $('#lBody').innerHTML=`<div class="fin pop"><div class="sq" style="${sq('trophy')}"></div><h1>${LS.recs?'Nice shadowing!':'Round done'}</h1><p class="muted">Shadowing trains rhythm and stress — the things that make you sound natural.</p>
+ <div class="fstats"><div style="background:linear-gradient(135deg,#F5B700,#F59E0B)">TOTAL XP<b>+${xp}</b></div><div style="background:linear-gradient(135deg,#14B8A6,#0EA5E9)">RECORDED<b>${LS.recs}/${LS.total}</b></div><div style="background:linear-gradient(135deg,#6246EA,#8B5CF6)">CLOSE<b>${LS.close}</b></div></div>
+ <div class="card" style="text-align:left"><b>Tip</b><p class="small muted" style="margin:4px 0 0">Copy the music first, then the words. Stress the important words and let the small ones (to, a, the, and) be quick and soft.</p></div></div>`;
+ setBtn('Continue',false,closeLesson)}
+
+/* ---------- Voice diary (saved only on this phone) ---------- */
+const VDB={p:null,open(){return this.p||(this.p=new Promise((res,rej)=>{const r=indexedDB.open('banterly',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('voice'))r.result.createObjectStore('voice',{keyPath:'id'})};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))},
+ async tx(mode,fn){const db=await this.open();return new Promise((res,rej)=>{const t=db.transaction('voice',mode),st=t.objectStore('voice');let out;const q=fn(st);if(q)q.onsuccess=()=>{out=q.result};t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error)})},
+ put(o){return this.tx('readwrite',s=>s.put(o))},all(){return this.tx('readonly',s=>s.getAll()).then(a=>(a||[]).sort((x,y)=>x.t-y.t))},del(id){return this.tx('readwrite',s=>s.delete(id))}};
+const DIARY=["Tell me about your week. What happened?","What was the best moment of your week, and why?","Describe your perfect weekend.","What is something you learned recently?","Talk about a person you admire.","Describe the place where you live.","What is a goal you have right now? How will you reach it?","Tell a funny or strange story that happened to you.","What do you do on a normal workday?","If you could change one thing in your city, what would it be?","Talk about your favourite food and how to make it.","What would you do with an extra hour every day?"];
+const diaryPrompt=()=>DIARY[isoWeek()%DIARY.length];
+async function openDiary(){LS={kind:'diary',q:[],i:0,done:0,errs:0,t0:Date.now(),total:1};$('#lesson').classList.remove('hide');document.body.style.overflow='hidden';foot('');$('#lPbar').style.width='0%';
+ let list=[];try{list=await VDB.all()}catch(e){}
+ const wk='W'+isoWeek(),doneWk=list.some(x=>x.w===wk);
+ $('#lBody').innerHTML=`<p class="lq">Voice diary 🎙</p><p class="small muted" style="margin-top:-6px">Once a week, talk for up to 60 seconds. In a few weeks, play your first recording next to your newest — and hear how much you improved. Recordings stay only on this phone.</p>
+ <div class="lph" style="flex-direction:column;align-items:flex-start;gap:4px"><span class="pill">This week's topic</span><b>${esc(diaryPrompt())}</b></div>
+ <div class="qtimer" style="margin:6px auto 0;width:96px;height:96px"><svg viewBox="0 0 64 64" style="width:96px;height:96px"><circle cx="32" cy="32" r="28" fill="none" stroke="#E4DEFF" stroke-width="6"/><circle id="dArc" cx="32" cy="32" r="28" fill="none" stroke="#EC4899" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 176" transform="rotate(-90 32 32)"/></svg><b id="dSec">60</b></div>
+ <button class="mic" id="dRec">🎙️</button><p class="center small muted" id="dMsg">${doneWk?'You already recorded this week. You can record again.':'Tap the mic and start talking.'}</p>
+ ${list.length>=2?`<button class="main wide" id="dThen" style="background:linear-gradient(135deg,#EC4899,#8B5CF6)">✨ Then vs now: ${esc(dayLabel(list[0].d))} → ${esc(dayLabel(list[list.length-1].d))}</button>`:''}
+ <div class="card" style="text-align:left;margin-top:14px"><b>Your recordings</b>${list.length?list.slice().reverse().map(x=>`<div class="ph-row"><button class="hear sm" data-vid="${x.id}">▶</button><div style="flex:1"><b>${esc(dayLabel(x.d))}</b><div class="small muted">${Math.round(x.dur)}s · ${esc(x.p)}</div></div><button class="ghost sm" data-vdel="${x.id}" aria-label="Delete">🗑</button></div>`).join(''):'<p class="small muted" style="margin:6px 0 0">No recordings yet. Your first one is the most important — it shows where you started.</p>'}</div>`;
+ const byId=id=>list.find(x=>x.id===id);
+ $$('#lBody [data-vid]').forEach(b=>b.onclick=()=>{const x=byId(b.dataset.vid);x&&playBlob(x.blob)});
+ $$('#lBody [data-vdel]').forEach(b=>b.onclick=async()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Delete?';return}await VDB.del(b.dataset.vdel);openDiary()});
+ if($('#dThen'))$('#dThen').onclick=async()=>{const a=list[0],z=list[list.length-1];$('#dMsg').textContent='▶ First recording ('+dayLabel(a.d)+')…';await playBlob(a.blob);$('#dMsg').textContent='▶ Now ('+dayLabel(z.d)+')…';await new Promise(r=>setTimeout(r,500));await playBlob(z.blob);$('#dMsg').textContent='Hear the difference? Keep going! 💪'};
+ $('#dRec').onclick=async()=>{if(vr){stopVoice();return}const m=$('#dRec');m.classList.add('rec');m.textContent='⏹';$('#dMsg').textContent='Recording… tap ⏹ when you finish.';
+  const r=await recVoice({max:60,auto:false,onTick:s=>{const a=$('#dArc');if(a){a.setAttribute('stroke-dasharray',(Math.min(60,s)/60*176).toFixed(1)+' 176');$('#dSec').textContent=Math.max(0,60-Math.floor(s))}}});
+  m.classList.remove('rec');m.textContent='🎙️';
+  if(!r||r.dur<3){$('#dMsg').textContent='That was too short. Try again and talk for at least 10 seconds.';return}
+  const first=!list.some(x=>x.w===wk);await VDB.put({id:'v'+Date.now(),t:Date.now(),d:dkey(),w:wk,p:diaryPrompt(),dur:r.dur,blob:r.blob});
+  try{const all=await VDB.all();while(all.length>20){const x=all.splice(1,1)[0];await VDB.del(x.id)}}catch(e){}
+  addSpeak(r.dur*.8);mark('diary');if(first){addXP(15);confetti();sfx.win()}save();openDiary()};
+ setBtn('Done',false,closeLesson)}
+
 let LS=null;window.__ls=()=>LS;window.__rq=()=>renderQ();
 function buildLesson(ui,li){const u=UNITS[ui],its=u.items,A=its[li*2],B=its[li*2+1],pool=li>0?its.slice(0,li*2):(ui>0?UNITS[ui-1].items:its.slice(2)),R=pool[Math.floor(Math.random()*pool.length)];
  return [{t:'mean',it:A},{t:'listen',it:B},{t:'gap',it:A},{t:'natural',it:B},{t:'build',it:A},{t:'say',it:B},{t:Math.random()<.5?'mean':'natural',it:R}].map(q=>Object.assign(q,{u}))}
 function startLesson(ui,li){LS={ui,li,q:buildLesson(ui,li),i:0,done:0,errs:0,t0:Date.now(),total:7};const u=UNITS[ui];
  [...new Set(LS.q.flatMap(q=>[q.it.p,q.it.good]))].forEach(t=>speechBlob(t,true));
  $('#lesson').classList.remove('hide');document.body.style.overflow='hidden';renderQ()}
-function closeLesson(){$('#lesson').classList.add('hide');document.body.style.overflow='';LS=null;stopRec();renderHome()}
+function closeLesson(){stopVoice();$('#lesson').classList.add('hide');document.body.style.overflow='';LS=null;stopRec();renderHome()}
 $('#lX').onclick=()=>{if(!LS||LS.fin||confirm('Quit this lesson? Your progress in it will be lost.'))closeLesson()};
 function distract(q,field,n=2){return shuffle(q.u.items.filter(x=>x!==q.it).map(x=>x[field])).slice(0,n)}
 let sel=null,built=[],rec=null;
 function foot(state,title,sub){const f=$('#lFoot');f.className='lfoot'+(state?' '+state:'');$('#lFb').innerHTML=title?`<p class="fbt">${title}</p>${sub?`<p class="small" style="margin:0 0 10px">${sub}</p>`:''}`:''}
 function setBtn(txt,dis,fn){const b=$('#lBtn');b.textContent=txt;b.disabled=dis;b.onclick=fn}
 function say(t,r=.95){return fallbackSay(t,r)}
-function renderQ(){const q=LS.q[LS.i];sel=null;built=[];stopRec();$('#lPbar').style.width=(LS.done/LS.total*100)+'%';foot('');const B=$('#lBody');let h='';const it=q.it;if(q.t==='quick'){$('#lPbar').style.width=(LS.i/LS.total*100)+'%';quickRender(q,B);return}
+function renderQ(){const q=LS.q[LS.i];sel=null;built=[];stopRec();$('#lPbar').style.width=(LS.done/LS.total*100)+'%';foot('');const B=$('#lBody');let h='';const it=q.it;stopVoice();if(q.t==='quick'){$('#lPbar').style.width=(LS.i/LS.total*100)+'%';quickRender(q,B);return}if(q.t==='shadow'){shadowRender(q,B);return}
  if(q.t==='mean'){const o=shuffle([it.m,...distract(q,'m')]);q.ans=it.m;h=`<p class="lq">What does this mean?</p><div class="lph"><b>${esc(it.p)}</b><button class="hear sm" data-say="${esc(it.p)}">🔊</button></div><div class="opts">${o.map(x=>`<button class="opt" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>`}
  else if(q.t==='listen'){const o=shuffle([it.p,...distract(q,'p')]);q.ans=it.p;h=`<p class="lq">Tap what you hear</p><button class="bigplay2" id="lPlay">🔊</button><div class="opts">${o.map(x=>`<button class="opt" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;setTimeout(()=>say(it.p),350)}
  else if(q.t==='gap'){const c=core(it.p),re=new RegExp(c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'),ok=re.test(it.ex);if(!ok){q.t='natural';return renderQ()}
@@ -1211,15 +1309,17 @@ function listenSay(q){const SR=window.SpeechRecognition||window.webkitSpeechReco
 let finishRec=()=>{};
 function showSaid(q,heard){const target=nrm(q.ans).split(' '),got=new Set(nrm(heard).split(' '));q.hit=target.filter(w=>got.has(w)).length;q.tot=target.length;q.score=q.hit/q.tot;const hb=$('#lHeard');if(hb){hb.classList.remove('hide');hb.innerHTML='<span class="lbl">🎧 I heard</span>“'+esc(heard)+'”'}$('#lSaid').innerHTML=q.ans.split(/\s+/).map((w,i)=>`<span class="${got.has(nrm(w))?'g':'r'}">${esc(w)}</span>`).join('')}
 function check(){const q=LS.q[LS.i];let ok;if(q.t==='say')stopRec();
- if(q.t==='quick'){stopRec();quickCheck(q);$('#lPbar').style.width=((LS.i+1)/LS.total*100)+'%';setBtn('Continue',false,()=>{LS.i++;if(LS.i>=LS.q.length)finishQuick();else renderQ()});return}
+ if(q.t==='quick'){stopRec();quickCheck(q);addCmp('cmpQ','Now say a natural answer and compare',()=>say(q.ans[0].replace(/…/g,''),1));$('#lPbar').style.width=((LS.i+1)/LS.total*100)+'%';setBtn('Continue',false,()=>{LS.i++;if(LS.i>=LS.q.length)finishQuick();else renderQ()});return}
  if(q.t==='build')ok=nrm(built.map(k=>q.words[k].x).join(' '))===nrm(q.ans);
  else if(q.t==='say')ok=sel==='skip'||sel==='self'||(q.score||0)>=.7;
  else ok=sel===q.ans;
  $$('#lBody .opt').forEach(b=>{if(b.dataset.v===q.ans)b.classList.add('ok');else if(b.classList.contains('sel')&&!ok)b.classList.add('bad');b.disabled=true});
  if(ok){LS.done++;sfx.ok();const praise=['Great!','Nice!','Perfect!','You got it!','Excellent!'];if(q.t==='say'&&sel==='self')foot('ok','Marked as done','Not scored: the app did not hear you.');else if(q.t==='say'&&sel==='skip')foot('ok','Skipped for now','');else foot('ok',praise[Math.floor(Math.random()*praise.length)],q.t==='mean'||q.t==='listen'?`<b>${esc(q.it.p)}</b> — ${esc(q.it.m)}`:q.t==='say'?`Clear: <b>${q.hit}</b> of <b>${q.tot}</b> words.`:'')}
  else{LS.errs++;sfx.bad();LS.q.push(Object.assign({},q,{score:0}));LS.total=Math.max(LS.total,LS.done+(LS.q.length-LS.i-1));foot('bad',q.t==='say'?'Almost!':'Correct answer:',q.t==='say'?`<b>${q.hit||0}</b> of <b>${q.tot||0}</b> words were clear. You will try it again at the end.`:`<b>${esc(q.ans)}</b>`)}
+ if(q.t==='say')addCmp('cmpL','Hear yourself next to the native speaker',()=>say(q.ans,1));
  $('#lPbar').style.width=(LS.done/LS.total*100)+'%';
  setBtn('Continue',false,()=>{LS.i++;if(LS.i>=LS.q.length)finishLesson();else renderQ()})}
+function addCmp(id,label,nat){['#lMic','#lMicT'].forEach(k=>{const e=$(k);e&&e.remove()});$$('#lBody > .ghost.wide').forEach(e=>e.remove());$('#lBody').insertAdjacentHTML('beforeend',cmpHtml(id,label));cmpWire(id,nat);const el=document.getElementById(id);el&&setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'center'}),150)}
 function finishLesson(){const s=Math.round((Date.now()-LS.t0)/1000),acc=Math.round(LS.done/(LS.done+LS.errs)*100),xp=15+(LS.errs?0:5),u=UNITS[LS.ui];LS.fin=1;
  if(LS.ui===S.path.u&&LS.li===S.path.l){S.path.l++;if(S.path.l>5){S.path.u=Math.min(UNITS.length-1,S.path.u+1);S.path.l=0}}
  const its=u.items.slice(LS.li*2,LS.li*2+2);its.forEach(it=>{const p=core(it.p);if(!S.phrases.some(x=>x.p.toLowerCase()===p.toLowerCase()))S.phrases.push({id:Math.random().toString(36).slice(2),p,m:it.m,ex:it.ex,box:1,due:addDays(dkey(),1),src:'Lesson'})});
@@ -1240,6 +1340,7 @@ function onboard(step=0,pick={}){const O=$('#onb'),I=$('#onbIn');O.classList.rem
 
 function renderAll(){renderHeader();renderTalk();renderPlist();newDictSet();newPairs();route();installCard();$$('[data-sq]').forEach(e=>e.setAttribute('style',sq(e.dataset.sq)));$$('[data-wd]').forEach(e=>e.setAttribute('style',wd(e.dataset.wd)))}
 $('#goQuick').onclick=()=>startQuick();
+$('#tileShadow').onclick=e=>{e.preventDefault();startShadow()};$('#tileDiary').onclick=e=>{e.preventDefault();openDiary()};
 $('#chgLevel').onclick=()=>{S.onb=0;onboard(0,{})};
 setTimeout(()=>{if(!S.onb)onboard()},300);
 renderAll();
