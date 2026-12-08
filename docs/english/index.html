@@ -90,10 +90,12 @@ nav.tabs svg{width:25px;height:25px}
  <div><h2 id="gTitle">Daily goal</h2><div class="small muted" id="gSub">0 / 30 XP today</div><div class="streak" id="gChips"></div></div>
  <div class="sq" id="gFlame"></div>
 </div></div>
-<div class="card" id="futCard" style="margin-top:14px"></div>
+<div class="card" id="planCard" style="margin-top:14px"></div>
+<div class="card" id="futCard"></div>
 <div class="unit" id="unitCard"></div>
 <div class="path" id="path"></div>
 <button class="main wide" id="goLesson" style="margin-top:18px;min-height:58px;font-size:19px">Start lesson</button>
+<div class="card" id="unitCheck" style="margin-top:14px"></div>
 <button class="qrcard" id="goQuick"><span class="qi">⚡</span><span><b>Quick Reply</b><span>Hear a question, answer in 5 seconds. 2 minutes.</span></span></button>
 <p class="h3sec">Practice more</p>
 <div class="tiles">
@@ -118,7 +120,7 @@ nav.tabs svg{width:25px;height:25px}
   <div><b id="hLvl" style="display:block;font:800 24px Outfit,system-ui,sans-serif;color:var(--coral)">?</b><span class="small muted">level</span></div>
  </div>
  <div class="row" style="margin-top:12px"><a class="btn ghost" href="#progress" style="flex:1">My progress</a><a class="btn ghost" href="#test" style="flex:1">Level test</a></div>
- <button class="ghost wide" id="chgLevel" style="margin-top:10px">Change my level or daily goal</button>
+ <button class="ghost wide" id="chgLevel" style="margin-top:10px">Change my name, goal or daily XP</button>
 </div>
 </section>
 
@@ -463,6 +465,7 @@ nav.tabs a[aria-current=page] svg{background:light-dark(#EEEAFE,#2A2552);border-
 .cmp{background:#fff;border-radius:20px;padding:14px;margin-top:14px;box-shadow:var(--shadow)}.cmpT{margin:0 0 10px;font-weight:700;font-size:15px}.cmprow{display:flex;gap:8px;margin-bottom:10px}.cbtn{flex:1;min-height:46px;padding:8px;border-radius:14px;background:#F4F1FF;border:0;font-weight:700;color:var(--pri)}.cbtn:disabled{opacity:.4}.crec.recing{background:var(--red,#EF4444);box-shadow:0 5px 0 #B91C1C}.cmsg{margin:8px 0 0;text-align:center;font-size:14px;color:var(--muted)}
 .card .cmp{box-shadow:none;padding:0;margin-top:8px}.futrow{display:flex;gap:12px;align-items:center}.futrow .fe{font-size:40px;width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,#FEF3C7,#FDE68A);display:flex;align-items:center;justify-content:center;flex:none}
 .nerv{display:flex;gap:6px;margin:8px 0 4px}.nerv button{flex:1;min-height:56px;padding:4px;border-radius:14px;background:#F4F1FF;border:2px solid transparent;font-size:24px;display:flex;flex-direction:column;align-items:center;box-shadow:none;color:var(--ink)}.nerv button span{font-size:11px;color:var(--muted);font-weight:700}.nerv button.on{border-color:var(--pri);background:#EDE9FE}
+.ucl{display:grid;grid-template-columns:1fr;gap:6px;margin-top:8px}.uci{display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 12px;border-radius:14px;background:#F4F1FF;border:0;box-shadow:none;text-align:left;color:var(--ink);font-weight:600;font-size:15px}.uci .ico{width:30px;height:30px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex:none;font-size:16px}.uci.ok{background:#DCFCE7;color:#166534}.uci.ok .ico{background:#16A34A;color:#fff;font-weight:800}
 .tico{aspect-ratio:4/3;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:52px;margin-bottom:8px}
 .qrcard{display:flex;align-items:center;gap:14px;width:100%;margin-top:12px;padding:14px 16px;border-radius:22px;border:0;text-align:left;color:#fff;background:linear-gradient(135deg,#F97316,#F59E0B);box-shadow:0 6px 0 #C2410C}.qrcard .qi{font-size:34px}.qrcard b{display:block;font:800 19px Outfit,system-ui,sans-serif}.qrcard span{font-size:14px;opacity:.95}
 .sheet .in{max-height:92vh;overflow-y:auto}
@@ -781,6 +784,7 @@ function finishCall(me){me=me||call;if(!me||me.done)return;me.done=true;try{gumH
  const mins=me.t0?(Date.now()-me.t0)/60000:0,date=dkey();
  addSpeak((me.words||0)/2.2);if(mins>=0.5&&typeof addXP==='function')addXP(Math.min(60,Math.round((me.words||0)/10))+(me.applied||me.notes?5:0),false);
  if(mins>=0.5){S.sessions.push({id:'s'+Date.now(),agent:me.who,date,dur:Math.round(mins*10)/10,mode:String(val(me.notes,'mode')||me.opt.title||''),topic:String(val(me.notes,'topic')||(me.opt.reading?me.opt.reading.title:'')),fluency:+val(me.notes,'fluency_score')||null,level:String(val(me.notes,'level_estimate')).trim()});S.lastOpen=Date.now();mark('talk')}
+ if(me.opt.title&&/talk challenge/i.test(me.opt.title)&&(mins>=3||me.notes))uDone('talk');if(me.opt.reading&&mins>=1){uDone('read');mark('readrec')}
  clearTimeout(me.capT);clearTimeout(me.idleT);let r=me.applied||null;if(!r&&me.notes)r=me.applied=applyNotes(me.notes,me.who,date);if(r&&r.ph.length)setTimeout(()=>prefetchVoices(r.ph.map(phraseText)),2500)
  if(me.opt.reading&&me.heard.trim()&&cur)readResult(me.heard);
  save();if(call!==me)return;
@@ -841,7 +845,7 @@ function openReader(p){cur=p;sIdx=0;$('#rCmp').innerHTML='';$('#rRec').classList
 $('#rCopy').onclick=async()=>{try{await navigator.clipboard.writeText(cur.text);toast('Copied. Paste it in the message box on Sam\'s page.')}catch(e){toast('Copy did not work. Press and hold the text to copy it.')}};
 function readerCmp(i){const ss=sentences(cur.text);i=Math.max(0,Math.min(ss.length-1,i));sIdx=i;hl(i);const t=ss[i].trim();
  $('#rCmp').innerHTML=`<div class="card" style="margin-top:12px"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><b>Record &amp; compare</b><span class="small muted">Sentence ${i+1} of ${ss.length}</span></div><p style="font-size:18px;line-height:1.5;margin:8px 0">${esc(t)}</p><div class="row" style="gap:8px;margin-bottom:8px"><button class="ghost sm" id="rcP" ${i?'':'disabled'}>‹ Previous</button><button class="ghost sm" id="rcN" ${i<ss.length-1?'':'disabled'}>Next ›</button><button class="ghost sm" id="rcX" style="margin-left:auto">Close</button></div>${cmpHtml('cmpR','Native vs you')}</div>`;
- cmpWire('cmpR',()=>typeof cur.n==='number'?play('p'+cur.n,'p'+cur.n+'s'+i,t,1):fallbackSay(t,1));
+ cmpWire('cmpR',()=>typeof cur.n==='number'?play('p'+cur.n,'p'+cur.n+'s'+i,t,1):fallbackSay(t,1),()=>{uDone('read');mark('readrec')});
  $('#rcP').onclick=()=>readerCmp(i-1);$('#rcN').onclick=()=>readerCmp(i+1);$('#rcX').onclick=()=>{stopVoice();$('#rCmp').innerHTML='';$('#rRec').classList.remove('hide')};$('#rRec').classList.add('hide');
  $('#rCmp').scrollIntoView({behavior:'smooth',block:'center'})}
 $('#rRec').onclick=()=>{stopReading();readerCmp(sIdx||0)};
@@ -1128,7 +1132,7 @@ const nrm=t=>String(t).toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]
 const core=p=>p.replace(/\.\.\.|…/g,'').replace(/[?!.]+$/,'').trim();
 /* ---------- home ---------- */
 function curUnit(){return UNITS[Math.min(S.path.u,UNITS.length-1)]}
-function renderHome(){renderFut();const u=curUnit(),L=S.path.l,x=xpToday(),g=S.goal,pct=Math.min(1,x/g),st=streak();
+function renderHome(){renderFut();renderPlan();renderUnitCheck();const u=curUnit(),L=S.path.l,x=xpToday(),g=S.goal,pct=Math.min(1,x/g),st=streak();
  $('#gRing').setAttribute('stroke-dasharray',(pct*251.3).toFixed(1)+' 252');$('#gTxt').textContent=x>=g?'✓':Math.round(pct*100)+'%';
  $('#gTitle').textContent=x>=g?'Daily goal done! 🎉':'Daily goal';$('#gSub').textContent=x+' / '+g+' XP today';
  $('#gChips').innerHTML=`<span>🎙 ${fmtMin(speakToday())} min spoken</span><span>🔥 ${st} day${st===1?'':'s'}</span><span>⭐ ${Object.values(S.xp).reduce((a,b)=>a+b,0)} XP</span><span>🎓 ${esc(level())==='?'?'B1':esc(level())}</span>`;
@@ -1140,7 +1144,7 @@ function renderHome(){renderFut();const u=curUnit(),L=S.path.l,x=xpToday(),g=S.g
  $('#path').innerHTML=nodes.join('');
  $$('#path [data-l]').forEach(b=>b.onclick=()=>{const i=+b.dataset.l;if(i<=L)startLesson(S.path.u,i);else toast('Finish lesson '+(L+1)+' first.',3000)});
  $('#path [data-talk]').onclick=()=>{if(L<5)return toast('Finish the 5 lessons to unlock the talk challenge with Sam.',3500);talkChallenge(u)};
- const go=$('#goLesson');go.textContent=L>=5?'Talk challenge with Sam 🎙':'Start lesson '+(L+1);go.onclick=()=>L>=5?talkChallenge(u):startLesson(S.path.u,L);
+ const go=$('#goLesson');const ns=L>=5?nextStep():null;go.textContent=L<5?'Start lesson '+(L+1):ns?'Next: '+ns[2]:'Talk challenge with Sam 🎙';go.onclick=()=>L<5?startLesson(S.path.u,L):ns?uStart(ns[0]):talkChallenge(u);
  $('#diarySub').textContent=S.days&&Object.keys(S.days).some(k=>S.days[k].diary&&isoWeek(new Date(k+'T12:00'))===isoWeek())?'This week: done ✓':'1 minute a week';$('#tileRev').querySelector('span').textContent=due().length?due().length+' phrases waiting':'All caught up';
  const w=isoWeek(),mi=MISSIONS[w%MISSIONS.length],key='W'+w,md=S.missions[key];
  $('#missionCard').innerHTML=`<div class="row" style="flex-wrap:nowrap;gap:14px"><div class="sq" style="${sq('m_mission')};width:64px"></div><div style="flex:1"><span class="pill">This week's mission</span><h3 style="margin:6px 0 2px">${esc(mi[0])}</h3><p class="small muted" style="margin:0">${esc(mi[1])}</p></div></div><div class="row" style="margin-top:12px"><button id="mDone" class="${md?'':'main'}" style="flex:1">${md?'Done ✓':'I did it'}</button><button id="mDeb" class="ghost" style="flex:1">Tell Sam</button></div>`;
@@ -1363,7 +1367,7 @@ function quickCheck(q){clearInterval(qrT);const a=q.ans.map(x=>`<div class="ph-r
  const rt=q.rt==null?99:q.rt,fast=rt<=5,full=q.words>=4;LS.rts.push(rt);LS.words+=q.words;
  if(fast&&full){LS.done++;LS.passed++;sfx.ok();foot('ok',rt<=2?'Lightning fast! ⚡':'Nice and natural!',`Started in <b>${rt.toFixed(1)} s</b> · <b>${q.words}</b> words. Another way to say it:`+a)}
  else{LS.errs++;sfx.bad();foot('bad',!fast?'A bit slow — that\'s okay':'Try a longer answer',`${!fast?`You started after <b>${rt.toFixed(1)} s</b>. Aim for under 5 — start with "Well…" or "Hmm, let me think…" to buy time.`:`Only <b>${q.words}</b> word${q.words===1?'':'s'}. Add a reason or a detail: "…because…"`} Try one of these:`+a)}}
-function finishQuick(){const n=LS.q.length,avg=LS.rts.length?LS.rts.filter(x=>x<99).reduce((a,b)=>a+b,0)/Math.max(1,LS.rts.filter(x=>x<99).length):0,xp=LS.passed*3+5;LS.fin=1;
+function finishQuick(){if(LS.passed>=3)uDone('qr');const n=LS.q.length,avg=LS.rts.length?LS.rts.filter(x=>x<99).reduce((a,b)=>a+b,0)/Math.max(1,LS.rts.filter(x=>x<99).length):0,xp=LS.passed*3+5;LS.fin=1;
  S.qr=S.qr||[];S.qr.push({d:dkey(),passed:LS.passed,n,avg:+avg.toFixed(1),words:LS.words});mark('quick');addXP(xp,false);save();sfx.win();confetti();$('#lPbar').style.width='100%';
  const prev=S.qr.length>1?S.qr[S.qr.length-2]:null,better=LS.round===2?(LS.prevAvg&&avg&&avg<LS.prevAvg):(prev&&prev.avg&&avg&&avg<prev.avg);
  $('#lBody').innerHTML=`<div class="fin pop"><div class="sq" style="${sq('trophy')}"></div><h1>${LS.round===2?'Round 2 done!':'Round done!'}</h1><p class="muted">${LS.round===2&&better?`Faster than Round 1: ${LS.prevAvg.toFixed(1)}s → ${avg.toFixed(1)}s 🚀`:better?'Faster than last time 🚀':'Fast answers build real fluency.'}</p>
@@ -1425,7 +1429,7 @@ function shadowRender(q,B){$('#lPbar').style.width=(LS.i/LS.total*100)+'%';
  $$('#shRate [data-r]').forEach(b=>b.onclick=()=>{q.close=+b.dataset.r;$$('#shRate button').forEach(x=>x.classList.toggle('main',x===b));if(q.close)sfx.ok()});
  setBtn('Skip',false,shadowNext);setTimeout(nat,350)}
 function shadowNext(){stopVoice();const q=LS.q[LS.i];if(q.rec){LS.recs++;LS.done++}if(q.close)LS.close++;LS.i++;if(LS.i>=LS.q.length)finishShadow();else renderQ()}
-function finishShadow(){const xp=LS.recs*2+(LS.recs?5:0);LS.fin=1;mark('shadow');if(xp)addXP(xp,false);save();sfx.win();if(LS.recs)confetti();$('#lPbar').style.width='100%';foot('');
+function finishShadow(){if(LS.recs>=3)uDone('shadow');const xp=LS.recs*2+(LS.recs?5:0);LS.fin=1;mark('shadow');if(xp)addXP(xp,false);save();sfx.win();if(LS.recs)confetti();$('#lPbar').style.width='100%';foot('');
  $('#lBody').innerHTML=`<div class="fin pop"><div class="sq" style="${sq('trophy')}"></div><h1>${LS.recs?'Nice shadowing!':'Round done'}</h1><p class="muted">Shadowing trains rhythm and stress — the things that make you sound natural.</p>
  <div class="fstats"><div style="background:linear-gradient(135deg,#F5B700,#F59E0B)">TOTAL XP<b>+${xp}</b></div><div style="background:linear-gradient(135deg,#14B8A6,#0EA5E9)">RECORDED<b>${LS.recs}/${LS.total}</b></div><div style="background:linear-gradient(135deg,#6246EA,#8B5CF6)">CLOSE<b>${LS.close}</b></div></div>
  <div class="card" style="text-align:left"><b>Tip</b><p class="small muted" style="margin:4px 0 0">Copy the music first, then the words. Stress the important words and let the small ones (to, a, the, and) be quick and soft.</p></div></div>`;
@@ -1484,6 +1488,58 @@ function nervWire(id,cb){$$('#'+id+' [data-n]').forEach(b=>b.onclick=()=>{$$('#'
 function nervTrend(){const a=(S.nerves||[]).filter(x=>x.a);if(a.length<2)return '';const first=a.slice(0,3),last=a.slice(-3),avg=l=>l.reduce((s,x)=>s+x.a,0)/l.length,f=avg(first),l=avg(last);
  return l<f?`You feel calmer after talks than when you started (${f.toFixed(1)} → ${l.toFixed(1)} out of 5). 😌`:''}
 
+/* ---------- unit structure: checklist, checkpoint, test out, daily plan ---------- */
+const UREQ=[['rev','🔁','Review the unit phrases'],['shadow','🦜','1 Shadowing round'],['qr','⚡','1 Quick Reply round'],['read','📖','Read a text aloud & compare'],['talk','🎙','Talk challenge with Sam']];
+function uProg(){const id=curUnit().id;S.uprog=S.uprog||{};return S.uprog[id]=S.uprog[id]||{}}
+function uDone(k){const p=uProg();if(!p[k]){p[k]=1;save();try{renderHome()}catch(e){}}}
+function uMissing(){const p=uProg(),out=[];if(S.path.l<5)out.push(['lessons','📚','Finish the 5 lessons']);UREQ.forEach(r=>{if(!p[r[0]])out.push(r)});return out}
+function uStart(k){if(k==='lessons')return startLesson(S.path.u,Math.min(4,S.path.l));if(k==='rev')return startReview();if(k==='shadow')return startShadow();if(k==='qr')return startQuick();if(k==='read'){location.hash='#read';setTimeout(()=>toast('Open any text, tap "🎙 Record yourself & compare" and record one sentence.',6000),400);return}if(k==='talk')return talkChallenge(curUnit());if(k==='check')return startCheck(false)}
+function renderUnitCheck(){const el=$('#unitCheck');if(!el)return;const p=uProg(),miss=uMissing(),u=curUnit(),last=S.path.u>=UNITS.length-1,done=miss.length===0;
+ const rows=[['lessons','📚',`5 lessons (${Math.min(5,S.path.l)}/5)`,S.path.l>=5]].concat(UREQ.map(r=>[r[0],r[1],r[2],!!p[r[0]]]));
+ el.innerHTML=`<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><b style="font:800 18px Outfit,system-ui,sans-serif">${last?'Finish the last unit':'To unlock Unit '+(S.path.u+2)}</b><span class="pill">${rows.filter(r=>r[3]).length}/${rows.length}</span></div>
+ <div class="ucl">${rows.map(r=>`<button class="uci ${r[3]?'ok':''}" data-uk="${r[0]}"><span class="ico">${r[3]?'✓':r[1]}</span><span>${esc(r[2])}</span></button>`).join('')}</div>
+ <button class="main wide" id="ucCheck" ${done?'':'disabled'} style="margin-top:10px">${p.check?'✓ Checkpoint passed':done?'🏁 Take the checkpoint test':'🔒 Checkpoint test'}</button>
+ ${p.check?'':`<button class="ghost wide" id="ucOut" style="margin-top:8px;min-height:44px;font-size:15px">Already know this unit? Test out ⏩</button>`}`;
+ $$('#unitCheck [data-uk]').forEach(b=>b.onclick=()=>{if(b.classList.contains('ok')&&b.dataset.uk!=='rev'&&b.dataset.uk!=='lessons')return toast('Done ✓ You can do it again any time from Today.',2500);uStart(b.dataset.uk)});
+ if(!p.check)$('#ucCheck').onclick=()=>startCheck(false);if($('#ucOut'))$('#ucOut').onclick=()=>startCheck(true)}
+function nextStep(){const m=uMissing();if(!m.length&&!uProg().check)return ['check','🏁','Checkpoint test'];return m[0]||null}
+
+/* review of the unit's phrases */
+function startReview(){const u=curUnit(),its=shuffle(u.items.slice(0,Math.max(4,Math.min(10,S.path.l*2)))).slice(0,6),T=['mean','listen','natural','gap','mean','listen'];
+ LS={kind:'review',ui:S.path.u,li:-1,q:its.map((it,i)=>({t:T[i%T.length],it,u})),i:0,done:0,errs:0,t0:Date.now(),total:its.length};
+ LS.q.forEach(q=>speechBlob(q.it.p,true));$('#lesson').classList.remove('hide');document.body.style.overflow='hidden';renderQ()}
+/* checkpoint test: all 10 unit phrases */
+function startCheck(out){const u=curUnit(),T=shuffle(['mean','listen','natural','gap','mean','listen','natural','gap','say','say']);
+ LS={kind:'check',out,ui:S.path.u,li:-1,q:u.items.map((it,i)=>({t:T[i],it,u})),i:0,done:0,errs:0,t0:Date.now(),total:10};
+ LS.q.forEach(q=>speechBlob(q.t==='say'?q.it.good:q.it.p,true));$('#lesson').classList.remove('hide');document.body.style.overflow='hidden';renderQ()}
+function finishAny(){if(LS.kind==='review')return finishReview();if(LS.kind==='check')return finishCheck();finishLesson()}
+function finCard(icon,title,sub,stats,body){$('#lPbar').style.width='100%';$('#lBody').innerHTML=`<div class="fin pop"><div class="sq" style="${sq(icon)}"></div><h1>${title}</h1><p class="muted">${sub}</p><div class="fstats">${stats.map(([l,v,g])=>`<div style="background:${g}">${l}<b>${v}</b></div>`).join('')}</div>${body||''}</div>`;foot('');setBtn('Continue',false,closeLesson)}
+function finishReview(){LS.fin=1;const acc=Math.round(LS.done/Math.max(1,LS.done+LS.errs+(LS.tries||0)*.5)*100);uDone('rev');mark('review');addXP(8,false);save();sfx.win();confetti();
+ finCard('trophy','Review done!','Reviewing before you move on is how phrases stay in your memory.',[['TOTAL XP','+8','linear-gradient(135deg,#F5B700,#F59E0B)'],['ACCURACY',acc+'%','linear-gradient(135deg,#10B981,#059669)']])}
+function finishCheck(){LS.fin=1;const obj=LS.q.filter(q=>q.t!=='say'&&q.res!=null),score=obj.length?obj.reduce((a,q)=>a+q.res,0)/obj.length:0,pct=Math.round(score*100),pass=score>=.8,u=curUnit(),p=uProg();
+ const weak=[...new Map(LS.q.filter(q=>q.t!=='say'&&(q.res||0)<1).map(q=>[q.it.p,q.it])).values()];
+ if(pass){p.check=pct;if(LS.out)p.out=1;const was=S.path.u;if(S.path.u<UNITS.length-1){S.path.u++;S.path.l=0}else S.path.l=5;mark('checkpoint');addXP(30,false);save();sfx.win();confetti();
+  finCard('trophy',was<S.path.u?`Unit ${was+2} unlocked! 🎉`:'Course complete! 🎉',`You passed the ${esc(u.t)} checkpoint.`,[['SCORE',pct+'%','linear-gradient(135deg,#10B981,#059669)'],['TOTAL XP','+30','linear-gradient(135deg,#F5B700,#F59E0B)']],weak.length?`<div class="card" style="text-align:left"><b>Keep an eye on</b>${weak.map(it=>`<div class="ph-row"><button class="hear sm" data-say="${esc(it.ex)}">🔊</button><div style="flex:1"><b>${esc(it.p)}</b><div class="small muted">${esc(it.m)}</div></div></div>`).join('')}</div>`:'')}
+ else{if(!LS.out)p.rev=0;save();sfx.bad();
+  finCard('flame','Almost there',`You need 80% to pass. ${LS.out?'Work through the unit to learn these phrases.':'Review these phrases, then try again.'}`,[['SCORE',pct+'%','linear-gradient(135deg,#F97316,#EF4444)'],['NEEDED','80%','linear-gradient(135deg,#6246EA,#8B5CF6)']],`<div class="card" style="text-align:left"><b>Phrases to review</b>${weak.map(it=>`<div class="ph-row"><button class="hear sm" data-say="${esc(it.ex)}">🔊</button><div style="flex:1"><b>${esc(it.p)}</b><div class="small muted">${esc(it.m)}</div></div></div>`).join('')}</div>`)}}
+
+/* today's plan: 3 tasks */
+function planItems(){const d=(S.days&&S.days[dkey()])||{},ns=nextStep(),out=[];
+ const lessonDone=!!d.lesson||!!d.checkpoint;
+ if(ns&&(ns[0]==='lessons'||ns[0]==='check'))out.push({k:ns[0],i:ns[1],t:ns[0]==='check'?'Checkpoint test':'Lesson '+(Math.min(5,S.path.l)+1),done:lessonDone});
+ else out.push({k:'rev',i:'🔁',t:'Review this unit',done:!!d.review});
+ const drills=[['shadow','🦜','Shadowing','shadow'],['qr','⚡','Quick Reply','quick'],['read','📖','Read aloud & compare','readrec']],p=uProg();
+ const dr=drills.find(x=>!p[x[0]])||drills[new Date().getDate()%3];out.push({k:dr[0],i:dr[1],t:dr[2],done:!!d[dr[3]]});
+ if(!p.talk&&S.path.l>=5)out.push({k:'talk',i:'🎙',t:'Talk challenge with Sam',done:!!d.talk});
+ else if(due().length)out.push({k:'words',i:'📚',t:`Review ${Math.min(due().length,10)} phrases`,done:!!d.review});
+ else out.push({k:'talk2',i:'🎙',t:'5-minute chat with Sam',done:!!d.talk});
+ return out}
+function renderPlan(){const el=$('#planCard');if(!el)return;const it=planItems(),n=it.filter(x=>x.done).length,k=dkey();
+ if(n===3&&!(S.planDone||{})[k]){S.planDone=S.planDone||{};S.planDone[k]=1;addXP(15);confetti();save()}
+ el.innerHTML=`<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><b style="font:800 18px Outfit,system-ui,sans-serif">Today's plan</b><span class="pill">${n}/3${n===3?' 🎉':''}</span></div><p class="small muted" style="margin:2px 0 8px">${n===3?'All done! +15 bonus XP earned.':'Finish all 3 for +15 bonus XP.'}</p>
+ <div class="ucl">${it.map(x=>`<button class="uci ${x.done?'ok':''}" data-pk="${x.k}"><span class="ico">${x.done?'✓':x.i}</span><span>${esc(x.t)}</span></button>`).join('')}</div>`;
+ $$('#planCard [data-pk]').forEach(b=>b.onclick=()=>{const k=b.dataset.pk;if(k==='words'){wTab='rev';location.hash='#words';return}if(k==='talk2')return openSheet('sam','Daily Chat','Daily chat');uStart(k)})}
+
 let LS=null;window.__ls=()=>LS;window.__rq=()=>renderQ();
 function buildLesson(ui,li){const u=UNITS[ui],its=u.items,A=its[li*2],B=its[li*2+1],pool=li>0?its.slice(0,li*2):(ui>0?UNITS[ui-1].items:its.slice(2)),R=pool[Math.floor(Math.random()*pool.length)];
  return [{t:'mean',it:A},{t:'listen',it:B},{t:'gap',it:A},{t:'natural',it:B},{t:'build',it:A},{t:'say',it:B},{t:Math.random()<.5?'mean':'natural',it:R}].map(q=>Object.assign(q,{u}))}
@@ -1538,14 +1594,14 @@ function check(){const q=LS.q[LS.i];let ok;if(q.t==='say')stopRec();
   if(q.t==='build'){renderQ()}else{$$('#lBody .opt.sel').forEach(b=>{b.classList.remove('sel');b.classList.add('bad');b.disabled=true});sel=null;setBtn('Check',true,check);if(q.t==='listen')say(it.p)}
   foot('bad','Not quite — try once more',h);return}
  $$('#lBody .opt').forEach(b=>{if(b.dataset.v===q.ans)b.classList.add('ok');else if(b.classList.contains('sel')&&!ok)b.classList.add('bad');b.disabled=true});
- if(ok){LS.done++;sfx.ok();const praise=['Great!','Nice!','Perfect!','You got it!','Excellent!'];if(q.t==='say'&&sel==='self')foot('ok','Marked as done','Not scored: the app did not hear you.');else if(q.t==='say'&&sel==='skip')foot('ok','Skipped for now','');else foot('ok',praise[Math.floor(Math.random()*praise.length)],q.t==='mean'||q.t==='listen'?`<b>${esc(q.it.p)}</b> — ${esc(q.it.m)}`:q.t==='say'?`Clear: <b>${q.hit}</b> of <b>${q.tot}</b> words.`:'')}
- else{LS.errs++;sfx.bad();LS.q.push(Object.assign({},q,{score:0}));LS.total=Math.max(LS.total,LS.done+(LS.q.length-LS.i-1));foot('bad',q.t==='say'?'Almost!':'Correct answer:',q.t==='say'?`<b>${q.hit||0}</b> of <b>${q.tot||0}</b> words were clear. You will try it again at the end.`:`<b>${esc(q.ans)}</b>`)}
+ if(ok){q.res=q.tried?.5:1;LS.done++;sfx.ok();const praise=['Great!','Nice!','Perfect!','You got it!','Excellent!'];if(q.t==='say'&&sel==='self')foot('ok','Marked as done','Not scored: the app did not hear you.');else if(q.t==='say'&&sel==='skip')foot('ok','Skipped for now','');else foot('ok',praise[Math.floor(Math.random()*praise.length)],q.t==='mean'||q.t==='listen'?`<b>${esc(q.it.p)}</b> — ${esc(q.it.m)}`:q.t==='say'?`Clear: <b>${q.hit}</b> of <b>${q.tot}</b> words.`:'')}
+ else{q.res=0;LS.errs++;sfx.bad();if(LS.kind!=='check')LS.q.push(Object.assign({},q,{score:0,res:null}));LS.total=Math.max(LS.total,LS.done+(LS.q.length-LS.i-1));foot('bad',q.t==='say'?'Almost!':'Correct answer:',q.t==='say'?`<b>${q.hit||0}</b> of <b>${q.tot||0}</b> words were clear. ${LS.kind==='check'?'':'You will try it again at the end.'}`:`<b>${esc(q.ans)}</b>`)}
  if(q.t==='say')addCmp('cmpL','Hear yourself next to the native speaker',()=>say(q.ans,1));
  $('#lPbar').style.width=(LS.done/LS.total*100)+'%';
- setBtn('Continue',false,()=>{LS.i++;if(LS.i>=LS.q.length)finishLesson();else renderQ()})}
+ setBtn('Continue',false,()=>{LS.i++;if(LS.i>=LS.q.length)finishAny();else renderQ()})}
 function addCmp(id,label,nat){['#lMic','#lMicT'].forEach(k=>{const e=$(k);e&&e.remove()});$$('#lBody > .ghost.wide').forEach(e=>e.remove());$('#lBody').insertAdjacentHTML('beforeend',cmpHtml(id,label));cmpWire(id,nat);const el=document.getElementById(id);el&&setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'center'}),150)}
 function finishLesson(){const s=Math.round((Date.now()-LS.t0)/1000),acc=Math.round(LS.done/(LS.done+LS.errs+(LS.tries||0)*.5)*100),xp=15+(LS.errs||LS.tries?0:5),u=UNITS[LS.ui];LS.fin=1;
- if(LS.ui===S.path.u&&LS.li===S.path.l){S.path.l++;if(S.path.l>5){S.path.u=Math.min(UNITS.length-1,S.path.u+1);S.path.l=0}}
+ if(LS.ui===S.path.u&&LS.li===S.path.l){S.path.l=Math.min(5,S.path.l+1)}
  const its=u.items.slice(LS.li*2,LS.li*2+2);its.forEach(it=>{const p=core(it.p);if(!S.phrases.some(x=>x.p.toLowerCase()===p.toLowerCase()))S.phrases.push({id:Math.random().toString(36).slice(2),p,m:it.m,ex:it.ex,box:1,due:addDays(dkey(),1),src:'Lesson'})});
  mark('lesson');addXP(xp,false);save();sfx.win();confetti();$('#lPbar').style.width='100%';
  $('#lBody').innerHTML=`<div class="fin pop"><div class="sq" style="${sq('trophy')}"></div><h1>Lesson complete!</h1><p class="muted">${esc(u.t)} · lesson ${LS.li+1} of 5</p>
@@ -1555,7 +1611,7 @@ function finishLesson(){const s=Math.round((Date.now()-LS.t0)/1000),acc=Math.rou
 /* ---------- onboarding ---------- */
 const LV=[{k:'A2',u:0,c:'#F59E0B',t:'I know the basics',s:'I understand a lot, but speaking is slow and hard.'},{k:'B1',u:1,c:'#10B981',t:'I can talk, but I feel stuck',s:'I make mistakes and use the same simple words.'},{k:'B1+',u:2,c:'#3B82F6',t:'I use English at work',s:'I want to sound more natural and confident.'},{k:'B2',u:4,c:'#8B5CF6',t:'I want to sound fluent',s:'Humour, small talk and opinions like a local.'}];
 function onboard(step=0,pick={}){const O=$('#onb'),I=$('#onbIn');O.classList.remove('hide');document.body.style.overflow='hidden';
- if(step===0){I.innerHTML=`<div class="wd" style="${wd('onboard')}"></div><h1>Speak English like you live here.</h1><p class="muted" style="font-size:18px">For people who know the basics but feel stuck. Short daily lessons, then real conversations with your AI coaches, Sam and Chloe.</p><div class="row" style="margin-top:18px;flex-wrap:nowrap"><div class="sq" style="${sq('sam')};width:64px;border-radius:50%"></div><div class="sq" style="${sq('chloe')};width:64px;border-radius:50%"></div><p class="small muted" style="margin:0">From "I can get by" to fluent, step by step.</p></div><label class="small muted" for="onbName" style="display:block;margin-top:18px">What should Sam and Chloe call you? (optional)</label><input id="onbName" maxlength="20" autocomplete="given-name" placeholder="Your first name" style="width:100%;margin-top:6px;font-size:18px;padding:14px;border-radius:14px;border:2px solid #E4DEFF;background:#fff">`;$('#onbName').value=S.name||'';$('#onbBtn').textContent='Get started';$('#onbBtn').onclick=()=>{pick.name=$('#onbName').value.replace(/[<>"]/g,'').trim().slice(0,20);onboard(1,pick)}}
+ if(step===0){I.innerHTML=`<div class="wd" style="${wd('onboard')}"></div><h1>Speak English like you live here.</h1><p class="muted" style="font-size:18px">For people who know the basics but feel stuck. Short daily lessons, then real conversations with your AI coaches, Sam and Chloe.</p><div class="row" style="margin-top:18px;flex-wrap:nowrap"><div class="sq" style="${sq('sam')};width:64px;border-radius:50%"></div><div class="sq" style="${sq('chloe')};width:64px;border-radius:50%"></div><p class="small muted" style="margin:0">From "I can get by" to fluent, step by step.</p></div><label class="small muted" for="onbName" style="display:block;margin-top:18px">What should Sam and Chloe call you? (optional)</label><input id="onbName" maxlength="20" autocomplete="given-name" placeholder="Your first name" style="width:100%;margin-top:6px;font-size:18px;padding:14px;border-radius:14px;border:2px solid #E4DEFF;background:#fff">`;$('#onbName').value=S.name||'';$('#onbBtn').textContent=pick.edit?'Continue':'Get started';$('#onbBtn').onclick=()=>{pick.name=$('#onbName').value.replace(/[<>"]/g,'').trim().slice(0,20);onboard(pick.edit?2:1,pick)}}
  if(step===1){I.innerHTML=`<h1 style="margin-top:6px">Where are you now?</h1><p class="muted">We start you at the right unit. You can change it later.</p>${LV.map((l,i)=>`<button class="lvopt" data-i="${i}"><span class="lvb" style="background:${l.c}">${l.k}</span><span><b>${l.t}</b><span>${l.s}</span></span></button>`).join('')}`;
   $('#onbBtn').textContent='Continue';$('#onbBtn').disabled=true;$$('.lvopt').forEach(b=>b.onclick=()=>{$$('.lvopt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');pick.lv=LV[+b.dataset.i];$('#onbBtn').disabled=false});$('#onbBtn').onclick=()=>onboard(2,pick)}
  if(step===2){I.innerHTML=`<h1 style="margin-top:6px">Picture yourself 6 months from now</h1><p class="muted">Where are you speaking English with confidence? Sam and Chloe will train you for it.</p>${FUT.map((f,i)=>`<button class="lvopt" data-i="${i}"><span class="lvb" style="background:#FEF3C7;font-size:26px">${f.e}</span><span><b>${f.t}</b><span>${f.s}</span></span></button>`).join('')}`;
@@ -1579,7 +1635,7 @@ $('#bkFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const
  localStorage.setItem('ec_state',JSON.stringify(d.state));for(const x of d.voice||[]){try{const r=await fetch(x.blob);x.blob=await r.blob();await VDB.put(x)}catch(_){}}
  $('#bkMsg').textContent='Restored ✓ Reloading…';setTimeout(()=>location.reload(),600)}catch(_){$('#bkMsg').textContent='That file is not a Banterly backup.'}e.target.value=''};
 $('#tileShadow').onclick=e=>{e.preventDefault();startShadow()};$('#tileDiary').onclick=e=>{e.preventDefault();openDiary()};
-$('#chgLevel').onclick=()=>{S.onb=0;onboard(0,{})};
+$('#chgLevel').onclick=()=>onboard(0,{edit:1});
 setTimeout(()=>{if(!S.onb)onboard()},300);
 setTimeout(()=>{const ago=k=>k?(Date.now()-new Date(k+'T12:00'))/864e5:999;if(S.onb&&Object.keys(S.days||{}).length>=7&&ago(S.lastBackup)>30&&ago(S.bkNudge)>30){S.bkNudge=dkey();save();toast('💾 Tip: save a backup of your progress (My progress → Back up), so you never lose it.',9000)}},4000);
 renderAll();
