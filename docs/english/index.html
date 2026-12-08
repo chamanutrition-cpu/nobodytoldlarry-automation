@@ -1025,7 +1025,7 @@ function renderHome(){const u=curUnit(),L=S.path.l,x=xpToday(),g=S.goal,pct=Math
  $('#hMin').textContent=Math.round(S.sessions.reduce((a,s)=>a+(s.dur||0),0));$('#hPh').textContent=S.phrases.length;const lr=S.reads.at(-1);$('#hWpm').textContent=lr?lr.wpm:'–';$('#hLvl').textContent=level()}
 function talkChallenge(u){const ps=u.items.map(i=>core(i.p)).join(', ');openSheet('sam','Unit '+(S.path.u+1)+' talk challenge',`Unit challenge: ${u.t}. Use these phrases with me in a real scene: ${ps}`)}
 /* ---------- lessons ---------- */
-let LS=null;window.__ls=()=>LS;
+let LS=null;window.__ls=()=>LS;window.__rq=()=>renderQ();
 function buildLesson(ui,li){const u=UNITS[ui],its=u.items,A=its[li*2],B=its[li*2+1],pool=li>0?its.slice(0,li*2):(ui>0?UNITS[ui-1].items:its.slice(2)),R=pool[Math.floor(Math.random()*pool.length)];
  return [{t:'mean',it:A},{t:'listen',it:B},{t:'gap',it:A},{t:'natural',it:B},{t:'build',it:A},{t:'say',it:B},{t:Math.random()<.5?'mean':'natural',it:R}].map(q=>Object.assign(q,{u}))}
 function startLesson(ui,li){LS={ui,li,q:buildLesson(ui,li),i:0,done:0,errs:0,t0:Date.now(),total:7};const u=UNITS[ui];
@@ -1053,14 +1053,24 @@ function renderQ(){const q=LS.q[LS.i];sel=null;built=[];stopRec();$('#lPbar').st
   $$('#lBank .wt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(!built.includes(k)){built.push(k);tone([520],.05,'sine',.06);draw()}});draw();return}
  if(q.t==='say'){setBtn('Check',true,check);$('#lMic').onclick=()=>listenSay(q);const skip=document.createElement('button');skip.className='ghost wide';skip.style.marginTop='10px';skip.textContent="I can't speak now";skip.onclick=()=>{q.skip=1;sel='skip';check()};B.appendChild(skip);return}
  setBtn('Check',true,check)}
-function stopRec(){try{rec&&rec.abort()}catch(e){}rec=null}
-function listenSay(q){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('#lMicT').textContent='Your browser cannot listen here. Say it out loud, then tap Check.';sel='self';setBtn('Check',false,check);return}
- stopRec();rec=new SR();rec.lang='en-CA';rec.interimResults=true;rec.maxAlternatives=1;const m=$('#lMic');m.classList.add('rec');$('#lMicT').textContent='Listening… read the sentence';let heard='';
- rec.onresult=e=>{heard=[...e.results].map(r=>r[0].transcript).join(' ');showSaid(q,heard)};
- rec.onerror=()=>{m.classList.remove('rec');$('#lMicT').textContent='I could not hear you. Tap the mic and try again.'};
- rec.onend=()=>{m.classList.remove('rec');if(heard){sel=heard;setBtn('Check',false,check);$('#lMicT').textContent='Tap the mic to try again, or Check.'}};try{rec.start()}catch(e){}}
+function stopRec(){const r=rec;rec=null;if(r){r._x=1;try{r.abort()}catch(e){}}}
+function listenSay(q){const SR=window.SpeechRecognition||window.webkitSpeechRecognition,m=$('#lMic'),T=$('#lMicT');
+ if(rec){finishRec();return}
+ if(!SR){T.textContent='Say it out loud, then tap "I said it".';sel='self';setBtn('I said it ✓',false,check);return}
+ let heard='',done=false,t1=null,t2=null;rec=new SR();const r=rec;r.lang='en-US';r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
+ m.classList.add('rec');T.textContent='Listening… read the sentence, then tap the mic to stop';
+ sel='self';setBtn('I said it ✓',false,check);
+ const end=()=>{if(done)return;done=true;if(r._x){clearTimeout(t1);clearTimeout(t2);m.classList.remove('rec');return}clearTimeout(t1);clearTimeout(t2);m.classList.remove('rec');if(rec===r)rec=null;try{r.stop()}catch(e){}
+  if(heard){sel=heard;showSaid(q,heard);setBtn('Check',false,check);T.textContent='Tap the mic to try again, or tap Check.'}
+  else{q.miss=(q.miss||0)+1;T.textContent=q.miss>1?'I could not hear you. That is OK — tap "I said it" to go on.':'I could not hear you. Tap the mic and try again.';sel='self';setBtn('I said it ✓',false,check)}};
+ finishRec=end;
+ r.onresult=e=>{heard=[...e.results].map(x=>x[0].transcript).join(' ').trim();showSaid(q,heard);clearTimeout(t2);
+  if([...e.results].every(x=>x.isFinal)||(q.score||0)>=.95)t2=setTimeout(end,700);else t2=setTimeout(end,2500)};
+ r.onerror=end;r.onend=end;t1=setTimeout(end,9000);
+ try{r.start()}catch(e){end()}}
+let finishRec=()=>{};
 function showSaid(q,heard){const target=nrm(q.ans).split(' '),got=new Set(nrm(heard).split(' '));q.score=target.filter(w=>got.has(w)).length/target.length;$('#lSaid').innerHTML=q.ans.split(/\s+/).map((w,i)=>`<span class="${got.has(nrm(w))?'g':'r'}">${esc(w)}</span>`).join('')}
-function check(){const q=LS.q[LS.i];let ok;
+function check(){const q=LS.q[LS.i];let ok;if(q.t==='say')stopRec();
  if(q.t==='build')ok=nrm(built.map(k=>q.words[k].x).join(' '))===nrm(q.ans);
  else if(q.t==='say')ok=sel==='skip'||sel==='self'||(q.score||0)>=.7;
  else ok=sel===q.ans;
