@@ -335,7 +335,7 @@ body.docked{padding-bottom:calc(min(42vh,300px) + 20px)}
 </style>
 <div id="call" class="hide" role="dialog" aria-modal="false" aria-label="Talking with your coach">
  <div class="chead"><div class="av" id="callAv">S</div><div style="flex:1;min-width:0"><b id="callName" style="font-family:Outfit,system-ui,sans-serif;font-size:18px">Sam</b><div class="small muted" id="callStatus">Connecting…</div></div>
- <button class="ghost" id="callMute" aria-label="Mute my microphone">🎤</button><button class="main" id="callEnd">End</button></div>
+ <button class="ghost" id="callSpk" aria-label="Use the loud speaker">🔊</button><button class="ghost" id="callMute" aria-label="Mute my microphone">🎤</button><button class="main" id="callEnd">End</button></div>
  <div class="clog" id="callLog" aria-live="polite"></div>
 </div>
 <style>
@@ -694,7 +694,11 @@ async function prefetchVoices(list){if(prefetching||!navigator.onLine)return;pre
 const phraseText=p=>p.p+(p.ex?'. '+p.ex:'');
 
 /* ---------- live talk inside the app ---------- */
-let conv=null,call=null,wake=null;
+let conv=null,call=null,wake=null,gumHold=null;
+/* iPhone: when the mic is on, iOS can send sound to the small ear speaker. These steps push it back to the loud speaker. */
+function aSess(t){try{if(navigator.audioSession)navigator.audioSession.type=t}catch(e){}}
+function spkKick(){aSess('auto');aSess('play-and-record');$$('audio').forEach(a=>{try{a.volume=1;a.play().catch(()=>{})}catch(e){}})}
+function spkReset(){aSess('playback');aSess('auto')}
 const callEl=$('#call');
 const callStatus=t=>$('#callStatus').textContent=t;
 function setEnd(t){$('#callEnd').textContent=t;$('#callEnd').classList.toggle('main',t==='End');$('#callMute').classList.toggle('hide',t!=='End')}
@@ -715,7 +719,7 @@ async function startCall(who,opt={}){if(call&&!call.done)return;stopReading();st
  if(!opt.reading)bubble('hint','<span class="hint">Talk normally. Say <b>"wrap up"</b> to finish and save your fixes.</span>');
  if(!C){callStatus('Voice could not load. Check your internet and try again.');setEnd('Close');call.done=true;return}
  callStatus('Connecting… allow the microphone if asked');
- try{const s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(t=>t.stop())}
+ aSess('play-and-record');try{gumHold=await navigator.mediaDevices.getUserMedia({audio:true})}
  catch(e){callStatus('The microphone is blocked. Allow it for Banterly in your phone settings, then try again.');setEnd('Close');call.done=true;return}
  const ctx=opt.reading?`READING ROOM. Osama can see this text on his screen in the app and will now read it out loud. Do not read it to him unless he asks. Title: ${opt.reading.title}. Text: ${opt.reading.text}`:opt.title?`APP: Osama tapped "${opt.title}" in the app (the same as saying "${opt.say}"). Start it right away.`:'';
  const me=call;me.pending=opt.reading?"I'm ready. I'll read the text on my screen out loud now.":opt.say||'';const sendPending=()=>{if(!me.pending||me.done||!conv)return;const s=me.pending;me.pending='';me.sent=s;try{conv.sendUserMessage(s)}catch(e){}};
@@ -724,14 +728,14 @@ async function startCall(who,opt={}){if(call&&!call.done)return;stopReading();st
    if(call===me){callStatus('Notes saved ✓ · '+c.n+' is finishing up');summary(me.applied)}
    me.capT=setTimeout(()=>autoEnd(me),90000);return 'Saved in the app. Now give your short spoken recap and goodbye, then end the call.'}},
   onMessage:m=>{if(call!==me||!m.message)return;const mine=(m.role||m.source)==='user';if(mine&&me.sent&&m.message.trim()===me.sent.trim())return;bubble(mine?'me':'ai',esc(m.message));if(mine&&me.opt.reading){me.heard+=' '+m.message;liveMark(me.heard)}},
-  onModeChange:({mode})=>{if(call!==me)return;if(mode==='speaking'){me.spoke=true;if(me.closing){me.saidBye=true;clearTimeout(me.idleT)}}else{if(me.spoke)setTimeout(sendPending,300);if(me.closing){clearTimeout(me.idleT);me.idleT=setTimeout(()=>autoEnd(me),me.saidBye?6000:15000)}}$('#callAv').classList.toggle('playing',mode==='speaking');callStatus(me.closing?(mode==='speaking'?c.n+' is wrapping up…':'Notes saved ✓'):mode==='speaking'?c.n+' is talking…':'Listening… go ahead')},
+  onModeChange:({mode})=>{if(call!==me)return;if(mode==='speaking'){if(!me.kicked){me.kicked=1;setTimeout(spkKick,150)}me.spoke=true;if(me.closing){me.saidBye=true;clearTimeout(me.idleT)}}else{if(me.spoke)setTimeout(sendPending,300);if(me.closing){clearTimeout(me.idleT);me.idleT=setTimeout(()=>autoEnd(me),me.saidBye?6000:15000)}}$('#callAv').classList.toggle('playing',mode==='speaking');callStatus(me.closing?(mode==='speaking'?c.n+' is wrapping up…':'Notes saved ✓'):mode==='speaking'?c.n+' is talking…':'Listening… go ahead')},
   onDisconnect:()=>finishCall(me),
   onError:(msg)=>{if(call!==me)return;const s=String(msg||'');callStatus(/not available|quota|credit|limit/i.test(s)?c.n+" can't answer right now: your ElevenLabs credits are used up. Calls work again when credits are added.":'Connection problem'+(s?': '+s.slice(0,120):'')+'. Tap End and try again.')}});
-  me.t0=Date.now();setTimeout(sendPending,12000);if(ctx)try{conv.sendContextualUpdate(ctx)}catch(e){}
+  me.t0=Date.now();setTimeout(()=>{try{gumHold&&gumHold.getTracks().forEach(t=>t.stop())}catch(e){}gumHold=null;spkKick()},400);setTimeout(sendPending,12000);if(ctx)try{conv.sendContextualUpdate(ctx)}catch(e){}
   try{wake=await navigator.wakeLock?.request('screen')}catch(e){}
   if(me.done){try{conv.endSession()}catch(e){}}
- }catch(e){conv=null;callStatus('Could not connect. Check your internet and try again.');setEnd('Close');me.done=true}}
-function finishCall(me){me=me||call;if(!me||me.done)return;me.done=true;if(call===me)conv=null;try{wake&&wake.release()}catch(e){}wake=null;
+ }catch(e){try{gumHold&&gumHold.getTracks().forEach(t=>t.stop())}catch(_){}gumHold=null;spkReset();conv=null;callStatus('Could not connect. Check your internet and try again.');setEnd('Close');me.done=true}}
+function finishCall(me){me=me||call;if(!me||me.done)return;me.done=true;try{gumHold&&gumHold.getTracks().forEach(t=>t.stop())}catch(e){}gumHold=null;setTimeout(spkReset,300);if(call===me)conv=null;try{wake&&wake.release()}catch(e){}wake=null;
  const mins=me.t0?(Date.now()-me.t0)/60000:0,date=dkey();
  if(mins>=0.5&&typeof addXP==='function')addXP(Math.min(30,Math.round(mins)*2)+(me.applied||me.notes?5:0),false);
  if(mins>=0.5){S.sessions.push({id:'s'+Date.now(),agent:me.who,date,dur:Math.round(mins*10)/10,mode:String(val(me.notes,'mode')||me.opt.title||''),topic:String(val(me.notes,'topic')||(me.opt.reading?me.opt.reading.title:'')),fluency:+val(me.notes,'fluency_score')||null,level:String(val(me.notes,'level_estimate')).trim()});S.lastOpen=Date.now();mark('talk')}
@@ -757,6 +761,7 @@ $('#dClose').onclick=()=>{closeCall()};
 $('#dPrac').onclick=()=>{closeCall();wTab='rev';if(location.hash==='#words')renderWords();else location.hash='#words'};
 function autoEnd(me){if(me.done||call!==me||!conv)return;const c=conv;try{c.endSession()}catch(e){}finishCall(me)}
 function closeCall(){callEl.className='hide';$('#done').classList.add('hide');document.body.classList.remove('calling','docked');call=null;renderHome()}
+$('#callSpk').onclick=()=>{spkKick();callStatus('Speaker on 🔊 — if it is still quiet, turn up the volume buttons');};
 $('#callEnd').onclick=async()=>{if(call&&!call.done&&conv){const c=conv;$('#callEnd').disabled=true;try{await c.endSession()}catch(e){}$('#callEnd').disabled=false;finishCall(call)}else if(call&&!call.done&&!conv){call.done=true;closeCall()}else closeCall()};
 $('#callMute').onclick=()=>{if(!conv)return;const m=$('#callMute').dataset.m!=='1';try{conv.setMicMuted(m)}catch(e){}$('#callMute').dataset.m=m?'1':'';$('#callMute').textContent=m?'🔇':'🎤';callStatus(m?'Your microphone is off':'Listening… go ahead')};
 $('#callLog').addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeCall()});
@@ -1060,7 +1065,7 @@ function listenSay(q){const SR=window.SpeechRecognition||window.webkitSpeechReco
  let heard='',done=false,t1=null,t2=null;rec=new SR();const r=rec;r.lang='en-US';r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
  m.classList.add('rec');T.textContent='Listening… read the sentence, then tap the mic to stop';
  sel='self';setBtn('I said it ✓',false,check);
- const end=()=>{if(done)return;done=true;if(r._x){clearTimeout(t1);clearTimeout(t2);m.classList.remove('rec');return}clearTimeout(t1);clearTimeout(t2);m.classList.remove('rec');if(rec===r)rec=null;try{r.stop()}catch(e){}
+ const end=()=>{if(done)return;done=true;setTimeout(spkReset,200);if(r._x){clearTimeout(t1);clearTimeout(t2);m.classList.remove('rec');return}clearTimeout(t1);clearTimeout(t2);m.classList.remove('rec');if(rec===r)rec=null;try{r.stop()}catch(e){}
   if(heard){sel=heard;showSaid(q,heard);setBtn('Check',false,check);T.textContent='Tap the mic to try again, or tap Check.'}
   else{q.miss=(q.miss||0)+1;T.textContent=q.miss>1?'I could not hear you. That is OK — tap "I said it" to go on.':'I could not hear you. Tap the mic and try again.';sel='self';setBtn('I said it ✓',false,check)}};
  finishRec=end;
