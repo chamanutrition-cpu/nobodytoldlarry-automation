@@ -1600,8 +1600,11 @@ function renderPlan(){const el=$('#planCard');if(!el)return;const it=planItems()
  $$('#planCard [data-pk]').forEach(b=>b.onclick=()=>{const k=b.dataset.pk;if(k==='words'){wTab='rev';location.hash='#words';return}if(k==='talk2')return openSheet('sam','Daily Chat','Daily chat');uStart(k)})}
 
 let LS=null;window.__ls=()=>LS;window.__rq=()=>renderQ();
-function buildLesson(ui,li){const u=UNITS[ui],its=u.items,A=its[li*2],B=its[li*2+1],pool=li>0?its.slice(0,li*2):(ui>0?UNITS[ui-1].items:its.slice(2)),R=pool[Math.floor(Math.random()*pool.length)];
- return [{t:'mean',it:A},{t:'listen',it:A},{t:'say',it:A},{t:'mean',it:B},{t:'listen',it:B},{t:'say',it:B},{t:'gap',it:A},{t:'natural',it:B},{t:'build',it:A},{t:'gap',it:B},{t:'say',sub:'read',it:A,it2:B},{t:'say',sub:'use',it:A},{t:'say',sub:'use',it:B},{t:Math.random()<.5?'mean':'natural',it:R}].map(q=>Object.assign(q,{u}))}
+function buildLesson(ui,li){const u=UNITS[ui],its=u.items,A=its[li*2],B=its[li*2+1];
+ const prev=ui>0?UNITS[ui-1].items:[],cand=[...shuffle(its.slice(0,li*2)),...shuffle(prev),...shuffle(its.slice(li*2+2))].filter(x=>x!==A&&x!==B),R=[...new Set(cand)].slice(0,5);
+ while(R.length<5)R.push(R[R.length%Math.max(1,R.length)]||A);
+ const q=[{t:'mean',it:A},{t:'say',it:A},{t:'mean',it:B},{t:'listen',it:B},{t:'natural',it:R[0],rev:1},{t:'gap',it:A},{t:'listen',it:R[1],rev:1},{t:'build',it:B},{t:'mean',it:R[2],rev:1},{t:'say',sub:'read',it:A,it2:B},{t:'say',it:R[3],rev:1},{t:'say',sub:'use',it:A},{t:'gap',it:R[4],rev:1},{t:'say',sub:'use',it:B}];
+ return q.map(x=>Object.assign(x,{u:R.includes(x.it)&&prev.includes(x.it)?UNITS[ui-1]:u}))}
 function startLesson(ui,li){const qs=buildLesson(ui,li);LS={ui,li,q:qs,i:0,done:0,errs:0,t0:Date.now(),total:qs.length};const u=UNITS[ui];
  [...new Set(LS.q.flatMap(q=>[q.it.p,q.it.good,q.it.ex]))].forEach(t=>speechBlob(t,true));
  $('#lesson').classList.remove('hide');document.body.style.overflow='hidden';renderQ()}
@@ -1622,7 +1625,7 @@ function renderQ(){const q=LS.q[LS.i];sel=null;built=[];stopRec();$('#lPbar').st
  else if(q.t==='say'&&q.sub==='read'){q.ans=it.ex+' '+q.it2.ex;h=`<p class="lq">Read it aloud 📖</p><p class="small muted" style="margin-top:-6px">Read both sentences in one go, like a native speaker. Tap 🔊 to hear it first.</p><div class="lph"><b style="font-size:20px;line-height:1.5">${esc(q.ans)}</b><button class="hear sm" data-say="${esc(q.ans)}">🔊</button></div>`+`<button class="mic" id="lMic">🎙️</button><p class="center small muted" id="lMicT">Tap the mic and read the text.</p><div class="saidw center" id="lSaid"></div><div class="heardbox hide" id="lHeard"></div>`}
  else if(q.t==='say'&&q.sub==='use'){q.ans=core(it.p);h=`<p class="lq">Your turn 💬</p><p class="small muted" style="margin-top:-6px">Make your <b>own</b> sentence with this phrase. Say something true about your life.</p><div class="lph" style="flex-direction:column;align-items:flex-start;gap:4px"><b>${esc(it.p)}</b><span class="small muted">${esc(it.m)}</span></div><button class="ghost sm" id="lEx" style="display:block;margin:0 auto 8px">💡 Show an example</button><p class="small muted center hide" id="lExT">“${esc(it.ex)}”</p>`+`<button class="mic" id="lMic">🎙️</button><p class="center small muted" id="lMicT">Tap the mic and say your sentence.</p><div class="saidw center" id="lSaid"></div><div class="heardbox hide" id="lHeard"></div>`}
  else if(q.t==='say'){q.ans=it.good;h=`<p class="lq">Say it out loud</p><div class="lph"><b>${esc(it.good)}</b><button class="hear sm" data-say="${esc(it.good)}">🔊</button></div><button class="mic" id="lMic">🎙️</button><p class="center small muted" id="lMicT">Tap the mic and read the sentence.</p><div class="saidw center" id="lSaid"></div><div class="heardbox hide" id="lHeard"></div>`}
- B.innerHTML=h;B.scrollTop=0;
+ if(q.rev)h='<span class="pill" style="display:inline-block;margin-bottom:6px">🔁 Review</span>'+h;B.innerHTML=h;B.scrollTop=0;
  $$('#lBody .opt').forEach(b=>b.onclick=()=>{$$('#lBody .opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b.dataset.v;setBtn('Check',false,check)});
  if($('#lPlay'))$('#lPlay').onclick=()=>say(it.p);
  if(q.t==='build'){const draw=()=>{$('#lBuilt').innerHTML=built.map((k,n)=>`<button class="wt" data-n="${n}">${esc(q.words[k].x)}</button>`).join('');$$('#lBank .wt').forEach(b=>b.classList.toggle('used',built.includes(+b.dataset.k)));$$('#lBuilt .wt').forEach(b=>b.onclick=()=>{built.splice(+b.dataset.n,1);draw()});setBtn('Check',!built.length,check)};
