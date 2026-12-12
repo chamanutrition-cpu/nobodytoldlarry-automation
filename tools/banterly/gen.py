@@ -239,13 +239,41 @@ def write_unit(uid):
     json.dump(u, open(f, 'w'), ensure_ascii=False, separators=(',', ':'))
     return 'ok'
 
+import threading, subprocess
+_glock = threading.Lock()
+T0 = time.time()
+def checkpoint(msg):
+    if not REQ.get('checkpoint'): return
+    with _glock:
+        save_log()
+        sh = lambda c: subprocess.run(c, shell=True, cwd=ROOT, capture_output=True, text=True)
+        sh('git add docs/english/course docs/english/audio tools/banterly/out')
+        r = sh(f'git commit -q -m "banterly: {msg}"')
+        if 'nothing to commit' in (r.stdout + r.stderr): return
+        for _ in range(5):
+            if sh('git pull --rebase --autostash -q origin main').returncode == 0 and sh('git push -q origin HEAD:main').returncode == 0: return
+            time.sleep(5)
+        print('  checkpoint push failed', flush=True)
+
+_VOX = None
+def unit_and_audio(i):
+    global _VOX
+    if (time.time() - T0) / 60 > float(REQ.get('max_minutes', 300)): return 'skipped (time)'
+    r = write_unit(i)
+    if REQ.get('audio_after') and r in ('ok', 'exists') and not os.path.exists(os.path.join(AUDIO, i + 'a.json')):
+        with _glock:
+            if _VOX is None: _VOX = voices()
+        r += f' audio {audio_unit(i, *_VOX)}'
+    if r != 'exists': write_index(); checkpoint(f'unit {i}')
+    return r
+
 def step_units():
     ids = REQ.get('ids') or []
     if REQ.get('all_levels'):
         M = load_map(); ids = [x['id'] for lv in REQ['all_levels'] for ch in M['levels'][lv]['chapters'] for x in ch['units'] if x['id'] != 'b1-01']
     res = {}
     with cf.ThreadPoolExecutor(int(REQ.get('parallel', 4))) as ex:
-        futs = {ex.submit(write_unit, i): i for i in ids}
+        futs = {ex.submit(unit_and_audio, i): i for i in ids}
         for fu in cf.as_completed(futs):
             i = futs[fu]
             try: res[i] = fu.result()

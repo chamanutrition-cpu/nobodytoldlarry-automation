@@ -1,1 +1,1 @@
-{"run": "sample-1-audio-b", "steps": ["audio", "index"], "ids": ["a2-05", "b1-06", "c1-03"], "redo_audio": true, "tts_model": "eleven_v4_turbo"}
+{"run": "full-1", "steps": ["units"], "all_levels": ["A2", "B1", "B2", "C1", "C2"], "parallel": 5, "audio_after": true, "checkpoint": true, "max_minutes": 300, "tts_model": "eleven_v4_turbo", "tts_parallel": 6}
