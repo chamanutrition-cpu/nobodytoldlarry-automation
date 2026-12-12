@@ -10,6 +10,7 @@ import requests
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 T = os.path.join(ROOT, 'tools', 'banterly')
 COURSE = os.path.join(ROOT, 'docs', 'english', 'course')
+APPAUDIO = os.path.join(ROOT, 'docs', 'english', 'audio')
 UNITS = os.path.join(COURSE, 'units'); AUDIO = os.path.join(COURSE, 'audio')
 OUT = os.path.join(T, 'out')
 for d in (UNITS, AUDIO, OUT): os.makedirs(d, exist_ok=True)
@@ -147,6 +148,19 @@ def plan_of(uid):
                 if x['id'] == uid: return lv, ch, x
     raise KeyError(uid)
 
+def unit_index(uid):
+    M = load_map(); i = 0
+    for lv in ORDER:
+        for ch in M['levels'].get(lv, {}).get('chapters', []):
+            for x in ch['units']:
+                if x['id'] == uid: return i
+                i += 1
+    return 900
+
+def write_index():
+    ids = sorted(f[:-5] for f in os.listdir(UNITS) if f.endswith('.json') and f != 'index.json')
+    json.dump(ids, open(os.path.join(UNITS, 'index.json'), 'w'))
+
 def validate(u):
     e = []
     for k in ('id','t','lv','c','d','goal','cast','castg','P','lessons','story','listen','shadow','qr','tasks','write','calls','check'):
@@ -221,6 +235,7 @@ def write_unit(uid):
     e = validate(u)
     if e: raise ValueError(f'{uid} still invalid: {e[:10]}')
     u['id'] = uid; u['lv'] = lv; u['ch'] = {'n': ch['n'], 't': ch['t']}
+    for k, st in enumerate(u['story']): st['n'] = 2000 + unit_index(uid) * 2 + k
     json.dump(u, open(f, 'w'), ensure_ascii=False, separators=(',', ':'))
     return 'ok'
 
@@ -236,6 +251,7 @@ def step_units():
             try: res[i] = fu.result()
             except Exception as e: res[i] = 'error'; err(f'unit {i}: {e}')
             print('unit', i, res[i], f'total usd={LOG["usd"]:.2f}', flush=True); LOG['steps']['units'] = res; save_log()
+    write_index()
 
 # ---------------- audio (ElevenLabs) ----------------
 EL = 'https://api.elevenlabs.io/v1'
@@ -290,26 +306,33 @@ def audio_unit(uid, F, Mv):
     for q in u['check']:
         if q['t'] == 'revl': add(B, q.get('audio'), 'Q')
         if q['t'] == 'play': add(B, q.get('ex'), 'N')
-    S = {}
+    SP = {}
+    changed = False
     for pi, p in enumerate(u['story']):
+        if not p.get('n'): p['n'] = 2000 + unit_index(uid) * 2 + pi; changed = True
+        n = p['n']; SP[n] = {}
         ss = re.findall(r'[^.!?]+[.!?]+["”]?\s*', p['text']) or [p['text']]
         for i, t in enumerate(ss):
-            S[f's{pi}_{i}'] = None; jobs.append((S, f's{pi}_{i}', F[0] if pi == 0 else Mv[0], t.strip()))
+            SP[n][f'p{n}s{i}'] = None; jobs.append((SP[n], f'p{n}s{i}', F[0] if pi == 0 else Mv[0], t.strip()))
+    if changed: json.dump(u, open(os.path.join(UNITS, uid + '.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     def run(j):
         if len(j) == 4: D, key, vid, text = j
         else: D, key, vid = j; text = key
         D[key] = tts(text, vid)
     with cf.ThreadPoolExecutor(int(REQ.get('tts_parallel', 6))) as ex:
         list(ex.map(run, jobs))
-    for name, D in ((uid + 'a', A), (uid + 'b', B), (uid + 's', S)):
+    for name, D in ((uid + 'a', A), (uid + 'b', B)):
         json.dump(D, open(os.path.join(AUDIO, name + '.json'), 'w'), separators=(',', ':'))
+    for n, D in SP.items():
+        json.dump(D, open(os.path.join(APPAUDIO, f'p{n}.json'), 'w'), separators=(',', ':'))
     return len(jobs)
 
 def step_audio():
     F, Mv = voices()
     ids = REQ.get('audio_ids') or REQ.get('ids') or []
     if REQ.get('all_levels'):
-        ids = sorted(f[:-5] for f in os.listdir(UNITS) if f.endswith('.json'))
+        ids = sorted(f[:-5] for f in os.listdir(UNITS) if f.endswith('.json') and f != 'index.json')
+    ids = [i for i in ids if i != 'index']
     res = {}
     for i in ids:
         if os.path.exists(os.path.join(AUDIO, i + 'a.json')) and not REQ.get('redo_audio'): res[i] = 'exists'; continue
@@ -336,7 +359,7 @@ def step_check():
 
 for st in REQ.get('steps', []):
     print('==== step', st, flush=True)
-    try: {'check': step_check, 'map': step_map, 'units': step_units, 'audio': step_audio}[st]()
+    try: {'check': step_check, 'map': step_map, 'units': step_units, 'audio': step_audio, 'index': write_index}[st]()
     except Exception as e: err(f'step {st}: {e}')
 LOG['finished'] = time.time(); LOG['usd'] = round(LOG['usd'], 3); save_log()
 print('DONE usd', LOG['usd'], 'el_chars', LOG['el_chars'], flush=True)
