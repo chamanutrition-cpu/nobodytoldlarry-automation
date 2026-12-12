@@ -115,7 +115,7 @@ trust, and whether a new user would understand what to do in 3 seconds. Point to
 Areas to score: first_impression, onboarding, lesson_ux, feedback_and_delight, progress_and_motivation,
 talk_experience, visual_consistency.
 {ISSUE_FMT}"""})
-    return parse(ask(ROLE, content, 20000, 'design'))
+    return parse(ask(ROLE, content, 32000, 'design'))
 
 # ---------- 3. content ----------
 def part_content():
@@ -139,7 +139,7 @@ Areas to score: cefr_fit, progression, accuracy, variety, speaking_focus, course
 {ISSUE_FMT}
 
 <map>\n{cmap}\n</map>\n{units}"""
-    r = parse(ask(ROLE, q, 20000, 'content')); r['sampled'] = pick; r['written'] = len(ids)
+    r = parse(ask(ROLE, q, 48000, 'content')); r['sampled'] = pick; r['written'] = len(ids)
     return r
 
 # ---------- 4. market ----------
