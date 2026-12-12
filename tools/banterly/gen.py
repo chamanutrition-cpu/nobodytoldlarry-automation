@@ -1,0 +1,342 @@
+"""Banterly course builder. Runs in GitHub Actions.
+Reads tools/banterly/request.json and runs the steps it lists:
+  check  - test both API keys (no secrets are printed)
+  map    - plan the units of each level (Claude)
+  units  - write + review each unit (Claude), save docs/english/course/units/<id>.json
+  audio  - make the audio packs for units (ElevenLabs), save docs/english/course/audio/
+Every run writes a log to tools/banterly/out/<run>.json (usage, cost, errors)."""
+import json, os, re, sys, time, base64, concurrent.futures as cf, datetime
+import requests
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+T = os.path.join(ROOT, 'tools', 'banterly')
+COURSE = os.path.join(ROOT, 'docs', 'english', 'course')
+UNITS = os.path.join(COURSE, 'units'); AUDIO = os.path.join(COURSE, 'audio')
+OUT = os.path.join(T, 'out')
+for d in (UNITS, AUDIO, OUT): os.makedirs(d, exist_ok=True)
+REQ = json.load(open(os.path.join(T, 'request.json')))
+RUN = REQ.get('run') or datetime.datetime.utcnow().strftime('%Y%m%d-%H%M')
+MODEL = REQ.get('model', 'claude-opus-5-5')
+PRICE = {'claude-opus-5-5': (4.0, 20.0), 'claude-sonnet-5-5': (2.0, 10.0), 'claude-haiku-5-5': (0.1, 0.5)}
+LOG = {'run': RUN, 'request': REQ, 'started': time.time(), 'steps': {}, 'errors': [], 'usd': 0.0, 'el_chars': 0}
+
+def save_log():
+    LOG['updated'] = time.time()
+    json.dump(LOG, open(os.path.join(OUT, RUN + '.json'), 'w'), indent=1)
+
+def err(msg):
+    print('ERROR', msg, flush=True); LOG['errors'].append(str(msg)[:2000]); save_log()
+
+# ---------------- Claude ----------------
+_client = None
+def client():
+    global _client
+    if _client is None:
+        import anthropic
+        _client = anthropic.Anthropic(api_key=os.environ['ANTHROPIC_API_KEY'], max_retries=4, timeout=900)
+    return _client
+
+def cost(u, batch=False):
+    pi, po = PRICE.get(MODEL, (4.0, 20.0))
+    cr = getattr(u, 'cache_read_input_tokens', 0) or 0
+    cw = getattr(u, 'cache_creation_input_tokens', 0) or 0
+    usd = (u.input_tokens * pi + cw * pi * 1.25 + cr * pi * 0.05 + u.output_tokens * po) / 1e6
+    return usd / 2 if batch else usd
+
+def ask(system_blocks, user, max_tokens=32000, tag=''):
+    with client().messages.stream(model=MODEL, max_tokens=max_tokens, system=system_blocks,
+                                  messages=[{'role': 'user', 'content': user}]) as s:
+        msg = s.get_final_message()
+    text = ''.join(b.text for b in msg.content if getattr(b, 'type', '') == 'text')
+    usd = cost(msg.usage); LOG['usd'] += usd
+    print(f'  [{tag}] in={msg.usage.input_tokens} out={msg.usage.output_tokens} '
+          f'cache_r={getattr(msg.usage,"cache_read_input_tokens",0)} usd={usd:.3f} stop={msg.stop_reason}', flush=True)
+    if msg.stop_reason == 'max_tokens': raise RuntimeError(f'{tag}: answer was cut off (max_tokens)')
+    return text
+
+def parse_json(text):
+    t = text.strip()
+    m = re.search(r'```(?:json)?\s*([\s\S]*?)```', t)
+    if m: t = m.group(1)
+    i = min([x for x in (t.find('{'), t.find('[')) if x >= 0] or [0])
+    return json.loads(t[i:])
+
+EXAMPLE = open(os.path.join(T, 'example_unit.json')).read()
+
+# ---------------- course plan ----------------
+LEVELS = {
+ 'A2': dict(units=20, chapters=4, hours=100, desc='A2 elementary: everyday survival English. Present simple/continuous, past simple, going to, can/could, comparatives, basic modals, countable/uncountable. Short sentences (6-12 words), the 2,000 most common words. Topics: daily routine, shopping, food, transport, health basics, home, work basics, free time, travel basics, appointments.'),
+ 'B1': dict(units=40, chapters=8, hours=200, desc='B1 intermediate (learners who feel stuck): present perfect, past continuous, first/second conditional, used to, passive basics, reported speech basics, phrasal verbs, natural fixed phrases. Sentences 8-16 words. Topics: work, social life, travel problems, health, money, home and neighbours, technology, plans and opinions.'),
+ 'B2': dict(units=40, chapters=8, hours=200, desc='B2 upper-intermediate: all conditionals, passive, modals of deduction, wish/if only, relative clauses, linking words, discourse markers, idioms in context. Topics: career, negotiation, opinions and debate, media, relationships, culture, problem solving, presentations.'),
+ 'C1': dict(units=40, chapters=8, hours=200, desc='C1 advanced: nuance, hedging, emphasis, inversion, cleft sentences, collocations, register switching, persuasion, diplomacy, humour and irony. Topics: leadership, ethics, science and technology debates, storytelling, complex workplace situations, public speaking.'),
+ 'C2': dict(units=40, chapters=8, hours=200, desc='C2 mastery: native-like precision, idiomatic and figurative language, subtle tone, rhetoric, debate at speed, cultural references explained, very natural spoken style. Topics: abstract ideas, high-stakes negotiation, mediation, comedy and wordplay, literature and film talk, expert explanations.'),
+}
+ORDER = ['A2', 'B1', 'B2', 'C1', 'C2']
+MAP_F = os.path.join(COURSE, 'map.json')
+
+def load_map():
+    return json.load(open(MAP_F)) if os.path.exists(MAP_F) else {'levels': {}}
+
+def step_map():
+    M = load_map(); done = []
+    for lv in REQ.get('levels') or ORDER:
+        if lv in M['levels'] and not REQ.get('redo_map'): continue
+        L = LEVELS[lv]; per = L['units'] // L['chapters']
+        prev = [f"{x['id']} {x['t']}: {', '.join(x['phrases'])}" for pl in ORDER if pl in M['levels']
+                for ch in M['levels'][pl]['chapters'] for x in ch['units']]
+        sys_t = ('You are the head of curriculum for Banterly, a speaking-first English app for adult learners '
+                 '(their teacher and coach is a friendly cartoon called Banty). You plan CEFR-aligned courses '
+                 'like Cambridge English, with one clear real-life speaking skill per lesson. Keep topics general and '
+                 'useful for adults from any country: no real people, no brands, no politics or religion. Answer with JSON only.')
+        keep = ('\nThe first unit of B1 already exists and must stay as unit b1-01: title "Work & Business", '
+                '"Maya\'s first week on a new team", phrases: I wanted to follow up on..., Let me get back to you, '
+                'Could we push it to...?, Sorry for the delay, Just to clarify, That works for me, Can you walk me through it?, '
+                "I'm swamped, Let's touch base, I'll loop you in." if lv == 'B1' else '')
+        user = (f'Plan level {lv} of the course. {L["desc"]}\nAbout {L["hours"]} study hours: '
+                f'{L["chapters"]} chapters x {per} units = {L["units"]} units. Each unit is about 5 hours: 5 short lessons, '
+                'a 2-part story, a listening set, speaking tasks, 3 voice calls with the coach, and a checkpoint.' + keep +
+                '\nDo not repeat any of these units or key phrases from earlier levels:\n' + ('\n'.join(prev) or '(none)') +
+                '\nReturn JSON: {"level":"' + lv + '","chapters":[{"n":1,"t":"chapter theme (1-3 words)","units":[{"id":"'
+                + lv.lower() + '-01","t":"unit title (2-4 words)","d":"one-line story premise with a named main character",'
+                '"goal":"I can ... (one sentence)","skills":["5 lesson skills, one per lesson"],"grammar":"main grammar point",'
+                '"phrases":["exactly 10 key phrases or chunks taught in this unit, all different from every other unit"]}]}]}'
+                f'. Number ids {lv.lower()}-01 to {lv.lower()}-{L["units"]:02d} in order. Make the chapters build from easier to harder.')
+        print('map', lv, flush=True)
+        try:
+            j = parse_json(ask([{'type': 'text', 'text': sys_t}], user, 32000, 'map ' + lv))
+            n = sum(len(c['units']) for c in j['chapters'])
+            if n != L['units']: raise ValueError(f'{lv}: {n} units instead of {L["units"]}')
+            M['levels'][lv] = j; json.dump(M, open(MAP_F, 'w'), indent=1); done.append(lv)
+        except Exception as e:
+            err(f'map {lv}: {e}')
+    LOG['steps']['map'] = done; save_log()
+
+# ---------------- units ----------------
+QSEQ = ['gist', 'notice', 'notice', 'say', 'say', 'best', 'fix|build', 'rev', 'revl', 'roleread', 'play', 'mine']
+RULES = """You write one unit of Banterly, a speaking-first English course. The coach is Banty, a friendly cartoon coach who talks with the learner by voice.
+Return ONE JSON object with exactly the same structure and field names as the EXAMPLE UNIT below, and nothing else.
+
+Field rules:
+- id, t (unit title), lv (CEFR level), c (a hex colour), img: keep "u3", d (one-line premise), goal ("I can ...").
+- cast: letter -> first name, 4-6 adults with varied international names. Also add "castg": letter -> "f" or "m".
+- P: exactly the 10 key phrases from the unit plan. Each: p (the phrase), m (meaning in very simple English), k (a lowercase JavaScript regular expression, without slashes, that finds the phrase in what a learner says, flexible about small changes).
+- lessons: exactly 5. Each: t (2-3 words), day, skill, ph (indices of the 2 new phrases of this lesson; together the 5 lessons cover all 10 phrases), me (cast letter the learner plays when reading the scene), scene (4-6 lines [letter, text] of natural dialogue that uses the lesson's phrases), q, end ("You can now ...").
+- q: exactly 12 questions in this order of types: gist, notice (about ph[0]), notice (about ph[1]), say, say, best, fix (use build instead in lesson 2), rev, revl, roleread, play, mine. Same fields per type as the example. In every question with options "o", give exactly 3 options and put the CORRECT answer FIRST (the app shuffles them). Wrong options must be clearly wrong but believable. "fix" shows a typical learner mistake in "bad". rev and revl review phrases from earlier lessons of this unit (lesson 1: review general useful English at this level). "say" and "build" texts are short sentences using the new phrases. "play" and "mine" have sit or q, ph and a model answer ex.
+- story: exactly 2 passages that continue one story using the unit's phrases. Each: n (use 0), title, level, text, hard (3-5 harder words from the text), q (exactly 3 questions with 3 options, correct first), read (identical to text). Length: A2 80-120 words, B1 140-180, B2 170-220, C1 and C2 200-260.
+- listen: exactly 3 items (voicemail, conversation, announcement or similar), each with lines [[letter,text],...] and exactly 3 questions.
+- shadow: exactly 15 [sentence, ""] pairs, natural sentences with the phrases. qr: exactly 12 [prompt, [two good replies]].
+- tasks: exactly 8 {q, ph, ex}. write: exactly 3 {q, ph, ex}.
+- calls: exactly 3, k = "mission", "retell", "free", written like the example. The mission brief is a role-play for the coach with 5 moments, one at a time, and must end with the list of phrases the coach must never say first. need = 4 for mission, 0 for the others.
+- check: exactly 10 checkpoint questions mixing best, fix, rev, revl and play, covering all 10 phrases.
+
+Quality rules:
+- Stay strictly at the unit's CEFR level: vocabulary, grammar and sentence length.
+- Natural, modern spoken English (mostly North American). No real people, no brands, no politics, no religion, nothing about the learner's private life beyond simple everyday questions. Inclusive and respectful.
+- Never repeat the same question or sentence twice in the unit. Make every lesson feel different.
+- The story, scenes and calls are one connected story with the same cast through the week.
+"""
+def system_blocks():
+    return [{'type': 'text', 'text': RULES},
+            {'type': 'text', 'text': 'EXAMPLE UNIT (format reference only, B1):\n' + EXAMPLE,
+             'cache_control': {'type': 'ephemeral'}}]
+
+def plan_of(uid):
+    M = load_map()
+    for lv in ORDER:
+        for ch in M['levels'].get(lv, {}).get('chapters', []):
+            for x in ch['units']:
+                if x['id'] == uid: return lv, ch, x
+    raise KeyError(uid)
+
+def validate(u):
+    e = []
+    for k in ('id','t','lv','c','d','goal','cast','castg','P','lessons','story','listen','shadow','qr','tasks','write','calls','check'):
+        if k not in u: e.append('missing ' + k)
+    if e: return e
+    P = u['P']
+    if len(P) != 10: e.append(f'P has {len(P)}, need 10')
+    for i, p in enumerate(P):
+        try: re.compile(p['k'])
+        except Exception as x: e.append(f'P[{i}].k bad regex: {x}')
+    cast = u['cast']
+    def opts(q, where):
+        o = q.get('o')
+        if not isinstance(o, list) or len(o) != 3 or len(set(o)) != 3: e.append(f'{where}: needs 3 different options')
+    if len(u['lessons']) != 5: e.append('need 5 lessons')
+    covered = set()
+    for li, L in enumerate(u['lessons']):
+        w = f'lesson {li+1}'
+        if L.get('me') not in cast: e.append(f'{w}: me not in cast')
+        for who, _ in L.get('scene', []):
+            if who not in cast: e.append(f'{w}: scene speaker {who} not in cast')
+        for i in L.get('ph', []):
+            if not isinstance(i, int) or not 0 <= i < len(P): e.append(f'{w}: bad ph {i}')
+            else: covered.add(i)
+        qs = L.get('q', [])
+        if len(qs) != 12: e.append(f'{w}: {len(qs)} questions, need 12')
+        for qi, (q, want) in enumerate(zip(qs, QSEQ)):
+            if q.get('t') not in want.split('|'): e.append(f'{w} q{qi+1}: type {q.get("t")}, need {want}')
+            if 'o' in q or q.get('t') in ('gist','notice','best','fix','rev','revl'): opts(q, f'{w} q{qi+1}')
+            if q.get('t') in ('say','build') and not q.get('text'): e.append(f'{w} q{qi+1}: missing text')
+            if q.get('t') == 'revl' and not q.get('audio'): e.append(f'{w} q{qi+1}: missing audio')
+            if q.get('t') in ('play','mine') and not q.get('ex'): e.append(f'{w} q{qi+1}: missing ex')
+            if q.get('t') == 'notice' and not (isinstance(q.get('ph'), int) and 0 <= q['ph'] < len(P)): e.append(f'{w} q{qi+1}: notice needs ph')
+    if len(covered) < 10: e.append(f'lessons only teach {len(covered)} of 10 phrases')
+    if len(u['story']) != 2: e.append('need 2 story parts')
+    for s in u['story']:
+        if not 2 <= len(s.get('q', [])) <= 4: e.append('story part needs 3 questions')
+        for q in s.get('q', []): opts(q, 'story q')
+    if len(u['listen']) != 3: e.append('need 3 listen items')
+    for x in u['listen']:
+        for who, _ in x.get('lines', []):
+            if who not in cast: e.append('listen speaker not in cast')
+        for q in x.get('q', []): opts(q, 'listen q')
+    for k, n in (('shadow', 15), ('qr', 12), ('tasks', 8), ('write', 3), ('calls', 3), ('check', 10)):
+        if len(u[k]) != n: e.append(f'{k} has {len(u[k])}, need {n}')
+    if [c.get('k') for c in u['calls']] != ['mission', 'retell', 'free']: e.append('calls must be mission, retell, free')
+    for q in u['check']:
+        if q.get('t') in ('best','fix','rev','revl'): opts(q, 'check')
+    return e
+
+REVIEW = """You are a strict senior editor for a CEFR English course. Check the unit below and return the corrected unit as ONE JSON object with the same structure (no comments, nothing else).
+Check and fix: (1) every item is at the unit's CEFR level; (2) English is natural and error-free (except the deliberate mistake in "fix" questions); (3) in every question the FIRST option is the only correct one and the others are clearly wrong; (4) no question, sentence or option is repeated anywhere in the unit; (5) each lesson's questions really practise that lesson's phrases; (6) regex k fields match the phrase in normal learner sentences; (7) story, scenes, listening and calls tell one consistent story with the same cast; (8) the mission call brief has 5 moments and ends with the phrases the coach must not say first; (9) nothing about real people, brands, politics or religion.
+Keep everything that is already good. Do not shorten the unit."""
+
+def write_unit(uid):
+    lv, ch, x = plan_of(uid)
+    f = os.path.join(UNITS, uid + '.json')
+    if os.path.exists(f) and not REQ.get('redo_units'): return 'exists'
+    user = (f'UNIT PLAN\nLevel: {lv}. {LEVELS[lv]["desc"]}\nChapter {ch["n"]}: {ch["t"]}\nUnit id: {uid}\nTitle: {x["t"]}\n'
+            f'Premise: {x["d"]}\nGoal: {x["goal"]}\nLesson skills: {"; ".join(x["skills"])}\nGrammar: {x["grammar"]}\n'
+            f'Key phrases (P, in this order): {json.dumps(x["phrases"])}\nWrite the full unit now as JSON.')
+    u = parse_json(ask(system_blocks(), user, 32000, uid + ' write'))
+    for attempt in range(2):
+        e = validate(u)
+        if not e: break
+        print('  fixing', e[:8], flush=True)
+        u = parse_json(ask(system_blocks(), user + '\n\nYour previous answer had these problems:\n- ' + '\n- '.join(e[:40]) +
+                           '\nPrevious answer:\n' + json.dumps(u) + '\nReturn the full corrected unit as JSON.', 32000, uid + ' fix'))
+    r = parse_json(ask([{'type': 'text', 'text': REVIEW}], 'UNIT:\n' + json.dumps(u), 32000, uid + ' review'))
+    if not validate(r): u = r
+    else: print('  review result invalid, keeping writer version', validate(r)[:5], flush=True)
+    e = validate(u)
+    if e: raise ValueError(f'{uid} still invalid: {e[:10]}')
+    u['id'] = uid; u['lv'] = lv; u['ch'] = {'n': ch['n'], 't': ch['t']}
+    json.dump(u, open(f, 'w'), ensure_ascii=False, separators=(',', ':'))
+    return 'ok'
+
+def step_units():
+    ids = REQ.get('ids') or []
+    if REQ.get('all_levels'):
+        M = load_map(); ids = [x['id'] for lv in REQ['all_levels'] for ch in M['levels'][lv]['chapters'] for x in ch['units'] if x['id'] != 'b1-01']
+    res = {}
+    with cf.ThreadPoolExecutor(int(REQ.get('parallel', 4))) as ex:
+        futs = {ex.submit(write_unit, i): i for i in ids}
+        for fu in cf.as_completed(futs):
+            i = futs[fu]
+            try: res[i] = fu.result()
+            except Exception as e: res[i] = 'error'; err(f'unit {i}: {e}')
+            print('unit', i, res[i], f'total usd={LOG["usd"]:.2f}', flush=True); LOG['steps']['units'] = res; save_log()
+
+# ---------------- audio (ElevenLabs) ----------------
+EL = 'https://api.elevenlabs.io/v1'
+def el_h(): return {'xi-api-key': os.environ['ELEVENLABS_API_KEY']}
+EL_MODEL = REQ.get('tts_model', 'eleven_flash_v2_5')
+FEMALE = ['Sarah', 'Laura', 'Alice', 'Matilda', 'Jessica', 'Lily', 'Charlotte', 'River']
+MALE = ['Roger', 'Charlie', 'George', 'Callum', 'Liam', 'Will', 'Eric', 'Chris', 'Brian', 'Daniel', 'Bill']
+def voices():
+    r = requests.get(EL + '/voices', headers=el_h(), timeout=60); r.raise_for_status()
+    by = {}
+    for v in r.json().get('voices', []):
+        nm = v['name'].split(' ')[0].split('-')[0].strip()
+        by.setdefault(nm, v['voice_id'])
+    f = [by[n] for n in FEMALE if n in by]; m = [by[n] for n in MALE if n in by]
+    if not f or not m: raise RuntimeError('could not find premade voices: ' + ', '.join(sorted(by)[:30]))
+    return f, m
+
+def tts(text, vid):
+    for a in range(5):
+        r = requests.post(f'{EL}/text-to-speech/{vid}?output_format=mp3_22050_32', headers=el_h(),
+                          json={'text': text, 'model_id': EL_MODEL}, timeout=120)
+        if r.status_code == 200:
+            LOG['el_chars'] += len(text); return base64.b64encode(r.content).decode()
+        if r.status_code in (429, 500, 502, 503): time.sleep(3 * (a + 1)); continue
+        raise RuntimeError(f'TTS {r.status_code}: {r.text[:300]}')
+    raise RuntimeError('TTS kept failing')
+
+def audio_unit(uid, F, Mv):
+    u = json.load(open(os.path.join(UNITS, uid + '.json')))
+    g = u.get('castg', {}); fi = mi = 0; V = {}
+    for k in u['cast']:
+        if g.get(k, 'f') == 'm': V[k] = Mv[mi % len(Mv)]; mi += 1
+        else: V[k] = F[fi % len(F)]; fi += 1
+    V['N'] = F[-1]; V['Q'] = Mv[-1]
+    jobs = []
+    def add(D, t, who):
+        if t and t not in D: D[t] = None; jobs.append((D, t, V.get(who, V['N'])))
+    A, B = {}, {}
+    for L in u['lessons']:
+        for who, t in L['scene']: add(A, t, who)
+        for q in L['q']:
+            if q['t'] in ('say', 'build'): add(A, q.get('text'), 'N')
+            if q['t'] == 'revl': add(A, q.get('audio'), 'Q')
+            if q['t'] in ('play', 'mine'): add(A, q.get('ex'), 'N')
+    for x in u['listen']:
+        for who, t in x['lines']: add(B, t, who)
+    for i, (t, _) in enumerate(u['shadow']): add(B, t, 'N' if i % 2 == 0 else 'Q')
+    for q, ans in u['qr']:
+        add(B, q, 'Q')
+        for a in ans: add(B, a, 'N')
+    for x in u['tasks'] + u['write']: add(B, x.get('ex'), 'N')
+    for q in u['check']:
+        if q['t'] == 'revl': add(B, q.get('audio'), 'Q')
+        if q['t'] == 'play': add(B, q.get('ex'), 'N')
+    S = {}
+    for pi, p in enumerate(u['story']):
+        ss = re.findall(r'[^.!?]+[.!?]+["”]?\s*', p['text']) or [p['text']]
+        for i, t in enumerate(ss):
+            S[f's{pi}_{i}'] = None; jobs.append((S, f's{pi}_{i}', F[0] if pi == 0 else Mv[0], t.strip()))
+    def run(j):
+        if len(j) == 4: D, key, vid, text = j
+        else: D, key, vid = j; text = key
+        D[key] = tts(text, vid)
+    with cf.ThreadPoolExecutor(int(REQ.get('tts_parallel', 6))) as ex:
+        list(ex.map(run, jobs))
+    for name, D in ((uid + 'a', A), (uid + 'b', B), (uid + 's', S)):
+        json.dump(D, open(os.path.join(AUDIO, name + '.json'), 'w'), separators=(',', ':'))
+    return len(jobs)
+
+def step_audio():
+    F, Mv = voices()
+    ids = REQ.get('audio_ids') or REQ.get('ids') or []
+    if REQ.get('all_levels'):
+        ids = sorted(f[:-5] for f in os.listdir(UNITS) if f.endswith('.json'))
+    res = {}
+    for i in ids:
+        if os.path.exists(os.path.join(AUDIO, i + 'a.json')) and not REQ.get('redo_audio'): res[i] = 'exists'; continue
+        try: res[i] = audio_unit(i, F, Mv)
+        except Exception as e: res[i] = 'error'; err(f'audio {i}: {e}')
+        print('audio', i, res[i], 'chars so far', LOG['el_chars'], flush=True); LOG['steps']['audio'] = res; save_log()
+
+# ---------------- check ----------------
+def step_check():
+    c = {}
+    try:
+        t = ask([{'type': 'text', 'text': 'Reply with the single word OK.'}], 'Test', 20, 'check')
+        c['claude'] = 'ok: ' + t.strip()[:20]
+    except Exception as e: c['claude'] = 'FAILED: ' + str(e)[:300]
+    try:
+        r = requests.get(EL + '/user/subscription', headers=el_h(), timeout=60)
+        if r.ok:
+            j = r.json(); c['elevenlabs'] = {'tier': j.get('tier'), 'used': j.get('character_count'), 'limit': j.get('character_limit'), 'status': j.get('status')}
+        else: c['elevenlabs'] = f'FAILED: {r.status_code} {r.text[:200]}'
+        r = requests.get(EL + '/models', headers=el_h(), timeout=60)
+        if r.ok: c['el_models'] = [(m['model_id'], m.get('model_rates', {}).get('character_cost_multiplier')) for m in r.json()]
+    except Exception as e: c['elevenlabs'] = 'FAILED: ' + str(e)[:300]
+    LOG['steps']['check'] = c; save_log(); print(json.dumps(c, indent=1), flush=True)
+
+for st in REQ.get('steps', []):
+    print('==== step', st, flush=True)
+    try: {'check': step_check, 'map': step_map, 'units': step_units, 'audio': step_audio}[st]()
+    except Exception as e: err(f'step {st}: {e}')
+LOG['finished'] = time.time(); LOG['usd'] = round(LOG['usd'], 3); save_log()
+print('DONE usd', LOG['usd'], 'el_chars', LOG['el_chars'], flush=True)
