@@ -1,0 +1,30 @@
+{
+ "run": "sample-1-audio-b",
+ "request": {
+  "run": "sample-1-audio-b",
+  "steps": [
+   "audio",
+   "index"
+  ],
+  "ids": [
+   "a2-05",
+   "b1-06",
+   "c1-03"
+  ],
+  "redo_audio": true,
+  "tts_model": "eleven_v4_turbo"
+ },
+ "started": 1797112822.0076692,
+ "steps": {
+  "audio": {
+   "a2-05": 163,
+   "b1-06": 173,
+   "c1-03": 165
+  }
+ },
+ "errors": [],
+ "usd": 0.0,
+ "el_chars": 27034,
+ "updated": 1797112874.1932116,
+ "finished": 1797112874.1932042
+}
