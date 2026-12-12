@@ -171,6 +171,8 @@ def validate(u):
     for i, p in enumerate(P):
         try: re.compile(p['k'])
         except Exception as x: e.append(f'P[{i}].k bad regex: {x}')
+        else:
+            if not re.search('(' + p['k'] + r')\b', p.get('p', ''), re.I): e.append(f'P[{i}].k does not match its own phrase p')
     cast = u['cast']
     def opts(q, where):
         o = q.get('o')
