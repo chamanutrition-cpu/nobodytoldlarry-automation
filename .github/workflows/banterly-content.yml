@@ -15,7 +15,9 @@ jobs:
         with: {python-version: "3.12"}
       - run: pip install anthropic requests
       - name: Build course content
-        run: python tools/banterly/gen.py
+        run: |
+          git config user.name banterly-bot && git config user.email banterly-bot@users.noreply.github.com
+          python tools/banterly/gen.py
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
