@@ -1,1 +1,1297 @@
-{"id":"b1-06","t":"Catching Up","lv":"B1","c":"#EC4899","img":"u3","d":"Leo runs into an old school friend at a café","goal":"I can catch up with someone I haven't seen for a long time.","cast":{"L":"Leo","N":"Nadia","K":"Kenji","P":"Priya","B":"Bruno"},"castg":{"L":"m","N":"f","K":"m","P":"f","B":"m"},"P":[{"p":"Long time no see!","m":"I haven't seen you for a long time","k":"long time no see"},{"p":"It's been ages","m":"A lot of time has passed","k":"(it[’']?s|it has) been ages"},{"p":"What have you been up to?","m":"What have you been doing lately?","k":"what( have|[’']ve)? you been up to"},{"p":"You haven't changed a bit","m":"You look the same as before","k":"(haven[’']?t|have not|hasn[’']?t|has not) changed (a|one) bit"},{"p":"How's everything going?","m":"Is your life good right now?","k":"how( i|[’'])s everything"},{"p":"Are you still living in...?","m":"Do you live in the same place as before?","k":"still living in"},{"p":"Last time I saw you...","m":"The most recent time we met...","k":"last time i saw (you|him|her|them)"},{"p":"Time flies!","m":"Time goes by very fast","k":"time flies"},{"p":"We should catch up properly","m":"We should meet and talk for a longer time","k":"catch up properly|properly catch up"},{"p":"Give me a call sometime","m":"Phone me one day, when you can","k":"give (me|us) a (call|ring)"}],"lessons":[{"t":"Old faces","day":"Monday","skill":"greet an old friend warmly","ph":[0,1],"me":"L","scene":[["L","Nadia? Is that you? Long time no see!"],["N","Leo! Oh my gosh, it's been ages! How are you?"],["L","I'm great! I haven't seen you since school. What are you doing here?"],["N","I'm visiting my parents this week. But I'm in a hurry right now."],["L","No problem. Are you free tomorrow? Same café, at ten?"],["N","Perfect. See you tomorrow!"]],"q":[{"t":"gist","q":"Why can't Nadia talk for long?","o":["She's in a hurry","She doesn't remember Leo","The café is closing"]},{"t":"notice","ph":0,"q":"\"Long time no see!\" means:","o":["I haven't seen you for a long time","I can't see you very well","I don't have much time"]},{"t":"notice","ph":1,"q":"\"It's been ages\" means:","o":["A lot of time has passed","You look old","We're the same age"]},{"t":"say","text":"Long time no see! How are you?"},{"t":"say","text":"Wow, it's been ages since we last talked."},{"t":"best","q":"You meet a former coworker at the supermarket. You last saw her three years ago. You say:","o":["Hey! Long time no see! How have you been?","Hey! Short time no see!","Hey! It was ages!"]},{"t":"fix","bad":"It was ages! How are you?","o":["It's been ages! How are you?","It's being ages! How are you?","It has ages! How are you?"]},{"t":"rev","src":"Warm-up review","q":"I've lived in this town ___ 2019.","o":["since","for","from"]},{"t":"revl","src":"Warm-up review","audio":"I haven't seen my cousin for two years.","q":"The speaker:","o":["hasn't seen the cousin in a long time","saw the cousin last week","lives with the cousin"]},{"t":"roleread"},{"t":"play","sit":"You're at a bus stop and see an old classmate. You last met five years ago. Greet them warmly.","ph":[0,1],"ex":"Sam? Long time no see! Wow, it's been ages. How are you?"},{"t":"mine","q":"Think of a friend you haven't seen for a long time. How long has it been? What would you say if you met them today?","ph":[0,1],"ex":"I haven't seen my friend Ana for about four years. I'd say: Ana! Long time no see! It's been ages!"}],"end":"You can now greet an old friend warmly."},{"t":"Your news","day":"Tuesday","skill":"ask what someone has been doing","ph":[2,4],"me":"N","scene":[["L","So, what have you been up to since school?"],["N","Well, I moved to Montreal six years ago. I've worked at a design company since then."],["L","That's amazing! And how's everything going there?"],["N","Really well, thanks. I've just started a big new project. What about you?"],["L","I've been pretty busy too. I'll tell you everything."]],"q":[{"t":"gist","q":"Where does Nadia live now?","o":["In Montreal","With her parents","Near the café"]},{"t":"notice","ph":2,"q":"\"What have you been up to?\" means:","o":["What have you been doing lately?","Where are you going now?","Why are you standing up?"]},{"t":"notice","ph":4,"q":"When Leo asks \"How's everything going?\", he wants to know:","o":["if things are good in Nadia's life","what time it is","where Nadia is going"]},{"t":"say","text":"So, what have you been up to lately?"},{"t":"say","text":"How's everything going at your new job?"},{"t":"best","q":"Your neighbor is back after a two-month trip. You want to hear her news. You say:","o":["Welcome back! What have you been up to?","What are you been up to?","Welcome back! What did you up to?"]},{"t":"build","text":"What have you been up to since we last met?"},{"t":"rev","src":"Lesson 1","q":"Leo! Long time no ___!","o":["see","look","watch"]},{"t":"revl","src":"Lesson 1","audio":"Wow, Maria! It's been ages. You look great!","q":"Maria and the speaker:","o":["haven't met for a long time","meet every day","are the same age"]},{"t":"roleread"},{"t":"play","sit":"A friend from your old job calls you. You haven't talked for a year. Ask about their life and their work.","ph":[2,4],"ex":"It's so good to hear from you! What have you been up to? And how's everything going at work?"},{"t":"mine","q":"An old friend calls you. Ask them about their news, then share two things you've done recently.","ph":[2],"ex":"What have you been up to? Me? I've started running in the mornings, and I've tried a lot of new recipes."}],"end":"You can now ask what someone has been doing."},{"t":"Big news","day":"Wednesday","skill":"share your recent news","ph":[5,3],"me":"L","scene":[["K","Leo? Wow, you haven't changed a bit!"],["L","Kenji! Neither have you. Are you still living in Vancouver?"],["K","No, I moved back here last spring. I've opened a small bakery downtown."],["L","No way! Well, I've become a nurse. I work at the city hospital now."],["K","That's great news! Congratulations!"]],"q":[{"t":"gist","q":"What is Kenji's big news?","o":["He has opened a bakery","He has become a nurse","He is moving to Vancouver"]},{"t":"notice","ph":5,"q":"\"Are you still living in Vancouver?\" asks if Kenji:","o":["lives in Vancouver now, like before","wants to visit Vancouver","liked Vancouver"]},{"t":"notice","ph":3,"q":"\"You haven't changed a bit\" means:","o":["You look the same as before","You need to change your clothes","You don't have any coins"]},{"t":"say","text":"Are you still living in the same apartment?"},{"t":"say","text":"You haven't changed a bit since school!"},{"t":"best","q":"You meet an old friend. Years ago, she lived in Chicago. You say:","o":["Are you still living in Chicago?","Are you still live in Chicago?","Do you still living in Chicago?"]},{"t":"fix","bad":"You didn't change a bit!","o":["You haven't changed a bit!","You haven't change a bit!","You don't changed a bit!"]},{"t":"rev","src":"Lesson 2","q":"Hi Tom! What have you ___ up to?","o":["been","being","be"]},{"t":"revl","src":"Lesson 1","audio":"Long time no see! I almost didn't recognize you.","q":"The speaker:","o":["hasn't seen the person for a long time","can't see well","is in a hurry"]},{"t":"roleread"},{"t":"play","sit":"You meet an old friend at the gym. They look exactly the same as ten years ago. Years ago, they lived in Boston. Say something nice and ask about Boston.","ph":[3,5],"ex":"Wow, you haven't changed a bit! Are you still living in Boston?"},{"t":"mine","q":"An old friend asks: \"Do you live in the same town?\" Answer and share one piece of recent news.","ph":[5],"ex":"Yes, I'm still living in the same town, but I've changed jobs. I started at a new company in March."}],"end":"You can now share your recent news."},{"t":"Old memories","day":"Thursday","skill":"remember the last time you met","ph":[6,7],"me":"P","scene":[["P","Hi everyone! I can't believe we're all on one call!"],["L","Priya! Last time I saw you, you were leaving for London."],["P","Yes, at the airport! That was eight years ago."],["N","Eight years? Time flies!"],["K","And look at this old school photo. Leo had very long hair!"],["L","Ha! Please don't show the photos."]],"q":[{"t":"gist","q":"How do they talk to Priya?","o":["On a video call","At the café","At the airport"]},{"t":"notice","ph":6,"q":"Leo says \"Last time I saw you, you were leaving for London.\" He is talking about:","o":["the most recent time they met","the first time they met","a plan for next week"]},{"t":"notice","ph":7,"q":"\"Time flies!\" means:","o":["Time goes by very fast","I'm afraid of flying","We have no time"]},{"t":"say","text":"Last time I saw you, you were working at a bank."},{"t":"say","text":"Wow, ten years already? Time flies!"},{"t":"best","q":"An old friend reminds you that you last met at Ana's wedding in 2018. You say:","o":["Right! Last time I saw you was at Ana's wedding.","Right! Last time I've seen you was at Ana's wedding.","Right! Time I last see you at Ana's wedding."]},{"t":"fix","bad":"Last time I have seen you, you were a student.","o":["Last time I saw you, you were a student.","Last time I see you, you were a student.","Last time I seeing you, you were a student."]},{"t":"rev","src":"Lesson 3","q":"Wow, you haven't ___ a bit!","o":["changed","change","changing"]},{"t":"revl","src":"Lesson 2","audio":"Hey, it's been so long! So, how's everything going?","q":"The speaker wants to know:","o":["if life is good for the other person","the way to a place","the time"]},{"t":"roleread"},{"t":"play","sit":"You meet a friend you last saw at a summer camp ten years ago. Remember that time and say how fast the years went.","ph":[6,7],"ex":"Last time I saw you, we were at summer camp. That was ten years ago! Time flies!"},{"t":"mine","q":"Think about a friend or relative you don't see often. When did you last see them, and what were you doing?","ph":[6],"ex":"Last time I saw my aunt, we were having a picnic in the park. That was two summers ago."}],"end":"You can now talk about the last time you met someone."},{"t":"See you soon","day":"Friday","skill":"suggest meeting again","ph":[8,9],"me":"L","scene":[["N","Well, my train leaves in ten minutes."],["L","This week was so short. We should catch up properly next time."],["N","Definitely. Maybe a dinner with Kenji and Priya too?"],["L","Great idea. And give me a call sometime, okay? I want to hear about your project."],["N","I will! And if you visit Montreal, I'll show you around."]],"q":[{"t":"gist","q":"Where is Nadia going?","o":["Back to Montreal by train","To Kenji's bakery","To Priya in London"]},{"t":"notice","ph":8,"q":"\"We should catch up properly\" means:","o":["We should meet and talk for a longer time","We should run faster","We should clean up the café"]},{"t":"notice","ph":9,"q":"\"Give me a call sometime\" means:","o":["Phone me one day, when you can","Phone me right now","Give me your phone"]},{"t":"say","text":"We should catch up properly over dinner."},{"t":"say","text":"Give me a call sometime next week."},{"t":"best","q":"You meet an old friend, but your bus leaves in two minutes. You say:","o":["Sorry, I have to go! We should catch up properly soon.","Sorry, we should catch up proper soon.","Sorry, I have to go! Time flies!"]},{"t":"fix","bad":"Give me a call sometimes.","o":["Give me a call sometime.","Give me call sometime.","Give to me a call sometime."]},{"t":"rev","src":"Lesson 4","q":"Ten years since graduation? ___!","o":["Time flies","Time runs","It flies"]},{"t":"revl","src":"Lesson 3","audio":"Are you still living in that small apartment near the river?","q":"The speaker wants to know if the person:","o":["lives there now, like before","wants to move there","liked the river"]},{"t":"roleread"},{"t":"play","sit":"You run into an old friend at a store. You both have to leave soon. Suggest a longer meeting and ask them to phone you.","ph":[8,9],"ex":"It's so nice to see you, but I have to run. We should catch up properly. Give me a call sometime this week!"},{"t":"mine","q":"Who would you like to catch up with properly this year? How would you suggest meeting?","ph":[8],"ex":"I'd like to see my old roommate. I'd text her: We should catch up properly! Are you free next Saturday?"}],"end":"You can now suggest meeting again."}],"story":[{"n":2050,"title":"A Surprise at the Café","level":"B1","text":"Leo stops at the same small café every morning before work. On Monday, he was waiting for his coffee when a woman in a red coat walked in. It was Nadia, his best friend from high school. \"Long time no see!\" Leo said. \"Leo! It's been ages!\" she laughed. Nadia was in a hurry, so they met again the next day. \"So, what have you been up to?\" Leo asked. Nadia told him about her life in Montreal. She moved there six years ago, and she has worked for a design company since then. \"How's everything going there?\" he asked. \"Really well,\" she said. Then Leo shared his own news: two years ago, he became a nurse. On Wednesday, Leo ran into another old classmate, Kenji, at the market. \"You haven't changed a bit!\" Kenji said. Leo asked, \"Are you still living in Vancouver?\" Kenji smiled. \"No, I came back last spring. I've opened a bakery!\"","hard":["hurry","ran into","classmate","bakery"],"q":[{"q":"Who did Leo meet on Monday?","o":["Nadia, his best friend from high school","Kenji, his old classmate","A new coworker"]},{"q":"What has Nadia done since she moved to Montreal?","o":["She has worked for a design company","She has opened a bakery","She has become a nurse"]},{"q":"Where did Leo meet Kenji?","o":["At the market","At the café","At the hospital"]}],"read":"Leo stops at the same small café every morning before work. On Monday, he was waiting for his coffee when a woman in a red coat walked in. It was Nadia, his best friend from high school. \"Long time no see!\" Leo said. \"Leo! It's been ages!\" she laughed. Nadia was in a hurry, so they met again the next day. \"So, what have you been up to?\" Leo asked. Nadia told him about her life in Montreal. She moved there six years ago, and she has worked for a design company since then. \"How's everything going there?\" he asked. \"Really well,\" she said. Then Leo shared his own news: two years ago, he became a nurse. On Wednesday, Leo ran into another old classmate, Kenji, at the market. \"You haven't changed a bit!\" Kenji said. Leo asked, \"Are you still living in Vancouver?\" Kenji smiled. \"No, I came back last spring. I've opened a bakery!\""},{"n":2051,"title":"Old Friends, New Plans","level":"B1","text":"On Thursday evening, Leo, Nadia and Kenji sat at Kenji's bakery with a laptop. They called Priya, their old classmate in London. \"I can't believe it!\" Priya said. \"All of you on one call!\" Leo smiled. \"Last time I saw you, you were leaving for London.\" \"That was eight years ago,\" Priya said. \"Eight years? Time flies!\" Nadia said. Kenji found an old school photo of Leo with very long hair, and everyone laughed. They talked for two hours about school, teachers and funny trips. On Friday, Leo took Nadia to the train station. \"This week was too short,\" he said. \"We should catch up properly next time.\" \"Definitely,\" Nadia answered. \"Let's plan a dinner with Kenji and Priya when she visits.\" \"Great idea. And give me a call sometime, okay?\" \"I will. And if you come to Montreal, I'll show you around.\" As the train left, Leo thought about the week. He didn't plan any of it, but it was one of his best weeks in years.","hard":["believe","definitely","show you around"],"q":[{"q":"When did Priya leave for London?","o":["Eight years ago","Last spring","Six years ago"]},{"q":"Why did everyone laugh?","o":["Kenji found an old photo of Leo","Priya told a funny story","The laptop stopped working"]},{"q":"What does Nadia invite Leo to do?","o":["Visit her in Montreal","Work at her company","Call Priya every week"]}],"read":"On Thursday evening, Leo, Nadia and Kenji sat at Kenji's bakery with a laptop. They called Priya, their old classmate in London. \"I can't believe it!\" Priya said. \"All of you on one call!\" Leo smiled. \"Last time I saw you, you were leaving for London.\" \"That was eight years ago,\" Priya said. \"Eight years? Time flies!\" Nadia said. Kenji found an old school photo of Leo with very long hair, and everyone laughed. They talked for two hours about school, teachers and funny trips. On Friday, Leo took Nadia to the train station. \"This week was too short,\" he said. \"We should catch up properly next time.\" \"Definitely,\" Nadia answered. \"Let's plan a dinner with Kenji and Priya when she visits.\" \"Great idea. And give me a call sometime, okay?\" \"I will. And if you come to Montreal, I'll show you around.\" As the train left, Leo thought about the week. He didn't plan any of it, but it was one of his best weeks in years."}],"listen":[{"t":"Voicemail from Nadia","lines":[["N","Hi Leo, it's Nadia! It was so great to see you today. Long time no see, right? Sorry I had to run. I'm still on for tomorrow at ten, same café. Oh, and bring some photos from school if you have any! I want to hear everything you've been up to. See you tomorrow!"]],"q":[{"q":"When are they meeting?","o":["Tomorrow at ten","Today at ten","On Friday"]},{"q":"Why did Nadia leave quickly?","o":["She was in a hurry","She was sick","She didn't like the café"]},{"q":"What does Nadia ask Leo to bring?","o":["Photos from school","A coffee","His phone number"]}]},{"t":"Bruno asks about Nadia","lines":[["B","Hey Leo, who was the woman you were talking to yesterday?"],["L","That was Nadia, an old school friend. I haven't seen her in twelve years."],["B","Twelve years? Time flies! Is she still living in town?"],["L","No, she lives in Montreal now. She's just visiting her parents."],["B","Well, bring her back sometime. Your next coffee is on me."]],"q":[{"q":"How long has it been since Leo last saw Nadia?","o":["Twelve years","Two years","Six months"]},{"q":"Why is Nadia in town?","o":["She is visiting her parents","She has moved back","She is working at the café"]},{"q":"What does Bruno offer Leo?","o":["A free coffee","A job","A ride to the station"]}]},{"t":"Kenji's group message","lines":[["K","Hey everyone, Kenji here. Great news: Priya can do a video call on Thursday at six, our time. It's been ages since we were all together, so let's meet at my bakery. I'll bring the laptop and some fresh bread. Nadia, it's your last night before you leave, so don't be late! Give me a call if you can't come."]],"q":[{"q":"What time is the video call?","o":["Six o'clock","Seven o'clock","Ten o'clock"]},{"q":"Where will they meet?","o":["At Kenji's bakery","At the café","At Nadia's parents' house"]},{"q":"What should people do if they can't come?","o":["Call Kenji","Send an email","Call Priya"]}]}],"shadow":[["Ben? Is that really you? Long time no see!",""],["It's been ages since we had lunch together.",""],["So, what have you been up to since you moved?",""],["Wow, you really haven't changed a bit!",""],["How's everything going with your family?",""],["Are you still living in that apartment downtown?",""],["Last time I saw you, we were both students.",""],["My son is starting school already? Time flies!",""],["I'm sorry I have to run. We should catch up properly!",""],["Give me a call sometime when you're free.",""],["I've moved twice since we last met.",""],["I started a new job last spring, and I love it.",""],["It's been ages since I've been to this café.",""],["Last time I saw him, he was learning to drive.",""],["If you're in town again, give me a call sometime.",""]],"qr":[["Hey! Do you remember me from school?",["Of course! Long time no see!","Wow, yes! It's been ages!"]],["It's been ages, hasn't it?",["It really has! You haven't changed a bit.","Yes! Almost five years, I think."]],["What have you been up to these days?",["Not much! I've started a new job.","Lots of things! I've moved to a new city."]],["How's everything going?",["Pretty well, thanks. How about you?","Really good! Work is busy, but I'm happy."]],["Are you still living in the same place?",["Yes, I'm still living in the same apartment.","No, I moved last year."]],["When did we last see each other?",["Last time I saw you was at Sam's birthday party.","I think it was at graduation."]],["Can you believe it's been ten years?",["No! Time flies!","Wow, time really flies."]],["Sorry, I have to run now.",["No problem! We should catch up properly soon.","Okay! Give me a call sometime."]],["You look exactly the same!",["Thanks! You haven't changed a bit either.","Ha, thank you! It's so good to see you."]],["Do you want to meet again soon?",["Yes! We should catch up properly over coffee.","Definitely. Give me a call this week."]],["Have you heard from Kenji?",["Yes, I saw him last week. He's opened a bakery!","Not for a while. What has he been up to?"]],["Here's my new number.",["Thanks! I'll give you a call sometime.","Great. Give me a call sometime too!"]]],"tasks":[{"q":"You see an old teammate at a train station. Greet them and say how long it's been.","ph":[0,1],"ex":"Hey, Max! Long time no see! It's been ages, maybe six years?"},{"q":"An old neighbor calls you after a long time. Ask about their life and how things are.","ph":[2,4],"ex":"It's so nice to hear from you! What have you been up to? How's everything going in your new house?"},{"q":"You meet a friend who used to live in another city. Say they look the same and ask where they live now.","ph":[3,5],"ex":"You haven't changed a bit! Are you still living in Seattle, or have you moved?"},{"q":"Tell an old friend about the last time you met, and say how fast time went.","ph":[6,7],"ex":"Last time I saw you, we were studying for our final exams. That was seven years ago. Time flies!"},{"q":"End a short chat with an old friend and suggest meeting again.","ph":[8,9],"ex":"I have to go now, but we should catch up properly. Give me a call sometime this weekend!"},{"q":"Voice diary: an old friend asks about your life. Ask them back, and share two pieces of recent news. Use the present perfect and the past simple.","ph":[2],"ex":"What have you been up to? Well, I've started a cooking class. I joined it in January, and I've learned a lot."},{"q":"Your opinion: is it easy to stay friends with people when they move far away? Why or why not?","ph":[9,8],"ex":"I think it's hard, but possible. I always tell them: give me a call sometime! And when they visit, we catch up properly."},{"q":"Tell a story about a time you ran into someone you didn't expect to see. What did you say?","ph":[0,7],"ex":"Last year I ran into my old teacher at the airport. I said, long time no see! We talked about school and agreed that time flies."}],"write":[{"q":"Write a message to an old classmate you found online. Greet them and ask about their life.","ph":[0,2],"ex":"Hi Ana! Long time no see! I found your profile today. What have you been up to since school?"},{"q":"Write a message to a friend who moved away years ago. Ask where they live now and remember your last meeting.","ph":[5,6],"ex":"Hi Tom! Are you still living in Denver? Last time I saw you, you were packing boxes for the move!"},{"q":"Write a short message after a quick chat with an old friend. Suggest a longer meeting.","ph":[8,9],"ex":"It was so nice to see you today! We should catch up properly before the summer. Give me a call sometime this month."}],"calls":[{"k":"mission","t":"Mission: A surprise at the café","need":4,"say":"Let's start the unit mission: A surprise at the café.","brief":"UNIT MISSION CALL (Catching Up). Role-play: you are the learner's old school friend. You run into them at a café after many years. Speak a little slower than normal and keep turns short. Create these 5 moments, one at a time, and wait for the learner each time: 1) recognize the learner and say hello with surprise (they can say: long time no see, it's been ages), 2) tell them they look great and mention that you lived in another city years ago (they can say you haven't changed a bit, and ask are you still living in...), 3) share one piece of news and wait for them to ask about your life (they can ask what have you been up to, how's everything going), 4) mention a funny school memory (they can say last time I saw you..., time flies), 5) say you have to leave soon (they can say we should catch up properly, give me a call sometime). After moment 5, praise one phrase they used well, correct at most one mistake, then say goodbye. Never say these phrases yourself before the learner does: long time no see, it's been ages, what have you been up to, you haven't changed a bit, how's everything going, are you still living in, last time I saw you, time flies, catch up properly, give me a call sometime."},{"k":"retell","t":"Retell Leo's week","need":0,"say":"I'd like to tell you about Leo's week.","brief":"UNIT CALL: STORY RETELL (Catching Up). The learner read a story: Leo's week with old school friends. Monday he ran into Nadia at his café and said long time no see; she said it's been ages, but she was in a hurry. Tuesday they had coffee, he asked what she has been up to, and she told him about her design job in Montreal. Wednesday he ran into Kenji at the market, who said Leo hasn't changed a bit; Kenji moved back last spring and opened a bakery, and Leo shared that he became a nurse. Thursday they all had a video call with Priya in London from Kenji's bakery, remembered the last time they saw her eight years ago, and said time flies. Friday Leo took Nadia to the train, they agreed to catch up properly next time, and he asked her to give him a call sometime. Ask the learner to tell you the story day by day. Ask one short follow-up question after each day. Do not tell the story yourself. Keep turns short and speak a little slower than normal."},{"k":"free","t":"Old friends and new news","need":0,"say":"Let's talk about old friends.","brief":"UNIT CALL: FREE TALK (Catching Up). Talk with the learner about staying in touch with people: old friends, classmates, coworkers or neighbors they don't see often. Ask what they would say if they met an old friend, what news they would share, what they remember from the past, and how they suggest meeting again. You can also pretend to be an old friend for a short part of the talk. Give them natural chances to use: long time no see, it's been ages, what have you been up to, you haven't changed a bit, how's everything going, are you still living in, last time I saw you, time flies, catch up properly, give me a call sometime. Do not say these phrases before they do. Keep it general and friendly; do not ask for private details."}],"check":[{"t":"best","q":"You meet your old swimming coach in a park. You haven't seen him for years. You say:","o":["Coach! Long time no see!","Coach! Long time no look!","Coach! Time flies no see!"]},{"t":"fix","bad":"It's been age since we played tennis.","o":["It's been ages since we played tennis.","It's be ages since we played tennis.","It was been ages since we played tennis."]},{"t":"best","q":"An old friend calls after two years. You want to hear their news. You say:","o":["Hey, great to hear from you! What have you been up to?","Hey, great to hear from you! What did you be up to?","Hey, great to hear from you! Where have you been up?"]},{"t":"rev","q":"Wow, look at you! You haven't changed ___!","o":["a bit","a bite","one little"]},{"t":"revl","audio":"Hi, Carla! So how's everything going with the new house?","q":"The speaker wants to know:","o":["if things are good with the house","the price of the house","the address of the house"]},{"t":"fix","bad":"Are you still live in Dallas?","o":["Are you still living in Dallas?","Do you still living in Dallas?","Are you still lived in Dallas?"]},{"t":"best","q":"You last saw a friend at her graduation in 2019. You say:","o":["Last time I saw you was at your graduation.","Last time I have seen you was at your graduation.","Last time I see you at your graduation."]},{"t":"rev","q":"My little brother starts college this year! ___!","o":["Time flies","Long time no see","Give me a call"]},{"t":"play","sit":"An old friend stops by your door for five minutes to return a book. Suggest a longer meeting and ask them to phone you.","ph":[8,9],"ex":"Thanks for the book! Listen, we should catch up properly over lunch one day. Give me a call sometime soon."},{"t":"play","sit":"You see an old classmate at a concert. Greet them warmly and ask what they've been doing.","ph":[0,2],"ex":"Hey, Lina! Long time no see! What have you been up to?"}],"ch":{"n":2,"t":"Social Life"}}
+{
+ "id": "b1-06",
+ "t": "Catching Up",
+ "lv": "B1",
+ "c": "#EC4899",
+ "img": "u3",
+ "d": "Leo runs into an old school friend at a café",
+ "goal": "I can catch up with someone I haven't seen for a long time.",
+ "cast": {
+  "L": "Leo",
+  "N": "Nadia",
+  "K": "Kenji",
+  "P": "Priya",
+  "B": "Bruno"
+ },
+ "castg": {
+  "L": "m",
+  "N": "f",
+  "K": "m",
+  "P": "f",
+  "B": "m"
+ },
+ "P": [
+  {
+   "p": "Long time no see!",
+   "m": "I haven't seen you for a long time",
+   "k": "long time no see"
+  },
+  {
+   "p": "It's been ages",
+   "m": "A lot of time has passed",
+   "k": "(it[’']?s|it has) been ages"
+  },
+  {
+   "p": "What have you been up to?",
+   "m": "What have you been doing lately?",
+   "k": "what( have|[’']ve)? you been up to"
+  },
+  {
+   "p": "You haven't changed a bit",
+   "m": "You look the same as before",
+   "k": "(haven[’']?t|have not|hasn[’']?t|has not) changed (a|one) bit"
+  },
+  {
+   "p": "How's everything going?",
+   "m": "Is your life good right now?",
+   "k": "how( i|[’'])s everything"
+  },
+  {
+   "p": "Are you still living in...?",
+   "m": "Do you live in the same place as before?",
+   "k": "still living in"
+  },
+  {
+   "p": "Last time I saw you...",
+   "m": "The most recent time we met...",
+   "k": "last time i saw"
+  },
+  {
+   "p": "Time flies!",
+   "m": "Time goes by very fast",
+   "k": "time flies"
+  },
+  {
+   "p": "We should catch up properly",
+   "m": "We should meet and talk for a longer time",
+   "k": "catch up properly|properly catch up"
+  },
+  {
+   "p": "Give me a call sometime",
+   "m": "Phone me one day, when you can",
+   "k": "give (me|us) a (call|ring)"
+  }
+ ],
+ "lessons": [
+  {
+   "t": "Old faces",
+   "day": "Monday",
+   "skill": "greet an old friend warmly",
+   "ph": [
+    0,
+    1
+   ],
+   "me": "L",
+   "scene": [
+    [
+     "L",
+     "Nadia? Is that you? Long time no see!"
+    ],
+    [
+     "N",
+     "Leo! Oh my gosh, it's been ages! How are you?"
+    ],
+    [
+     "L",
+     "I'm great! I haven't seen you since school. What are you doing here?"
+    ],
+    [
+     "N",
+     "I'm visiting my parents this week. But I'm in a hurry right now."
+    ],
+    [
+     "L",
+     "No problem. Are you free tomorrow? Same café, at ten?"
+    ],
+    [
+     "N",
+     "Perfect. See you tomorrow!"
+    ]
+   ],
+   "q": [
+    {
+     "t": "gist",
+     "q": "Why can't Nadia talk for long?",
+     "o": [
+      "She's in a hurry",
+      "She doesn't remember Leo",
+      "The café is closing"
+     ]
+    },
+    {
+     "t": "notice",
+     "ph": 0,
+     "q": "\"Long time no see!\" means:",
+     "o": [
+      "I haven't seen you for a long time",
+      "I can't see you very well",
+      "I don't have much time"
+     ]
+    },
+    {
+     "t": "notice",
+     "ph": 1,
+     "q": "\"It's been ages\" means:",
+     "o": [
+      "A lot of time has passed",
+      "You look old",
+      "We're the same age"
+     ]
+    },
+    {
+     "t": "say",
+     "text": "Long time no see! How are you?"
+    },
+    {
+     "t": "say",
+     "text": "Wow, it's been ages since we last talked."
+    },
+    {
+     "t": "best",
+     "q": "You meet a former coworker at the supermarket. You last saw her three years ago. You say:",
+     "o": [
+      "Hey! Long time no see! How have you been?",
+      "Hey! Short time no see!",
+      "Hey! It was ages!"
+     ]
+    },
+    {
+     "t": "fix",
+     "bad": "It was ages! How are you?",
+     "o": [
+      "It's been ages! How are you?",
+      "It's being ages! How are you?",
+      "It has ages! How are you?"
+     ]
+    },
+    {
+     "t": "rev",
+     "src": "Warm-up review",
+     "q": "I've lived in this town ___ 2019.",
+     "o": [
+      "since",
+      "for",
+      "from"
+     ]
+    },
+    {
+     "t": "revl",
+     "src": "Warm-up review",
+     "audio": "I haven't seen my cousin for two years.",
+     "q": "The speaker:",
+     "o": [
+      "hasn't seen the cousin in a long time",
+      "saw the cousin last week",
+      "lives with the cousin"
+     ]
+    },
+    {
+     "t": "roleread"
+    },
+    {
+     "t": "play",
+     "sit": "You're at a bus stop and see an old classmate. You last met five years ago. Greet them warmly.",
+     "ph": [
+      0,
+      1
+     ],
+     "ex": "Sam? Long time no see! Wow, it's been ages. How are you?"
+    },
+    {
+     "t": "mine",
+     "q": "Think of a friend you haven't seen for a long time. How long has it been? What would you say if you met them today?",
+     "ph": [
+      0,
+      1
+     ],
+     "ex": "I haven't seen my friend Ana for about four years. I'd say: Ana! Long time no see! It's been ages!"
+    }
+   ],
+   "end": "You can now greet an old friend warmly."
+  },
+  {
+   "t": "Your news",
+   "day": "Tuesday",
+   "skill": "ask what someone has been doing",
+   "ph": [
+    2,
+    4
+   ],
+   "me": "N",
+   "scene": [
+    [
+     "L",
+     "So, what have you been up to since school?"
+    ],
+    [
+     "N",
+     "Well, I moved to Montreal six years ago. I've worked at a design company since then."
+    ],
+    [
+     "L",
+     "That's amazing! And how's everything going there?"
+    ],
+    [
+     "N",
+     "Really well, thanks. I've just started a big new project. What about you?"
+    ],
+    [
+     "L",
+     "I've been pretty busy too. I'll tell you everything."
+    ]
+   ],
+   "q": [
+    {
+     "t": "gist",
+     "q": "Where does Nadia live now?",
+     "o": [
+      "In Montreal",
+      "With her parents",
+      "Near the café"
+     ]
+    },
+    {
+     "t": "notice",
+     "ph": 2,
+     "q": "\"What have you been up to?\" means:",
+     "o": [
+      "What have you been doing lately?",
+      "Where are you going now?",
+      "Why are you standing up?"
+     ]
+    },
+    {
+     "t": "notice",
+     "ph": 4,
+     "q": "When Leo asks \"How's everything going?\", he wants to know:",
+     "o": [
+      "if things are good in Nadia's life",
+      "what time it is",
+      "where Nadia is going"
+     ]
+    },
+    {
+     "t": "say",
+     "text": "So, what have you been up to lately?"
+    },
+    {
+     "t": "say",
+     "text": "How's everything going at your new job?"
+    },
+    {
+     "t": "best",
+     "q": "Your neighbor is back after a two-month trip. You want to hear her news. You say:",
+     "o": [
+      "Welcome back! What have you been up to?",
+      "What are you been up to?",
+      "Welcome back! What did you up to?"
+     ]
+    },
+    {
+     "t": "build",
+     "text": "What have you been up to since we last met?"
+    },
+    {
+     "t": "rev",
+     "src": "Lesson 1",
+     "q": "Leo! Long time no ___!",
+     "o": [
+      "see",
+      "look",
+      "watch"
+     ]
+    },
+    {
+     "t": "revl",
+     "src": "Lesson 1",
+     "audio": "Wow, Maria! It's been ages. You look great!",
+     "q": "Maria and the speaker:",
+     "o": [
+      "haven't met for a long time",
+      "meet every day",
+      "are the same age"
+     ]
+    },
+    {
+     "t": "roleread"
+    },
+    {
+     "t": "play",
+     "sit": "A friend from your old job calls you. You haven't talked for a year. Ask about their life and their work.",
+     "ph": [
+      2,
+      4
+     ],
+     "ex": "It's so good to hear from you! What have you been up to? And how's everything going at work?"
+    },
+    {
+     "t": "mine",
+     "q": "An old friend calls you. Ask them about their news, then share two things you've done recently.",
+     "ph": [
+      2
+     ],
+     "ex": "What have you been up to? Me? I've started running in the mornings, and I've tried a lot of new recipes."
+    }
+   ],
+   "end": "You can now ask what someone has been doing."
+  },
+  {
+   "t": "Big news",
+   "day": "Wednesday",
+   "skill": "share your recent news",
+   "ph": [
+    5,
+    3
+   ],
+   "me": "L",
+   "scene": [
+    [
+     "K",
+     "Leo? Wow, you haven't changed a bit!"
+    ],
+    [
+     "L",
+     "Kenji! Neither have you. Are you still living in Vancouver?"
+    ],
+    [
+     "K",
+     "No, I moved back here last spring. I've opened a small bakery downtown."
+    ],
+    [
+     "L",
+     "No way! Well, I've become a nurse. I work at the city hospital now."
+    ],
+    [
+     "K",
+     "That's great news! Congratulations!"
+    ]
+   ],
+   "q": [
+    {
+     "t": "gist",
+     "q": "What is Kenji's big news?",
+     "o": [
+      "He has opened a bakery",
+      "He has become a nurse",
+      "He is moving to Vancouver"
+     ]
+    },
+    {
+     "t": "notice",
+     "ph": 5,
+     "q": "\"Are you still living in Vancouver?\" asks if Kenji:",
+     "o": [
+      "lives in Vancouver now, like before",
+      "wants to visit Vancouver",
+      "liked Vancouver"
+     ]
+    },
+    {
+     "t": "notice",
+     "ph": 3,
+     "q": "\"You haven't changed a bit\" means:",
+     "o": [
+      "You look the same as before",
+      "You need to change your clothes",
+      "You don't have any coins"
+     ]
+    },
+    {
+     "t": "say",
+     "text": "Are you still living in the same apartment?"
+    },
+    {
+     "t": "say",
+     "text": "You haven't changed a bit since school!"
+    },
+    {
+     "t": "best",
+     "q": "You meet an old friend. Years ago, she lived in Chicago. You say:",
+     "o": [
+      "Are you still living in Chicago?",
+      "Are you still live in Chicago?",
+      "Do you still living in Chicago?"
+     ]
+    },
+    {
+     "t": "fix",
+     "bad": "You didn't change a bit!",
+     "o": [
+      "You haven't changed a bit!",
+      "You haven't change a bit!",
+      "You don't changed a bit!"
+     ]
+    },
+    {
+     "t": "rev",
+     "src": "Lesson 2",
+     "q": "Hi Tom! What have you ___ up to?",
+     "o": [
+      "been",
+      "being",
+      "be"
+     ]
+    },
+    {
+     "t": "revl",
+     "src": "Lesson 1",
+     "audio": "Long time no see! I almost didn't recognize you.",
+     "q": "The speaker:",
+     "o": [
+      "hasn't seen the person for a long time",
+      "can't see well",
+      "is in a hurry"
+     ]
+    },
+    {
+     "t": "roleread"
+    },
+    {
+     "t": "play",
+     "sit": "You meet an old friend at the gym. They look exactly the same as ten years ago. Years ago, they lived in Boston. Say something nice and ask about Boston.",
+     "ph": [
+      3,
+      5
+     ],
+     "ex": "Wow, you haven't changed a bit! Are you still living in Boston?"
+    },
+    {
+     "t": "mine",
+     "q": "An old friend asks: \"Do you live in the same town?\" Answer and share one piece of recent news.",
+     "ph": [
+      5
+     ],
+     "ex": "Yes, I'm still living in the same town, but I've changed jobs. I started at a new company in March."
+    }
+   ],
+   "end": "You can now share your recent news."
+  },
+  {
+   "t": "Old memories",
+   "day": "Thursday",
+   "skill": "remember the last time you met",
+   "ph": [
+    6,
+    7
+   ],
+   "me": "P",
+   "scene": [
+    [
+     "P",
+     "Hi everyone! I can't believe we're all on one call!"
+    ],
+    [
+     "L",
+     "Priya! Last time I saw you, you were leaving for London."
+    ],
+    [
+     "P",
+     "Yes, at the airport! That was eight years ago."
+    ],
+    [
+     "N",
+     "Eight years? Time flies!"
+    ],
+    [
+     "K",
+     "And look at this old school photo. Leo had very long hair!"
+    ],
+    [
+     "L",
+     "Ha! Please don't show the photos."
+    ]
+   ],
+   "q": [
+    {
+     "t": "gist",
+     "q": "How do they talk to Priya?",
+     "o": [
+      "On a video call",
+      "At the café",
+      "At the airport"
+     ]
+    },
+    {
+     "t": "notice",
+     "ph": 6,
+     "q": "Leo says \"Last time I saw you, you were leaving for London.\" He is talking about:",
+     "o": [
+      "the most recent time they met",
+      "the first time they met",
+      "a plan for next week"
+     ]
+    },
+    {
+     "t": "notice",
+     "ph": 7,
+     "q": "\"Time flies!\" means:",
+     "o": [
+      "Time goes by very fast",
+      "I'm afraid of flying",
+      "We have no time"
+     ]
+    },
+    {
+     "t": "say",
+     "text": "Last time I saw you, you were working at a bank."
+    },
+    {
+     "t": "say",
+     "text": "Wow, ten years already? Time flies!"
+    },
+    {
+     "t": "best",
+     "q": "An old friend reminds you that you last met at Ana's wedding in 2018. You say:",
+     "o": [
+      "Right! Last time I saw you was at Ana's wedding.",
+      "Right! Last time I've seen you was at Ana's wedding.",
+      "Right! Time I last see you at Ana's wedding."
+     ]
+    },
+    {
+     "t": "fix",
+     "bad": "Last time I have seen you, you were a student.",
+     "o": [
+      "Last time I saw you, you were a student.",
+      "Last time I see you, you were a student.",
+      "Last time I seeing you, you were a student."
+     ]
+    },
+    {
+     "t": "rev",
+     "src": "Lesson 3",
+     "q": "Wow, you haven't ___ a bit!",
+     "o": [
+      "changed",
+      "change",
+      "changing"
+     ]
+    },
+    {
+     "t": "revl",
+     "src": "Lesson 2",
+     "audio": "Hey, it's been so long! So, how's everything going?",
+     "q": "The speaker wants to know:",
+     "o": [
+      "if life is good for the other person",
+      "the way to a place",
+      "the time"
+     ]
+    },
+    {
+     "t": "roleread"
+    },
+    {
+     "t": "play",
+     "sit": "You meet a friend you last saw at a summer camp ten years ago. Remember that time and say how fast the years went.",
+     "ph": [
+      6,
+      7
+     ],
+     "ex": "Last time I saw you, we were at summer camp. That was ten years ago! Time flies!"
+    },
+    {
+     "t": "mine",
+     "q": "Think about a friend or relative you don't see often. When did you last see them, and what were you doing?",
+     "ph": [
+      6
+     ],
+     "ex": "Last time I saw my aunt, we were having a picnic in the park. That was two summers ago."
+    }
+   ],
+   "end": "You can now talk about the last time you met someone."
+  },
+  {
+   "t": "See you soon",
+   "day": "Friday",
+   "skill": "suggest meeting again",
+   "ph": [
+    8,
+    9
+   ],
+   "me": "L",
+   "scene": [
+    [
+     "N",
+     "Well, my train leaves in ten minutes."
+    ],
+    [
+     "L",
+     "This week was so short. We should catch up properly next time."
+    ],
+    [
+     "N",
+     "Definitely. Maybe a dinner with Kenji and Priya too?"
+    ],
+    [
+     "L",
+     "Great idea. And give me a call sometime, okay? I want to hear about your project."
+    ],
+    [
+     "N",
+     "I will! And if you visit Montreal, I'll show you around."
+    ]
+   ],
+   "q": [
+    {
+     "t": "gist",
+     "q": "Where is Nadia going?",
+     "o": [
+      "Back to Montreal by train",
+      "To Kenji's bakery",
+      "To Priya in London"
+     ]
+    },
+    {
+     "t": "notice",
+     "ph": 8,
+     "q": "\"We should catch up properly\" means:",
+     "o": [
+      "We should meet and talk for a longer time",
+      "We should run faster",
+      "We should clean up the café"
+     ]
+    },
+    {
+     "t": "notice",
+     "ph": 9,
+     "q": "\"Give me a call sometime\" means:",
+     "o": [
+      "Phone me one day, when you can",
+      "Phone me right now",
+      "Give me your phone"
+     ]
+    },
+    {
+     "t": "say",
+     "text": "We should catch up properly over dinner."
+    },
+    {
+     "t": "say",
+     "text": "Give me a call sometime next week."
+    },
+    {
+     "t": "best",
+     "q": "You meet an old friend, but your bus leaves in two minutes. You say:",
+     "o": [
+      "Sorry, I have to go! We should catch up properly soon.",
+      "Sorry, we should catch up proper soon.",
+      "Sorry, I have to go! Time flies!"
+     ]
+    },
+    {
+     "t": "fix",
+     "bad": "Give me a call sometimes.",
+     "o": [
+      "Give me a call sometime.",
+      "Give me call sometime.",
+      "Give to me a call sometime."
+     ]
+    },
+    {
+     "t": "rev",
+     "src": "Lesson 4",
+     "q": "Ten years since graduation? ___!",
+     "o": [
+      "Time flies",
+      "Time runs",
+      "It flies"
+     ]
+    },
+    {
+     "t": "revl",
+     "src": "Lesson 3",
+     "audio": "Are you still living in that small apartment near the river?",
+     "q": "The speaker wants to know if the person:",
+     "o": [
+      "lives there now, like before",
+      "wants to move there",
+      "liked the river"
+     ]
+    },
+    {
+     "t": "roleread"
+    },
+    {
+     "t": "play",
+     "sit": "You run into an old friend at a store. You both have to leave soon. Suggest a longer meeting and ask them to phone you.",
+     "ph": [
+      8,
+      9
+     ],
+     "ex": "It's so nice to see you, but I have to run. We should catch up properly. Give me a call sometime this week!"
+    },
+    {
+     "t": "mine",
+     "q": "Who would you like to catch up with properly this year? How would you suggest meeting?",
+     "ph": [
+      8
+     ],
+     "ex": "I'd like to see my old roommate. I'd text her: We should catch up properly! Are you free next Saturday?"
+    }
+   ],
+   "end": "You can now suggest meeting again."
+  }
+ ],
+ "story": [
+  {
+   "n": 2050,
+   "title": "A Surprise at the Café",
+   "level": "B1",
+   "text": "Leo stops at the same small café every morning before work. On Monday, he was waiting for his coffee when a woman in a red coat walked in. It was Nadia, his best friend from high school. \"Long time no see!\" Leo said. \"Leo! It's been ages!\" she laughed. Nadia was in a hurry, so they met again the next day. \"So, what have you been up to?\" Leo asked. Nadia told him about her life in Montreal. She moved there six years ago, and she has worked for a design company since then. \"How's everything going there?\" he asked. \"Really well,\" she said. Then Leo shared his own news: two years ago, he became a nurse. On Wednesday, Leo ran into another old classmate, Kenji, at the market. \"You haven't changed a bit!\" Kenji said. Leo asked, \"Are you still living in Vancouver?\" Kenji smiled. \"No, I came back last spring. I've opened a bakery!\"",
+   "hard": [
+    "hurry",
+    "ran into",
+    "classmate",
+    "bakery"
+   ],
+   "q": [
+    {
+     "q": "Who did Leo meet on Monday?",
+     "o": [
+      "Nadia, his best friend from high school",
+      "Kenji, his old classmate",
+      "A new coworker"
+     ]
+    },
+    {
+     "q": "What has Nadia done since she moved to Montreal?",
+     "o": [
+      "She has worked for a design company",
+      "She has opened a bakery",
+      "She has become a nurse"
+     ]
+    },
+    {
+     "q": "Where did Leo meet Kenji?",
+     "o": [
+      "At the market",
+      "At the café",
+      "At the hospital"
+     ]
+    }
+   ],
+   "read": "Leo stops at the same small café every morning before work. On Monday, he was waiting for his coffee when a woman in a red coat walked in. It was Nadia, his best friend from high school. \"Long time no see!\" Leo said. \"Leo! It's been ages!\" she laughed. Nadia was in a hurry, so they met again the next day. \"So, what have you been up to?\" Leo asked. Nadia told him about her life in Montreal. She moved there six years ago, and she has worked for a design company since then. \"How's everything going there?\" he asked. \"Really well,\" she said. Then Leo shared his own news: two years ago, he became a nurse. On Wednesday, Leo ran into another old classmate, Kenji, at the market. \"You haven't changed a bit!\" Kenji said. Leo asked, \"Are you still living in Vancouver?\" Kenji smiled. \"No, I came back last spring. I've opened a bakery!\""
+  },
+  {
+   "n": 2051,
+   "title": "Old Friends, New Plans",
+   "level": "B1",
+   "text": "On Thursday evening, Leo, Nadia and Kenji sat at Kenji's bakery with a laptop. They called Priya, their old classmate in London. \"I can't believe it!\" Priya said. \"All of you on one call!\" Leo smiled. \"Last time I saw you, you were leaving for London.\" \"That was eight years ago,\" Priya said. \"Eight years? Time flies!\" Nadia said. Kenji found an old school photo of Leo with very long hair, and everyone laughed. They talked for two hours about school, teachers and funny trips. On Friday, Leo took Nadia to the train station. \"This week was too short,\" he said. \"We should catch up properly next time.\" \"Definitely,\" Nadia answered. \"Let's plan a dinner with Kenji and Priya when she visits.\" \"Great idea. And give me a call sometime, okay?\" \"I will. And if you come to Montreal, I'll show you around.\" As the train left, Leo thought about the week. He didn't plan any of it, but it was one of his best weeks in years.",
+   "hard": [
+    "believe",
+    "definitely",
+    "show you around"
+   ],
+   "q": [
+    {
+     "q": "When did Priya leave for London?",
+     "o": [
+      "Eight years ago",
+      "Last spring",
+      "Six years ago"
+     ]
+    },
+    {
+     "q": "Why did everyone laugh?",
+     "o": [
+      "Kenji found an old photo of Leo",
+      "Priya told a funny story",
+      "The laptop stopped working"
+     ]
+    },
+    {
+     "q": "What does Nadia invite Leo to do?",
+     "o": [
+      "Visit her in Montreal",
+      "Work at her company",
+      "Call Priya every week"
+     ]
+    }
+   ],
+   "read": "On Thursday evening, Leo, Nadia and Kenji sat at Kenji's bakery with a laptop. They called Priya, their old classmate in London. \"I can't believe it!\" Priya said. \"All of you on one call!\" Leo smiled. \"Last time I saw you, you were leaving for London.\" \"That was eight years ago,\" Priya said. \"Eight years? Time flies!\" Nadia said. Kenji found an old school photo of Leo with very long hair, and everyone laughed. They talked for two hours about school, teachers and funny trips. On Friday, Leo took Nadia to the train station. \"This week was too short,\" he said. \"We should catch up properly next time.\" \"Definitely,\" Nadia answered. \"Let's plan a dinner with Kenji and Priya when she visits.\" \"Great idea. And give me a call sometime, okay?\" \"I will. And if you come to Montreal, I'll show you around.\" As the train left, Leo thought about the week. He didn't plan any of it, but it was one of his best weeks in years."
+  }
+ ],
+ "listen": [
+  {
+   "t": "Voicemail from Nadia",
+   "lines": [
+    [
+     "N",
+     "Hi Leo, it's Nadia! It was so great to see you today. Long time no see, right? Sorry I had to run. I'm still on for tomorrow at ten, same café. Oh, and bring some photos from school if you have any! I want to hear everything you've been up to. See you tomorrow!"
+    ]
+   ],
+   "q": [
+    {
+     "q": "When are they meeting?",
+     "o": [
+      "Tomorrow at ten",
+      "Today at ten",
+      "On Friday"
+     ]
+    },
+    {
+     "q": "Why did Nadia leave quickly?",
+     "o": [
+      "She was in a hurry",
+      "She was sick",
+      "She didn't like the café"
+     ]
+    },
+    {
+     "q": "What does Nadia ask Leo to bring?",
+     "o": [
+      "Photos from school",
+      "A coffee",
+      "His phone number"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Bruno asks about Nadia",
+   "lines": [
+    [
+     "B",
+     "Hey Leo, who was the woman you were talking to yesterday?"
+    ],
+    [
+     "L",
+     "That was Nadia, an old school friend. I haven't seen her in twelve years."
+    ],
+    [
+     "B",
+     "Twelve years? Time flies! Is she still living in town?"
+    ],
+    [
+     "L",
+     "No, she lives in Montreal now. She's just visiting her parents."
+    ],
+    [
+     "B",
+     "Well, bring her back sometime. Your next coffee is on me."
+    ]
+   ],
+   "q": [
+    {
+     "q": "How long has it been since Leo last saw Nadia?",
+     "o": [
+      "Twelve years",
+      "Two years",
+      "Six months"
+     ]
+    },
+    {
+     "q": "Why is Nadia in town?",
+     "o": [
+      "She is visiting her parents",
+      "She has moved back",
+      "She is working at the café"
+     ]
+    },
+    {
+     "q": "What does Bruno offer Leo?",
+     "o": [
+      "A free coffee",
+      "A job",
+      "A ride to the station"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Kenji's group message",
+   "lines": [
+    [
+     "K",
+     "Hey everyone, Kenji here. Great news: Priya can do a video call on Thursday at six, our time. It's been ages since we were all together, so let's meet at my bakery. I'll bring the laptop and some fresh bread. Nadia, it's your last night before you leave, so don't be late! Give me a call if you can't come."
+    ]
+   ],
+   "q": [
+    {
+     "q": "What time is the video call?",
+     "o": [
+      "Six o'clock",
+      "Seven o'clock",
+      "Ten o'clock"
+     ]
+    },
+    {
+     "q": "Where will they meet?",
+     "o": [
+      "At Kenji's bakery",
+      "At the café",
+      "At Nadia's parents' house"
+     ]
+    },
+    {
+     "q": "What should people do if they can't come?",
+     "o": [
+      "Call Kenji",
+      "Send an email",
+      "Call Priya"
+     ]
+    }
+   ]
+  }
+ ],
+ "shadow": [
+  [
+   "Ben? Is that really you? Long time no see!",
+   ""
+  ],
+  [
+   "It's been ages since we had lunch together.",
+   ""
+  ],
+  [
+   "So, what have you been up to since you moved?",
+   ""
+  ],
+  [
+   "Wow, you really haven't changed a bit!",
+   ""
+  ],
+  [
+   "How's everything going with your family?",
+   ""
+  ],
+  [
+   "Are you still living in that apartment downtown?",
+   ""
+  ],
+  [
+   "Last time I saw you, we were both students.",
+   ""
+  ],
+  [
+   "My son is starting school already? Time flies!",
+   ""
+  ],
+  [
+   "I'm sorry I have to run. We should catch up properly!",
+   ""
+  ],
+  [
+   "Give me a call sometime when you're free.",
+   ""
+  ],
+  [
+   "I've moved twice since we last met.",
+   ""
+  ],
+  [
+   "I started a new job last spring, and I love it.",
+   ""
+  ],
+  [
+   "It's been ages since I've been to this café.",
+   ""
+  ],
+  [
+   "Last time I saw him, he was learning to drive.",
+   ""
+  ],
+  [
+   "If you're in town again, give me a call sometime.",
+   ""
+  ]
+ ],
+ "qr": [
+  [
+   "Hey! Do you remember me from school?",
+   [
+    "Of course! Long time no see!",
+    "Wow, yes! It's been ages!"
+   ]
+  ],
+  [
+   "It's been ages, hasn't it?",
+   [
+    "It really has! You haven't changed a bit.",
+    "Yes! Almost five years, I think."
+   ]
+  ],
+  [
+   "What have you been up to these days?",
+   [
+    "Not much! I've started a new job.",
+    "Lots of things! I've moved to a new city."
+   ]
+  ],
+  [
+   "How's everything going?",
+   [
+    "Pretty well, thanks. How about you?",
+    "Really good! Work is busy, but I'm happy."
+   ]
+  ],
+  [
+   "Are you still living in the same place?",
+   [
+    "Yes, I'm still living in the same apartment.",
+    "No, I moved last year."
+   ]
+  ],
+  [
+   "When did we last see each other?",
+   [
+    "Last time I saw you was at Sam's birthday party.",
+    "I think it was at graduation."
+   ]
+  ],
+  [
+   "Can you believe it's been ten years?",
+   [
+    "No! Time flies!",
+    "Wow, time really flies."
+   ]
+  ],
+  [
+   "Sorry, I have to run now.",
+   [
+    "No problem! We should catch up properly soon.",
+    "Okay! Give me a call sometime."
+   ]
+  ],
+  [
+   "You look exactly the same!",
+   [
+    "Thanks! You haven't changed a bit either.",
+    "Ha, thank you! It's so good to see you."
+   ]
+  ],
+  [
+   "Do you want to meet again soon?",
+   [
+    "Yes! We should catch up properly over coffee.",
+    "Definitely. Give me a call this week."
+   ]
+  ],
+  [
+   "Have you heard from Kenji?",
+   [
+    "Yes, I saw him last week. He's opened a bakery!",
+    "Not for a while. What has he been up to?"
+   ]
+  ],
+  [
+   "Here's my new number.",
+   [
+    "Thanks! I'll give you a call sometime.",
+    "Great. Give me a call sometime too!"
+   ]
+  ]
+ ],
+ "tasks": [
+  {
+   "q": "You see an old teammate at a train station. Greet them and say how long it's been.",
+   "ph": [
+    0,
+    1
+   ],
+   "ex": "Hey, Max! Long time no see! It's been ages, maybe six years?"
+  },
+  {
+   "q": "An old neighbor calls you after a long time. Ask about their life and how things are.",
+   "ph": [
+    2,
+    4
+   ],
+   "ex": "It's so nice to hear from you! What have you been up to? How's everything going in your new house?"
+  },
+  {
+   "q": "You meet a friend who used to live in another city. Say they look the same and ask where they live now.",
+   "ph": [
+    3,
+    5
+   ],
+   "ex": "You haven't changed a bit! Are you still living in Seattle, or have you moved?"
+  },
+  {
+   "q": "Tell an old friend about the last time you met, and say how fast time went.",
+   "ph": [
+    6,
+    7
+   ],
+   "ex": "Last time I saw you, we were studying for our final exams. That was seven years ago. Time flies!"
+  },
+  {
+   "q": "End a short chat with an old friend and suggest meeting again.",
+   "ph": [
+    8,
+    9
+   ],
+   "ex": "I have to go now, but we should catch up properly. Give me a call sometime this weekend!"
+  },
+  {
+   "q": "Voice diary: an old friend asks about your life. Ask them back, and share two pieces of recent news. Use the present perfect and the past simple.",
+   "ph": [
+    2
+   ],
+   "ex": "What have you been up to? Well, I've started a cooking class. I joined it in January, and I've learned a lot."
+  },
+  {
+   "q": "Your opinion: is it easy to stay friends with people when they move far away? Why or why not?",
+   "ph": [
+    9,
+    8
+   ],
+   "ex": "I think it's hard, but possible. I always tell them: give me a call sometime! And when they visit, we catch up properly."
+  },
+  {
+   "q": "Tell a story about a time you ran into someone you didn't expect to see. What did you say?",
+   "ph": [
+    0,
+    7
+   ],
+   "ex": "Last year I ran into my old teacher at the airport. I said, long time no see! We talked about school and agreed that time flies."
+  }
+ ],
+ "write": [
+  {
+   "q": "Write a message to an old classmate you found online. Greet them and ask about their life.",
+   "ph": [
+    0,
+    2
+   ],
+   "ex": "Hi Ana! Long time no see! I found your profile today. What have you been up to since school?"
+  },
+  {
+   "q": "Write a message to a friend who moved away years ago. Ask where they live now and remember your last meeting.",
+   "ph": [
+    5,
+    6
+   ],
+   "ex": "Hi Tom! Are you still living in Denver? Last time I saw you, you were packing boxes for the move!"
+  },
+  {
+   "q": "Write a short message after a quick chat with an old friend. Suggest a longer meeting.",
+   "ph": [
+    8,
+    9
+   ],
+   "ex": "It was so nice to see you today! We should catch up properly before the summer. Give me a call sometime this month."
+  }
+ ],
+ "calls": [
+  {
+   "k": "mission",
+   "t": "Mission: A surprise at the café",
+   "need": 4,
+   "say": "Let's start the unit mission: A surprise at the café.",
+   "brief": "UNIT MISSION CALL (Catching Up). Role-play: you are the learner's old school friend. You run into them at a café after many years. Speak a little slower than normal and keep turns short. Create these 5 moments, one at a time, and wait for the learner each time: 1) recognize the learner and say hello with surprise (they can say: long time no see, it's been ages), 2) tell them they look great and mention that you lived in another city years ago (they can say you haven't changed a bit, and ask are you still living in...), 3) share one piece of news and wait for them to ask about your life (they can ask what have you been up to, how's everything going), 4) mention a funny school memory (they can say last time I saw you..., time flies), 5) say you have to leave soon (they can say we should catch up properly, give me a call sometime). After moment 5, praise one phrase they used well, correct at most one mistake, then say goodbye. Never say these phrases yourself before the learner does: long time no see, it's been ages, what have you been up to, you haven't changed a bit, how's everything going, are you still living in, last time I saw you, time flies, catch up properly, give me a call sometime."
+  },
+  {
+   "k": "retell",
+   "t": "Retell Leo's week",
+   "need": 0,
+   "say": "I'd like to tell you about Leo's week.",
+   "brief": "UNIT CALL: STORY RETELL (Catching Up). The learner read a story: Leo's week with old school friends. Monday he ran into Nadia at his café and said long time no see; she said it's been ages, but she was in a hurry. Tuesday they had coffee, he asked what she has been up to, and she told him about her design job in Montreal. Wednesday he ran into Kenji at the market, who said Leo hasn't changed a bit; Kenji moved back last spring and opened a bakery, and Leo shared that he became a nurse. Thursday they all had a video call with Priya in London from Kenji's bakery, remembered the last time they saw her eight years ago, and said time flies. Friday Leo took Nadia to the train, they agreed to catch up properly next time, and he asked her to give him a call sometime. Ask the learner to tell you the story day by day. Ask one short follow-up question after each day. Do not tell the story yourself. Keep turns short and speak a little slower than normal."
+  },
+  {
+   "k": "free",
+   "t": "Old friends and new news",
+   "need": 0,
+   "say": "Let's talk about old friends.",
+   "brief": "UNIT CALL: FREE TALK (Catching Up). Talk with the learner about staying in touch with people: old friends, classmates, coworkers or neighbors they don't see often. Ask what they would say if they met an old friend, what news they would share, what they remember from the past, and how they suggest meeting again. You can also pretend to be an old friend for a short part of the talk. Give them natural chances to use: long time no see, it's been ages, what have you been up to, you haven't changed a bit, how's everything going, are you still living in, last time I saw you, time flies, catch up properly, give me a call sometime. Do not say these phrases before they do. Keep it general and friendly; do not ask for private details."
+  }
+ ],
+ "check": [
+  {
+   "t": "best",
+   "q": "You meet your old swimming coach in a park. You haven't seen him for years. You say:",
+   "o": [
+    "Coach! Long time no see!",
+    "Coach! Long time no look!",
+    "Coach! Time flies no see!"
+   ]
+  },
+  {
+   "t": "fix",
+   "bad": "It's been age since we played tennis.",
+   "o": [
+    "It's been ages since we played tennis.",
+    "It's be ages since we played tennis.",
+    "It was been ages since we played tennis."
+   ]
+  },
+  {
+   "t": "best",
+   "q": "An old friend calls after two years. You want to hear their news. You say:",
+   "o": [
+    "Hey, great to hear from you! What have you been up to?",
+    "Hey, great to hear from you! What did you be up to?",
+    "Hey, great to hear from you! Where have you been up?"
+   ]
+  },
+  {
+   "t": "rev",
+   "q": "Wow, look at you! You haven't changed ___!",
+   "o": [
+    "a bit",
+    "a bite",
+    "one little"
+   ]
+  },
+  {
+   "t": "revl",
+   "audio": "Hi, Carla! So how's everything going with the new house?",
+   "q": "The speaker wants to know:",
+   "o": [
+    "if things are good with the house",
+    "the price of the house",
+    "the address of the house"
+   ]
+  },
+  {
+   "t": "fix",
+   "bad": "Are you still live in Dallas?",
+   "o": [
+    "Are you still living in Dallas?",
+    "Do you still living in Dallas?",
+    "Are you still lived in Dallas?"
+   ]
+  },
+  {
+   "t": "best",
+   "q": "You last saw a friend at her graduation in 2019. You say:",
+   "o": [
+    "Last time I saw you was at your graduation.",
+    "Last time I have seen you was at your graduation.",
+    "Last time I see you at your graduation."
+   ]
+  },
+  {
+   "t": "rev",
+   "q": "My little brother starts college this year! ___!",
+   "o": [
+    "Time flies",
+    "Long time no see",
+    "Give me a call"
+   ]
+  },
+  {
+   "t": "play",
+   "sit": "An old friend stops by your door for five minutes to return a book. Suggest a longer meeting and ask them to phone you.",
+   "ph": [
+    8,
+    9
+   ],
+   "ex": "Thanks for the book! Listen, we should catch up properly over lunch one day. Give me a call sometime soon."
+  },
+  {
+   "t": "play",
+   "sit": "You see an old classmate at a concert. Greet them warmly and ask what they've been doing.",
+   "ph": [
+    0,
+    2
+   ],
+   "ex": "Hey, Lina! Long time no see! What have you been up to?"
+  }
+ ],
+ "ch": {
+  "n": 2,
+  "t": "Social Life"
+ }
+}

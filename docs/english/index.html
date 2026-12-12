@@ -1715,7 +1715,7 @@ function u2Time(sec){if(!(sec>0))return;const p=u2P();p.sec=(p.sec||0)+Math.min(
 function u2Used(t){return U2.P.map((p,i)=>U2RE[i].test(t||'')?i:-1).filter(i=>i>=0)}
 function u2PBdone(){return U2PB.every(r=>u2Cnt(r[0])>=r[3])}
 function u2Steps(){const p=u2P();return [p.l>=1,p.l>=2,p.l>=3,p.l>=4,p.l>=5,!!p.story,u2PBdone(),!!p.check]}
-async function sayU(t,rate=1){for(const n of (U2.pk||['u2a','u2b'])){const p=await pack(n);if(p&&p[t])return playData(p[t],rate)}return fallbackSay(t,rate)}
+async function sayU(t,rate=1){for(const n of (U2.pk||['u2a','u2b'])){const p=await pack(n);if(p&&p[t])return playData(p[t],rate)}(window.__miss=window.__miss||[]).push(t);return fallbackSay(t,rate)}
 let u2tok=0,u2rec=null;
 function u2Quiet(){u2tok++;stopAll();u2Stop()}
 async function u2Lines(lines,box){const tok=++u2tok;for(let i=0;i<lines.length;i++){if(tok!==u2tok)return false;$$(box+' .sl').forEach((x,j)=>x.classList.toggle('on',j===i));await sayU(lines[i][1]);await new Promise(r=>setTimeout(r,220))}if(tok===u2tok)$$(box+' .sl').forEach(x=>x.classList.remove('on'));return tok===u2tok}
@@ -1779,7 +1779,7 @@ function u2Render(q,B){$('#lPbar').style.width=(LS.i/LS.total*100)+'%';let h='';
     const r=u2Score(t,heard||'');sc.push(r.s);addSpeak(wcount(heard)/2.2);el.classList.add(r.s>=.6?'good':'weak')}
    $$('#u2Sc .sl').forEach(x=>x.classList.remove('on'));const avg=sc.length?sc.reduce((a,b)=>a+b,0)/sc.length:0;q.res=avg>=.6?1:.5;LS.done++;sfx.ok();T.textContent='';
    foot('ok',avg>=.6?'Great scene!':'Good try!',`${Math.round(avg*100)}% of your words were clear.${avg<.6?' Read the lines again slowly any time.':''}`);u2Go()};return}
- if(q.t==='play'||q.t==='mine'){const min=q.min||(q.t==='mine'?8:6),hint=U2.P[q.ph[0]].p;
+ if(q.t==='play'||q.t==='mine'){const min=Math.min(q.min||(q.t==='mine'?8:6),Math.max(3,wcount(q.ex))),hint=U2.P[q.ph[0]].p;
   h=`${rv}<p class="lq">${q.t==='mine'?'Make it yours 💬':q.task?'Speaking task 🗣':'Role-play 🎬'}</p><div class="u2sit">${esc(q.sit||q.q)}</div><p class="small muted" style="margin:8px 0 4px">Use: ${q.ph.map(i=>`<span class="u2chip">${esc(U2.P[i].p)}</span>`).join(' ')}</p><button class="mic" id="u2Mic">🎙️</button><p class="center small muted" id="u2MicT">Tap the mic and answer in your own words.</p><p class="center small hide" id="u2Hint" style="color:var(--blue,#3B82F6)">💡 Try starting with: “${esc(hint)}”</p><div class="heardbox hide" id="u2Heard"></div><div id="u2Fb"></div><button class="ghost sm" id="u2Ex" style="display:block;margin:8px auto 0">💡 Show an example</button><div class="hide card" id="u2ExT" style="margin-top:8px"><div class="ph-row"><button class="hear sm" id="u2ExP">🔊</button><div style="flex:1">“${esc(q.ex)}”</div></div></div>`;
   B.innerHTML=btyW(h,q);setBtn('Check',true,()=>{});u2Later(q,B);$('#u2Ex').onclick=()=>{$('#u2ExT').classList.remove('hide');$('#u2Ex').remove();q.peek=1};$('#u2ExP').onclick=()=>sayU(q.ex);
   const T=$('#u2MicT'),M=$('#u2Mic');let ht=null;

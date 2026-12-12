@@ -174,6 +174,13 @@ def validate(u):
         else:
             if not re.search('(' + p['k'] + r')\b', p.get('p', ''), re.I): e.append(f'P[{i}].k does not match its own phrase p')
     cast = u['cast']
+    def uses(ex, ph):
+        try: return any(re.search(r'\b(' + P[i]['k'] + r')\b', ex or '', re.I) or re.search('(' + P[i]['k'] + r')\b', ex or '', re.I) for i in (ph or []) if 0 <= i < len(P))
+        except Exception: return True
+    items = [(f'lesson {li+1} q{qi+1}', q) for li, L in enumerate(u.get('lessons', [])) for qi, q in enumerate(L.get('q', [])) if q.get('t') in ('play', 'mine')]
+    items += [(f'tasks[{i}]', q) for i, q in enumerate(u.get('tasks', []))] + [(f'check[{i}]', q) for i, q in enumerate(u.get('check', [])) if q.get('t') == 'play']
+    for w_, q in items:
+        if q.get('ex') and q.get('ph') and not uses(q['ex'], q['ph']): e.append(f'{w_}: ex does not use any of its phrases ph (fix the ex or widen the phrase pattern k)')
     def opts(q, where):
         o = q.get('o')
         if not isinstance(o, list) or len(o) != 3 or len(set(o)) != 3: e.append(f'{where}: needs 3 different options')
