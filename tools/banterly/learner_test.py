@@ -171,6 +171,71 @@ def ai_all():
         except Exception as e: LOG['errors'].append(f'ai {uid}: {e!r}'[:300]); print('ERROR ai', uid, e, flush=True)
     with cf.ThreadPoolExecutor(REQ.get('parallel', 6)) as ex: list(ex.map(one, IDS))
 
+# ---------------- 4. student journey reviews ----------------
+PERSONAS = [
+ ('A2', 'Adult in their 30s working in a warehouse. Understands simple English, freezes on the phone and in meetings. '
+        'Has 10-15 minutes a day on the bus. Gets bored fast, has quit two apps before.'),
+ ('B1', 'Professional in their late 20s who moved to Canada. Reads English well, but speaks slowly and translates in their head. '
+        'Has a job interview in 6 weeks. Will practise 20-30 minutes most evenings.'),
+ ('C1', 'University student, fluent on paper, wants to sound natural, funny and relaxed with friends and coworkers. '
+        'Sceptical of apps, compares everything with Duolingo and Speak.'),
+]
+JSYS = """You role-play a real learner testing a new English app called BANTERLY for one month, then write HONEST feedback.
+You are not polite to the developer. You are a paying customer deciding if it is worth your time and money.
+Base every opinion on what you actually see in the screenshots and the lessons you are given; do not invent features.
+Speak in first person, in simple, natural English at your level (an A2 learner writes simply)."""
+
+def journey_one(lv, who, imgs):
+    import anthropic
+    cl = anthropic.Anthropic(api_key=os.environ['ANTHROPIC_API_KEY'], max_retries=4, timeout=900)
+    ids = [i for i in IDS if i[:2].upper() == lv[:2]] or IDS
+    units = ''.join(f'<unit id="{i}">\n' + open(os.path.join(CD, 'units', i + '.json')).read() + '\n</unit>\n' for i in ids[:2])
+    stats = {i: R[i]['play'].get('steps') for i in ids[:2]}
+    content = []
+    for f in imgs:
+        content += [{'type': 'text', 'text': 'Screenshot: ' + os.path.basename(f)[:-4]}, img_block(f)]
+    content.append({'type': 'text', 'text': f"""You are: {who} Your level: {lv}.
+The screenshots show the app from the first launch: onboarding, home path, a lesson, speaking step, lesson complete,
+the Talk tab (live voice calls with Banty, the AI coach), Review and Me. Below are full units from your level
+(each unit = 5 lessons of about 12 steps, a story, practice sets, 3 Banty calls, a checkpoint).
+Steps a test learner went through per part: {json.dumps(stats)}
+{units}
+Imagine using Banterly every day for a month as this person. Write your honest experience. Return ONLY JSON:
+{{"persona": "short label", "level": "{lv}",
+ "day1": "first impression, 2-4 sentences", "week1": "2-4 sentences", "month1": "2-4 sentences",
+ "helped_most": ["..."], "annoyed_me": ["..."], "boring_parts": ["..."],
+ "speaking_progress": "honest: did it actually help me speak more confidently, and why or why not",
+ "scores": {{"helped_me_speak": 0-10, "fun": 0-10, "clear": 0-10, "would_continue_after_month": 0-10}},
+ "would_pay": "yes/no/maybe + why, at about CA$18 a month or CA$95 a year",
+ "would_quit_because": "the most likely reason I would stop",
+ "compared_to": "how it compares with apps I know (Duolingo, Busuu, Speak...)",
+ "one_change": "the one change that would make me stay"}}"""})
+    with cl.messages.stream(model=REQ.get('journey_model', 'claude-opus-5-5'), max_tokens=12000, system=JSYS, messages=[{'role': 'user', 'content': content}]) as s:
+        msg = s.get_final_message()
+    pi, po = PRICE.get(REQ.get('journey_model', 'claude-opus-5-5'), (4.0, 20.0)); LOG['usd'] += (msg.usage.input_tokens * pi + msg.usage.output_tokens * po) / 1e6
+    t = ''.join(b.text for b in msg.content if getattr(b, 'type', '') == 'text')
+    m = re.search(r'```(?:json)?\s*([\s\S]*?)```', t); t = m.group(1) if m else t
+    return json.loads(t[t.find('{'):t.rfind('}') + 1])
+
+def img_block(p):
+    import base64, io
+    from PIL import Image
+    im = Image.open(p).convert('RGB')
+    if im.width > 400: im = im.resize((390, int(im.height * 390 / im.width)))
+    if im.height > 1800: im = im.crop((0, 0, im.width, 1800))
+    b = io.BytesIO(); im.save(b, 'JPEG', quality=80)
+    return {'type': 'image', 'source': {'type': 'base64', 'media_type': 'image/jpeg', 'data': base64.b64encode(b.getvalue()).decode()}}
+
+JOURNEYS = []
+def journeys():
+    import glob
+    sd = os.path.join(OUT, 'shots', RUN)
+    subprocess.run([sys.executable, os.path.join(T, 'shots.py'), sd], timeout=600)
+    imgs = sorted(glob.glob(os.path.join(sd, '*.png')))
+    for lv, who in PERSONAS:
+        try: JOURNEYS.append(journey_one(lv, who, imgs)); print('journey', lv, 'done', flush=True)
+        except Exception as e: LOG['errors'].append(f'journey {lv}: {e!r}'[:300]); print('ERROR journey', lv, e, flush=True)
+
 # ---------------- report ----------------
 def report():
     rows, high = [], []
@@ -188,9 +253,21 @@ def report():
     L = [f'# Banterly learner test — {RUN}', '', f'**{n_ok} of {len(IDS)} units have no serious problems.** AI cost ${LOG["usd"]:.2f}.', '',
          '| Unit | OK | Checkpoint passed | Stuck | Page errors | Data problems | AI score | High/all AI issues |', '|---|---|---|---|---|---|---|---|'] + rows
     L += ['', '## Problems to fix', ''] + (high or ['None.'])
+    if JOURNEYS:
+        L += ['', '## What the fake students said', '', '_These are simulated learners (Claude role-playing), not real people. Use them to spot problems; only real testers can prove the app works._']
+        for j in JOURNEYS:
+            sc = j.get('scores', {})
+            L += ['', f"### {j.get('persona')} ({j.get('level')})", '',
+                  f"Helped me speak **{sc.get('helped_me_speak')}/10** · Fun **{sc.get('fun')}/10** · Clear **{sc.get('clear')}/10** · Would continue **{sc.get('would_continue_after_month')}/10**", '',
+                  f"**Day 1:** {j.get('day1')}", '', f"**Week 1:** {j.get('week1')}", '', f"**Month 1:** {j.get('month1')}", '',
+                  f"**Did it help me speak?** {j.get('speaking_progress')}", '',
+                  '**Helped most:** ' + '; '.join(j.get('helped_most', [])), '', '**Annoyed me:** ' + '; '.join(j.get('annoyed_me', [])), '',
+                  '**Boring:** ' + '; '.join(j.get('boring_parts', [])), '', f"**Would I pay?** {j.get('would_pay')}", '',
+                  f"**I would quit because:** {j.get('would_quit_because')}", '', f"**Compared to other apps:** {j.get('compared_to')}", '',
+                  f"**One change that would make me stay:** {j.get('one_change')}"]
     if LOG['errors']: L += ['', '## Tester errors', ''] + [f'- {e}' for e in LOG['errors']]
     open(os.path.join(OUT, f'learner-test-{RUN}.md'), 'w').write('\n'.join(L))
-    json.dump({'log': LOG, 'units': R}, open(os.path.join(OUT, f'learner-test-{RUN}.json'), 'w'), indent=1, ensure_ascii=False)
+    json.dump({'log': LOG, 'units': R, 'journeys': JOURNEYS}, open(os.path.join(OUT, f'learner-test-{RUN}.json'), 'w'), indent=1, ensure_ascii=False)
     print(f'REPORT {n_ok}/{len(IDS)} ok, usd={LOG["usd"]:.2f}', flush=True)
 
 if __name__ == '__main__':
@@ -201,4 +278,5 @@ if __name__ == '__main__':
         fut = ex.submit(ai_all) if use_ai else None
         if REQ.get('play', True): asyncio.run(play_all())
         if fut: fut.result()
+    if use_ai and REQ.get('journey', True): journeys()
     report()
