@@ -309,7 +309,7 @@ def audio_unit(uid, F, Mv):
     SP = {}
     changed = False
     for pi, p in enumerate(u['story']):
-        if not p.get('n'): p['n'] = 2000 + unit_index(uid) * 2 + pi; changed = True
+        if not isinstance(p.get('n'), int) or p['n'] < 2000: p['n'] = 2000 + unit_index(uid) * 2 + pi; changed = True
         n = p['n']; SP[n] = {}
         ss = re.findall(r'[^.!?]+[.!?]+["”]?\s*', p['text']) or [p['text']]
         for i, t in enumerate(ss):

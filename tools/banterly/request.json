@@ -1,1 +1,1 @@
-{"run": "sample-1-audio", "steps": ["audio", "index"], "ids": ["a2-05", "b1-06", "c1-03"], "redo_audio": true, "tts_model": "eleven_v4_turbo"}
+{"run": "sample-1-audio-b", "steps": ["audio", "index"], "ids": ["a2-05", "b1-06", "c1-03"], "redo_audio": true, "tts_model": "eleven_v4_turbo"}
