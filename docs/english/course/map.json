@@ -1,0 +1,4925 @@
+{
+ "levels": {
+  "A2": {
+   "level": "A2",
+   "chapters": [
+    {
+     "n": 1,
+     "t": "Everyday Life",
+     "units": [
+      {
+       "id": "a2-01",
+       "t": "My Daily Routine",
+       "d": "Lena, a nurse, starts a new early shift and tells Banty how her days change.",
+       "goal": "I can describe my typical day and ask others about their routines.",
+       "skills": [
+        "Say what time you do daily activities",
+        "Say how often you do things",
+        "Ask someone about their routine",
+        "Compare weekdays and weekends",
+        "Describe a typical day from start to finish"
+       ],
+       "grammar": "Present simple with adverbs of frequency",
+       "phrases": [
+        "I usually get up at seven",
+        "I always have breakfast at home",
+        "I never work on Sundays",
+        "What time do you start work?",
+        "It takes me twenty minutes",
+        "On weekdays, I...",
+        "After work, I usually...",
+        "I go to bed early",
+        "How often do you...?",
+        "Once or twice a week"
+       ]
+      },
+      {
+       "id": "a2-02",
+       "t": "Right Now",
+       "d": "Omar is stuck at a bus stop in the rain and calls his sister to explain why he's late.",
+       "goal": "I can say what I and other people are doing now or around this time.",
+       "skills": [
+        "Say what you are doing at the moment",
+        "Ask what someone is doing now",
+        "Describe what people around you are doing",
+        "Talk about temporary situations this week",
+        "End a phone call politely when you're busy"
+       ],
+       "grammar": "Present continuous vs present simple",
+       "phrases": [
+        "I'm on my way",
+        "I'm waiting for the bus",
+        "What are you doing right now?",
+        "I'm working from home today",
+        "She's cooking dinner",
+        "Are you busy at the moment?",
+        "I'm just leaving",
+        "Can I call you back?",
+        "This week I'm staying with a friend",
+        "It's raining again"
+       ]
+      },
+      {
+       "id": "a2-03",
+       "t": "Home Sweet Home",
+       "d": "Mia moves into her first flat and gives her friend a video tour.",
+       "goal": "I can describe my home and say where things are.",
+       "skills": [
+        "Describe the rooms in a home",
+        "Say where furniture and objects are",
+        "Ask what a home has",
+        "Report a simple problem in a home",
+        "Welcome a guest into your home"
+       ],
+       "grammar": "There is / there are + prepositions of place",
+       "phrases": [
+        "There's a small kitchen",
+        "There are two bedrooms",
+        "It's next to the window",
+        "The bathroom is on the left",
+        "Is there a washing machine?",
+        "It's quite bright",
+        "I share a flat with two people",
+        "The heating doesn't work",
+        "We need a new lamp",
+        "Make yourself at home"
+       ]
+      },
+      {
+       "id": "a2-04",
+       "t": "Food and Drink",
+       "d": "Daniel plans a dinner for friends but has almost nothing in his fridge.",
+       "goal": "I can talk about food quantities and offer food to guests.",
+       "skills": [
+        "Check what food you have at home",
+        "Make a shopping list with quantities",
+        "Ask how much or how many you need",
+        "Talk about what you eat and don't eat",
+        "Offer and accept food at a meal"
+       ],
+       "grammar": "Countable and uncountable nouns with some, any, much, many",
+       "phrases": [
+        "Is there any milk?",
+        "We need some eggs",
+        "a bottle of water",
+        "a piece of cake",
+        "How much rice do we need?",
+        "How many tomatoes do we need?",
+        "Not much, just a little",
+        "I'm a vegetarian",
+        "It tastes great",
+        "Would you like some more?"
+       ]
+      },
+      {
+       "id": "a2-05",
+       "t": "Free Time",
+       "d": "Priya feels bored on weekends and decides to join a local walking club.",
+       "goal": "I can talk about my hobbies and invite someone to join an activity.",
+       "skills": [
+        "Say what activities you like and dislike",
+        "Ask about someone's free time",
+        "Say what you are good at",
+        "Agree and disagree about likes",
+        "Invite someone to try an activity"
+       ],
+       "grammar": "like / love / hate / don't mind + -ing",
+       "phrases": [
+        "I'm really into photography",
+        "I love going for walks",
+        "I don't mind cooking",
+        "I can't stand waiting",
+        "What do you do in your free time?",
+        "I'm good at drawing",
+        "Do you fancy joining us?",
+        "Me too",
+        "Neither do I",
+        "That sounds fun"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "t": "Out and About",
+     "units": [
+      {
+       "id": "a2-06",
+       "t": "At the Shops",
+       "d": "Carlos needs a warm jacket for a trip and can't find the right size.",
+       "goal": "I can buy clothes and ask about sizes, prices and payment.",
+       "skills": [
+        "Ask about prices",
+        "Ask for a different size or colour",
+        "Ask to try something on",
+        "Say what is wrong with an item",
+        "Pay and finish a purchase"
+       ],
+       "grammar": "this / that / these / those + too and enough",
+       "phrases": [
+        "How much is this?",
+        "Do you have this in a medium?",
+        "Can I try it on?",
+        "It's too big",
+        "Have you got a smaller one?",
+        "I'll take it",
+        "Can I pay by card?",
+        "Where's the changing room?",
+        "Just looking, thanks",
+        "Can I get a receipt?"
+       ]
+      },
+      {
+       "id": "a2-07",
+       "t": "Getting Around",
+       "d": "Aisha arrives in a new city and gets lost on the way to her hotel.",
+       "goal": "I can ask for and give directions and use public transport.",
+       "skills": [
+        "Ask how to get somewhere",
+        "Understand and give simple directions",
+        "Ask about distance and time",
+        "Buy a ticket for public transport",
+        "Ask where to get on and off"
+       ],
+       "grammar": "Imperatives + prepositions of movement",
+       "phrases": [
+        "Excuse me, how do I get to the station?",
+        "Go straight on",
+        "Turn left at the lights",
+        "It's on the corner",
+        "Is it far from here?",
+        "It's about five minutes on foot",
+        "Take the second right",
+        "Which bus goes to the centre?",
+        "A return ticket, please",
+        "Where do I get off?"
+       ]
+      },
+      {
+       "id": "a2-08",
+       "t": "Comparing Options",
+       "d": "Tom and Yuki argue about how to travel to a wedding: train, bus or car.",
+       "goal": "I can compare two or more options and say which one I prefer.",
+       "skills": [
+        "Compare two things with adjectives",
+        "Say something is not as good as another",
+        "Ask which option someone prefers",
+        "Give a reason for your choice",
+        "Agree on a final choice"
+       ],
+       "grammar": "Comparatives and (not) as ... as",
+       "phrases": [
+        "It's cheaper than the train",
+        "This one is better",
+        "It's much more comfortable",
+        "It's not as fast as the car",
+        "Which one do you prefer?",
+        "I'd rather take the train",
+        "The bus is slower but cheaper",
+        "It's worth the money",
+        "It depends on the price",
+        "It's the same as the other one"
+       ]
+      },
+      {
+       "id": "a2-09",
+       "t": "Eating Out",
+       "d": "Sofia takes her family to a restaurant for her birthday, but there's a problem with the order.",
+       "goal": "I can order food in a restaurant and ask for what I need politely.",
+       "skills": [
+        "Ask for a table",
+        "Ask about the menu and get recommendations",
+        "Order food and drinks",
+        "Talk about allergies and special needs",
+        "Ask for the bill and give feedback"
+       ],
+       "grammar": "would like / could for polite requests",
+       "phrases": [
+        "A table for four, please",
+        "Could we see the menu?",
+        "I'd like the chicken",
+        "What do you recommend?",
+        "Does it come with salad?",
+        "I'm allergic to nuts",
+        "Could I have some water?",
+        "Can we have the bill, please?",
+        "Keep the change",
+        "Everything was delicious"
+       ]
+      },
+      {
+       "id": "a2-10",
+       "t": "Making Plans",
+       "d": "Ben tries to organise a picnic, but all his friends are busy on different days.",
+       "goal": "I can make, accept and refuse invitations and agree on a time and place.",
+       "skills": [
+        "Ask about someone's plans",
+        "Make suggestions",
+        "Accept or refuse an invitation politely",
+        "Agree on a time and place",
+        "Offer to help with plans"
+       ],
+       "grammar": "Present continuous for future arrangements + suggestions (Why don't we / Let's)",
+       "phrases": [
+        "Are you free on Saturday?",
+        "Are you doing anything this weekend?",
+        "Why don't we have a picnic?",
+        "How about Sunday afternoon?",
+        "Let's meet at the station",
+        "Sorry, I can't make it",
+        "Maybe another time",
+        "See you there",
+        "What time suits you?",
+        "Shall I bring anything?"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "t": "Past and Future",
+     "units": [
+      {
+       "id": "a2-11",
+       "t": "Last Weekend",
+       "d": "Nadia comes back to work on Monday and her colleagues want to hear about her weekend.",
+       "goal": "I can talk about what I did recently and ask others about their weekend.",
+       "skills": [
+        "Ask about someone's weekend",
+        "Say what you did using regular verbs",
+        "Say what you did using irregular verbs",
+        "Say what you didn't do",
+        "Give a short opinion about past events"
+       ],
+       "grammar": "Past simple: positive, negative and questions",
+       "phrases": [
+        "How was your weekend?",
+        "It was great, thanks",
+        "I went to the beach",
+        "We stayed at home",
+        "Did you have a good time?",
+        "Nothing special",
+        "I didn't do much",
+        "On Saturday morning, I...",
+        "We had a barbecue",
+        "It was a bit boring"
+       ]
+      },
+      {
+       "id": "a2-12",
+       "t": "Life Stories",
+       "d": "Grandpa Leo tells his granddaughter how he grew up, moved country and started a family.",
+       "goal": "I can tell the main events of my life in order.",
+       "skills": [
+        "Say where and when you were born",
+        "Talk about your childhood",
+        "Talk about school and first jobs",
+        "Use time expressions like ago and in",
+        "Tell a short life story in order"
+       ],
+       "grammar": "Past simple with time expressions (ago, in, when, after that)",
+       "phrases": [
+        "I was born in a small village",
+        "I grew up near the sea",
+        "When I was a child...",
+        "I moved here ten years ago",
+        "I left school at eighteen",
+        "I met my wife at a party",
+        "In those days...",
+        "After that, I...",
+        "I got my first job",
+        "Then we had children"
+       ]
+      },
+      {
+       "id": "a2-13",
+       "t": "What Happened?",
+       "d": "Kim leaves her bag on the train and has to explain everything at the lost property office.",
+       "goal": "I can explain a problem that happened and describe a lost item.",
+       "skills": [
+        "Say what went wrong",
+        "Ask someone what happened",
+        "Say what you were doing when something happened",
+        "Describe a lost object",
+        "React with sympathy to bad news"
+       ],
+       "grammar": "Past simple + past continuous (was/were + -ing) with when",
+       "phrases": [
+        "I lost my bag",
+        "What happened?",
+        "I was on the train when...",
+        "Someone took my phone",
+        "What does it look like?",
+        "It's black with a red strap",
+        "Where did you last see it?",
+        "I left it on the seat",
+        "Don't worry, it happens",
+        "That's terrible!"
+       ]
+      },
+      {
+       "id": "a2-14",
+       "t": "Future Plans",
+       "d": "Marco is tired of his job and tells his friend about his big plans for next year.",
+       "goal": "I can talk about my plans and intentions for the future.",
+       "skills": [
+        "Say what you are going to do",
+        "Ask about someone's plans",
+        "Talk about plans you're not sure about",
+        "Make predictions with evidence",
+        "Talk about dreams and wishes"
+       ],
+       "grammar": "be going to for plans and predictions",
+       "phrases": [
+        "I'm going to learn to drive",
+        "What are you going to do?",
+        "Next year I hope to travel",
+        "I'm thinking of changing jobs",
+        "I'm planning to save money",
+        "Good luck with that!",
+        "When are you going to start?",
+        "It's going to be hard",
+        "I'm not sure yet",
+        "One day I'd love to..."
+       ]
+      },
+      {
+       "id": "a2-15",
+       "t": "Holiday Time",
+       "d": "Elena and her brother arrive at a seaside hotel, but their room isn't quite right.",
+       "goal": "I can check in at a hotel and ask for information and help.",
+       "skills": [
+        "Check in with a reservation",
+        "Ask about hotel services",
+        "Ask for local recommendations",
+        "Report a problem in your room",
+        "Ask staff for help"
+       ],
+       "grammar": "Can / could for requests and possibility",
+       "phrases": [
+        "I have a reservation",
+        "for three nights",
+        "Is breakfast included?",
+        "What time is check-out?",
+        "Could you recommend a good beach?",
+        "The air conditioning isn't working",
+        "Can you call a taxi for me?",
+        "Is there wifi in the room?",
+        "We're here on holiday",
+        "Can I leave my bags here?"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "t": "Life Matters",
+     "units": [
+      {
+       "id": "a2-16",
+       "t": "First Day at Work",
+       "d": "Sam starts a new job in a busy office and has lots of questions.",
+       "goal": "I can introduce myself at work and ask about my job and duties.",
+       "skills": [
+        "Introduce yourself to new colleagues",
+        "Say what your job involves",
+        "Talk about your skills and abilities",
+        "Ask about work rules and duties",
+        "Ask for help with a task"
+       ],
+       "grammar": "can / can't for ability + have to / don't have to",
+       "phrases": [
+        "Nice to meet you, I'm new here",
+        "What do you do?",
+        "I'm in charge of orders",
+        "I start at nine and finish at five",
+        "Do I have to wear a uniform?",
+        "Where can I find the printer?",
+        "Could you show me how this works?",
+        "Who should I ask?",
+        "Let me know if you need help",
+        "I can use a computer well"
+       ]
+      },
+      {
+       "id": "a2-17",
+       "t": "Feeling Unwell",
+       "d": "Rosa wakes up with a bad cold the day before an important exam.",
+       "goal": "I can say how I feel, describe simple symptoms and give health advice.",
+       "skills": [
+        "Say you feel ill",
+        "Describe simple symptoms",
+        "Ask for something at a pharmacy",
+        "Give and understand simple advice",
+        "Wish someone well"
+       ],
+       "grammar": "should / shouldn't for advice",
+       "phrases": [
+        "I don't feel well",
+        "I've got a headache",
+        "My back hurts",
+        "I feel sick",
+        "You should rest",
+        "You shouldn't go to work",
+        "Take this twice a day",
+        "Have you got anything for a sore throat?",
+        "I need to see a doctor",
+        "Get well soon"
+       ]
+      },
+      {
+       "id": "a2-18",
+       "t": "Making Appointments",
+       "d": "Ahmed needs a dentist appointment, but his busy week keeps changing.",
+       "goal": "I can make, change and cancel an appointment on the phone.",
+       "skills": [
+        "Ask for an appointment",
+        "Talk about days, dates and times",
+        "Give personal details",
+        "Change or cancel an appointment",
+        "Apologise and explain if you are late"
+       ],
+       "grammar": "Prepositions of time (at, on, in) + polite questions",
+       "phrases": [
+        "I'd like to make an appointment",
+        "Have you got anything on Tuesday?",
+        "Is ten o'clock OK?",
+        "That works for me",
+        "Could I change my appointment?",
+        "I need to cancel",
+        "What's your date of birth?",
+        "Could you spell that, please?",
+        "I'll see you then",
+        "Sorry I'm late"
+       ]
+      },
+      {
+       "id": "a2-19",
+       "t": "Rules and Advice",
+       "d": "Julia joins a sports centre and keeps breaking rules she doesn't know about.",
+       "goal": "I can understand and explain simple rules and ask what is allowed.",
+       "skills": [
+        "Understand signs and simple rules",
+        "Say what you must and mustn't do",
+        "Say what is not necessary",
+        "Ask for permission",
+        "Remind someone to do something"
+       ],
+       "grammar": "must / mustn't / have to / don't have to",
+       "phrases": [
+        "You mustn't park here",
+        "You have to show your card",
+        "You don't have to pay",
+        "Is it OK if I sit here?",
+        "Am I allowed to take photos?",
+        "No, sorry, it's not allowed",
+        "Make sure you arrive early",
+        "Don't forget to lock the door",
+        "Remember to bring a towel",
+        "It's against the rules"
+       ]
+      },
+      {
+       "id": "a2-20",
+       "t": "Sorting Things Out",
+       "d": "Hana orders a new kettle online, but the wrong one arrives and she has to call customer service.",
+       "goal": "I can explain a problem on the phone and ask for a solution.",
+       "skills": [
+        "Explain why you are calling",
+        "Describe a problem with a product",
+        "Say what happened in the past",
+        "Ask for a solution or a refund",
+        "Manage a phone call when you don't understand"
+       ],
+       "grammar": "Review: past simple, present simple and modals for requests",
+       "phrases": [
+        "I'm calling about my order",
+        "There's a problem with it",
+        "It doesn't work",
+        "I ordered it last week",
+        "It didn't arrive on time",
+        "Can you send a new one?",
+        "I'd like my money back",
+        "Could you speak more slowly?",
+        "Sorry, could you repeat that?",
+        "Thanks for your help"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "B1": {
+   "level": "B1",
+   "chapters": [
+    {
+     "n": 1,
+     "t": "Work Life",
+     "units": [
+      {
+       "id": "b1-01",
+       "t": "Work & Business",
+       "d": "Maya's first week on a new team",
+       "goal": "I can handle everyday conversations with new colleagues and keep work moving politely.",
+       "skills": [
+        "Following up on a task or email",
+        "Asking a colleague to explain a process",
+        "Rescheduling a meeting politely",
+        "Saying you are busy and promising a reply",
+        "Keeping teammates updated and included"
+       ],
+       "grammar": "Present perfect for recent work updates (just, already, yet)",
+       "phrases": [
+        "I wanted to follow up on...",
+        "Let me get back to you",
+        "Could we push it to...?",
+        "Sorry for the delay",
+        "Just to clarify",
+        "That works for me",
+        "Can you walk me through it?",
+        "I'm swamped",
+        "Let's touch base",
+        "I'll loop you in"
+       ]
+      },
+      {
+       "id": "b1-02",
+       "t": "Job Interview Nerves",
+       "d": "Daniel prepares for and attends an interview for his dream job.",
+       "goal": "I can talk about my work experience and strengths in a job interview.",
+       "skills": [
+        "Describing how long you have done a job",
+        "Talking about past experiences with ever and never",
+        "Describing your strengths",
+        "Buying time with a difficult question",
+        "Asking the interviewer good questions"
+       ],
+       "grammar": "Present perfect with for, since, ever and never",
+       "phrases": [
+        "I've worked in sales for five years",
+        "I've been here since March",
+        "Have you ever managed a team?",
+        "I've never done that before, but...",
+        "One of my strengths is...",
+        "I'm a fast learner",
+        "I'd describe myself as...",
+        "That's a good question",
+        "What would a typical day look like?",
+        "I'm looking forward to hearing from you"
+       ]
+      },
+      {
+       "id": "b1-03",
+       "t": "Deadlines and Favours",
+       "d": "Priya needs a colleague's help to finish a big report before Friday.",
+       "goal": "I can ask colleagues for help and offer help in return.",
+       "skills": [
+        "Asking for help politely",
+        "Explaining time pressure",
+        "Asking someone to cover for you",
+        "Accepting and offering help",
+        "Thanking someone and promising to return a favour"
+       ],
+       "grammar": "Polite requests: Would you mind + -ing, Could you...?",
+       "phrases": [
+        "Would you mind giving me a hand?",
+        "I'm running out of time",
+        "Do you have a minute?",
+        "Could you cover for me?",
+        "No problem at all",
+        "I'm happy to help out",
+        "It's not a big deal",
+        "I'd really appreciate it",
+        "I owe you one",
+        "I'll return the favour"
+       ]
+      },
+      {
+       "id": "b1-04",
+       "t": "Speaking Up in Meetings",
+       "d": "Tom\u00e1s finally shares his idea in a team meeting.",
+       "goal": "I can give my opinion, agree and disagree politely in a meeting.",
+       "skills": [
+        "Interrupting politely to add a point",
+        "Agreeing strongly",
+        "Disagreeing politely",
+        "Suggesting an alternative idea",
+        "Summing up a discussion"
+       ],
+       "grammar": "Should, could and What if...? for suggestions",
+       "phrases": [
+        "Can I just add something?",
+        "Sorry to interrupt",
+        "I couldn't agree more",
+        "That's a fair point",
+        "I see your point, but...",
+        "I'm not so sure about that",
+        "What if we tried...?",
+        "Going back to what you said",
+        "Let's move on",
+        "To sum up..."
+       ]
+      },
+      {
+       "id": "b1-05",
+       "t": "Too Much Work",
+       "d": "Aisha talks to her manager about her growing workload.",
+       "goal": "I can explain that I am overworked and ask for changes or time off.",
+       "skills": [
+        "Describing a stressful period",
+        "Explaining what you have been doing lately",
+        "Asking to discuss your workload",
+        "Requesting a day off",
+        "Ending the working day"
+       ],
+       "grammar": "Present perfect continuous for recent ongoing activities",
+       "phrases": [
+        "I've been working late all week",
+        "Things have been hectic lately",
+        "I've got too much on my plate",
+        "It's been a long week",
+        "Can we talk about my workload?",
+        "I'm burning out",
+        "I need a break",
+        "Could I take Friday off?",
+        "I need some time off",
+        "I'm calling it a day"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "t": "Social Life",
+     "units": [
+      {
+       "id": "b1-06",
+       "t": "Catching Up",
+       "d": "Leo runs into an old school friend at a caf\u00e9.",
+       "goal": "I can catch up with someone I haven't seen for a long time.",
+       "skills": [
+        "Greeting an old friend warmly",
+        "Asking what someone has been doing",
+        "Sharing your recent news",
+        "Remembering the last time you met",
+        "Suggesting meeting again"
+       ],
+       "grammar": "Present perfect vs past simple",
+       "phrases": [
+        "Long time no see!",
+        "It's been ages",
+        "What have you been up to?",
+        "You haven't changed a bit",
+        "How's everything going?",
+        "Are you still living in...?",
+        "Last time I saw you...",
+        "Time flies!",
+        "We should catch up properly",
+        "Give me a call sometime"
+       ]
+      },
+      {
+       "id": "b1-07",
+       "t": "A Party to Remember",
+       "d": "Sofia tells her colleagues a funny story from a friend's party.",
+       "goal": "I can tell an interesting story about something that happened to me.",
+       "skills": [
+        "Starting a story to get attention",
+        "Setting the scene with background actions",
+        "Describing a sudden event",
+        "Explaining a surprising result",
+        "Finishing a story quickly"
+       ],
+       "grammar": "Past continuous vs past simple with when and while",
+       "phrases": [
+        "You'll never guess what happened",
+        "I was just standing there when...",
+        "All of a sudden...",
+        "Guess who I bumped into?",
+        "Everyone was laughing",
+        "It turned out that...",
+        "I couldn't believe it",
+        "In the end...",
+        "You had to be there",
+        "Anyway, long story short..."
+       ]
+      },
+      {
+       "id": "b1-08",
+       "t": "The Birthday Dinner",
+       "d": "Kenji organises a birthday dinner and invites his friends.",
+       "goal": "I can invite people, accept invitations and say no politely.",
+       "skills": [
+        "Inviting friends to your home",
+        "Accepting an invitation enthusiastically",
+        "Declining with a reason",
+        "Postponing to another time",
+        "Confirming plans later"
+       ],
+       "grammar": "Present continuous for arrangements and will for quick decisions",
+       "phrases": [
+        "I'm having a few friends over",
+        "Would you like to come along?",
+        "Feel free to bring someone",
+        "No pressure",
+        "Count me in!",
+        "I'd love to, but...",
+        "I've already got plans",
+        "Can I take a rain check?",
+        "Let me check my diary",
+        "I'll let you know by Friday"
+       ]
+      },
+      {
+       "id": "b1-09",
+       "t": "Friendships Then and Now",
+       "d": "Grace looks through old photos and remembers her school friends.",
+       "goal": "I can talk about past habits and how my friendships have changed.",
+       "skills": [
+        "Describing past habits",
+        "Saying what you didn't do before",
+        "Talking about losing touch",
+        "Describing a close friendship",
+        "Expressing nostalgia"
+       ],
+       "grammar": "Used to and didn't use to",
+       "phrases": [
+        "We used to hang out every day",
+        "I didn't use to like...",
+        "Back then...",
+        "Those were the days",
+        "I miss those times",
+        "We drifted apart",
+        "We've kept in touch",
+        "We get on really well",
+        "We have a lot in common",
+        "She's always been there for me"
+       ]
+      },
+      {
+       "id": "b1-10",
+       "t": "Making Up",
+       "d": "Omar apologises to his best friend after an argument.",
+       "goal": "I can apologise sincerely and repair a friendship after a disagreement.",
+       "skills": [
+        "Starting an apology",
+        "Accepting responsibility",
+        "Saying what you regret",
+        "Showing you understand the other person",
+        "Agreeing to move on"
+       ],
+       "grammar": "Shouldn't have + past participle for regrets",
+       "phrases": [
+        "I owe you an apology",
+        "I didn't mean to upset you",
+        "It was my fault",
+        "I was out of line",
+        "I shouldn't have said that",
+        "I see where you're coming from",
+        "It won't happen again",
+        "Let's forget about it",
+        "No hard feelings",
+        "Are we OK?"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "t": "Travel Problems",
+     "units": [
+      {
+       "id": "b1-11",
+       "t": "Stuck at the Airport",
+       "d": "Elena's flight is cancelled and she must find another way home.",
+       "goal": "I can explain a travel problem and ask about my options at an airport.",
+       "skills": [
+        "Reporting a cancelled or delayed flight",
+        "Asking about the delay",
+        "Asking to be rebooked",
+        "Asking about refunds and rights",
+        "Checking what happens to your luggage"
+       ],
+       "grammar": "Present perfect passive: has been cancelled / delayed",
+       "phrases": [
+        "My flight has been cancelled",
+        "How long is the delay?",
+        "I've missed my connection",
+        "Is there a later flight?",
+        "Could you rebook me?",
+        "What are my options?",
+        "Am I entitled to a refund?",
+        "Where's the transfer desk?",
+        "I'm stuck here overnight",
+        "Will my luggage be transferred?"
+       ]
+      },
+      {
+       "id": "b1-12",
+       "t": "The Missing Suitcase",
+       "d": "Marco's suitcase doesn't arrive after a long flight.",
+       "goal": "I can report lost luggage and describe my bag clearly.",
+       "skills": [
+        "Explaining what happened at baggage claim",
+        "Describing a bag in detail",
+        "Giving reference information",
+        "Arranging delivery",
+        "Asking for updates"
+       ],
+       "grammar": "Past continuous for background and adjective order",
+       "phrases": [
+        "My suitcase didn't turn up",
+        "I was waiting at the carousel when...",
+        "It's a large navy suitcase",
+        "It's got a name tag on it",
+        "Here's my baggage tag",
+        "Could you track it down?",
+        "How long will it take to find?",
+        "I've got nothing to change into",
+        "Can it be delivered to my hotel?",
+        "Please keep me posted"
+       ]
+      },
+      {
+       "id": "b1-13",
+       "t": "Not What I Booked",
+       "d": "Nadia arrives at her hotel and finds the room is all wrong.",
+       "goal": "I can make a firm but polite complaint at a hotel and get a solution.",
+       "skills": [
+        "Saying there is a mistake",
+        "Comparing what you booked with what you got",
+        "Describing problems with the room",
+        "Asking for a change or a manager",
+        "Thanking staff for solving it"
+       ],
+       "grammar": "Be supposed to and present perfect passive for complaints",
+       "phrases": [
+        "There must be some mistake",
+        "I booked a sea view",
+        "It's supposed to include breakfast",
+        "The room hasn't been cleaned",
+        "It's far too noisy",
+        "This isn't what I paid for",
+        "Could I change rooms?",
+        "What can you do about it?",
+        "I'd like to speak to the manager",
+        "I appreciate you sorting it out"
+       ]
+      },
+      {
+       "id": "b1-14",
+       "t": "Wrong Train, Wrong Town",
+       "d": "Ben gets on the wrong train and ends up in an unknown town.",
+       "goal": "I can explain that I am lost and get help to find my way.",
+       "skills": [
+        "Realising and explaining a mistake",
+        "Checking where a train stops",
+        "Asking about connections and times",
+        "Asking for directions back",
+        "Talking about possible plans"
+       ],
+       "grammar": "First conditional for options: If I hurry, I'll...",
+       "phrases": [
+        "I think I'm on the wrong train",
+        "Does this stop at...?",
+        "I've got off at the wrong stop",
+        "I've completely lost my bearings",
+        "Where can I change trains?",
+        "When's the next one due?",
+        "If I hurry, I'll make it",
+        "Is it walking distance?",
+        "Could you point me in the right direction?",
+        "I'll find my way back"
+       ]
+      },
+      {
+       "id": "b1-15",
+       "t": "Holiday Disasters",
+       "d": "Yuki tells her friends about a trip where everything went wrong.",
+       "goal": "I can tell a longer story about a bad trip and react to it.",
+       "skills": [
+        "Introducing a disaster story",
+        "Adding problems to a story",
+        "Describing how you solved problems",
+        "Describing the worst moment",
+        "Reflecting on what you learned"
+       ],
+       "grammar": "Narrative tenses review with sequencers",
+       "phrases": [
+        "It was a total nightmare",
+        "To make matters worse...",
+        "Just when we thought...",
+        "The worst part was...",
+        "We ended up sleeping at the station",
+        "Luckily, a local helped us out",
+        "We got there eventually",
+        "Looking back, it was funny",
+        "Lesson learned!",
+        "I'd never do that again"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "t": "Health",
+     "units": [
+      {
+       "id": "b1-16",
+       "t": "At the Doctor's",
+       "d": "Samuel finally sees a doctor about a cough that won't go away.",
+       "goal": "I can describe symptoms in detail and ask a doctor questions.",
+       "skills": [
+        "Saying how long you have had symptoms",
+        "Describing when it hurts",
+        "Saying what you have tried",
+        "Asking if it is serious",
+        "Asking about medicine and next steps"
+       ],
+       "grammar": "Present perfect and present perfect continuous for symptoms",
+       "phrases": [
+        "I've had this cough for two weeks",
+        "It's been getting worse",
+        "I keep waking up at night",
+        "It hurts when I breathe in",
+        "I'm not taking anything for it",
+        "Is it anything serious?",
+        "How long will it last?",
+        "Do I need a prescription?",
+        "What are the side effects?",
+        "Should I come back if it doesn't improve?"
+       ]
+      },
+      {
+       "id": "b1-17",
+       "t": "Getting Back in Shape",
+       "d": "Fatima decides to change her lifestyle and get fit again.",
+       "goal": "I can talk about my health habits and the changes I am making.",
+       "skills": [
+        "Comparing past and present habits",
+        "Admitting you are unfit",
+        "Talking about new activities",
+        "Describing changes to your diet",
+        "Describing how you feel now"
+       ],
+       "grammar": "Used to vs present simple and phrasal verbs (take up, give up, cut down)",
+       "phrases": [
+        "I used to go running every morning",
+        "I've let myself go a bit",
+        "I'm out of shape",
+        "I want to get fit",
+        "I've taken up swimming",
+        "I work out three times a week",
+        "I'm trying to cut down on sugar",
+        "I've given up fizzy drinks",
+        "It's all about balance",
+        "I feel so much better"
+       ]
+      },
+      {
+       "id": "b1-18",
+       "t": "Worried About a Friend",
+       "d": "Lucas notices his friend is stressed and tries to help.",
+       "goal": "I can give caring advice and warn someone about possible results.",
+       "skills": [
+        "Noticing and mentioning a problem",
+        "Making gentle suggestions",
+        "Warning about consequences",
+        "Encouraging self-care",
+        "Offering support"
+       ],
+       "grammar": "First conditional for warnings and advice",
+       "phrases": [
+        "You look exhausted",
+        "Have you thought about...?",
+        "It might help to talk to someone",
+        "If you don't rest, you'll get ill",
+        "You need to look after yourself",
+        "Take it easy",
+        "Try not to worry too much",
+        "Don't be too hard on yourself",
+        "Why don't you sleep on it?",
+        "I'm here if you need me"
+       ]
+      },
+      {
+       "id": "b1-19",
+       "t": "A Bad Fall",
+       "d": "In\u00e9s slips on the stairs while carrying boxes and hurts her ankle.",
+       "goal": "I can explain how an accident happened and describe an injury.",
+       "skills": [
+        "Explaining what you were doing when it happened",
+        "Describing an injury",
+        "Checking how badly someone is hurt",
+        "Giving first-aid advice",
+        "Talking about recovery"
+       ],
+       "grammar": "Past continuous interrupted by past simple and reflexive pronouns",
+       "phrases": [
+        "I was carrying boxes when I slipped",
+        "I hurt myself",
+        "I twisted my ankle",
+        "I think it's swollen",
+        "I'm a bit shaken up",
+        "Can you put any weight on it?",
+        "You should get it checked",
+        "Keep it raised",
+        "It could have been worse",
+        "I'll be back on my feet soon"
+       ]
+      },
+      {
+       "id": "b1-20",
+       "t": "Sleepless Nights",
+       "d": "Kwame can't sleep well and looks for ways to rest better.",
+       "goal": "I can talk about sleep problems and plan changes to my routine.",
+       "skills": [
+        "Describing sleep problems",
+        "Describing how tiredness affects you",
+        "Explaining causes",
+        "Making conditions with unless and when",
+        "Planning a better evening routine"
+       ],
+       "grammar": "First conditional with unless, when and as soon as",
+       "phrases": [
+        "I can't get to sleep",
+        "I've been tossing and turning",
+        "I'm a light sleeper",
+        "I wake up feeling tired",
+        "I'm completely worn out",
+        "I'm running on empty",
+        "Screens keep me awake",
+        "Unless I relax, I won't sleep",
+        "I'll try to unwind first",
+        "There's nothing like a good night's sleep"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "t": "Money Matters",
+     "units": [
+      {
+       "id": "b1-21",
+       "t": "Saving for Something",
+       "d": "Hana makes a budget to save for her first car.",
+       "goal": "I can talk about my spending and plans to save money.",
+       "skills": [
+        "Explaining your money situation",
+        "Saying you can't afford something",
+        "Talking about saving plans",
+        "Admitting overspending",
+        "Finding ways to spend less"
+       ],
+       "grammar": "First conditional for plans and results",
+       "phrases": [
+        "Money's a bit tight right now",
+        "I can't afford it at the moment",
+        "I'm trying to stick to a budget",
+        "I'm putting money aside for...",
+        "If I save a little each month, I'll...",
+        "I've been spending too much",
+        "It adds up quickly",
+        "That's a bit pricey",
+        "I'll wait for the sales",
+        "Every little helps"
+       ]
+      },
+      {
+       "id": "b1-22",
+       "t": "The Mystery Payment",
+       "d": "Ravi finds a strange payment on his bank account and calls the bank.",
+       "goal": "I can report a problem with my bank account and ask for action.",
+       "skills": [
+        "Reporting a wrong payment",
+        "Describing what was taken",
+        "Asking the bank to block a card",
+        "Asking for an investigation",
+        "Asking for confirmation and references"
+       ],
+       "grammar": "Passive basics: past simple and present perfect passive",
+       "phrases": [
+        "I'd like to report a problem",
+        "I don't recognise this payment",
+        "I've been charged twice",
+        "Money was taken from my account",
+        "Could you freeze my card?",
+        "My card has been blocked",
+        "Can you look into it?",
+        "How long will the refund take?",
+        "I'll need a reference number",
+        "Could you send me written confirmation?"
+       ]
+      },
+      {
+       "id": "b1-23",
+       "t": "Borrowing and Lending",
+       "d": "Felipe is short of money and asks his flatmate for a loan.",
+       "goal": "I can borrow, lend and share costs with friends without awkwardness.",
+       "skills": [
+        "Asking to borrow money or things",
+        "Explaining why you need it",
+        "Promising to pay back",
+        "Sharing costs fairly",
+        "Offering to pay for someone"
+       ],
+       "grammar": "Borrow vs lend and phrasal verbs (pay back, pay for)",
+       "phrases": [
+        "I hate to ask, but...",
+        "I'm a bit short this month",
+        "Could you lend me some money?",
+        "Can I borrow your car?",
+        "I'll pay you back on Friday",
+        "I still owe you twenty",
+        "Don't worry about it",
+        "Let's split the bill",
+        "It's my treat",
+        "We'll call it even"
+       ]
+      },
+      {
+       "id": "b1-24",
+       "t": "If I Were Rich",
+       "d": "Zara and her friends imagine what they would do with more money.",
+       "goal": "I can talk about imaginary situations and what I would do.",
+       "skills": [
+        "Describing an imaginary situation",
+        "Saying what you would buy or do",
+        "Asking others hypothetical questions",
+        "Talking about giving and sharing",
+        "Giving views on money and happiness"
+       ],
+       "grammar": "Second conditional",
+       "phrases": [
+        "If I had more money, I'd travel",
+        "What would you do if...?",
+        "I'd buy a house by the sea",
+        "If I could, I'd...",
+        "I'd give some to charity",
+        "That would be amazing",
+        "It would be a dream come true",
+        "I wouldn't change a thing",
+        "Money can't buy happiness",
+        "It's not all about money"
+       ]
+      },
+      {
+       "id": "b1-25",
+       "t": "Selling Second-Hand",
+       "d": "Anton sells his old bike and bargains with a buyer.",
+       "goal": "I can describe something I'm selling and negotiate a fair price.",
+       "skills": [
+        "Describing the condition of an item",
+        "Giving its history",
+        "Asking about availability",
+        "Negotiating the price",
+        "Agreeing on payment and collection"
+       ],
+       "grammar": "Present and past passive for describing objects",
+       "phrases": [
+        "Is it still available?",
+        "It's in good condition",
+        "It's hardly been used",
+        "It was bought two years ago",
+        "Is the price negotiable?",
+        "What's the lowest you'd go?",
+        "Would you take...?",
+        "Let's meet halfway",
+        "It's a bargain",
+        "Cash on collection only"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "t": "Home & Neighbours",
+     "units": [
+      {
+       "id": "b1-26",
+       "t": "Moving House",
+       "d": "Chloe moves into a new flat and her friends help her settle in.",
+       "goal": "I can organise a move and talk about settling into a new home.",
+       "skills": [
+        "Talking about moving dates",
+        "Giving instructions while moving things",
+        "Deciding what to keep or throw away",
+        "Talking about settling in",
+        "Inviting friends to visit"
+       ],
+       "grammar": "Phrasal verbs for home (move in, set up, get rid of)",
+       "phrases": [
+        "We moved in last weekend",
+        "Can you help me carry this up?",
+        "Mind the stairs",
+        "Where does this box go?",
+        "Let's set up the bed first",
+        "I need to get rid of some stuff",
+        "I still haven't unpacked",
+        "We're still settling in",
+        "It already feels like home",
+        "Come round once we're sorted"
+       ]
+      },
+      {
+       "id": "b1-27",
+       "t": "The Noisy Neighbour",
+       "d": "Ahmed politely asks his new neighbour to keep the noise down.",
+       "goal": "I can raise a problem with a neighbour politely and reach an agreement.",
+       "skills": [
+        "Starting a difficult conversation politely",
+        "Describing the problem",
+        "Making a polite request",
+        "Responding to a complaint",
+        "Keeping a good relationship"
+       ],
+       "grammar": "Would you mind + -ing and present perfect continuous for ongoing problems",
+       "phrases": [
+        "Sorry to bother you, but...",
+        "The music's been quite loud lately",
+        "It's been going on for weeks",
+        "I've got an early start",
+        "Would you mind turning it down?",
+        "I didn't realise it was so loud",
+        "I'll keep it down",
+        "Just let me know next time",
+        "Thanks for being understanding",
+        "I'd hate to fall out over this"
+       ]
+      },
+      {
+       "id": "b1-28",
+       "t": "The Leaking Ceiling",
+       "d": "Julia calls her landlord when water starts coming through the ceiling.",
+       "goal": "I can report a problem in my home and arrange repairs.",
+       "skills": [
+        "Describing household damage",
+        "Explaining urgency",
+        "Arranging a visit from a repair person",
+        "Discussing who will pay",
+        "Talking about repairs being done"
+       ],
+       "grammar": "Passive with need and will, and have something done",
+       "phrases": [
+        "There's a leak in the bathroom",
+        "Water's coming through the ceiling",
+        "There's damp on the walls",
+        "The boiler has broken down",
+        "It needs to be fixed urgently",
+        "Could you send a plumber?",
+        "When can someone come round?",
+        "Who's going to pay for it?",
+        "The landlord is sorting it out",
+        "I'm getting it repaired next week"
+       ]
+      },
+      {
+       "id": "b1-29",
+       "t": "House Rules",
+       "d": "Mateo and his flatmates argue about housework and agree on rules.",
+       "goal": "I can discuss shared responsibilities and report what others said.",
+       "skills": [
+        "Reminding someone of their chores",
+        "Raising a sensitive issue",
+        "Reporting what someone said",
+        "Suggesting a fair system",
+        "Agreeing on a solution"
+       ],
+       "grammar": "Reported speech basics: said and told",
+       "phrases": [
+        "It's your turn to do the dishes",
+        "Could you clear up after yourself?",
+        "Don't take it the wrong way",
+        "She said she'd clean the kitchen",
+        "He told me he'd pay the bills",
+        "He said it wasn't his fault",
+        "We need to sort this out",
+        "Can we make a cleaning rota?",
+        "Let's take turns",
+        "I'll do my share"
+       ]
+      },
+      {
+       "id": "b1-30",
+       "t": "The Street Party",
+       "d": "Mei organises a street party to bring her neighbours together.",
+       "goal": "I can organise a community event and pass on requests and instructions.",
+       "skills": [
+        "Suggesting a community event",
+        "Getting people involved",
+        "Reporting questions and requests",
+        "Dividing tasks",
+        "Describing the event afterwards"
+       ],
+       "grammar": "Reported questions and requests: asked if, told me to",
+       "phrases": [
+        "Let's get the neighbours together",
+        "Are you up for it?",
+        "The more the merrier",
+        "Leave it with me",
+        "I'll sort out the food",
+        "She asked if I could help",
+        "They told us to bring chairs",
+        "Everyone chipped in",
+        "It's a great way to meet people",
+        "It brought everyone together"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "t": "Technology",
+     "units": [
+      {
+       "id": "b1-31",
+       "t": "It Won't Turn On",
+       "d": "Ivan's laptop stops working the day before an important deadline.",
+       "goal": "I can describe a technical problem and suggest simple solutions.",
+       "skills": [
+        "Describing what a device is doing",
+        "Explaining login and password problems",
+        "Suggesting basic fixes",
+        "Asking about backups",
+        "Offering to check a device"
+       ],
+       "grammar": "Tech phrasal verbs (turn on, log in, back up) and keep + -ing",
+       "phrases": [
+        "My laptop keeps freezing",
+        "It won't turn on",
+        "The screen has gone black",
+        "It's running really slowly",
+        "I can't log in",
+        "I've forgotten my password",
+        "Have you tried restarting it?",
+        "Try switching it off and on again",
+        "Did you back up your files?",
+        "Let me have a look"
+       ]
+      },
+      {
+       "id": "b1-32",
+       "t": "A Suspicious Message",
+       "d": "Amara receives a strange message and discovers her account was hacked.",
+       "goal": "I can explain an online security problem and give safety advice.",
+       "skills": [
+        "Describing a suspicious message",
+        "Warning someone about a scam",
+        "Explaining what happened to an account",
+        "Giving security advice",
+        "Saying what action you've taken"
+       ],
+       "grammar": "Passive in present perfect and past simple",
+       "phrases": [
+        "I got a strange message",
+        "Is this email genuine?",
+        "It looks like a scam",
+        "Don't click on the link",
+        "My account has been hacked",
+        "Change your password straight away",
+        "Never share your PIN",
+        "Turn on two-step verification",
+        "I've reported it",
+        "Better safe than sorry"
+       ]
+      },
+      {
+       "id": "b1-33",
+       "t": "Too Much Screen Time",
+       "d": "Noah realises his phone is taking over his life and tries a change.",
+       "goal": "I can talk about my technology habits and how they affect my life.",
+       "skills": [
+        "Describing phone and internet habits",
+        "Comparing life before and now",
+        "Admitting a bad habit",
+        "Suggesting limits",
+        "Describing changes you've made"
+       ],
+       "grammar": "Used to vs present habits and quantifiers (too much, too many, enough)",
+       "phrases": [
+        "I spend way too much time online",
+        "I'm always checking my phone",
+        "I lose track of time",
+        "I scroll without thinking",
+        "It's hard to put it down",
+        "We used to talk more at dinner",
+        "I've turned off notifications",
+        "Let's have a phone-free evening",
+        "I need a digital detox",
+        "I'm hooked on my phone"
+       ]
+      },
+      {
+       "id": "b1-34",
+       "t": "Teaching Mum Tech",
+       "d": "Diego teaches his mother how to make a video call.",
+       "goal": "I can give clear step-by-step instructions and encourage a learner.",
+       "skills": [
+        "Giving step-by-step instructions",
+        "Checking what someone sees",
+        "Demonstrating and letting someone try",
+        "Reassuring a nervous learner",
+        "Praising progress"
+       ],
+       "grammar": "Imperatives with sequencers and once + present perfect",
+       "phrases": [
+        "Let me show you",
+        "First, tap on this icon",
+        "Then scroll down to...",
+        "Once you've done that...",
+        "Can you see a green button?",
+        "What does it say on the screen?",
+        "Now you try",
+        "Don't worry, you can't break it",
+        "It's easier than it looks",
+        "You're getting the hang of it"
+       ]
+      },
+      {
+       "id": "b1-35",
+       "t": "Read but No Reply",
+       "d": "Layla's text message causes a misunderstanding with a close friend.",
+       "goal": "I can explain and clear up a misunderstanding in messages.",
+       "skills": [
+        "Reporting what someone wrote",
+        "Explaining what you meant",
+        "Describing how a message sounded",
+        "Apologising for slow replies",
+        "Moving the conversation to a better channel"
+       ],
+       "grammar": "Reported speech: statements and questions",
+       "phrases": [
+        "She left me on read",
+        "Sorry, I missed your message",
+        "He said he was busy",
+        "She asked me what I meant",
+        "I think you misread my message",
+        "I didn't mean it like that",
+        "It came across as rude",
+        "Tone is hard to read in texts",
+        "I'll send you a voice message",
+        "Let's just talk on the phone"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "t": "Plans & Opinions",
+     "units": [
+      {
+       "id": "b1-36",
+       "t": "Should I Move Abroad?",
+       "d": "Ana gets a job offer in another country and must make a big decision.",
+       "goal": "I can talk through a difficult decision and ask for advice.",
+       "skills": [
+        "Describing a dilemma",
+        "Comparing advantages and disadvantages",
+        "Imagining results with real and unreal conditions",
+        "Asking for someone's advice",
+        "Announcing a final decision"
+       ],
+       "grammar": "First vs second conditional",
+       "phrases": [
+        "I'm torn between two options",
+        "It's a big step",
+        "On the one hand...",
+        "On the other hand...",
+        "If I stay, I'll regret it",
+        "If I moved, I'd miss my family",
+        "What would you do in my shoes?",
+        "I need to weigh it up",
+        "I've made up my mind",
+        "Go for it!"
+       ]
+      },
+      {
+       "id": "b1-37",
+       "t": "City or Countryside?",
+       "d": "Peter and his friends have a lively debate about where it's best to live.",
+       "goal": "I can give and defend my opinion in a friendly discussion.",
+       "skills": [
+        "Giving a clear opinion",
+        "Contrasting ideas",
+        "Disagreeing respectfully",
+        "Accepting a good argument",
+        "Balancing both sides"
+       ],
+       "grammar": "Linkers of contrast: although, however, whereas",
+       "phrases": [
+        "In my opinion...",
+        "As far as I'm concerned...",
+        "Although it's quieter, it's...",
+        "It has its pros and cons",
+        "I see it differently",
+        "That's not always true",
+        "I'd have to disagree",
+        "You've got a point there",
+        "It's a matter of taste",
+        "Fair enough"
+       ]
+      },
+      {
+       "id": "b1-38",
+       "t": "Did You Hear?",
+       "d": "Rosa hears surprising news at work and isn't sure what to believe.",
+       "goal": "I can pass on news and report what other people said.",
+       "skills": [
+        "Introducing news you heard",
+        "Reporting statements accurately",
+        "Reporting requests and secrets",
+        "Questioning a source",
+        "Showing doubt about a rumour"
+       ],
+       "grammar": "Reported speech review: tense changes and reporting verbs",
+       "phrases": [
+        "Apparently...",
+        "I heard that...",
+        "She told me she was leaving",
+        "He said he'd been promoted",
+        "They asked me not to tell anyone",
+        "Keep it to yourself",
+        "Word gets around",
+        "Who told you that?",
+        "I'm not sure it's true",
+        "Don't quote me on that"
+       ]
+      },
+      {
+       "id": "b1-39",
+       "t": "My Five-Year Plan",
+       "d": "Jamal sets clear goals for his career and personal life.",
+       "goal": "I can describe my future goals and how I plan to reach them.",
+       "skills": [
+        "Stating a long-term goal",
+        "Talking about targets and deadlines",
+        "Describing progress so far",
+        "Expressing determination",
+        "Asking others about their future"
+       ],
+       "grammar": "Future forms review: will, going to, hope to, by + time",
+       "phrases": [
+        "My long-term goal is to...",
+        "By this time next year, I hope...",
+        "I've set myself a target",
+        "I'm working towards...",
+        "I'd like to get better at...",
+        "Step by step",
+        "It's within reach",
+        "I'm determined to...",
+        "I won't give up",
+        "Where do you see yourself in five years?"
+       ]
+      },
+      {
+       "id": "b1-40",
+       "t": "Maya's Big Presentation",
+       "d": "Maya, now confident on her team, presents a year of progress to the company.",
+       "goal": "I can give a short presentation and answer questions with confidence.",
+       "skills": [
+        "Opening a presentation",
+        "Giving examples and pointing to visuals",
+        "Reflecting on challenges and results",
+        "Talking about next steps",
+        "Closing and inviting questions"
+       ],
+       "grammar": "Mixed review: tenses, conditionals, passive and reported speech",
+       "phrases": [
+        "I'd like to start by...",
+        "Let me give you an example",
+        "As you can see...",
+        "To be honest, it wasn't easy",
+        "What we've learned is...",
+        "I'm proud of what we've achieved",
+        "Moving forward, we'll...",
+        "That brings me to the end",
+        "Thanks for listening",
+        "Does anyone have any questions?"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "B2": {
+   "level": "B2",
+   "chapters": [
+    {
+     "n": 1,
+     "t": "Relationships",
+     "units": [
+      {
+       "id": "b2-01",
+       "t": "First Impressions",
+       "d": "Lena moves into a shared flat and can't work out her quiet new flatmate, Jonas, until a late-night chat changes everything.",
+       "goal": "I can describe and speculate about people's personalities and explain how my impression of someone changed.",
+       "skills": [
+        "Describe personality with precise adjectives",
+        "Speculate about people using must, might and can't",
+        "Talk about how someone comes across",
+        "Explain connecting with someone quickly",
+        "Admit and correct a wrong first impression"
+       ],
+       "grammar": "Modals of deduction (present): must, might, could, can't",
+       "phrases": [
+        "She must be new around here",
+        "He can't be serious",
+        "They might be related",
+        "You can't judge a book by its cover",
+        "I got the wrong idea",
+        "She comes across as shy",
+        "He's easy to talk to",
+        "We hit it off straight away",
+        "I couldn't quite figure him out",
+        "She grew on me"
+       ]
+      },
+      {
+       "id": "b2-02",
+       "t": "If Only I'd Spoken",
+       "d": "Daniel never told his best friend he was hurt before she moved away, and now he wonders whether to reach out.",
+       "goal": "I can express regrets and wishes about the past and present and talk about moving on.",
+       "skills": [
+        "Express regret about past actions with wish + past perfect",
+        "Talk about present wishes with wish + past simple",
+        "Complain about others' habits with wish + would",
+        "Use if only for strong feeling",
+        "Talk about letting go of the past"
+       ],
+       "grammar": "wish / if only + past simple, past perfect and would",
+       "phrases": [
+        "I wish I'd said something",
+        "If only I'd known",
+        "I wish you wouldn't do that",
+        "I wish I could take it back",
+        "If only we had more time",
+        "I kick myself every time I think about it",
+        "It's water under the bridge",
+        "There's no point dwelling on it",
+        "Hindsight is a wonderful thing",
+        "I'd give anything to see her again"
+       ]
+      },
+      {
+       "id": "b2-03",
+       "t": "Mixed Signals",
+       "d": "Priya's new friend Arjun cancels plans twice and goes quiet, and she tries to work out what's really going on.",
+       "goal": "I can speculate about the reasons for someone's past behaviour and ask where I stand without jumping to conclusions.",
+       "skills": [
+        "Speculate about past events with must have and might have",
+        "Rule out explanations with can't have",
+        "Read between the lines of a message",
+        "Ask someone directly about the relationship",
+        "Avoid overreacting and check your assumptions"
+       ],
+       "grammar": "Modals of deduction (past): must have, might have, can't have",
+       "phrases": [
+        "He must have forgotten",
+        "She can't have meant it",
+        "They might have got held up",
+        "I must have misunderstood",
+        "Reading between the lines...",
+        "I'm getting mixed signals",
+        "Where do I stand?",
+        "Let's clear the air",
+        "I don't want to jump to conclusions",
+        "Am I reading too much into this?"
+       ]
+      },
+      {
+       "id": "b2-04",
+       "t": "Setting Boundaries",
+       "d": "Tom\u00e1s loves his younger brother, but after one too many last-minute requests, he decides it's time for an honest talk.",
+       "goal": "I can politely but firmly set limits with family or friends and suggest a fair compromise.",
+       "skills": [
+        "Say what you would rather someone did or didn't do",
+        "Explain your feelings without blaming",
+        "Say no kindly but clearly",
+        "Reassure the other person it isn't personal",
+        "Propose a compromise both sides can accept"
+       ],
+       "grammar": "would rather / it's time + past simple",
+       "phrases": [
+        "I'd rather you didn't",
+        "It's time we talked about this",
+        "I need some space",
+        "That doesn't work for me anymore",
+        "I'm not comfortable with that",
+        "I have to draw the line somewhere",
+        "It's nothing personal",
+        "I hope you can respect that",
+        "I can't keep doing this",
+        "Let's find a middle ground"
+       ]
+      },
+      {
+       "id": "b2-05",
+       "t": "The Wedding Speech",
+       "d": "Amara is asked to give a speech at her oldest friend's wedding and has one week to write something funny and moving.",
+       "goal": "I can give a short, warm personal speech that introduces and praises someone.",
+       "skills": [
+        "Introduce yourself to a mixed audience",
+        "Add extra information with non-defining relative clauses",
+        "Tell a short affectionate anecdote",
+        "Praise someone's character",
+        "Close a speech with a toast"
+       ],
+       "grammar": "Defining and non-defining relative clauses",
+       "phrases": [
+        "For those of you who don't know me...",
+        "Someone who has always...",
+        "which, believe me, was no small thing",
+        "I've known her since we were...",
+        "She's the kind of person who...",
+        "Not a day goes by when...",
+        "Without further ado",
+        "They bring out the best in each other",
+        "Please raise your glasses",
+        "Here's to the happy couple"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "t": "Culture",
+     "units": [
+      {
+       "id": "b2-06",
+       "t": "Culture Shock",
+       "d": "Kenji relocates for work and finds that greetings, queues and office habits are all different from what he's used to.",
+       "goal": "I can talk about adapting to a new culture and describe what still feels strange.",
+       "skills": [
+        "Contrast be used to and get used to",
+        "Describe unfamiliar customs",
+        "Ask what is normal or polite",
+        "Describe feeling out of place",
+        "Talk about gradual adaptation"
+       ],
+       "grammar": "be used to / get used to + -ing",
+       "phrases": [
+        "I'm not used to...",
+        "I'm slowly getting used to it",
+        "It took some getting used to",
+        "It threw me at first",
+        "Things are done differently here",
+        "It's considered rude to...",
+        "I felt like a fish out of water",
+        "When in Rome...",
+        "Is it the done thing?",
+        "I'm still finding my feet"
+       ]
+      },
+      {
+       "id": "b2-07",
+       "t": "Festival Season",
+       "d": "Sofia visits a small town during its famous summer harvest festival and records a video guide for her followers.",
+       "goal": "I can describe a local festival or tradition, including its history and how it is celebrated.",
+       "skills": [
+        "Describe events with the present passive",
+        "Talk about origins with the past passive",
+        "Use It is said to... for history",
+        "Describe atmosphere vividly",
+        "Recommend an event to visitors"
+       ],
+       "grammar": "Passive voice (present, past, present perfect)",
+       "phrases": [
+        "It's held every summer",
+        "It's said to date back centuries",
+        "It was originally a market day",
+        "It's celebrated with music and food",
+        "Traditionally, people...",
+        "Locals take it very seriously",
+        "The whole town comes alive",
+        "You have to see it to believe it",
+        "It's been passed down for generations",
+        "It's well worth a visit"
+       ]
+      },
+      {
+       "id": "b2-08",
+       "t": "Dinner Guest Etiquette",
+       "d": "Malik is invited to his manager's family home for dinner and worries about every small detail of how to behave.",
+       "goal": "I can ask about and follow social expectations as a guest and recover from a small mistake.",
+       "skills": [
+        "Ask what is expected with be supposed to",
+        "Describe customs with be expected to and customary",
+        "Accept and decline food politely",
+        "Recover from a cultural mistake",
+        "Thank hosts warmly"
+       ],
+       "grammar": "be supposed to / be expected to",
+       "phrases": [
+        "Am I supposed to bring something?",
+        "Guests are expected to...",
+        "What's the etiquette here?",
+        "I hope I didn't put my foot in it",
+        "No offence taken",
+        "Please, help yourself",
+        "I couldn't eat another bite",
+        "It's customary to...",
+        "You've gone to so much trouble",
+        "It was so kind of you to invite me"
+       ]
+      },
+      {
+       "id": "b2-09",
+       "t": "Lost in Translation",
+       "d": "In\u00eas keeps getting confused by her colleagues' expressions until she starts a notebook of idioms, with funny results.",
+       "goal": "I can ask about and explain idioms and handle misunderstandings caused by language.",
+       "skills": [
+        "Recognise idioms in context",
+        "Ask for the meaning of an expression",
+        "Explain a misunderstanding",
+        "Ask someone to rephrase",
+        "Explain a word from your own language"
+       ],
+       "grammar": "Idioms in context and paraphrasing",
+       "phrases": [
+        "What does that actually mean?",
+        "Is that an expression?",
+        "I took it literally",
+        "It went over my head",
+        "It doesn't translate well",
+        "There's no word for it in my language",
+        "Could you put it another way?",
+        "Oh, I get it now!",
+        "It's a figure of speech",
+        "Something got lost along the way"
+       ]
+      },
+      {
+       "id": "b2-10",
+       "t": "Old Ways, New Ways",
+       "d": "Rosa and her grandson Mateo disagree over whether the family's old Sunday traditions are still worth keeping.",
+       "goal": "I can compare past and present customs and discuss which traditions are worth keeping.",
+       "skills": [
+        "Describe past habits with would",
+        "Talk about how things have changed",
+        "Defend a tradition",
+        "Accept that times change",
+        "Talk about identity and heritage"
+       ],
+       "grammar": "would and used to for past habits",
+       "phrases": [
+        "We would spend hours...",
+        "In my day...",
+        "Things have changed beyond recognition",
+        "Some traditions are dying out",
+        "It's worth holding on to",
+        "It's a thing of the past",
+        "Times have moved on",
+        "There's something to be said for...",
+        "Young people these days...",
+        "It's part of who we are"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "t": "Media",
+     "units": [
+      {
+       "id": "b2-11",
+       "t": "Breaking News",
+       "d": "Ravi, a trainee local reporter, has to go live for the first time when a storm floods the town centre.",
+       "goal": "I can report events clearly and cautiously when the facts are still uncertain.",
+       "skills": [
+        "Report facts with impersonal passives",
+        "Attribute information to sources",
+        "Separate confirmed facts from unconfirmed ones",
+        "Describe an unfolding situation",
+        "Sign off a report"
+       ],
+       "grammar": "Impersonal passive: It is reported that..., X is believed to...",
+       "phrases": [
+        "It is reported that...",
+        "The bridge is believed to be closed",
+        "According to witnesses...",
+        "It has been confirmed that...",
+        "Details are still emerging",
+        "No one was hurt",
+        "Officials are expected to...",
+        "It remains unclear whether...",
+        "Reports are coming in that...",
+        "We'll bring you more as it happens"
+       ]
+      },
+      {
+       "id": "b2-12",
+       "t": "Fake or Fact?",
+       "d": "Chloe's uncle shares a shocking story in the family chat, and she has to check it without starting an argument.",
+       "goal": "I can question doubtful information politely and explain why a story might be false.",
+       "skills": [
+        "Express doubt about a claim",
+        "Ask for sources",
+        "Explain how information is misleading",
+        "Fact-check together",
+        "Give advice about online information"
+       ],
+       "grammar": "Modals of deduction for evaluating information",
+       "phrases": [
+        "That can't be right",
+        "Where did you get that from?",
+        "Is there a source for that?",
+        "It sounds too good to be true",
+        "Take it with a pinch of salt",
+        "It's been taken out of context",
+        "Let's fact-check it",
+        "That's misleading",
+        "It was clearly made up",
+        "Don't believe everything you read"
+       ]
+      },
+      {
+       "id": "b2-13",
+       "t": "Going Viral",
+       "d": "Omar posts a simple cooking video from his tiny kitchen, wakes up to a million views, and struggles with sudden attention.",
+       "goal": "I can tell a detailed story about a sudden change using a range of past tenses.",
+       "skills": [
+        "Set the scene with past perfect continuous",
+        "Describe a sudden turning point",
+        "Describe an overwhelming reaction",
+        "Talk about feelings about attention",
+        "Reflect on the pros and cons of fame"
+       ],
+       "grammar": "Narrative tenses: past perfect simple and continuous",
+       "phrases": [
+        "It blew up overnight",
+        "I'd been posting for months before...",
+        "It took off out of nowhere",
+        "My phone wouldn't stop buzzing",
+        "The comments were pouring in",
+        "It went viral",
+        "I'm still getting my head around it",
+        "It's had over a million views",
+        "Fame is a double-edged sword",
+        "Fifteen minutes of fame"
+       ]
+      },
+      {
+       "id": "b2-14",
+       "t": "Worth Watching?",
+       "d": "Hana starts a short weekly review slot on a community radio show and has to say what she really thought of a much-hyped film.",
+       "goal": "I can give a balanced, detailed review of a film, book or show.",
+       "skills": [
+        "Describe plot without spoilers",
+        "Use so and such for emphasis",
+        "Praise specific strengths",
+        "Criticise politely",
+        "Give a final recommendation"
+       ],
+       "grammar": "so / such and intensifying adverbs",
+       "phrases": [
+        "It's a must-see",
+        "It didn't live up to the hype",
+        "The plot was hard to follow",
+        "It kept me on the edge of my seat",
+        "The ending fell flat",
+        "It's not my cup of tea",
+        "It's worth watching for the acting alone",
+        "I wouldn't go out of my way to see it",
+        "Without giving too much away...",
+        "I'd give it four stars out of five"
+       ]
+      },
+      {
+       "id": "b2-15",
+       "t": "The Podcast Guest",
+       "d": "Felix, who builds tiny furniture as a hobby, is invited onto a popular hobby podcast and tries not to freeze.",
+       "goal": "I can take part in an interview, answering questions at length and asking questions back.",
+       "skills": [
+        "Open an interview naturally",
+        "Ask indirect questions",
+        "Tell the story of how you started",
+        "Buy time and handle unexpected questions",
+        "Wrap up and share where to find more"
+       ],
+       "grammar": "Indirect questions",
+       "phrases": [
+        "Thanks for having me on the show",
+        "How did you get into...?",
+        "It all started when...",
+        "I'd be lying if I said...",
+        "Funny you should ask",
+        "I was hoping you'd ask that",
+        "That's a whole other story",
+        "What advice would you give to...?",
+        "Where can people find out more?",
+        "I could talk about this all day"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "t": "Career",
+     "units": [
+      {
+       "id": "b2-16",
+       "t": "The Career Change",
+       "d": "After ten years as an accountant, Nadia secretly trains as a pastry chef and now must decide whether to quit.",
+       "goal": "I can discuss a major career decision, imagining different paths and their consequences.",
+       "skills": [
+        "Imagine alternative pasts with mixed conditionals",
+        "Explain why you want a change",
+        "Talk about risk and courage",
+        "Describe starting again",
+        "Respond to doubts from others"
+       ],
+       "grammar": "Mixed conditionals",
+       "phrases": [
+        "If I'd stayed, I'd still be miserable",
+        "If I weren't so cautious, I'd have done it years ago",
+        "It's now or never",
+        "I've outgrown my job",
+        "I'm ready for a new challenge",
+        "It's a leap of faith",
+        "I've got nothing to lose",
+        "I'm starting from scratch",
+        "It's never too late",
+        "My heart isn't in it anymore"
+       ]
+      },
+      {
+       "id": "b2-17",
+       "t": "Asking for a Raise",
+       "d": "Ben has quietly taken on two people's work for a year and finally books a meeting with his manager to ask for more pay.",
+       "goal": "I can make a polite, evidence-based case for a pay rise and respond to the answer.",
+       "skills": [
+        "Open a sensitive topic tentatively",
+        "Present your achievements",
+        "Support your request with evidence",
+        "Explore flexibility",
+        "Respond to a no or a not yet"
+       ],
+       "grammar": "Tentative forms: I was wondering if..., past continuous for politeness",
+       "phrases": [
+        "I was wondering if we could discuss my salary",
+        "I've taken on extra responsibilities",
+        "I've consistently exceeded my targets",
+        "Based on my research...",
+        "I believe I've earned it",
+        "in line with the market rate",
+        "Is there any flexibility?",
+        "What would it take to...?",
+        "I'd like to revisit this in six months",
+        "I'm committed to this company"
+       ]
+      },
+      {
+       "id": "b2-18",
+       "t": "Networking Night",
+       "d": "Yuki hates small talk but forces herself to attend an industry evening, where one conversation leads somewhere unexpected.",
+       "goal": "I can start, keep going and politely end professional conversations with new contacts.",
+       "skills": [
+        "Open a conversation with a stranger",
+        "Check information with question tags",
+        "Show interest and ask follow-ups",
+        "Introduce people to each other",
+        "End a conversation and stay in contact"
+       ],
+       "grammar": "Question tags and indirect questions",
+       "phrases": [
+        "So, what brings you here?",
+        "You're in marketing, aren't you?",
+        "Do you mind me asking what you do?",
+        "That sounds fascinating",
+        "How did you end up in...?",
+        "Let me introduce you to...",
+        "Here's my card",
+        "We should definitely stay in touch",
+        "It was great chatting with you",
+        "I'll drop you a line"
+       ]
+      },
+      {
+       "id": "b2-19",
+       "t": "The Difficult Colleague",
+       "d": "Carlos discovers his teammate presented Carlos's idea as her own, and he must handle it without damaging the team.",
+       "goal": "I can raise a conflict with a colleague professionally and report what happened accurately.",
+       "skills": [
+        "Report events with verbs like admit, deny and insist",
+        "Describe unfair treatment",
+        "Request a private conversation",
+        "Make a firm request",
+        "Rebuild the working relationship"
+       ],
+       "grammar": "Reporting verbs (admit, deny, insist, accuse, claim)",
+       "phrases": [
+        "He took credit for my work",
+        "She keeps undermining me",
+        "I'm not one to complain, but...",
+        "Can I have a word?",
+        "I feel like I'm being sidelined",
+        "Let's keep it professional",
+        "I'd appreciate it if you...",
+        "I'd like to set the record straight",
+        "We're on the same team here",
+        "Let's put this behind us"
+       ]
+      },
+      {
+       "id": "b2-20",
+       "t": "Performance Review",
+       "d": "Aisha prepares for her first annual review, determined to discuss both her mistakes and her ambitions honestly.",
+       "goal": "I can discuss my performance, accept feedback constructively and agree on goals.",
+       "skills": [
+        "Reflect on achievements",
+        "Talk about past mistakes with could have and should have",
+        "Respond to criticism calmly",
+        "Ask for support and growth",
+        "Agree on future goals"
+       ],
+       "grammar": "Past modals: could have, should have, needn't have",
+       "phrases": [
+        "What went well this year?",
+        "Where could I improve?",
+        "I could have communicated better",
+        "I take your point",
+        "That's useful feedback",
+        "There's room for improvement",
+        "I've really stepped up this year",
+        "I'd like to take on more responsibility",
+        "What support can I expect?",
+        "Let's set some clear goals"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "t": "Problem Solving",
+     "units": [
+      {
+       "id": "b2-21",
+       "t": "The Power Cut",
+       "d": "On the busiest night of the year, the power goes out at Leo's caf\u00e9, and his team has to keep forty customers happy.",
+       "goal": "I can react calmly to an unexpected problem, organise quick solutions and reflect afterwards.",
+       "skills": [
+        "Keep a team calm in a crisis",
+        "Suggest quick backup plans",
+        "Improvise with limited resources",
+        "Reflect with the third conditional",
+        "Plan to prevent it happening again"
+       ],
+       "grammar": "Third conditional",
+       "phrases": [
+        "If we'd had a backup, this wouldn't have happened",
+        "We need to think on our feet",
+        "Let's not panic",
+        "What's plan B?",
+        "Let's make the best of it",
+        "We'll have to improvise",
+        "It was all hands on deck",
+        "We pulled it off",
+        "Every cloud has a silver lining",
+        "Next time, we'll be prepared"
+       ]
+      },
+      {
+       "id": "b2-22",
+       "t": "Mystery at the Office",
+       "d": "An important contract goes missing the day before signing, and office manager Irene follows the clues to find it.",
+       "goal": "I can reason logically about what happened using evidence and eliminate possibilities.",
+       "skills": [
+        "Deduce with passive past modals",
+        "Speculate about ongoing past actions",
+        "Weigh evidence",
+        "Rule out options",
+        "Explain the final solution"
+       ],
+       "grammar": "Advanced past deduction: must have been + past participle / -ing",
+       "phrases": [
+        "It must have been moved",
+        "Someone might have been using it",
+        "It couldn't have gone far",
+        "The evidence points to...",
+        "That would explain it",
+        "That rules out...",
+        "Let's retrace our steps",
+        "Something doesn't add up",
+        "It's a process of elimination",
+        "Case closed"
+       ]
+      },
+      {
+       "id": "b2-23",
+       "t": "Brainstorming Session",
+       "d": "Sales at a small bike shop are falling, and Kwame gathers his staff to find fresh ideas before the summer.",
+       "goal": "I can generate, build on and narrow down ideas in a group discussion.",
+       "skills": [
+        "Open a brainstorm",
+        "Make suggestions with suggest and recommend",
+        "Build on others' ideas",
+        "Look at a problem differently",
+        "Narrow down and choose ideas"
+       ],
+       "grammar": "suggest / recommend + -ing or that clause",
+       "phrases": [
+        "Let's throw some ideas around",
+        "There are no bad ideas",
+        "I suggest we start with...",
+        "Building on that idea...",
+        "What about approaching it from a different angle?",
+        "Let's think outside the box",
+        "Off the top of my head...",
+        "That could work",
+        "It's worth a shot",
+        "Let's narrow it down"
+       ]
+      },
+      {
+       "id": "b2-24",
+       "t": "Back to the Drawing Board",
+       "d": "Elif's team launches a new community app that nobody uses, and she leads an honest review of what went wrong.",
+       "goal": "I can analyse the causes and results of a failure and propose a new approach.",
+       "skills": [
+        "Describe causes with due to and because of",
+        "Describe consequences with as a result and therefore",
+        "Admit what the team underestimated",
+        "Draw lessons from failure",
+        "Propose a fresh start"
+       ],
+       "grammar": "Linking words of cause and effect",
+       "phrases": [
+        "It didn't go according to plan",
+        "Due to a lack of...",
+        "As a result,...",
+        "We underestimated...",
+        "We should have seen it coming",
+        "What went wrong?",
+        "It's back to the drawing board",
+        "Let's learn from our mistakes",
+        "We need a fresh approach",
+        "Failure is part of the process"
+       ]
+      },
+      {
+       "id": "b2-25",
+       "t": "Overbooked",
+       "d": "Hotel duty manager Marco faces a lobby full of angry guests when a system error double-books twenty rooms.",
+       "goal": "I can calm upset customers, explain conditions and offer solutions to put things right.",
+       "skills": [
+        "Acknowledge frustration",
+        "Apologise formally",
+        "Offer alternatives with conditions",
+        "Take personal responsibility",
+        "Follow through and restore trust"
+       ],
+       "grammar": "Conditionals with unless, provided that, as long as",
+       "phrases": [
+        "I understand your frustration",
+        "We sincerely apologise for the inconvenience",
+        "Let me see what I can do",
+        "Here's what we can offer",
+        "Provided that...",
+        "As long as...",
+        "Unless we act now,...",
+        "I'll personally make sure...",
+        "We'll make it up to you",
+        "Consider it done"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "t": "Opinions and Debate",
+     "units": [
+      {
+       "id": "b2-26",
+       "t": "Home or Office?",
+       "d": "Zara's company asks staff whether to return to the office, and she has to present both sides at a team meeting.",
+       "goal": "I can present a balanced view of an issue, contrasting advantages and disadvantages.",
+       "skills": [
+        "Contrast ideas with whereas and while",
+        "Concede with despite and in spite of",
+        "Present the case for",
+        "Present the case against",
+        "Give a nuanced conclusion"
+       ],
+       "grammar": "Linking words of contrast and concession",
+       "phrases": [
+        "Whereas some people...",
+        "Despite the benefits,...",
+        "While I accept that...",
+        "That said,...",
+        "It's not black and white",
+        "There's a strong case for...",
+        "The downside is...",
+        "I'm in two minds",
+        "I'm all for it",
+        "It works both ways"
+       ]
+      },
+      {
+       "id": "b2-27",
+       "t": "The Book Club Clash",
+       "d": "Gaby's monthly book club turns heated when half the group loves the novel's ending and the other half hates it.",
+       "goal": "I can disagree in an informal discussion while staying friendly and fair.",
+       "skills": [
+        "Use discourse markers to manage a discussion",
+        "Concede part of an argument",
+        "Challenge someone's point",
+        "Argue the opposite side for fun",
+        "End a disagreement on good terms"
+       ],
+       "grammar": "Discourse markers: actually, admittedly, to be fair, mind you",
+       "phrases": [
+        "Admittedly,...",
+        "Actually, I thought...",
+        "To be fair,...",
+        "Mind you,...",
+        "You're missing the point",
+        "That's beside the point",
+        "I'll play devil's advocate",
+        "I take it back",
+        "Each to their own",
+        "Let's agree to disagree"
+       ]
+      },
+      {
+       "id": "b2-28",
+       "t": "Should Homework Go?",
+       "d": "Teacher Peter is asked to argue for banning homework at a parents' evening debate, even though he isn't sure he agrees.",
+       "goal": "I can argue a position formally, structuring points and supporting them with evidence.",
+       "skills": [
+        "Use impersonal structures to state views",
+        "Order arguments clearly",
+        "Add supporting points",
+        "Challenge weak arguments politely",
+        "Conclude on balance"
+       ],
+       "grammar": "Impersonal passive for arguing: It could be argued that...",
+       "phrases": [
+        "It could be argued that...",
+        "It is widely believed that...",
+        "The evidence suggests...",
+        "Firstly... Secondly...",
+        "Furthermore,...",
+        "On balance,...",
+        "That's a sweeping generalisation",
+        "Correct me if I'm wrong, but...",
+        "With all due respect,...",
+        "I rest my case"
+       ]
+      },
+      {
+       "id": "b2-29",
+       "t": "Changing My Mind",
+       "d": "Diego always swore he'd never live without a car, until a month of cycling to work slowly changes his view.",
+       "goal": "I can explain how and why my opinion has changed and admit when I was wrong.",
+       "skills": [
+        "Describe a change of opinion",
+        "Use the more..., the more...",
+        "Admit you were wrong gracefully",
+        "Acknowledge a new perspective",
+        "Express remaining doubts"
+       ],
+       "grammar": "Double comparatives: the more..., the more...",
+       "phrases": [
+        "I've come round to the idea",
+        "I've had a change of heart",
+        "The more I think about it, the more...",
+        "I hadn't looked at it that way",
+        "You've opened my eyes",
+        "I stand corrected",
+        "I'll admit I was wrong",
+        "It's made me rethink...",
+        "I'm not as sure as I was",
+        "Now that you mention it..."
+       ]
+      },
+      {
+       "id": "b2-30",
+       "t": "Debate Night",
+       "d": "Fatima reaches the final of her town's public debating contest and faces a confident opponent on the topic of four-day working weeks.",
+       "goal": "I can argue persuasively, emphasise my main points and respond to an opponent.",
+       "skills": [
+        "Emphasise ideas with cleft sentences",
+        "Rephrase to make a point clearer",
+        "Refute an opponent's claim",
+        "Refer to facts",
+        "Deliver a strong closing statement"
+       ],
+       "grammar": "Cleft sentences for emphasis: What I'm saying is..., It's... that...",
+       "phrases": [
+        "What I'm really saying is...",
+        "The point I'm trying to make is...",
+        "It's not the hours that matter, it's...",
+        "Let me put it this way",
+        "That simply isn't the case",
+        "My opponent claims...",
+        "Let's look at the facts",
+        "At the end of the day,...",
+        "Last but not least,...",
+        "I'd urge you to consider..."
+       ]
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "t": "Negotiation",
+     "units": [
+      {
+       "id": "b2-31",
+       "t": "The Freelance Deal",
+       "d": "Sam, a freelance designer, is offered a big project for half her usual fee and must negotiate without losing the client.",
+       "goal": "I can negotiate a price, make conditional offers and close a deal.",
+       "skills": [
+        "Find out the other side's position",
+        "Make conditional offers",
+        "Push back on a low offer",
+        "State your limits",
+        "Confirm the agreement"
+       ],
+       "grammar": "First conditional for offers and bargaining",
+       "phrases": [
+        "What did you have in mind?",
+        "That's a bit beyond our budget",
+        "If you can increase the budget, I can...",
+        "Is that your best offer?",
+        "I could stretch to...",
+        "I'm afraid that's non-negotiable",
+        "Would you be open to...?",
+        "Let's see if we can find common ground",
+        "We have a deal",
+        "Let's put it in writing"
+       ]
+      },
+      {
+       "id": "b2-32",
+       "t": "Renewing the Lease",
+       "d": "Julia's landlord wants to raise her rent by fifteen percent, so she prepares a careful counter-offer.",
+       "goal": "I can negotiate the terms of an agreement using hypothetical offers and reasons.",
+       "skills": [
+        "Make hypothetical proposals",
+        "Question a price politely",
+        "Use comparisons as leverage",
+        "Highlight your reliability",
+        "Take time and accept a compromise"
+       ],
+       "grammar": "Second conditional for hypothetical proposals",
+       "phrases": [
+        "If I signed for two years, would you...?",
+        "Would you consider lowering the rent?",
+        "It seems a little steep",
+        "Similar flats nearby go for...",
+        "I've always paid on time",
+        "I'm in no rush to decide",
+        "I'll need to think it over",
+        "That's a reasonable compromise",
+        "Would that be acceptable?",
+        "Let's shake on it"
+       ]
+      },
+      {
+       "id": "b2-33",
+       "t": "The Supplier Problem",
+       "d": "Ahmed's small bakery keeps receiving late flour deliveries, and he must renegotiate the contract or find a new supplier.",
+       "goal": "I can negotiate formally with a business partner, stating conditions and possible consequences.",
+       "skills": [
+        "Use formal conditionals with should and were to",
+        "Refer to agreed terms",
+        "Set conditions",
+        "Signal consequences firmly",
+        "Look for a solution good for both sides"
+       ],
+       "grammar": "Formal conditionals: should, were to, on condition that",
+       "phrases": [
+        "Should the delay continue,...",
+        "Were we to increase the order,...",
+        "We've been loyal customers",
+        "That's not what we agreed",
+        "Let's look at the terms",
+        "Our hands are tied",
+        "We'd be willing to...",
+        "On condition that...",
+        "We may have to look elsewhere",
+        "Let's find a win-win solution"
+       ]
+      },
+      {
+       "id": "b2-34",
+       "t": "The Budget Battle",
+       "d": "Ingrid has to share a shrinking budget with another department head who wants it all for his own project.",
+       "goal": "I can negotiate tactfully in a tense meeting, softening my language and identifying priorities.",
+       "skills": [
+        "Soften statements with hedging",
+        "Show you have listened",
+        "Postpone difficult points",
+        "Identify the other side's priorities",
+        "Name your deal-breakers"
+       ],
+       "grammar": "Hedging: it would seem, tend to, may, appear to",
+       "phrases": [
+        "It would seem that...",
+        "We tend to find that...",
+        "I'm not entirely convinced",
+        "I hear what you're saying",
+        "Let's look at the bigger picture",
+        "There may be some room for manoeuvre",
+        "We're not that far apart",
+        "Can we park that for now?",
+        "What's your priority here?",
+        "That's a deal-breaker for us"
+       ]
+      },
+      {
+       "id": "b2-35",
+       "t": "The Job Offer",
+       "d": "Mei receives her dream job offer, but the salary is low and she has another offer waiting.",
+       "goal": "I can negotiate a job offer confidently and politely, using a range of conditionals.",
+       "skills": [
+        "Respond positively to an offer",
+        "Raise salary and conditions",
+        "Use alternatives as leverage",
+        "Ask about timing and next steps",
+        "Accept formally"
+       ],
+       "grammar": "Review of all conditionals",
+       "phrases": [
+        "I'm thrilled to receive the offer",
+        "Before I accept, I'd like to discuss...",
+        "Is the salary open to negotiation?",
+        "Would there be any room for remote days?",
+        "If that's not possible, could we...?",
+        "I have another offer on the table",
+        "What's the timeline for a decision?",
+        "Could you confirm the details by email?",
+        "That sounds very fair",
+        "I'm happy to accept"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "t": "Presentations",
+     "units": [
+      {
+       "id": "b2-36",
+       "t": "The Pitch",
+       "d": "Oscar has five minutes to pitch his neighbourhood tool-sharing idea to a panel of local business investors.",
+       "goal": "I can deliver a short, persuasive pitch that hooks an audience and makes a clear request.",
+       "skills": [
+        "Hook the audience with a question",
+        "Present a problem",
+        "Explain your solution and what makes it different",
+        "Use numbers to persuade",
+        "Make a clear request"
+       ],
+       "grammar": "Rhetorical questions and imperatives for persuasion",
+       "phrases": [
+        "Have you ever wondered why...?",
+        "Imagine if...",
+        "Here's the problem",
+        "That's where we come in",
+        "What makes us different is...",
+        "The numbers speak for themselves",
+        "The opportunity is huge",
+        "We're looking for...",
+        "In return, you'll get...",
+        "This is just the beginning"
+       ]
+      },
+      {
+       "id": "b2-37",
+       "t": "Signposting a Talk",
+       "d": "Grace is asked to run a training session for new staff and learns to guide her audience clearly from start to finish.",
+       "goal": "I can structure a talk with clear signposting so the audience can follow easily.",
+       "skills": [
+        "Outline the structure of a talk",
+        "Move between sections",
+        "Refer back and forward",
+        "Focus attention on detail",
+        "Summarise key points"
+       ],
+       "grammar": "Signposting discourse markers",
+       "phrases": [
+        "I've divided my talk into three parts",
+        "Let's start with...",
+        "Turning now to...",
+        "This leads me to...",
+        "As I mentioned earlier,...",
+        "I'll come back to that later",
+        "Let's take a closer look at...",
+        "To put this into perspective,...",
+        "Bear with me",
+        "In a nutshell,..."
+       ]
+      },
+      {
+       "id": "b2-38",
+       "t": "Tough Questions",
+       "d": "After a project update, Hamid faces a sharp question from the audience that he can't answer.",
+       "goal": "I can handle questions after a presentation, including difficult ones, politely and confidently.",
+       "skills": [
+        "Welcome questions positively",
+        "Check you understood a question",
+        "Deflect off-topic questions",
+        "Admit you don't know and promise to follow up",
+        "Manage time and close Q&A"
+       ],
+       "grammar": "Polite formulas and passive for distancing",
+       "phrases": [
+        "I'm glad you raised that",
+        "That's a really interesting point",
+        "If I understand you correctly,...",
+        "Does that answer your question?",
+        "That's outside the scope of today's talk",
+        "I don't have the figures to hand",
+        "I'll find out and email you",
+        "Can we take that offline?",
+        "We're running short on time",
+        "Let's take one more question"
+       ]
+      },
+      {
+       "id": "b2-39",
+       "t": "Telling the Data Story",
+       "d": "Luc\u00eda must present the results of a customer survey to senior managers and turn dull numbers into a clear story.",
+       "goal": "I can describe trends and figures clearly and highlight what they mean.",
+       "skills": [
+        "Introduce a chart",
+        "Describe rises and falls",
+        "Describe peaks and stable periods",
+        "Compare data sets",
+        "Highlight the key finding"
+       ],
+       "grammar": "Describing trends: verbs, adjectives, adverbs and prepositions",
+       "phrases": [
+        "This chart illustrates...",
+        "The figures show...",
+        "Sales rose sharply in...",
+        "There was a slight dip",
+        "It peaked in...",
+        "It levelled off",
+        "This represents a 20% increase",
+        "By contrast,...",
+        "If we break it down,...",
+        "What stands out here is..."
+       ]
+      },
+      {
+       "id": "b2-40",
+       "t": "The Closing Keynote",
+       "d": "Adebayo, once too shy to speak in meetings, is invited to give the closing talk at a large community conference.",
+       "goal": "I can give an inspiring talk that combines a personal story, a clear message and a memorable ending.",
+       "skills": [
+        "Open a talk with gratitude and a story",
+        "Use inversion for dramatic effect",
+        "Link the story to a wider message",
+        "Use idioms naturally for impact",
+        "End with a memorable message"
+       ],
+       "grammar": "B2 review, including inversion for effect (Little did I know...)",
+       "phrases": [
+        "It's an honour to be here",
+        "Let me take you back to...",
+        "Little did I know...",
+        "We've come a long way",
+        "Let's not lose sight of...",
+        "The sky's the limit",
+        "Together, we can...",
+        "If there's one thing I'd like you to remember, it's...",
+        "I'll leave you with this thought",
+        "Thank you all for being here"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "C1": {
+   "level": "C1",
+   "chapters": [
+    {
+     "n": 1,
+     "t": "Saying It Softly",
+     "units": [
+      {
+       "id": "c1-01",
+       "t": "Reading the Room",
+       "d": "Priya, newly hired at a busy design studio, must give honest feedback on a senior colleague's concept without offending anyone.",
+       "goal": "I can give a critical opinion tactfully by softening and hedging what I say.",
+       "skills": [
+        "Softening opinions with tentative language",
+        "Introducing doubts politely",
+        "Qualifying how strongly I agree",
+        "Hedging criticism of someone's work",
+        "Adjusting tone to the people in the room"
+       ],
+       "grammar": "Hedging with modals, distancing verbs and qualifiers (would, might, seem, tend to)",
+       "phrases": [
+        "I'd be inclined to think...",
+        "There's a chance I'm missing something, but...",
+        "It strikes me that...",
+        "Broadly speaking,...",
+        "I'm not wholly sold on it",
+        "for want of a better word",
+        "to some extent",
+        "It's arguably the weakest part",
+        "I might be way off here, but...",
+        "That's not quite how I'd put it"
+       ]
+      },
+      {
+       "id": "c1-02",
+       "t": "Vague on Purpose",
+       "d": "Tom\u00e1s is organising a surprise party and has to answer his partner's questions while giving nothing away.",
+       "goal": "I can use vague language on purpose to stay polite, casual or discreet.",
+       "skills": [
+        "Giving approximate times and numbers",
+        "Referring to things loosely without listing them",
+        "Avoiding details without sounding rude",
+        "Keeping a secret in casual conversation",
+        "Recognising when others are being deliberately vague"
+       ],
+       "grammar": "Vague language and approximation (-ish, or so, sort of, and that kind of thing)",
+       "phrases": [
+        "sometime around eightish",
+        "give or take",
+        "and that kind of thing",
+        "or thereabouts",
+        "a whole bunch of stuff",
+        "something along those lines",
+        "It's a bit of a long story",
+        "I'd rather not go into detail",
+        "more or less finished",
+        "You know the sort of thing"
+       ]
+      },
+      {
+       "id": "c1-03",
+       "t": "Not Exactly Bad",
+       "d": "Elif's old friend opens a caf\u00e9, and after a disappointing first visit Elif must say something kind but truthful.",
+       "goal": "I can use understatement to express disappointment or criticism gently.",
+       "skills": [
+        "Using understatement to soften negative views",
+        "Praising with careful limits",
+        "Using double negatives for nuance",
+        "Making gentle suggestions for improvement",
+        "Recognising understatement in others' speech"
+       ],
+       "grammar": "Understatement and litotes (not un-, not without, a touch, could do with)",
+       "phrases": [
+        "It wasn't without its charm",
+        "It's not unlike...",
+        "I wouldn't say no",
+        "That's not the worst idea",
+        "It could do with a bit more...",
+        "It left a little to be desired",
+        "Not my finest hour",
+        "It was a touch overpriced",
+        "I've had worse",
+        "It has potential, shall we say"
+       ]
+      },
+      {
+       "id": "c1-04",
+       "t": "Precisely Speaking",
+       "d": "Kwame, a lab technician, must explain a delayed test result to his manager clearly, precisely and without exaggerating.",
+       "goal": "I can choose strong, natural collocations to say exactly what I mean.",
+       "skills": [
+        "Grading likelihood precisely",
+        "Expressing strong feelings with the right intensifier",
+        "Describing risk and awareness accurately",
+        "Describing reputation and significance",
+        "Avoiding overused words such as very and really"
+       ],
+       "grammar": "Adverb-adjective and adjective-noun collocations",
+       "phrases": [
+        "highly unlikely",
+        "deeply concerned",
+        "bitterly disappointed",
+        "a strong possibility",
+        "utterly convinced",
+        "a remote chance",
+        "fully aware of the risks",
+        "widely regarded as",
+        "painfully slow",
+        "hugely significant"
+       ]
+      },
+      {
+       "id": "c1-05",
+       "t": "Shades of Meaning",
+       "d": "Mei's two flatmates each tell her their own version of an argument, and she must relay what each one really meant.",
+       "goal": "I can report what people said while showing their attitude and intention.",
+       "skills": [
+        "Reporting with precise verbs",
+        "Showing when someone admits something",
+        "Reporting hints and implications",
+        "Showing exaggeration or downplaying",
+        "Comparing two versions of the same event"
+       ],
+       "grammar": "Reporting verbs with nuance (insist, concede, imply, hint, make out, stop short of)",
+       "phrases": [
+        "She insisted that...",
+        "He conceded that...",
+        "What she was implying was...",
+        "He hinted that...",
+        "She went as far as to say...",
+        "He played it down",
+        "She made out that...",
+        "He stopped short of saying...",
+        "That's putting it mildly",
+        "She stressed that..."
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "t": "Emphasis & Stories",
+     "units": [
+      {
+       "id": "c1-06",
+       "t": "What Really Matters",
+       "d": "Jonas explains to a hurt friend why he really quit their band, and he has to focus on what actually matters.",
+       "goal": "I can use cleft sentences to highlight the most important part of my message.",
+       "skills": [
+        "Highlighting feelings with wh-clefts",
+        "Pinpointing a moment of realisation",
+        "Correcting a misunderstanding with emphasis",
+        "Making a direct request sound reasonable",
+        "Explaining the real reason behind a decision"
+       ],
+       "grammar": "It-clefts and wh-clefts",
+       "phrases": [
+        "What gets me is...",
+        "It was only when... that I realised",
+        "What I can't stand is...",
+        "All I'm asking is...",
+        "The thing that struck me was...",
+        "It's not that I don't care, it's just that...",
+        "What happened was...",
+        "The reason I'm telling you is...",
+        "It was her patience that...",
+        "What made the difference was..."
+       ]
+      },
+      {
+       "id": "c1-07",
+       "t": "Never Had I Seen",
+       "d": "Aisha tells her colleagues about the most chaotic trade fair of her career, and every detail is more dramatic than the last.",
+       "goal": "I can use inversion after negative adverbials to make a story more dramatic and emphatic.",
+       "skills": [
+        "Emphasising unique experiences",
+        "Stressing what never happened",
+        "Showing quick sequences of events",
+        "Adding extra points with emphasis",
+        "Giving emphatic warnings"
+       ],
+       "grammar": "Inversion after negative and limiting adverbials",
+       "phrases": [
+        "Never have I seen...",
+        "Not once did he...",
+        "Only then did I realise...",
+        "No sooner had we... than...",
+        "Hardly had I sat down when...",
+        "Not only was it late, but...",
+        "Under no circumstances should you...",
+        "At no point did anyone...",
+        "Rarely do you meet...",
+        "Not until later did we..."
+       ]
+      },
+      {
+       "id": "c1-08",
+       "t": "The Storyteller",
+       "d": "Leo signs up for a live storytelling night and has five minutes to win over a room full of strangers.",
+       "goal": "I can tell a gripping personal story with vivid narrative techniques.",
+       "skills": [
+        "Setting the scene in the present tense",
+        "Building tension with pacing",
+        "Describing sudden discoveries",
+        "Using coincidence and twists",
+        "Ending a story with impact"
+       ],
+       "grammar": "Narrative tenses, including the historic present and past perfect continuous",
+       "phrases": [
+        "So there I am...",
+        "Picture the scene:",
+        "Out of the corner of my eye...",
+        "As fate would have it,...",
+        "The next thing I know,...",
+        "You could have heard a pin drop",
+        "It dawned on me that...",
+        "I'll never forget the look on her face",
+        "Sure enough,...",
+        "That's when things took a turn"
+       ]
+      },
+      {
+       "id": "c1-09",
+       "t": "Building the Suspense",
+       "d": "Nadia records the first episode of her mystery audio drama and needs every line to keep listeners on edge.",
+       "goal": "I can build suspense in a spoken narrative with fronting and participle clauses.",
+       "skills": [
+        "Opening scenes with participle clauses",
+        "Creating sudden changes",
+        "Slowing the pace for tension",
+        "Fronting places and movement for drama",
+        "Ending a scene on a cliffhanger"
+       ],
+       "grammar": "Fronting and participle clauses in narrative",
+       "phrases": [
+        "Having locked the door, she...",
+        "Without warning,...",
+        "Something wasn't right",
+        "Barely a minute later,...",
+        "Little by little,...",
+        "Down the corridor came...",
+        "What she didn't know was...",
+        "Her heart was pounding",
+        "There was no turning back",
+        "Silence fell"
+       ]
+      },
+      {
+       "id": "c1-10",
+       "t": "Family Legends",
+       "d": "At a family reunion, Rafael retells his grandmother's famous story about the night the river flooded, and everyone remembers it differently.",
+       "goal": "I can retell a family story with emphasis while showing which parts may be exaggerated.",
+       "skills": [
+        "Adding emphasis with do and did",
+        "Showing degree with so and such",
+        "Introducing stories passed down over time",
+        "Signalling uncertainty about the facts",
+        "Linking past stories to the present day"
+       ],
+       "grammar": "Emphatic do/did, so/such... that",
+       "phrases": [
+        "She did warn us",
+        "I do remember that part",
+        "The story goes that...",
+        "Legend has it that...",
+        "If memory serves me right,...",
+        "There's a grain of truth in it",
+        "It gets better every time it's told",
+        "Funnily enough,...",
+        "so much so that...",
+        "To this day,..."
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "t": "Humour & Irony",
+     "units": [
+      {
+       "id": "c1-11",
+       "t": "Just Kidding",
+       "d": "Sam joins a team that teases each other constantly and must learn when to banter back and when to stay serious.",
+       "goal": "I can take part in friendly banter and respond to teasing with confidence.",
+       "skills": [
+        "Recognising friendly teasing",
+        "Teasing back without going too far",
+        "Checking whether a comment was a dig",
+        "Accepting a joke at my own expense",
+        "Reassuring someone I meant no harm"
+       ],
+       "grammar": "Tag questions and echo questions in banter",
+       "phrases": [
+        "You're having me on",
+        "I'm only pulling your leg",
+        "Don't take it to heart",
+        "He's got a dry sense of humour",
+        "Nice try!",
+        "Very funny",
+        "Was that a dig at me?",
+        "I'll take that as a compliment",
+        "No offence meant",
+        "Touch\u00e9"
+       ]
+      },
+      {
+       "id": "c1-12",
+       "t": "Oh, Brilliant",
+       "d": "Ingrid's long-awaited camping weekend goes wrong at every turn, and she copes using a steady stream of irony.",
+       "goal": "I can use and recognise irony and sarcasm through words and intonation.",
+       "skills": [
+        "Using ironic praise for bad situations",
+        "Hearing sarcasm through intonation",
+        "Sharing frustration with ironic agreement",
+        "Reacting to obvious statements",
+        "Keeping irony light rather than bitter"
+       ],
+       "grammar": "Ironic structures and intonation (just what, could... any better, of all the...)",
+       "phrases": [
+        "Oh, that's just what I needed",
+        "Well, that went well",
+        "Lovely weather for it",
+        "Could this day get any better?",
+        "Tell me about it",
+        "Of all the days",
+        "Story of my life",
+        "You don't say!",
+        "As if!",
+        "Great, just great"
+       ]
+      },
+      {
+       "id": "c1-13",
+       "t": "Laugh It Off",
+       "d": "Dev trips over a cable while walking on stage at the company awards and has to recover with style.",
+       "goal": "I can use self-deprecating humour to handle an embarrassing moment.",
+       "skills": [
+        "Making a joke about my own mistake",
+        "Turning embarrassment into a light moment",
+        "Pretending I meant to do it",
+        "Accepting I'll be teased",
+        "Moving on gracefully"
+       ],
+       "grammar": "might as well / may as well and so much for",
+       "phrases": [
+        "I might as well laugh about it",
+        "So much for making a good impression",
+        "That's one way to make an entrance",
+        "I'll be here all week",
+        "I'm never living this down",
+        "Smooth, wasn't it?",
+        "I meant to do that",
+        "Well, that's my dignity gone",
+        "At least nobody filmed it",
+        "Let's pretend that never happened"
+       ]
+      },
+      {
+       "id": "c1-14",
+       "t": "The Funny Speech",
+       "d": "Chloe has to give a farewell speech for her longest-serving colleague and wants it to be both funny and touching.",
+       "goal": "I can add well-timed humour to a speech and then switch to a sincere tone.",
+       "skills": [
+        "Opening a speech with a light joke",
+        "Sharing funny anecdotes affectionately",
+        "Quoting someone for comic effect",
+        "Timing a punchline",
+        "Shifting from humour to sincerity"
+       ],
+       "grammar": "Comment adverbials and sentence adverbs (needless to say, believe it or not, in fairness)",
+       "phrases": [
+        "Rumour has it that...",
+        "In fairness,...",
+        "Needless to say,...",
+        "Believe it or not,...",
+        "I've been asked to keep this short",
+        "...and I quote,...",
+        "Some of you may remember...",
+        "On a serious note,...",
+        "She'll deny this, of course",
+        "We'll miss you more than the coffee machine"
+       ]
+      },
+      {
+       "id": "c1-15",
+       "t": "Was That a Joke?",
+       "d": "Hamid's deadpan joke falls flat with a new international client, and he has to repair the moment without making it worse.",
+       "goal": "I can clarify and repair a joke that has been misunderstood.",
+       "skills": [
+        "Explaining that I was joking",
+        "Clarifying irony and tone",
+        "Handling humour across cultures",
+        "Asking whether someone is joking",
+        "Rebuilding rapport after a misunderstanding"
+       ],
+       "grammar": "be meant to / be supposed to, and past continuous for intentions (I was being...)",
+       "phrases": [
+        "It was meant to be a joke",
+        "I was being ironic",
+        "It was tongue in cheek",
+        "I was half joking",
+        "That didn't land quite right",
+        "I should explain the joke, shouldn't I?",
+        "Humour doesn't always travel",
+        "In all seriousness,...",
+        "I can never tell when you're joking",
+        "I think we're on the same wavelength now"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "t": "Leading People",
+     "units": [
+      {
+       "id": "c1-16",
+       "t": "First-Time Manager",
+       "d": "Grace is promoted to lead the team she used to be part of and must hold her first meeting as their manager.",
+       "goal": "I can introduce myself as a new leader and set clear, fair expectations.",
+       "skills": [
+        "Setting out my leadership approach",
+        "Reassuring the team about my style",
+        "Stating formal arrangements",
+        "Inviting honest input",
+        "Agreeing ground rules together"
+       ],
+       "grammar": "Modals and semi-modals of obligation (be to, needn't, be expected to)",
+       "phrases": [
+        "I'd like to set out how I see things",
+        "My door is always open",
+        "I'm not here to micromanage",
+        "You're to report directly to...",
+        "I'll be leaning on your experience",
+        "We needn't change everything at once",
+        "What would help you do your best work?",
+        "I'd value your honesty",
+        "Let's agree some ground rules",
+        "It's a learning curve for all of us"
+       ]
+      },
+      {
+       "id": "c1-17",
+       "t": "Delegating Well",
+       "d": "Omar is overloaded with work and must hand over a major project to his team without losing control of it.",
+       "goal": "I can delegate a task clearly while giving people trust and the right support.",
+       "skills": [
+        "Handing over ownership of a task",
+        "Defining authority and limits",
+        "Arranging check-ins",
+        "Assigning work through others",
+        "Offering support without taking over"
+       ],
+       "grammar": "Causatives (have/get someone do something) and imperatives with conditions",
+       "phrases": [
+        "I'd like you to take ownership of...",
+        "I'll leave it in your hands",
+        "You have full authority to...",
+        "Run it past me before...",
+        "I'll get Lena to handle...",
+        "Flag it early if...",
+        "What do you need from me?",
+        "Within reason,...",
+        "I trust your judgement",
+        "Give me a heads-up if..."
+       ]
+      },
+      {
+       "id": "c1-18",
+       "t": "Bad News, Well Told",
+       "d": "Sofia has to tell her team that the project they spent a year on has been cancelled.",
+       "goal": "I can deliver bad news honestly, clearly and with empathy.",
+       "skills": [
+        "Preparing people for difficult news",
+        "Stating decisions clearly",
+        "Acknowledging people's reactions",
+        "Separating the news from people's performance",
+        "Offering next steps and support"
+       ],
+       "grammar": "Passive and impersonal structures for difficult announcements",
+       "phrases": [
+        "I'm afraid I have some difficult news",
+        "There's no easy way to say this",
+        "A decision has been made to...",
+        "I know this will come as a blow",
+        "I won't sugar-coat it",
+        "I'd rather you heard it from me",
+        "Take a moment to digest it",
+        "I'll answer what I can",
+        "This is in no way a reflection on your work",
+        "We'll get through this together"
+       ]
+      },
+      {
+       "id": "c1-19",
+       "t": "Motivating the Team",
+       "d": "With one exhausting week left before launch, Ben must lift his tired team's spirits for the final push.",
+       "goal": "I can motivate a group by recognising their effort and inspiring a final push.",
+       "skills": [
+        "Acknowledging effort and fatigue",
+        "Giving credit to individuals",
+        "Framing the goal as achievable",
+        "Showing solidarity as a leader",
+        "Ending with a rallying call"
+       ],
+       "grammar": "Conditionals with be to (if we're to...) and inclusive let's",
+       "phrases": [
+        "If we're to make this work,...",
+        "I know how hard you've all been pushing",
+        "This is the home stretch",
+        "Every one of you has played a part",
+        "I couldn't ask for a better team",
+        "Let's give it everything we've got",
+        "It's well within our grasp",
+        "I'll be right there with you",
+        "Credit where credit's due",
+        "Let's finish strong"
+       ]
+      },
+      {
+       "id": "c1-20",
+       "t": "Leading Through Change",
+       "d": "Ana must introduce a major restructure to a sceptical department that is worried about what it means for them.",
+       "goal": "I can lead people through change by addressing resistance with empathy and clarity.",
+       "skills": [
+        "Acknowledging concerns about change",
+        "Naming the unspoken issue",
+        "Explaining the purpose behind change",
+        "Planning a gradual transition",
+        "Encouraging openness to new ways"
+       ],
+       "grammar": "Concessive clauses (much as, however + adjective, whatever)",
+       "phrases": [
+        "Much as I understand the concerns,...",
+        "However hard it feels now,...",
+        "Whatever happens,...",
+        "Change is unsettling, there's no denying it",
+        "I want to address the elephant in the room",
+        "Let's not throw the baby out with the bathwater",
+        "This isn't change for change's sake",
+        "We'll phase it in gradually",
+        "Your concerns are being heard",
+        "I'd ask you to keep an open mind"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "t": "Workplace Diplomacy",
+     "units": [
+      {
+       "id": "c1-21",
+       "t": "Saying No Nicely",
+       "d": "Lukas is asked by a senior director to take on an urgent extra project when he is already overloaded.",
+       "goal": "I can turn down a request from someone senior diplomatically.",
+       "skills": [
+        "Declining without sounding unhelpful",
+        "Explaining limited capacity",
+        "Negotiating priorities",
+        "Pointing to realistic consequences",
+        "Suggesting alternatives"
+       ],
+       "grammar": "Second conditionals and distancing past forms for diplomacy",
+       "phrases": [
+        "I'm going to have to pass on this one",
+        "I'd love to, but realistically...",
+        "I'm stretched quite thin",
+        "I don't want to overpromise",
+        "If it were up to me,...",
+        "Could we revisit the priorities?",
+        "Something would have to give",
+        "I'd hate to do a rushed job",
+        "Perhaps someone else is better placed",
+        "I hope you understand where I'm at"
+       ]
+      },
+      {
+       "id": "c1-22",
+       "t": "Caught in the Middle",
+       "d": "Zara is asked to mediate between two department heads who are no longer speaking to each other.",
+       "goal": "I can mediate a conflict by staying neutral and guiding both sides to a solution.",
+       "skills": [
+        "Establishing neutrality",
+        "Summarising each side fairly",
+        "Identifying the real sticking point",
+        "Calming heated emotions",
+        "Guiding both sides to agreement"
+       ],
+       "grammar": "Neither/both structures and indirect questions for neutrality",
+       "phrases": [
+        "Let's hear both sides",
+        "I'm not taking sides",
+        "Let me play back what I'm hearing",
+        "There's more common ground than you think",
+        "Can we separate the people from the problem?",
+        "Where's the sticking point?",
+        "Neither of you is wrong exactly",
+        "Would you both be willing to...?",
+        "Let's take the heat out of this",
+        "Can we agree on a next step?"
+       ]
+      },
+      {
+       "id": "c1-23",
+       "t": "The Delicate Message",
+       "d": "Hiroshi has to send one formal message to a client and a relaxed voice note to his team about the same sensitive delay.",
+       "goal": "I can switch register between formal and informal when communicating the same message.",
+       "skills": [
+        "Opening formal messages",
+        "Making formal requests",
+        "Switching to an informal tone",
+        "Apologising at the right level of formality",
+        "Closing in the appropriate register"
+       ],
+       "grammar": "Formal and informal register (nominalisation versus everyday verbs)",
+       "phrases": [
+        "I'm writing with regard to...",
+        "Further to our conversation,...",
+        "I would be grateful if...",
+        "Please do not hesitate to...",
+        "I trust this clarifies...",
+        "Apologies for any confusion caused",
+        "Just a quick heads-up",
+        "Happy to jump on a call",
+        "Kind regards",
+        "Hope this finds you well"
+       ]
+      },
+      {
+       "id": "c1-24",
+       "t": "Owning a Mistake",
+       "d": "Beatriz discovers that her error cost a key client money, and she must call them before they find out themselves.",
+       "goal": "I can take responsibility for a professional mistake and rebuild trust.",
+       "skills": [
+        "Taking full responsibility",
+        "Explaining what went wrong",
+        "Describing corrective action",
+        "Being upfront and transparent",
+        "Rebuilding a client's trust"
+       ],
+       "grammar": "Past modals of criticism (should never have, shouldn't have been)",
+       "phrases": [
+        "I take full responsibility",
+        "That's on me",
+        "There's no excuse for it",
+        "Here's what went wrong",
+        "It should never have slipped through",
+        "I'd rather be upfront with you",
+        "We've already tightened our checks",
+        "Here's how we're putting it right",
+        "I appreciate your patience while...",
+        "What can I do to rebuild your trust?"
+       ]
+      },
+      {
+       "id": "c1-25",
+       "t": "Office Politics",
+       "d": "Kenji gets caught up in rumours about a reorganisation while an ambitious colleague tries to pull him onto her side.",
+       "goal": "I can stay discreet and professional when office politics get complicated.",
+       "skills": [
+        "Avoiding speculation",
+        "Staying neutral in rivalries",
+        "Spotting hidden motives",
+        "Calming rumours",
+        "Knowing which battles to fight"
+       ],
+       "grammar": "Modals of speculation about the present and future (may well, is bound to)",
+       "phrases": [
+        "I'd keep my head down if I were you",
+        "I'd rather not speculate",
+        "I'm staying out of it",
+        "He's angling for...",
+        "It's bound to come out eventually",
+        "Let's not add fuel to the fire",
+        "That's not my call to make",
+        "I'll reserve judgement",
+        "Choose your battles",
+        "It's above my pay grade"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "t": "Ethical Questions",
+     "units": [
+      {
+       "id": "c1-26",
+       "t": "The Honest Answer",
+       "d": "Leila's friend asks for an honest opinion on a business plan she believes is doomed, and Leila is tempted to lie.",
+       "goal": "I can discuss the ethics of honesty and white lies with nuance.",
+       "skills": [
+        "Posing hypothetical dilemmas",
+        "Discussing grey areas",
+        "Weighing intentions against outcomes",
+        "Expressing moral discomfort",
+        "Asking others to reflect"
+       ],
+       "grammar": "Hypothetical structures (suppose, supposing, what if)",
+       "phrases": [
+        "Suppose you knew...",
+        "Is it ever OK to...?",
+        "It's a grey area",
+        "It's a slippery slope",
+        "A white lie never hurt anyone",
+        "Honesty is the best policy, up to a point",
+        "It depends on the intention behind it",
+        "I'd struggle to justify that",
+        "It sits uneasily with me",
+        "Would you want to know?"
+       ]
+      },
+      {
+       "id": "c1-27",
+       "t": "The Found Wallet",
+       "d": "Marco finds a wallet full of cash with no ID inside, and his friends cannot agree on what he should do.",
+       "goal": "I can reason through a moral dilemma using hypothetical language.",
+       "skills": [
+        "Imagining myself in someone's position",
+        "Explaining what my conscience tells me",
+        "Contrasting theory and practice",
+        "Arguing from principle",
+        "Challenging weak justifications"
+       ],
+       "grammar": "Formal conditionals (were I to, if it weren't for, had I known)",
+       "phrases": [
+        "If it weren't for..., I'd...",
+        "Were I in that position,...",
+        "The right thing to do would be...",
+        "My conscience wouldn't let me",
+        "Finders keepers? Not really",
+        "It's a question of principle",
+        "Nobody would ever know, though",
+        "Two wrongs don't make a right",
+        "I'd like to think I'd...",
+        "In theory, yes; in practice,..."
+       ]
+      },
+      {
+       "id": "c1-28",
+       "t": "Fair Is Fair",
+       "d": "Yuki has a limited bonus budget and must decide how to share it fairly across a team that contributed in very different ways.",
+       "goal": "I can discuss fairness and equality and justify a difficult decision.",
+       "skills": [
+        "Comparing contributions with nuance",
+        "Distinguishing equality from fairness",
+        "Arguing for merit-based decisions",
+        "Applying rules consistently",
+        "Justifying exceptions"
+       ],
+       "grammar": "Nuanced comparatives (every bit as, nowhere near as, just as)",
+       "phrases": [
+        "It's every bit as important",
+        "It's nowhere near as simple as it looks",
+        "Equal isn't always fair",
+        "It's only fair that...",
+        "It hardly seems fair",
+        "based purely on merit",
+        "level the playing field",
+        "across the board",
+        "on a case-by-case basis",
+        "Everyone deserves a fair hearing"
+       ]
+      },
+      {
+       "id": "c1-29",
+       "t": "Animals and Us",
+       "d": "Freya, a volunteer at a wildlife shelter, joins a heated discussion about whether keeping animals in captivity can ever be justified.",
+       "goal": "I can discuss moral duties and responsibilities in a balanced, reasoned way.",
+       "skills": [
+        "Stating moral obligations",
+        "Questioning ethical practices",
+        "Recognising complexity",
+        "Prioritising competing values",
+        "Reaching a reflective conclusion"
+       ],
+       "grammar": "Modals of moral obligation (ought to, have a duty to, ought to have)",
+       "phrases": [
+        "We have a duty to...",
+        "It's morally questionable",
+        "There's a strong ethical argument for...",
+        "We ought to at least...",
+        "That doesn't justify...",
+        "It's not a clear-cut issue",
+        "The welfare of... should come first",
+        "It raises serious questions about...",
+        "I can see both sides, but on reflection...",
+        "Who are we to decide?"
+       ]
+      },
+      {
+       "id": "c1-30",
+       "t": "Whose Responsibility?",
+       "d": "Ibrahim leads a neighbourhood meeting about the growing litter problem, where everyone blames someone else.",
+       "goal": "I can discuss individual and collective responsibility persuasively.",
+       "skills": [
+        "Assigning responsibility",
+        "Challenging blame-shifting",
+        "Discussing scale and impact",
+        "Calling for accountability",
+        "Proposing collective action"
+       ],
+       "grammar": "Nominalisation and complex noun phrases",
+       "phrases": [
+        "The onus is on...",
+        "It falls to all of us to...",
+        "We're all complicit to some degree",
+        "That's just passing the buck",
+        "It's a drop in the ocean, unless...",
+        "Collective action is what counts",
+        "We need to lead by example",
+        "Someone has to be held accountable",
+        "The long-term consequences could be...",
+        "It's easy to shift the blame"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "t": "Science & Tech Debates",
+     "units": [
+      {
+       "id": "c1-31",
+       "t": "Robots at Work",
+       "d": "Nina's warehouse is introducing automated systems, and she must debate what this means for jobs with worried co-workers.",
+       "goal": "I can make and challenge predictions about technology and the future of work.",
+       "skills": [
+        "Predicting future developments",
+        "Describing ongoing future situations",
+        "Challenging alarmist views",
+        "Expressing cautious optimism",
+        "Acknowledging uncertainty"
+       ],
+       "grammar": "Future perfect and future continuous for predictions",
+       "phrases": [
+        "By 2040, machines will have...",
+        "We'll be working alongside...",
+        "It's only a matter of time before...",
+        "That's a doomsday scenario",
+        "It's not either-or",
+        "There'll always be a need for...",
+        "Jobs will evolve rather than vanish",
+        "I'm cautiously optimistic",
+        "The jury's still out on...",
+        "It remains to be seen whether..."
+       ]
+      },
+      {
+       "id": "c1-32",
+       "t": "Data and Privacy",
+       "d": "Felix discovers that a free fitness app has been sharing his location, and he argues about privacy with his tech-loving sister.",
+       "goal": "I can discuss data privacy, weighing convenience against risk.",
+       "skills": [
+        "Describing what happens to personal data",
+        "Expressing concern about misuse",
+        "Discussing consent",
+        "Weighing trade-offs",
+        "Giving practical privacy advice"
+       ],
+       "grammar": "Passives with modals and continuous passives (is being collected, could be misused)",
+       "phrases": [
+        "Our data is being harvested",
+        "It could easily be misused",
+        "I've got nothing to hide, but...",
+        "That's a serious invasion of privacy",
+        "Most people just click 'accept'",
+        "It's buried in the small print",
+        "Convenience comes at a cost",
+        "There's a trade-off between... and...",
+        "Who actually has access to it?",
+        "Opt out wherever you can"
+       ]
+      },
+      {
+       "id": "c1-33",
+       "t": "Explaining the Science",
+       "d": "Amara, a science teacher, is invited to explain how sleep affects memory to a hall full of curious parents.",
+       "goal": "I can explain a complex scientific idea clearly to a non-expert audience.",
+       "skills": [
+        "Simplifying technical ideas",
+        "Using analogies",
+        "Explaining practical implications",
+        "Correcting common misconceptions",
+        "Checking audience understanding"
+       ],
+       "grammar": "Defining, non-defining and reduced relative clauses",
+       "phrases": [
+        "Put simply,...",
+        "In layman's terms,...",
+        "Think of it as...",
+        "The way it works is...",
+        "It's a bit like...",
+        "What this means in practice is...",
+        "Contrary to popular belief,...",
+        "This is where it gets interesting",
+        "Does that make sense so far?",
+        "To oversimplify slightly,..."
+       ]
+      },
+      {
+       "id": "c1-34",
+       "t": "Trust the Evidence",
+       "d": "Paolo's friend is convinced by a miracle health claim, and Paolo calmly takes apart the research behind it.",
+       "goal": "I can critically evaluate scientific claims and the evidence behind them.",
+       "skills": [
+        "Questioning study design",
+        "Distinguishing correlation from causation",
+        "Assessing how strong the evidence is",
+        "Asking about research sources",
+        "Reporting findings cautiously"
+       ],
+       "grammar": "Passive reporting structures (is thought to have, has been shown to)",
+       "phrases": [
+        "The study was based on a small sample",
+        "Correlation isn't causation",
+        "The findings are inconclusive",
+        "It hasn't been peer-reviewed",
+        "The evidence is mounting",
+        "It's been widely debunked",
+        "Who funded the research?",
+        "There's no hard evidence that...",
+        "It's thought to have...",
+        "We should treat these results with caution"
+       ]
+      },
+      {
+       "id": "c1-35",
+       "t": "AI: Friend or Foe?",
+       "d": "Sven argues one side in a public community debate on whether artificial intelligence will help or harm everyday life.",
+       "goal": "I can build and attack arguments in a structured debate on technology.",
+       "skills": [
+        "Conceding a point before countering",
+        "Drawing parallels and contrasts",
+        "Exposing weak arguments",
+        "Challenging assumptions",
+        "Weighing benefits against risks"
+       ],
+       "grammar": "Advanced discourse markers (granted, conversely, by the same token)",
+       "phrases": [
+        "Granted,...",
+        "Conversely,...",
+        "By the same token,...",
+        "That argument doesn't hold water",
+        "It's a false dichotomy",
+        "That's a straw man",
+        "You can't put the genie back in the bottle",
+        "The benefits far outweigh the risks",
+        "Let me challenge that assumption",
+        "That's a leap in logic"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "t": "Speaking in Public",
+     "units": [
+      {
+       "id": "c1-36",
+       "t": "Hooking the Audience",
+       "d": "Esther has thirty seconds to grab a distracted conference audience before they reach for their phones.",
+       "goal": "I can open a talk with a powerful hook that engages the audience straight away.",
+       "skills": [
+        "Involving the audience directly",
+        "Opening with a surprising fact",
+        "Asking rhetorical questions",
+        "Anticipating audience thoughts",
+        "Promising value at the start"
+       ],
+       "grammar": "Rhetorical questions and direct address",
+       "phrases": [
+        "Raise your hand if...",
+        "Let me ask you something",
+        "Here's a surprising fact:",
+        "Think back to the last time...",
+        "Now, you might be thinking...",
+        "Here's the thing",
+        "What if I told you...",
+        "By the end of this talk,...",
+        "Stay with me",
+        "Let that sink in"
+       ]
+      },
+      {
+       "id": "c1-37",
+       "t": "The Art of Persuasion",
+       "d": "Ravi has five minutes to persuade his residents' association to turn an empty lot into a community garden.",
+       "goal": "I can deliver a persuasive speech using rhetorical techniques.",
+       "skills": [
+        "Using the rule of three",
+        "Highlighting the cost of inaction",
+        "Making a direct appeal",
+        "Reframing the question",
+        "Backing claims with evidence"
+       ],
+       "grammar": "Parallel structures and the rule of three",
+       "phrases": [
+        "Not just cheaper, but better",
+        "Think of what we stand to gain",
+        "The cost of doing nothing is...",
+        "I'm asking you to...",
+        "Let's be honest with ourselves",
+        "There's never been a better time to...",
+        "It's simple, it's affordable, and it works",
+        "Ask yourselves this:",
+        "The question isn't whether..., but how...",
+        "Don't just take my word for it"
+       ]
+      },
+      {
+       "id": "c1-38",
+       "t": "Speaking Off the Cuff",
+       "d": "Isla is unexpectedly called up to say a few words at a big team celebration, with no notes and no warning.",
+       "goal": "I can give a short, coherent impromptu speech with no preparation.",
+       "skills": [
+        "Buying time gracefully",
+        "Structuring ideas on the spot",
+        "Using personal connections",
+        "Keeping it brief and focused",
+        "Ending naturally"
+       ],
+       "grammar": "Ellipsis and substitution in spontaneous speech",
+       "phrases": [
+        "I wasn't expecting to speak, but...",
+        "Let me gather my thoughts",
+        "If I'm honest,...",
+        "Speaking off the cuff,...",
+        "Where do I even begin?",
+        "I'll keep it brief",
+        "That's a big question, so let me break it down",
+        "Two things spring to mind",
+        "It reminds me of...",
+        "I think I'll leave it there"
+       ]
+      },
+      {
+       "id": "c1-39",
+       "t": "Handling Hecklers",
+       "d": "Mateo's talk on new parking rules for his apartment complex is interrupted by an angry resident who refuses to sit down.",
+       "goal": "I can stay calm and in control when an audience member challenges or interrupts me.",
+       "skills": [
+        "Reclaiming the floor politely",
+        "Acknowledging strong emotions",
+        "Setting a respectful tone",
+        "Correcting misrepresentation",
+        "Redirecting to the main topic"
+       ],
+       "grammar": "Assertive but polite structures (If I could just..., I'm happy to...)",
+       "phrases": [
+        "If I could just finish my point",
+        "I appreciate the passion",
+        "Let's keep this respectful",
+        "I'm happy to take that up afterwards",
+        "That's a fair challenge",
+        "Let me address that head-on",
+        "That's not quite what I said",
+        "We may simply see this differently",
+        "Let's bring it back to...",
+        "I can tell this matters to you"
+       ]
+      },
+      {
+       "id": "c1-40",
+       "t": "The Final Address",
+       "d": "Celeste, chosen by her classmates, gives the closing speech at their advanced-course graduation and draws on everything she has learned.",
+       "goal": "I can deliver a memorable closing speech that combines emphasis, humour and persuasion.",
+       "skills": [
+        "Using inversion for rhetorical effect",
+        "Reflecting on a shared journey",
+        "Closing with a story",
+        "Inspiring action",
+        "Ending on a powerful line"
+       ],
+       "grammar": "Review: inversion and cleft sentences for rhetorical impact",
+       "phrases": [
+        "Seldom have I felt so...",
+        "Not for a moment did I doubt...",
+        "Let me close with a story",
+        "It's been a privilege to...",
+        "We owe it to ourselves to...",
+        "Never underestimate the power of...",
+        "So I'll end where I began",
+        "Go out there and...",
+        "Above all,...",
+        "The best is yet to come"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "C2": {
+   "level": "C2",
+   "chapters": [
+    {
+     "n": 1,
+     "t": "Natural Speech",
+     "units": [
+      {
+       "id": "c2-01",
+       "t": "Thinking Out Loud",
+       "d": "Priya talks through a tricky decision with a friend over coffee, changing course mid-sentence as her thoughts unfold.",
+       "goal": "I can think aloud naturally, correcting and reshaping my ideas as I speak without losing my listener.",
+       "skills": [
+        "Use fillers to hold the floor while thinking",
+        "Self-correct smoothly mid-sentence",
+        "Signal that an idea is tentative",
+        "Recover after losing your thread",
+        "Check that a half-formed idea has landed"
+       ],
+       "grammar": "Discourse markers and self-repair in spontaneous speech",
+       "phrases": [
+        "I mean, it's not like...",
+        "or rather...",
+        "Where was I?",
+        "No, wait, that's not what I mean",
+        "for what it's worth",
+        "if that makes sense",
+        "Scratch that",
+        "How can I put this?",
+        "Come to think of it,...",
+        "I've lost my train of thought"
+       ]
+      },
+      {
+       "id": "c2-02",
+       "t": "Saying Less",
+       "d": "Tomas and his flatmate share a busy week of quick, clipped exchanges that say a lot with very few words.",
+       "goal": "I can use short, natural spoken replies that leave out words without sounding rude or unclear.",
+       "skills": [
+        "Drop subjects and auxiliaries naturally",
+        "Give short replies that still sound friendly",
+        "Use clipped questions in casual talk",
+        "Answer with a short phrase that carries attitude",
+        "Judge when short replies sound too blunt"
+       ],
+       "grammar": "Ellipsis and substitution in informal speech",
+       "phrases": [
+        "Not that I know of",
+        "Afraid not",
+        "Got a sec?",
+        "Told you so",
+        "Shame, that",
+        "Suit yourself",
+        "Not bad, considering",
+        "Any luck?",
+        "Fat chance",
+        "Says who?"
+       ]
+      },
+      {
+       "id": "c2-03",
+       "t": "Small Talk Pro",
+       "d": "Hannah moves around a neighbour's garden party, linking topics, finding connections and leaving each conversation gracefully.",
+       "goal": "I can keep small talk flowing, change topic smoothly and leave a conversation politely.",
+       "skills": [
+        "Link a new topic to what was just said",
+        "Find shared connections with strangers",
+        "Show empathy for the host or speaker",
+        "Put a deep topic aside politely",
+        "End a chat warmly and move on"
+       ],
+       "grammar": "Linking adverbials and tag-style follow-up questions",
+       "phrases": [
+        "Speaking of which,...",
+        "That reminds me,...",
+        "So how do you two know each other?",
+        "Small world!",
+        "You must be run off your feet",
+        "That's a conversation for another day",
+        "On that note,...",
+        "Don't let me keep you",
+        "I'll let you get on",
+        "I'd better go and mingle"
+       ]
+      },
+      {
+       "id": "c2-04",
+       "t": "Heads and Tails",
+       "d": "Ruth tells her sister about her chaotic week in a relaxed, chatty style full of asides and acted-out dialogue.",
+       "goal": "I can tell everyday anecdotes in a relaxed native-like style, using spoken grammar and quoted speech.",
+       "skills": [
+        "Put the topic at the front of a sentence",
+        "Add a comment tag at the end of a sentence",
+        "Quote people with 'be like' and 'go'",
+        "Use vague tags to keep the story moving",
+        "Add ironic asides during a story"
+       ],
+       "grammar": "Spoken grammar: heads, tails and quotative 'be like' and 'go'",
+       "phrases": [
+        "She's lovely, your mum",
+        "That new caf\u00e9 on the corner, have you tried it?",
+        "It's a nightmare, this traffic",
+        "...and all that",
+        "...or whatever",
+        "Like I said,...",
+        "I was like, 'Seriously?'",
+        "And he goes, 'No way'",
+        "...if you know what I mean",
+        "...as you do"
+       ]
+      },
+      {
+       "id": "c2-05",
+       "t": "The Late-Night Chat",
+       "d": "Kofi and an old friend stay up talking honestly about work, love and plans, moving between understatement and strong emphasis.",
+       "goal": "I can adjust how strongly I say things, using softeners and intensifiers the way fluent speakers do.",
+       "skills": [
+        "Soften a worry so it doesn't sound dramatic",
+        "Add strong emphasis to praise",
+        "Admit something honestly",
+        "Play down your own feelings",
+        "Drop a topic you regret raising"
+       ],
+       "grammar": "Intensifying and softening adverbs in spoken English",
+       "phrases": [
+        "I'm not gonna lie,...",
+        "I genuinely don't know",
+        "It's kind of a big deal",
+        "That's seriously impressive",
+        "It's no biggie",
+        "I'm sort of over it",
+        "It just sort of happened",
+        "Truth be told,...",
+        "I'm low-key worried",
+        "You know what, forget it"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "t": "Figurative Language",
+     "units": [
+      {
+       "id": "c2-06",
+       "t": "Colourful Idioms",
+       "d": "Lucia's family dinner is full of idioms, and she learns to use them naturally rather than forcing them in.",
+       "goal": "I can use common idioms accurately and at the right moment in conversation.",
+       "skills": [
+        "Describe a problem that is bigger than it looks",
+        "Show solidarity with someone in trouble",
+        "Play down an overreaction",
+        "Tell someone to get to the point",
+        "Describe a bad event that turned out well"
+       ],
+       "grammar": "Fixed expressions and how far they can be changed",
+       "phrases": [
+        "It's just the tip of the iceberg",
+        "We're all in the same boat",
+        "It's a storm in a teacup",
+        "That was the last straw",
+        "It's a long shot",
+        "You're barking up the wrong tree",
+        "Stop beating around the bush",
+        "They've been cutting corners",
+        "Everyone's jumping on the bandwagon",
+        "It was a blessing in disguise"
+       ]
+      },
+      {
+       "id": "c2-07",
+       "t": "Living Metaphors",
+       "d": "Radio host Mateo notices that his callers talk about ideas as food, arguments as battles, and time as money.",
+       "goal": "I can recognise and use everyday metaphors for ideas, arguments and time.",
+       "skills": [
+        "Talk about ideas as food",
+        "Talk about arguments as battles",
+        "Talk about time as a resource",
+        "Describe a decision as a journey",
+        "Warn that a plan will fail"
+       ],
+       "grammar": "Metaphorical extension of verbs and adjectives",
+       "phrases": [
+        "That's food for thought",
+        "It's hard to swallow",
+        "It's a half-baked idea",
+        "We're living on borrowed time",
+        "She shot down every point",
+        "We're at a crossroads",
+        "It's an uphill battle",
+        "Let the idea simmer for a bit",
+        "That bought us some time",
+        "It's a recipe for disaster"
+       ]
+      },
+      {
+       "id": "c2-08",
+       "t": "Lost References",
+       "d": "Amira, new to the team, asks a colleague to explain the myths, fables and stories hidden in everyday office talk.",
+       "goal": "I can understand, use and explain common cultural references from myths, fables and classic stories.",
+       "skills": [
+        "Identify a weakness with a classical reference",
+        "Describe a hidden threat",
+        "Explain a no-win situation",
+        "Explain where an expression comes from",
+        "Call out pretence or false modesty"
+       ],
+       "grammar": "Articles and noun phrases in allusions",
+       "phrases": [
+        "It's her Achilles' heel",
+        "It's a Trojan horse",
+        "It's a real catch-22",
+        "He has the Midas touch",
+        "That would open Pandora's box",
+        "It's a Herculean task",
+        "Don't cry wolf",
+        "That's just sour grapes",
+        "It's the emperor's new clothes",
+        "Where does that expression come from?"
+       ]
+      },
+      {
+       "id": "c2-09",
+       "t": "Proverbs at Work",
+       "d": "Joon-ho's team quotes proverbs all the time, and he learns how native speakers shorten and twist them.",
+       "goal": "I can use proverbs naturally, including shortened and playful versions.",
+       "skills": [
+        "Use half a proverb and let listeners finish it",
+        "Advise caution with a proverb",
+        "Encourage quick action",
+        "Argue that results matter more than promises",
+        "Change a proverb for humour"
+       ],
+       "grammar": "Truncated proverbs and generic present tense",
+       "phrases": [
+        "Too many cooks...",
+        "Don't count your chickens",
+        "The proof of the pudding is in the eating",
+        "Rome wasn't built in a day",
+        "Strike while the iron's hot",
+        "Actions speak louder than words",
+        "Don't put all your eggs in one basket",
+        "If it ain't broke, don't fix it",
+        "Necessity is the mother of invention",
+        "As they say,..."
+       ]
+      },
+      {
+       "id": "c2-10",
+       "t": "Mixed Metaphors",
+       "d": "Dara rehearses a talk packed with tangled metaphors, and a friend helps him play with language on purpose.",
+       "goal": "I can comment on my own figurative language and use it playfully and deliberately.",
+       "skills": [
+        "Flag that you're using a figure of speech",
+        "Separate literal and figurative meaning",
+        "Borrow and credit a familiar phrase",
+        "Spot and joke about mixed metaphors",
+        "Know when a metaphor has gone too far"
+       ],
+       "grammar": "Comment adverbials and parenthetical clauses",
+       "phrases": [
+        "to coin a phrase",
+        "if you'll pardon the expression",
+        "so to speak",
+        "in a manner of speaking",
+        "figuratively speaking",
+        "not literally, of course",
+        "to borrow a phrase",
+        "as the saying goes",
+        "That's a mixed metaphor if ever I heard one",
+        "That's stretching the metaphor a bit"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "t": "Subtle Tone",
+     "units": [
+      {
+       "id": "c2-11",
+       "t": "Damning with Praise",
+       "d": "Novelist Elena listens to her editor's polite feedback and slowly decodes what it really means.",
+       "goal": "I can recognise faint praise and give polite feedback that hints at reservations.",
+       "skills": [
+        "Hear the doubt behind a polite compliment",
+        "Use hesitation to signal reservations",
+        "Acknowledge effort without full approval",
+        "Show criticism through stress and intonation",
+        "Decide when to stop hinting and speak plainly"
+       ],
+       "grammar": "Pausing, stress and ellipsis to imply meaning",
+       "phrases": [
+        "It's certainly... different",
+        "Interesting choice",
+        "It's very... brave",
+        "I can see what you were going for",
+        "It has its moments",
+        "That's one way of doing it",
+        "It's not for everyone",
+        "Well, it's... memorable",
+        "I'm sure it'll find its audience",
+        "Bless him"
+       ]
+      },
+      {
+       "id": "c2-12",
+       "t": "Tactful Truths",
+       "d": "Noah has to tell his closest friend that her business plan has serious flaws without damaging their friendship.",
+       "goal": "I can deliver an unwelcome truth honestly and kindly to someone I care about.",
+       "skills": [
+        "Ask permission to be honest",
+        "Frame criticism as care",
+        "Point to a weakness without attacking",
+        "Ask questions that lead to self-discovery",
+        "Prepare someone for a painful point"
+       ],
+       "grammar": "Past tenses and modals used to create distance and politeness",
+       "phrases": [
+        "I say this with love, but...",
+        "Can I be candid?",
+        "Hear me out",
+        "I'm only saying this because I care",
+        "I'd be doing you a disservice if I didn't...",
+        "It's not what you want to hear",
+        "Forgive me for being blunt",
+        "I'm not sure it quite holds together",
+        "Have you factored in...?",
+        "This might sting a bit"
+       ]
+      },
+      {
+       "id": "c2-13",
+       "t": "Register Shifts",
+       "d": "Museum director Ingrid gives a formal report to her board, then briefs the volunteers in a relaxed, upbeat way.",
+       "goal": "I can move smoothly between formal and informal registers for the same message.",
+       "skills": [
+        "Introduce points in a formal register",
+        "Express a tentative decision formally",
+        "Qualify a statement precisely",
+        "Give the same message casually",
+        "Thank people in the right register"
+       ],
+       "grammar": "Formal nominalisation and informal verb-based phrasing",
+       "phrases": [
+        "It would be remiss of me not to mention...",
+        "I'm minded to...",
+        "notwithstanding...",
+        "in the interests of transparency",
+        "I would venture that...",
+        "insofar as...",
+        "Right, here's the deal",
+        "Let's crack on",
+        "Cheers for sticking around",
+        "Bottom line,..."
+       ]
+      },
+      {
+       "id": "c2-14",
+       "t": "Passive Aggression",
+       "d": "Femi notices a stream of polite but pointed remarks about the shared office kitchen and decides to respond calmly.",
+       "goal": "I can recognise passive-aggressive language and respond to it directly but calmly.",
+       "skills": [
+        "Spot criticism hidden in polite phrases",
+        "Explain how a message really comes across",
+        "Respond without matching the tone",
+        "Name the tension calmly",
+        "Move towards an open conversation"
+       ],
+       "grammar": "Politeness forms used for criticism; generic 'some of us'",
+       "phrases": [
+        "Per my last email,...",
+        "As previously mentioned,...",
+        "Just a gentle reminder",
+        "No worries if not!",
+        "Not to be that person, but...",
+        "Some of us have...",
+        "If it's not too much trouble,...",
+        "Interesting that you...",
+        "I'm sensing some tension",
+        "Let's call it what it is"
+       ]
+      },
+      {
+       "id": "c2-15",
+       "t": "Between the Lines",
+       "d": "Clara realises her father's 'fine' can mean five different things and gently gets him to say what he means.",
+       "goal": "I can recognise subtext and invite someone to say what they really mean.",
+       "skills": [
+        "Notice a change in someone's tone",
+        "Comment on silence or hesitation",
+        "Question a loaded remark",
+        "Separate words from delivery",
+        "Invite openness without accusing"
+       ],
+       "grammar": "Question tags and intonation for checking and challenging",
+       "phrases": [
+        "What's that supposed to mean?",
+        "I'm picking up on something",
+        "You've gone quiet",
+        "That was a bit loaded",
+        "Is there something you're not saying?",
+        "There's a subtext here",
+        "Say what you mean",
+        "I'm not imagining it, am I?",
+        "It's not what you said, it's how you said it",
+        "Let's not tiptoe around it"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "t": "Comedy & Wordplay",
+     "units": [
+      {
+       "id": "c2-16",
+       "t": "Puns Intended",
+       "d": "Oscar writes punny signs for his bakery's chalkboard and has to explain them to puzzled customers.",
+       "goal": "I can make, recognise and respond to puns and other plays on words.",
+       "skills": [
+        "Spot double meanings",
+        "Make a simple pun",
+        "React to someone else's pun",
+        "Admit you missed a joke",
+        "Own a cheesy joke with confidence"
+       ],
+       "grammar": "Homophones and words with multiple meanings",
+       "phrases": [
+        "No pun intended",
+        "Pun very much intended",
+        "I see what you did there",
+        "That's a real groaner",
+        "Get it?",
+        "It's a play on words",
+        "It has a double meaning",
+        "That one went right past me",
+        "Sorry, I couldn't resist",
+        "Dad joke alert"
+       ]
+      },
+      {
+       "id": "c2-17",
+       "t": "Timing Is Everything",
+       "d": "Sana prepares her first five-minute set for an open mic night and learns the craft of setup, pause and punchline.",
+       "goal": "I can tell a short funny story with good timing, a clear setup and a strong punchline.",
+       "skills": [
+        "Set the scene in the historic present",
+        "Build tension before a punchline",
+        "Use a twist for surprise",
+        "Use observational humour",
+        "Recover when a joke falls flat"
+       ],
+       "grammar": "Historic present and the rule of three",
+       "phrases": [
+        "So I'm at the..., right?",
+        "Wait for it...",
+        "Plot twist:",
+        "Don't get me started on...",
+        "Is it just me, or...?",
+        "You know when...?",
+        "...which in hindsight was a mistake",
+        "And I'm standing there like...",
+        "Classic.",
+        "Tough crowd"
+       ]
+      },
+      {
+       "id": "c2-18",
+       "t": "Self-Deprecation",
+       "d": "Marcus runs an icebreaker at a team away day and wins everyone over by poking fun at himself.",
+       "goal": "I can use self-deprecating humour to build rapport without undermining myself.",
+       "skills": [
+        "Joke about your own weaknesses",
+        "Use ironic overstatement",
+        "Use ironic understatement",
+        "Offer evidence as a comic example",
+        "Switch back to sincerity"
+       ],
+       "grammar": "Ironic understatement and overstatement",
+       "phrases": [
+        "I'm not exactly a natural",
+        "My talents lie elsewhere",
+        "I have many skills; this isn't one of them",
+        "I'm what you might call a late bloomer",
+        "Don't let my expertise intimidate you",
+        "I peaked in school",
+        "Exhibit A",
+        "That's about the size of it",
+        "As my cooking proves,...",
+        "I'll be the first to admit..."
+       ]
+      },
+      {
+       "id": "c2-19",
+       "t": "Banter Rules",
+       "d": "Aisha joins a five-a-side football team and learns where friendly teasing ends and real rudeness begins.",
+       "goal": "I can join in friendly banter, give witty replies and notice when a joke goes too far.",
+       "skills": [
+        "Give a quick comeback",
+        "Turn a tease back on the speaker",
+        "Let a joke go graciously",
+        "Notice when banter crosses a line",
+        "Ease the tension after a joke misfires"
+       ],
+       "grammar": "Echo responses and ellipsis in retorts",
+       "phrases": [
+        "Is that the best you've got?",
+        "Says the person who...",
+        "You walked right into that one",
+        "I'll let that slide",
+        "Steady on!",
+        "That's a bit near the knuckle",
+        "Too soon?",
+        "Point taken",
+        "Oh, it's like that, is it?",
+        "Right back at you"
+       ]
+      },
+      {
+       "id": "c2-20",
+       "t": "Explaining a Joke",
+       "d": "Wei explains a joke from his home country to international colleagues and discovers what survives in translation.",
+       "goal": "I can explain why a joke is funny and how humour depends on language and culture.",
+       "skills": [
+        "Identify what a joke depends on",
+        "Explain wordplay clearly",
+        "Describe background knowledge listeners need",
+        "Compare humour across languages",
+        "Explain a joke without killing the fun"
+       ],
+       "grammar": "Cleft sentences and relative clauses for explanation",
+       "phrases": [
+        "It hinges on...",
+        "The humour comes from...",
+        "It's a reference to...",
+        "The joke turns on a double meaning",
+        "You'd have to have grown up with it",
+        "It's funnier in the original",
+        "It subverts expectations",
+        "It works on two levels",
+        "Explaining it kind of kills it",
+        "What makes it funny is the timing"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "t": "Page and Screen",
+     "units": [
+      {
+       "id": "c2-21",
+       "t": "Reading Group Deep Dive",
+       "d": "Beatriz leads her reading group through a novel with an untrustworthy narrator and a puzzling ending.",
+       "goal": "I can discuss narration, character and structure in a novel with precision.",
+       "skills": [
+        "Describe point of view and narration",
+        "Evaluate a central character",
+        "Comment on pacing and prose style",
+        "Discuss an ambiguous ending",
+        "Describe a book's lasting effect on you"
+       ],
+       "grammar": "Present tense for narrative analysis",
+       "phrases": [
+        "The narrator is deeply unreliable",
+        "It's told in the first person",
+        "The pacing drags in the middle",
+        "The prose is spare",
+        "It's a slow burn",
+        "She's a deeply flawed protagonist",
+        "What's the author doing here?",
+        "It's open to interpretation",
+        "The ending is deliberately ambiguous",
+        "It stayed with me for days"
+       ]
+      },
+      {
+       "id": "c2-22",
+       "t": "Behind the Camera",
+       "d": "Film student Dev explains to friends why a quiet indie film is so well crafted, from camera work to music.",
+       "goal": "I can talk about how a film is made, including cinematography, editing, music and casting.",
+       "skills": [
+        "Describe camera work and visuals",
+        "Comment on music and sound",
+        "Evaluate editing and rhythm",
+        "Judge casting and performances",
+        "Distinguish style from substance"
+       ],
+       "grammar": "Passive voice for describing craft and technique",
+       "phrases": [
+        "It's beautifully shot",
+        "The long take is breathtaking",
+        "The score does a lot of heavy lifting",
+        "The editing is razor-sharp",
+        "It's a visual feast",
+        "It's a classic case of show, don't tell",
+        "The casting is spot on",
+        "It's a homage to...",
+        "It feels a bit derivative",
+        "It's style over substance"
+       ]
+      },
+      {
+       "id": "c2-23",
+       "t": "Themes and Symbols",
+       "d": "Yasmin's evening literature class works out what the river in a short story might really stand for.",
+       "goal": "I can interpret themes and symbols in a story and support my reading with evidence.",
+       "skills": [
+        "Identify recurring images",
+        "Suggest what a symbol represents",
+        "Point out foreshadowing",
+        "Offer alternative readings",
+        "Challenge an over-interpretation politely"
+       ],
+       "grammar": "Modals and passives of interpretation (can be read as, might suggest)",
+       "phrases": [
+        "It's a recurring motif",
+        "The river stands for...",
+        "It's symbolic of...",
+        "It can be read as...",
+        "There's a strong undercurrent of...",
+        "It foreshadows...",
+        "It feels a bit heavy-handed",
+        "On a deeper level,...",
+        "It speaks to...",
+        "I think that's a stretch"
+       ]
+      },
+      {
+       "id": "c2-24",
+       "t": "Adaptation Debate",
+       "d": "Liam argues with his book-loving partner that a film adaptation is actually better than the novel.",
+       "goal": "I can compare a book and its adaptation and argue which works better and why.",
+       "skills": [
+        "Judge faithfulness to the original",
+        "Discuss changes and cuts",
+        "Argue a film stands on its own",
+        "Concede points where the book wins",
+        "Make nuanced comparisons"
+       ],
+       "grammar": "Comparatives with modifiers (far, considerably, marginally)",
+       "phrases": [
+        "The book is always better... or is it?",
+        "It's faithful to the source material",
+        "They took liberties with...",
+        "It loses something in the adaptation",
+        "It captures the spirit of...",
+        "They cut a key subplot",
+        "It stands on its own",
+        "It's a loose adaptation",
+        "It's better than it had any right to be",
+        "I'll concede the book wins on..."
+       ]
+      },
+      {
+       "id": "c2-25",
+       "t": "The Critic's Review",
+       "d": "Nadia records a spoken review of a debut film for a local culture podcast, balancing praise and criticism.",
+       "goal": "I can give a polished spoken review with concise, precise evaluation.",
+       "skills": [
+        "Give an overall verdict concisely",
+        "Balance strengths and weaknesses",
+        "Use precise evaluative language",
+        "Recommend for a specific audience",
+        "Advise without spoilers"
+       ],
+       "grammar": "Participle clauses and compact evaluative noun phrases",
+       "phrases": [
+        "It's an assured debut",
+        "uneven but ambitious",
+        "It never quite takes flight",
+        "It's a quiet triumph",
+        "It overstays its welcome",
+        "It's let down by...",
+        "It sags in the second act",
+        "A must for fans of...",
+        "Go in knowing as little as possible",
+        "It rewards repeat viewing"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "t": "Expert Voices",
+     "units": [
+      {
+       "id": "c2-26",
+       "t": "Expert to Novice",
+       "d": "Engineer Henrik explains to curious neighbours how a new footbridge stays steady in strong wind.",
+       "goal": "I can explain a complex technical idea clearly to a non-expert audience.",
+       "skills": [
+        "Introduce the core concept",
+        "Correct a common misconception",
+        "Use an analogy effectively",
+        "Give short and long answers",
+        "Sum up the essential point"
+       ],
+       "grammar": "Zero and mixed conditionals for cause and effect",
+       "phrases": [
+        "The key concept here is...",
+        "Let's unpack that",
+        "Strictly speaking,...",
+        "There's a common misconception that...",
+        "The short answer is...; the long answer is...",
+        "Without getting too technical,...",
+        "Here's an analogy that might help",
+        "It boils down to...",
+        "That's the crux of it",
+        "So, in effect,..."
+       ]
+      },
+      {
+       "id": "c2-27",
+       "t": "The Phone-In Expert",
+       "d": "Nutritionist Rosa answers tricky questions from callers on a live radio phone-in, staying accurate but approachable.",
+       "goal": "I can answer expert questions with appropriate nuance, caution and limits.",
+       "skills": [
+        "Avoid oversimplifying",
+        "Debunk a popular myth",
+        "Add necessary caveats",
+        "Give practical rules of thumb",
+        "Admit the limits of your expertise"
+       ],
+       "grammar": "Hedging with modals, quantifiers and frequency adverbs",
+       "phrases": [
+        "It's more nuanced than that",
+        "The honest answer is that it depends",
+        "That's a myth that refuses to die",
+        "There are some caveats",
+        "I'd be wary of...",
+        "As a rule of thumb,...",
+        "What we do know is...",
+        "The consensus is shifting",
+        "That's beyond my area of expertise",
+        "Speak to a professional before..."
+       ]
+      },
+      {
+       "id": "c2-28",
+       "t": "Precise Definitions",
+       "d": "Translator Tariq helps a client understand why two words that look the same mean very different things in a contract.",
+       "goal": "I can define terms precisely and explain fine distinctions between similar words.",
+       "skills": [
+        "Distinguish near-synonyms",
+        "Define a term strictly and loosely",
+        "Correct a common misuse",
+        "Suggest a more accurate word",
+        "Judge when a distinction matters"
+       ],
+       "grammar": "Defining relative clauses and appositives",
+       "phrases": [
+        "There's a subtle distinction between... and...",
+        "...not to be confused with...",
+        "in the strict sense",
+        "loosely defined as...",
+        "by definition,...",
+        "The term is often misused",
+        "A more accurate word would be...",
+        "It's a matter of degree",
+        "...as opposed to...",
+        "That's splitting hairs"
+       ]
+      },
+      {
+       "id": "c2-29",
+       "t": "Walking Through Process",
+       "d": "Conservator Mei shows museum visitors, step by step, how she restores a damaged old painting.",
+       "goal": "I can explain a complex, delicate process clearly in logical stages.",
+       "skills": [
+        "Introduce the stages of a process",
+        "Link steps with precise sequencing",
+        "Explain risks at each stage",
+        "Describe skilled technique",
+        "Present the final outcome"
+       ],
+       "grammar": "Passive forms and participle clauses for sequencing",
+       "phrases": [
+        "The first stage involves...",
+        "Once that's been done,...",
+        "at which point...",
+        "In parallel,...",
+        "This is the painstaking part",
+        "It's a delicate balancing act",
+        "The trick is to...",
+        "If you rush this, you risk...",
+        "Only once... can we...",
+        "The end result is..."
+       ]
+      },
+      {
+       "id": "c2-30",
+       "t": "The Expert Panel",
+       "d": "Gabriel joins a panel of architects on city design and must disagree with colleagues while keeping the debate useful.",
+       "goal": "I can contribute to an expert panel, building on, challenging and clarifying other experts' points.",
+       "skills": [
+        "Build on a colleague's point",
+        "Push back respectfully",
+        "Clarify a misunderstanding between speakers",
+        "Add complexity to a simple claim",
+        "Refocus the discussion on the key issue"
+       ],
+       "grammar": "Reference and substitution across speakers",
+       "phrases": [
+        "To build on my colleague's point,...",
+        "I'd push back slightly on that",
+        "If I can come in here,...",
+        "That's a crucial distinction",
+        "We're talking at cross purposes",
+        "Let me add a layer of complexity",
+        "I'd respectfully disagree",
+        "I think we're largely in agreement",
+        "The real question is...",
+        "To bring in a different perspective,..."
+       ]
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "t": "Ideas & Rhetoric",
+     "units": [
+      {
+       "id": "c2-31",
+       "t": "Big Questions",
+       "d": "Selin and her friends get pulled into a late dinner debate about whether we really have free will.",
+       "goal": "I can discuss abstract philosophical questions with clarity and openness.",
+       "skills": [
+        "Explore an abstract question",
+        "Use thought experiments",
+        "Follow an idea to its logical end",
+        "Identify a paradox",
+        "Admit uncertainty about deep questions"
+       ],
+       "grammar": "Abstract nouns and generic statements",
+       "phrases": [
+        "It's a philosophical rabbit hole",
+        "In a sense, yes",
+        "That begs the question...",
+        "It's a thought experiment",
+        "Taken to its logical conclusion,...",
+        "That's a paradox",
+        "At a fundamental level,...",
+        "We can't know for certain",
+        "It's more of an intuition than an argument",
+        "Where do you even draw the line?"
+       ]
+      },
+      {
+       "id": "c2-32",
+       "t": "What Is Happiness?",
+       "d": "Jonas leads a community talk asking whether happiness is something we can actually go looking for.",
+       "goal": "I can analyse an abstract concept, separating related ideas and exposing simplifications.",
+       "skills": [
+        "Define an abstract concept",
+        "Separate ideas that are often confused",
+        "Describe tensions between values",
+        "Challenge simple answers",
+        "Argue the opposite case"
+       ],
+       "grammar": "Comparative correlatives and noun clauses",
+       "phrases": [
+        "It's elusive by nature",
+        "It's a by-product, not a goal",
+        "We tend to conflate... with...",
+        "There's a tension between... and...",
+        "It's culturally specific",
+        "That's an oversimplification",
+        "Arguably, the opposite is true",
+        "It's a moving target",
+        "It's all relative",
+        "The harder you chase it, the less..."
+       ]
+      },
+      {
+       "id": "c2-33",
+       "t": "Rhetorical Devices",
+       "d": "Leila trains for a public speaking contest and learns the classic tools of persuasive rhetoric.",
+       "goal": "I can use rhetorical devices such as contrast, repetition and rhetorical questions to make speech powerful.",
+       "skills": [
+        "Use contrast for impact",
+        "Use patterns of three",
+        "Ask rhetorical questions",
+        "Repeat key structures for rhythm",
+        "Use short sentences for emphasis"
+       ],
+       "grammar": "Parallelism and fronting for rhetorical emphasis",
+       "phrases": [
+        "Not because it's easy, but because it's right",
+        "We came, we listened, we learned",
+        "Is that really the best we can do?",
+        "Some say...; I say...",
+        "Make no mistake,...",
+        "Let me be clear,...",
+        "Time and again,...",
+        "This is not about...; it is about...",
+        "One word:...",
+        "And yet,..."
+       ]
+      },
+      {
+       "id": "c2-34",
+       "t": "Quick-Fire Debate",
+       "d": "Rafael competes in a fast-paced debating club final where every rebuttal must come within seconds.",
+       "goal": "I can rebut arguments quickly and precisely in a fast debate.",
+       "skills": [
+        "Spot logical fallacies at speed",
+        "Concede and still counter",
+        "Interrupt with a point of information",
+        "Structure quick responses",
+        "Turn an opponent's point to your advantage"
+       ],
+       "grammar": "Concessive clauses (even if, while, much as)",
+       "phrases": [
+        "That cuts both ways",
+        "Even if we grant that,...",
+        "That's a non sequitur",
+        "You're moving the goalposts",
+        "That actually proves my point",
+        "Point of information!",
+        "Two quick responses:",
+        "Let's stress-test that claim",
+        "That's cherry-picking",
+        "That's an appeal to emotion"
+       ]
+      },
+      {
+       "id": "c2-35",
+       "t": "Steelmanning",
+       "d": "At a community meeting about a new park design, Ana practises stating opposing views at their strongest before replying.",
+       "goal": "I can represent opposing views fairly and strongly, and disagree with intellectual honesty.",
+       "skills": [
+        "Restate an opponent's view at its strongest",
+        "Check your understanding",
+        "Pin down the real disagreement",
+        "Show openness to persuasion",
+        "Accept a lasting difference respectfully"
+       ],
+       "grammar": "Reporting verbs and tentative conditionals",
+       "phrases": [
+        "Let me steelman your position",
+        "The strongest version of your argument is...",
+        "If I've understood you rightly,...",
+        "Where we genuinely differ is...",
+        "I'm persuadable on this",
+        "What would it take to change your mind?",
+        "I hold this view loosely",
+        "Let me sit with that",
+        "I concede the point",
+        "We may have to live with that difference"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "t": "High Stakes",
+     "units": [
+      {
+       "id": "c2-36",
+       "t": "Opening Positions",
+       "d": "Kenji opens a major contract negotiation for his shipping firm and sets the tone for weeks of talks.",
+       "goal": "I can open a high-stakes negotiation, set the agenda and state our position strategically.",
+       "skills": [
+        "Set the agenda and parameters",
+        "Signal good faith",
+        "State an opening position",
+        "Probe the reasons behind demands",
+        "Avoid committing too early"
+       ],
+       "grammar": "Hypothetical forms for proposals (were to, should, supposing)",
+       "phrases": [
+        "Shall we set the agenda?",
+        "Let's establish the parameters",
+        "We're here in good faith",
+        "Let's lay our cards on the table",
+        "Our starting position is...",
+        "That's an ambitious opening",
+        "What's driving that figure?",
+        "I'm not in a position to...",
+        "Let's not anchor too early",
+        "We do have other options"
+       ]
+      },
+      {
+       "id": "c2-37",
+       "t": "Holding the Line",
+       "d": "Ewa faces deadline pressure and hard tactics from a powerful client but refuses to give away too much.",
+       "goal": "I can resist pressure in a negotiation and hold my position firmly but professionally.",
+       "skills": [
+        "Refuse firmly but politely",
+        "Resist time pressure",
+        "Demand something in return",
+        "Buy time to consult",
+        "Show that you are willing to walk away"
+       ],
+       "grammar": "Modals of ability, permission and willingness in formal refusals",
+       "phrases": [
+        "That's our bottom line",
+        "Pressure isn't going to change our position",
+        "Let's not rush into anything",
+        "I'm not able to move on that",
+        "That's a significant concession",
+        "What are you offering in return?",
+        "I'll need to take this back to my team",
+        "With the greatest respect,...",
+        "Let's take a short recess",
+        "We're prepared to walk away"
+       ]
+      },
+      {
+       "id": "c2-38",
+       "t": "Creative Trade-Offs",
+       "d": "Omar negotiates the merger of two family bakeries and looks for creative deals that work for both sides.",
+       "goal": "I can propose creative trade-offs and packages that create value for both sides.",
+       "skills": [
+        "Find what matters most to each side",
+        "Trade concessions",
+        "Bundle and unbundle offers",
+        "Suggest flexible payment or timing",
+        "Build safeguards into a deal"
+       ],
+       "grammar": "Mixed conditionals for hypothetical packages",
+       "phrases": [
+        "What if we expanded the pie?",
+        "Let's trade on what matters to each of us",
+        "We could give ground on... in exchange for...",
+        "That's a package deal",
+        "Let's unbundle that",
+        "Is there a creative way to...?",
+        "We could stagger the payments",
+        "Let's build in a review clause",
+        "subject to approval",
+        "I think we're close"
+       ]
+      },
+      {
+       "id": "c2-39",
+       "t": "The Mediator",
+       "d": "Grace mediates between two business partners who are splitting up their company and can barely speak to each other.",
+       "goal": "I can mediate a serious dispute, staying neutral and helping both sides reach agreement.",
+       "skills": [
+        "Set a neutral, safe framework",
+        "Reflect underlying feelings and needs",
+        "Shift focus from positions to interests",
+        "Help each side see the other's view",
+        "Test whether a solution is acceptable"
+       ],
+       "grammar": "Reflective questions and reporting verbs",
+       "phrases": [
+        "My role is to stay impartial",
+        "Everything said here stays in this room",
+        "What I'm hearing underneath that is...",
+        "Let's focus on interests, not positions",
+        "Can you say more about that?",
+        "Let's take a step back",
+        "I'll meet with each of you separately",
+        "How would that look from their side?",
+        "Is that something you could live with?",
+        "We've made real progress today"
+       ]
+      },
+      {
+       "id": "c2-40",
+       "t": "The Final Deal",
+       "d": "Isabel closes a make-or-break deal at speed when a last-minute twist threatens months of work.",
+       "goal": "I can close a high-stakes negotiation under pressure and secure a clear, final agreement.",
+       "skills": [
+        "Make a final offer convincingly",
+        "Handle a last-minute obstacle",
+        "Confirm agreement in principle",
+        "Finalise the details precisely",
+        "Close the deal warmly and professionally"
+       ],
+       "grammar": "Will and shall for formal commitments; future perfect for deadlines",
+       "phrases": [
+        "This is our final offer",
+        "It's take it or leave it",
+        "We're down to the wire",
+        "Let's not let this fall at the last hurdle",
+        "Are we agreed in principle?",
+        "Let's hammer out the details",
+        "Let's iron out the last wrinkles",
+        "I'd want that written into the contract",
+        "Then I believe we have an agreement",
+        "It's been a pleasure doing business with you"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

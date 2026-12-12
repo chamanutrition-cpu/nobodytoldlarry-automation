@@ -1,0 +1,109 @@
+{
+ "run": "sample-1",
+ "request": {
+  "run": "sample-1",
+  "steps": [
+   "check",
+   "map",
+   "units",
+   "audio"
+  ],
+  "levels": [
+   "A2",
+   "B1",
+   "B2",
+   "C1",
+   "C2"
+  ],
+  "ids": [
+   "a2-05",
+   "b1-06",
+   "c1-03"
+  ],
+  "parallel": 3
+ },
+ "started": 1797110797.9974742,
+ "steps": {
+  "check": {
+   "claude": "ok: OK",
+   "elevenlabs": {
+    "tier": "grant",
+    "used": 1143648,
+    "limit": 33008295,
+    "status": "active"
+   },
+   "el_models": [
+    [
+     "eleven_v4",
+     1.0
+    ],
+    [
+     "eleven_v4_turbo",
+     0.5
+    ],
+    [
+     "eleven_v3",
+     1.0
+    ],
+    [
+     "eleven_v3_conversational",
+     0.5
+    ],
+    [
+     "eleven_multilingual_v2",
+     1.0
+    ],
+    [
+     "eleven_flash_v2_5",
+     0.5
+    ],
+    [
+     "eleven_turbo_v2_5",
+     0.5
+    ],
+    [
+     "eleven_turbo_v2",
+     0.5
+    ],
+    [
+     "eleven_flash_v2",
+     0.5
+    ],
+    [
+     "eleven_english_sts_v2",
+     1.0
+    ],
+    [
+     "eleven_multilingual_sts_v2",
+     1.0
+    ],
+    [
+     "eleven_voice_changer_v2",
+     1.0
+    ]
+   ]
+  },
+  "map": [
+   "A2",
+   "B1",
+   "B2",
+   "C1",
+   "C2"
+  ],
+  "units": {
+   "a2-05": "ok",
+   "b1-06": "ok",
+   "c1-03": "ok"
+  },
+  "audio": {
+   "a2-05": 163,
+   "b1-06": 173,
+   "c1-03": 165
+  }
+ },
+ "errors": [],
+ "usd": 4.888,
+ "el_chars": 27034,
+ "updated": 1797112044.776081,
+ "finished": 1797112044.7760732
+}
