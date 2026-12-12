@@ -221,7 +221,7 @@ def validate(u):
     return e
 
 REVIEW = """You are a strict senior editor for a CEFR English course. Check the unit below and return the corrected unit as ONE JSON object with the same structure (no comments, nothing else).
-Check and fix: (1) every item is at the unit's CEFR level; (2) English is natural and error-free (except the deliberate mistake in "fix" questions); (3) in every question the FIRST option is the only correct one and the others are clearly wrong; (4) no question, sentence or option is repeated anywhere in the unit; (5) each lesson's questions really practise that lesson's phrases; (6) regex k fields match the phrase in normal learner sentences; (7) story, scenes, listening and calls tell one consistent story with the same cast; (8) the mission call brief has 5 moments and ends with the phrases the coach must not say first; (9) nothing about real people, brands, politics or religion.
+Check and fix: (1) every item is at the unit's CEFR level; (2) English is natural and error-free (except the deliberate mistake in "fix" questions); (3) in every question the FIRST option is the only correct one and the others are clearly wrong; (4) no question, sentence or option is repeated anywhere in the unit; (5) each lesson's questions really practise that lesson's phrases; (6) regex k fields match the phrase in normal learner sentences; (7) story, scenes, listening and calls tell one consistent story with the same cast; (8) the mission call brief has 5 moments and ends with the phrases the coach must not say first; (9) nothing about real people, brands, politics or religion; (10) wrong options are believable for the level (never nonsense or broken grammar, except in "fix" questions), so the learner must understand to choose; (11) no single sentence or example is reused more than twice in the whole unit - vary the situations; (12) every speaking example (ex) uses one of its own target phrases and matches its regex k.
 Keep everything that is already good. Do not shorten the unit."""
 
 def write_unit(uid):
@@ -247,6 +247,41 @@ def write_unit(uid):
     for k, st in enumerate(u['story']): st['n'] = 2000 + unit_index(uid) * 2 + k
     json.dump(u, open(f, 'w'), ensure_ascii=False, separators=(',', ':'))
     return 'ok'
+
+FIX = """You are the senior editor of a CEFR English course. Testers found problems in the unit below.
+Apply every listed fix that is correct (skip a fix only if it is wrong, and keep the rest of the unit unchanged).
+Keep the same JSON structure, ids, story numbers (n), cast and phrase order. Change as little text as possible:
+every changed sentence needs new audio. Return the full corrected unit as ONE JSON object, nothing else."""
+
+def step_fix():
+    src = REQ['fix_from']; data = json.load(open(os.path.join(OUT, src)))
+    sev = {'high': 3, 'medium': 2, 'low': 1}; need = sev.get(REQ.get('fix_min_severity', 'medium'), 2)
+    only = REQ.get('ids'); F = Mv = None; res = {}
+    for uid, r in data['units'].items():
+        if only and uid not in only: continue
+        items = list(r.get('data', [])) + [x for x in r.get('play', {}).get('stuck', [])]
+        items += [f"{x.get('where')}: {x.get('problem')} -> FIX: {x.get('fix')}" for x in (r.get('ai') or {}).get('issues', []) if sev.get(x.get('severity'), 1) >= need]
+        if not items: continue
+        f = os.path.join(UNITS, uid + '.json'); u0 = json.load(open(f))
+        try:
+            u = parse_json(ask([{'type': 'text', 'text': RULES}, {'type': 'text', 'text': FIX}],
+                               'PROBLEMS:\n- ' + '\n- '.join(items) + '\n\nUNIT:\n' + json.dumps(u0, ensure_ascii=False), 32000, uid + ' fixfeedback'))
+            for k in ('id', 'lv', 'ch'): u[k] = u0[k]
+            for k, st in enumerate(u['story']): st['n'] = u0['story'][k]['n']
+            e = validate(u)
+            if e:
+                u = parse_json(ask([{'type': 'text', 'text': RULES}], 'Fix these problems and return the full unit JSON:\n- ' + '\n- '.join(e[:40]) + '\nUNIT:\n' + json.dumps(u, ensure_ascii=False), 32000, uid + ' fixvalid'))
+                for k in ('id', 'lv', 'ch'): u[k] = u0[k]
+                for k, st in enumerate(u['story']): st['n'] = u0['story'][k]['n']
+                if validate(u): raise ValueError(f'still invalid {validate(u)[:5]}')
+            json.dump(u, open(f, 'w'), ensure_ascii=False, separators=(',', ':'))
+            ch = {k for k, st in enumerate(u['story']) if st['text'] != u0['story'][k]['text']}
+            if F is None: F, Mv = voices()
+            n = audio_unit(uid, F, Mv, keep=True, story_changed=ch)
+            res[uid] = f'fixed {len(items)} problems, {n} new clips'; checkpoint(f'fix {uid}')
+        except Exception as x:
+            res[uid] = 'error'; err(f'fix {uid}: {x}')
+        print('fix', uid, res[uid], f'usd={LOG["usd"]:.2f}', flush=True); LOG['steps']['fix'] = res; save_log()
 
 import threading, subprocess
 _glock = threading.Lock()
@@ -316,8 +351,15 @@ def tts(text, vid):
         raise RuntimeError(f'TTS {r.status_code}: {r.text[:300]}')
     raise RuntimeError('TTS kept failing')
 
-def audio_unit(uid, F, Mv):
+def _old(path):
+    try: return json.load(open(path))
+    except Exception: return {}
+
+def audio_unit(uid, F, Mv, keep=True, story_changed=None):
     u = json.load(open(os.path.join(UNITS, uid + '.json')))
+    OLD = {}
+    if keep:
+        for nm in ('a', 'b'): OLD.update(_old(os.path.join(AUDIO, uid + nm + '.json')))
     g = u.get('castg', {}); fi = mi = 0; V = {}
     for k in u['cast']:
         if g.get(k, 'f') == 'm': V[k] = Mv[mi % len(Mv)]; mi += 1
@@ -325,7 +367,9 @@ def audio_unit(uid, F, Mv):
     V['N'] = F[-1]; V['Q'] = Mv[-1]
     jobs = []
     def add(D, t, who):
-        if t and t not in D: D[t] = None; jobs.append((D, t, V.get(who, V['N'])))
+        if t and t not in D:
+            if OLD.get(t): D[t] = OLD[t]
+            else: D[t] = None; jobs.append((D, t, V.get(who, V['N'])))
     A, B = {}, {}
     for L in u['lessons']:
         for who, t in L['scene']: add(A, t, who)
@@ -348,6 +392,11 @@ def audio_unit(uid, F, Mv):
     for pi, p in enumerate(u['story']):
         if not isinstance(p.get('n'), int) or p['n'] < 2000: p['n'] = 2000 + unit_index(uid) * 2 + pi; changed = True
         n = p['n']; SP[n] = {}
+        import hashlib
+        h = hashlib.md5(p['text'].encode()).hexdigest()[:10]; old = _old(os.path.join(APPAUDIO, f'p{n}.json')) if keep else {}
+        if old and (old.get('_h') == h or (not old.get('_h') and story_changed is not None and pi not in story_changed)):
+            SP[n] = dict(old); SP[n]['_h'] = h; continue
+        SP[n]['_h'] = h
         ss = re.findall(r'[^.!?]+[.!?]+["”]?\s*', p['text']) or [p['text']]
         for i, t in enumerate(ss):
             SP[n][f'p{n}s{i}'] = None; jobs.append((SP[n], f'p{n}s{i}', F[0] if pi == 0 else Mv[0], t.strip()))
@@ -373,7 +422,7 @@ def step_audio():
     res = {}
     for i in ids:
         if os.path.exists(os.path.join(AUDIO, i + 'a.json')) and not REQ.get('redo_audio'): res[i] = 'exists'; continue
-        try: res[i] = audio_unit(i, F, Mv)
+        try: res[i] = audio_unit(i, F, Mv, keep=not REQ.get('redo_audio'))
         except Exception as e: res[i] = 'error'; err(f'audio {i}: {e}')
         print('audio', i, res[i], 'chars so far', LOG['el_chars'], flush=True); LOG['steps']['audio'] = res; save_log()
 
@@ -394,9 +443,10 @@ def step_check():
     except Exception as e: c['elevenlabs'] = 'FAILED: ' + str(e)[:300]
     LOG['steps']['check'] = c; save_log(); print(json.dumps(c, indent=1), flush=True)
 
-for st in REQ.get('steps', []):
-    print('==== step', st, flush=True)
-    try: {'check': step_check, 'map': step_map, 'units': step_units, 'audio': step_audio, 'index': write_index}[st]()
-    except Exception as e: err(f'step {st}: {e}')
-LOG['finished'] = time.time(); LOG['usd'] = round(LOG['usd'], 3); save_log()
-print('DONE usd', LOG['usd'], 'el_chars', LOG['el_chars'], flush=True)
+if __name__ == '__main__':
+    for st in REQ.get('steps', []):
+        print('==== step', st, flush=True)
+        try: {'check': step_check, 'map': step_map, 'units': step_units, 'audio': step_audio, 'index': write_index, 'fix': step_fix}[st]()
+        except Exception as e: err(f'step {st}: {e}')
+    LOG['finished'] = time.time(); LOG['usd'] = round(LOG['usd'], 3); save_log()
+    print('DONE usd', LOG['usd'], 'el_chars', LOG['el_chars'], flush=True)

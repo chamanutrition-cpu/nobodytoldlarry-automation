@@ -48,12 +48,22 @@ About Banterly:
 - Today it is a single-file installable web app (PWA) hosted on GitHub Pages. Plan: wrap it for iOS/Android,
   add accounts and a subscription later. Accounts, payments and a server do not exist yet; say what is needed.
 - The app is in personal testing now. Judge it as a product that must be launch-ready in about 6 months."""
+DEFERRED = REQ.get('deferred', ['user accounts and cloud sync', 'privacy policy, consent and data deletion',
+  'price, free tier and in-app purchases', 'server that gives short-lived voice-call tokens and minute limits',
+  'native iOS/Android wrapper (Capacitor)'])
+ROLE += ('\nThe owner already planned these for the pre-launch stage, so do NOT list them as issues again '
+         '(only mention them in the final checklist): ' + '; '.join(DEFERRED) + '.')
+PREV = ''
+_prev = sorted(f for f in os.listdir(OUT) if f.startswith('audit-') and f.endswith('.md') and f != f'audit-{RUN}.md') if os.path.isdir(OUT) else []
+if not REQ.get('previous') and _prev: REQ['previous'] = _prev[-1]
+if REQ.get('previous') and os.path.exists(os.path.join(OUT, REQ['previous'])):
+    PREV = open(os.path.join(OUT, REQ['previous'])).read()[:30000]
 
 ISSUE_FMT = """Return ONLY JSON (no prose before or after) in this shape:
 {"summary": "3-5 sentences", "scores": {"<area>": {"score": 0-10, "why": "one sentence"}},
  "strengths": ["..."],
  "issues": [{"id": "X1", "priority": "P0|P1|P2", "area": "...", "where": "...", "problem": "...",
-             "fix": "concrete fix", "effort": "S|M|L"}]}
+             "fix": "concrete fix", "effort": "S|M|L", "evidence": "for code issues: a short exact piece of the code (copied, under 120 characters)"}]}
 P0 = broken, blocks a learner, data loss, security/privacy risk, or a store-rejection risk.
 P1 = clearly below competitors and hurts learning, retention or trust. P2 = polish."""
 
@@ -62,6 +72,13 @@ def parse(text):
     if m: t = m.group(1)
     i, j = t.find('{'), t.rfind('}')
     return json.loads(t[i:j + 1])
+
+def ask_json(system, content, max_tokens, tag, tools=None):
+    t = ask(system, content, max_tokens, tag, tools)
+    try: return parse(t)
+    except Exception:
+        t2 = ask('Return only valid JSON.', 'Turn this into ONE valid JSON object with the same content, nothing else:\n' + t[-60000:], 32000, tag + '-json')
+        return parse(t2)
 
 def run_part(name, fn):
     try:
@@ -86,7 +103,14 @@ Areas to score: code_quality, reliability, accessibility, performance, privacy_s
 {ISSUE_FMT}
 
 <sw.js>\n{sw}\n</sw.js>\n<manifest>\n{man}\n</manifest>\n<index.html>\n{src}\n</index.html>"""
-    return parse(ask(ROLE, q, 32000, 'code'))
+    r = ask_json(ROLE, q, 32000, 'code')
+    norm = lambda x: re.sub(r'\s+', '', x or '')
+    S = norm(src)
+    for it in r.get('issues', []):
+        ev = norm(it.get('evidence'))
+        it['verified'] = bool(ev) and ev[:100] in S
+    r['unverified'] = [it['id'] for it in r.get('issues', []) if not it['verified']]
+    return r
 
 # ---------- 2. design from screenshots ----------
 def img_block(p):
@@ -115,7 +139,7 @@ trust, and whether a new user would understand what to do in 3 seconds. Point to
 Areas to score: first_impression, onboarding, lesson_ux, feedback_and_delight, progress_and_motivation,
 talk_experience, visual_consistency.
 {ISSUE_FMT}"""})
-    return parse(ask(ROLE, content, 32000, 'design'))
+    return ask_json(ROLE, content, 32000, 'design')
 
 # ---------- 3. content ----------
 def part_content():
@@ -139,7 +163,7 @@ Areas to score: cefr_fit, progression, accuracy, variety, speaking_focus, course
 {ISSUE_FMT}
 
 <map>\n{cmap}\n</map>\n{units}"""
-    r = parse(ask(ROLE, q, 48000, 'content')); r['sampled'] = pick; r['written'] = len(ids)
+    r = ask_json(ROLE, q, 48000, 'content'); r['sampled'] = pick; r['written'] = len(ids)
     return r
 
 # ---------- 4. market ----------
@@ -151,16 +175,19 @@ users now expect. Areas to score: feature_parity, differentiation, pricing_posit
 {ISSUE_FMT} Add a field "competitors": [{{"name": "...", "price": "...", "speaking": "...", "weak_spot": "..."}}]."""
     tools = [{'type': 'web_search_20250305', 'name': 'web_search', 'max_uses': 10}]
     try:
-        return parse(ask(ROLE, q, 16000, 'market', tools))
+        return ask_json(ROLE, q, 16000, 'market', tools)
     except Exception as e:
         LOG['errors'].append(f'market with search failed, retried without: {e!r}'[:500])
-        return parse(ask(ROLE, q + '\n(No web access: use what you know and say how current it is.)', 16000, 'market-nosearch'))
+        return ask_json(ROLE, q + '\n(No web access: use what you know and say how current it is.)', 16000, 'market-nosearch')
 
 # ---------- 5. final ----------
 def part_final():
     parts = {k: v for k, v in LOG['parts'].items() if v}
     q = f"""Four auditors reviewed Banterly (code, design from screenshots, course content, market).
 Their findings as JSON:\n{json.dumps(parts, ensure_ascii=False)[:180000]}
+Code issues with "verified": false had evidence that was NOT found in the source: treat them as doubtful and
+leave them out unless another auditor confirms them.
+{('PREVIOUS AUDIT REPORT (compare: list what is now fixed in "fixed_since_last", and do not repeat fixed items):\n' + PREV) if PREV else ''}
 Merge them into ONE final audit. Remove duplicates, keep the strongest evidence, re-rank by impact on a
 learner's success and on launch. Then write the report in simple English (the owner speaks English as a
 second language): short sentences, no jargon without a short explanation.
@@ -172,8 +199,8 @@ Return ONLY JSON:
  "fix_now": [{{"id": "F1", "priority": "P0|P1", "title": "...", "where": "...", "fix": "...", "effort": "S|M|L"}}],
  "fix_later": [{{"id": "L1", "priority": "P1|P2", "title": "...", "fix": "..."}}],
  "before_launch": ["checklist item", "..."],
- "keep": ["strengths to protect"]}}"""
-    return parse(ask(ROLE, q, 20000, 'final'))
+ "keep": ["strengths to protect"], "fixed_since_last": ["..."]}}"""
+    return ask_json(ROLE, q, 24000, 'final')
 
 def md(f):
     L = [f"# Banterly audit — {RUN}", '', f"**Overall: {f.get('overall')}/10**", '', f.get('verdict', ''), '',
@@ -186,6 +213,7 @@ def md(f):
     L += ['', '## Fix later', '']
     for i in f.get('fix_later', []): L.append(f"- **{i.get('id')} [{i.get('priority')}] {i.get('title')}** — {i.get('fix')}")
     L += ['', '## Before launch', ''] + [f'- [ ] {x}' for x in f.get('before_launch', [])]
+    if f.get('fixed_since_last'): L += ['', '## Fixed since last audit', ''] + [f'- {x}' for x in f['fixed_since_last']]
     L += ['', '## Keep', ''] + [f'- {x}' for x in f.get('keep', [])]
     L += ['', f"_Cost: ${LOG['usd']:.2f}. Errors: {len(LOG['errors'])}_"]
     return '\n'.join(L)
