@@ -1,0 +1,29 @@
+name: banterly-audit
+on:
+  push:
+    paths: ["tools/banterly/audit-request.json"]
+  workflow_dispatch: {}
+permissions: {contents: write}
+concurrency: {group: banterly-audit, cancel-in-progress: false}
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install anthropic playwright pillow && python -m playwright install --with-deps chromium
+      - name: Take screenshots
+        run: python tools/banterly/shots.py "tools/banterly/out/shots/$(python -c 'import json;print(json.load(open("tools/banterly/audit-request.json"))["run"])')"
+      - name: Run auditor
+        run: python tools/banterly/audit.py
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: Save report
+        if: always()
+        run: |
+          git config user.name banterly-bot && git config user.email banterly-bot@users.noreply.github.com
+          git add tools/banterly/out
+          git commit -m "banterly: audit report $(date -u +%F-%H%M)" || echo "nothing to save"
+          for i in 1 2 3 4 5; do git pull --rebase --autostash -q origin main && git push -q origin HEAD:main && break; sleep 5; done
