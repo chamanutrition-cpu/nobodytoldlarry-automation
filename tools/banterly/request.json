@@ -1,1 +1,1 @@
-{"run": "full-1", "steps": ["units"], "all_levels": ["A2", "B1", "B2", "C1", "C2"], "parallel": 5, "audio_after": true, "checkpoint": true, "max_minutes": 300, "tts_model": "eleven_v4_turbo", "tts_parallel": 6}
+{"run": "full-2", "steps": ["units"], "all_levels": ["B1", "C1", "C2"], "parallel": 5, "audio_after": true, "checkpoint": true, "max_minutes": 300, "tts_model": "eleven_v4_turbo", "tts_parallel": 6}
