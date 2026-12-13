@@ -1,0 +1,70 @@
+{
+ "run": "full-2",
+ "request": {
+  "run": "full-2",
+  "steps": [
+   "units"
+  ],
+  "all_levels": [
+   "B1",
+   "C1",
+   "C2"
+  ],
+  "parallel": 5,
+  "audio_after": true,
+  "checkpoint": true,
+  "max_minutes": 300,
+  "tts_model": "eleven_v4_turbo",
+  "tts_parallel": 6
+ },
+ "started": 1797124130.213852,
+ "steps": {
+  "units": {
+   "b1-03": "exists",
+   "b1-07": "exists",
+   "b1-05": "exists",
+   "b1-02": "exists",
+   "b1-04": "exists",
+   "b1-06": "exists",
+   "b1-09": "exists",
+   "b1-10": "exists",
+   "b1-08": "exists",
+   "b1-12": "exists",
+   "b1-11": "exists",
+   "b1-14": "exists",
+   "b1-15": "exists",
+   "b1-16": "exists",
+   "b1-13": "exists",
+   "b1-19": "exists",
+   "b1-17": "exists",
+   "b1-21": "exists",
+   "b1-23": "exists",
+   "b1-22": "exists",
+   "b1-18": "exists",
+   "b1-26": "exists",
+   "b1-25": "exists",
+   "b1-29": "exists",
+   "b1-30": "exists",
+   "b1-28": "exists",
+   "b1-27": "exists",
+   "b1-32": "exists",
+   "b1-31": "exists",
+   "b1-35": "exists",
+   "b1-34": "exists",
+   "b1-33": "exists",
+   "b1-36": "exists",
+   "b1-37": "exists",
+   "b1-40": "exists",
+   "b1-39": "exists",
+   "b1-38": "exists",
+   "c1-03": "exists",
+   "c1-01": "exists",
+   "c1-04": "exists",
+   "c1-02": "exists"
+  }
+ },
+ "errors": [],
+ "usd": 4.6133674000000005,
+ "el_chars": 9666,
+ "updated": 1797124490.0385978
+}
