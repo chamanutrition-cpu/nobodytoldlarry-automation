@@ -68,13 +68,14 @@
    "c1-06": "ok audio 171",
    "c1-08": "error",
    "c1-09": "ok audio 159",
-   "c1-10": "ok audio 169"
+   "c1-10": "ok audio 169",
+   "c1-11": "ok audio 162"
   }
  },
  "errors": [
   "unit c1-08: c1-08 write: answer was cut off (max_tokens)"
  ],
- "usd": 11.283102799999998,
- "el_chars": 92929,
- "updated": 1797125071.5765972
+ "usd": 11.789398799999999,
+ "el_chars": 104393,
+ "updated": 1797125158.229979
 }
