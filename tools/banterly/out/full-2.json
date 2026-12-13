@@ -125,7 +125,8 @@
    "c2-24": "ok audio 166",
    "c2-27": "error",
    "c2-25": "ok audio 157",
-   "c2-28": "error"
+   "c2-28": "error",
+   "c2-26": "ok audio 165"
   }
  },
  "errors": [
@@ -142,7 +143,7 @@
   "unit c2-27: c2-27 write: answer was cut off (max_tokens)",
   "unit c2-28: c2-28 write: answer was cut off (max_tokens)"
  ],
- "usd": 70.6674676,
- "el_chars": 693358,
- "updated": 1797129706.6189618
+ "usd": 75.14136519999998,
+ "el_chars": 707716,
+ "updated": 1797129991.4727535
 }
