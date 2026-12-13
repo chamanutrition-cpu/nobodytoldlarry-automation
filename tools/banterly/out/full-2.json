@@ -121,7 +121,9 @@
    "c2-20": "ok audio 155",
    "c2-21": "ok audio 155",
    "c2-22": "ok audio 149",
-   "c2-23": "ok audio 155"
+   "c2-23": "ok audio 155",
+   "c2-24": "ok audio 166",
+   "c2-27": "error"
   }
  },
  "errors": [
@@ -134,9 +136,10 @@
   "unit c2-04: c2-04 write: answer was cut off (max_tokens)",
   "unit c2-05: c2-05 write: answer was cut off (max_tokens)",
   "unit c2-10: c2-10 write: answer was cut off (max_tokens)",
-  "unit c2-14: c2-14 write: answer was cut off (max_tokens)"
+  "unit c2-14: c2-14 write: answer was cut off (max_tokens)",
+  "unit c2-27: c2-27 write: answer was cut off (max_tokens)"
  ],
- "usd": 67.90977699999999,
- "el_chars": 666992,
- "updated": 1797129472.5519044
+ "usd": 69.53286539999999,
+ "el_chars": 679417,
+ "updated": 1797129631.9388015
 }
