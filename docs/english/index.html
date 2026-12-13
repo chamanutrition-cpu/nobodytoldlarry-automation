@@ -666,6 +666,7 @@ const LTEST=[["I'm gonna head out early today.",["I'm going to leave early today
 
 const MODES={sam:[
 ['💬','Daily Chat','Easy everyday talk','Daily chat'],
+['💼','Job Interview','Real questions, better answers','Job interview practice'],
 ['🏦','Real-Life Scenes','Bank, doctor, mechanic — with a twist','Real-life scene at the bank'],
 ['📞','Phone Call','Booking, complaining, customer service','Phone call practice'],
 ['🧠','Deep Talk','Your topics, 3 levels deep','Deep talk about technology and the future'],
@@ -746,7 +747,7 @@ addEventListener('hashchange',route);
 function due(){const k=dkey();return S.phrases.filter(p=>(p.due||k)<=k).sort((a,b)=>(a.seen||0)-(b.seen||0))}
 /* ---------- talk ---------- */
 let coach='sam';
-const MICON={sam:['m_daily','m_scene','m_phone','m_deep','m_debate','m_listen','m_accent','m_fix','m_story','m_fluency','m_mission','m_test'],chloe:['m_small','m_humour','m_date','m_phone','m_daily','m_scene']};
+const MICON={sam:['m_daily','m_test','m_scene','m_phone','m_deep','m_debate','m_listen','m_accent','m_fix','m_story','m_fluency','m_mission','m_test'],chloe:['m_small','m_humour','m_date','m_phone','m_daily','m_scene']};
 const MBG=['#FEF3C7','#D1FAE5','#DBEAFE','#EDE9FE','#FFE4E6','#CCFBF1','#FCE7F3','#FEF9C3','#F3E8FF','#ECFCCB','#FFEDD5','#E0E7FF'];
 if(MODES.chloe&&!MODES._m){MODES._m=1;MODES.sam=MODES.sam.concat(MODES.chloe);if(MICON.chloe)MICON.sam=(MICON.sam||[]).concat(MICON.chloe)}
 function renderTalk(){coach='sam';const c=COACH[coach];$('#cSam').classList.toggle('on',coach==='sam');$('#cChloe').classList.toggle('on',coach==='chloe');
@@ -1695,7 +1696,7 @@ function check(){const q=LS.q[LS.i];let ok;if(q.t==='say'){stopRec();$$('#lBody 
 function addCmp(id,label,nat){['#lMic','#lMicT'].forEach(k=>{const e=$(k);e&&e.remove()});$$('#lBody > .ghost.wide').forEach(e=>e.remove());$('#lBody').insertAdjacentHTML('beforeend',cmpHtml(id,label));cmpWire(id,nat);const el=document.getElementById(id);el&&setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'center'}),150)}
 function finishLesson(){const s=Math.round((Date.now()-LS.t0)/1000),acc=Math.round(LS.done/(LS.done+LS.errs+(LS.tries||0)*.5)*100),xp=15+(LS.errs||LS.tries?0:5),u=UNITS[LS.ui];LS.fin=1;
  if(LS.ui===S.path.u&&LS.li===S.path.l){S.path.l=Math.min(5,S.path.l+1)}
- const its=u.items.slice(LS.li*2,LS.li*2+2);its.forEach(it=>{const p=core(it.p);if(!S.phrases.some(x=>x.p.toLowerCase()===p.toLowerCase()))S.phrases.push({id:Math.random().toString(36).slice(2),p,m:it.m,ex:it.ex,box:1,due:addDays(dkey(),1),src:'Lesson'})});
+ const its=u.items.slice(LS.li*2,LS.li*2+2);its.forEach(it=>{const p=core(it.p);if(!S.phrases.some(x=>x.p.toLowerCase()===p.toLowerCase()))S.phrases.push({id:Math.random().toString(36).slice(2),p,m:it.m,ex:it.ex,box:1,due:dkey(),src:'Lesson'})});
  mark('lesson');addXP(xp,false);save();sfx.win();confetti();$('#lPbar').style.width='100%';
  $('#lBody').innerHTML=`<div class="fin pop"><div class="sq" style="${sq('trophy')}"></div><h1>Lesson complete!</h1><p class="muted">${esc(u.t)} · lesson ${LS.li+1} of 5</p>
  <div class="fstats"><div style="background:linear-gradient(135deg,#F5B700,#F59E0B)">TOTAL XP<b>+${xp}</b></div><div style="background:linear-gradient(135deg,#10B981,#059669)">ACCURACY<b>${acc}%</b></div><div style="background:linear-gradient(135deg,#6246EA,#8B5CF6)">TIME<b>${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}</b></div></div>
@@ -1713,7 +1714,7 @@ function u2Cnt(k){return u2P().tasks[k]||0}
 function u2Done(k,n=1){const p=u2P();p.tasks[k]=(p.tasks[k]||0)+n;save();try{renderHome()}catch(e){}}
 function u2Time(sec){if(!(sec>0))return;const p=u2P();p.sec=(p.sec||0)+Math.min(sec,3600);save()}
 function u2Used(t){return U2.P.map((p,i)=>U2RE[i].test(t||'')?i:-1).filter(i=>i>=0)}
-function u2PBdone(){return U2PB.every(r=>u2Cnt(r[0])>=r[3])}
+function u2PBdone(){const p=u2P();if(p&&p.out&&u2Cnt('call_mission')>=1)return true;return U2PB.every(r=>u2Cnt(r[0])>=r[3])}
 function u2Steps(){const p=u2P();return [p.l>=1,p.l>=2,p.l>=3,p.l>=4,p.l>=5,!!p.story,u2PBdone(),!!p.check]}
 async function sayU(t,rate=1){for(const n of (U2.pk||['u2a','u2b'])){const p=await pack(n);if(p&&p[t])return playData(p[t],rate)}(window.__miss=window.__miss||[]).push(t);return fallbackSay(t,rate)}
 let u2tok=0,u2rec=null;
@@ -1738,7 +1739,7 @@ function u2Check(q){const ok=sel===q.o[0];
  if(!ok&&!q.tried){q.tried=1;LS.tries++;sfx.bad();$$('#lBody .opt.sel').forEach(b=>{b.classList.remove('sel');b.classList.add('bad');b.disabled=true});sel=null;setBtn('Pick another answer',true,()=>{});foot('bad','Not quite — try once more',u2Hint(q));if(q.audio)sayU(q.audio);setTimeout(()=>{const o=$('#lBody .opt:not([disabled])');o&&o.scrollIntoView({block:'center',behavior:'smooth'})},350);return}
  $$('#lBody .opt').forEach(b=>{if(b.dataset.v===q.o[0])b.classList.add('ok');else if(b.classList.contains('sel')&&!ok)b.classList.add('bad');b.disabled=true});
  if(ok){q.res=q.tried?.5:1;LS.done++;sfx.ok();foot('ok',U2PRAISE[Math.floor(Math.random()*5)],q.t==='notice'?`<b>${esc(U2.P[q.ph].p)}</b> — ${esc(U2.P[q.ph].m)}`:'')}
- else{q.res=0;LS.errs++;sfx.bad();const again=LS.kind!=='u2c'&&!q.again;if(again){LS.q.push(Object.assign({},q,{again:1,tried:0,res:null,opts:null}));LS.total++}foot('bad','The answer is:',`<b>${esc(q.o[0])}</b>${again?'<br>You will see this one again at the end.':''}`)}
+ else{q.res=0;LS.errs++;sfx.bad();const again=LS.kind!=='u2c'&&LS.kind!=='u2x'&&!q.again;if(again){LS.q.push(Object.assign({},q,{again:1,tried:0,res:null,opts:null}));LS.total++}foot('bad','The answer is:',`<b>${esc(q.o[0])}</b>${again?'<br>You will see this one again at the end.':''}`)}
  u2Go()}
 function u2Adv(){u2Quiet();stopVoice();LS.i++;if(LS.i>=LS.q.length)u2Finish();else renderQ()}
 function u2Go(label){$('#lPbar').style.width=(Math.min(LS.i+1,LS.total)/LS.total*100)+'%';setBtn(label||'Continue',false,u2Adv)}
@@ -1804,6 +1805,7 @@ function u2Render(q,B){$('#lPbar').style.width=(LS.i/LS.total*100)+'%';let h='';
   return}}
 
 /* ---------- start each part ---------- */
+function u2TestOut(){const q=[];U2.lessons.forEach(L=>{const c=L.q.filter(x=>['best','fix'].includes(x.t));c.sort(()=>Math.random()-.5).slice(0,2).forEach(x=>q.push(Object.assign({},x)))});u2Open('u2x',q.slice(0,10),{L:U2.lessons[0]})}
 function u2Lesson(i){const L=U2.lessons[i],q=L.q.map(x=>Object.assign({},x));LS=null;u2Open('u2l',q,{L,li:i})}
 function u2Story(){const q=[];U2.story.forEach((P,n)=>{q.push({t:'pass',n});P.q.forEach(x=>q.push({t:'sq',q:x.q,o:x.o}));q.push({t:'read',text:P.read})});u2Open('u2s',q)}
 function u2Review(){const p=u2P(),pool=U2.lessons.slice(0,Math.max(1,p.l)).flatMap((L,li)=>L.q.filter(x=>['notice','best','fix','rev','revl'].includes(x.t)).map(x=>Object.assign({},x,{src:x.src?null:'Lesson '+(li+1),L})));
@@ -1824,10 +1826,11 @@ function u2Start(k){const p=u2P();if(k==='lesson')return p.l>=5?toast('All 5 les
 function u2Finish(){const s=Math.round((Date.now()-LS.t0)/1000);LS.fin=1;u2Time(s);const acc=Math.round(Math.max(0,LS.done-LS.tries)/Math.max(1,LS.done+LS.errs)*100),p=u2P();
  const ST=(l,v,g)=>[l,v,g],XPg='linear-gradient(135deg,#F5B700,#F59E0B)',ACg='linear-gradient(135deg,#10B981,#059669)',TMg='linear-gradient(135deg,#6246EA,#8B5CF6)',tm=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
  sfx.win();confetti();
- if(LS.kind==='u2l'){const L=LS.L,first=p.l===LS.li;if(first)p.l=LS.li+1;L.ph.forEach(i=>{const P=U2.P[i],c=core(P.p),ln=L.scene.find(l=>U2RE[i].test(l[1]));if(!S.phrases.some(x=>x.p.toLowerCase()===c.toLowerCase()))S.phrases.push({id:Math.random().toString(36).slice(2),p:c,m:P.m,ex:ln?ln[1]:'',box:1,due:addDays(dkey(),1),src:'Lesson'})});
+ if(LS.kind==='u2l'){const L=LS.L,first=p.l===LS.li;if(first)p.l=LS.li+1;L.ph.forEach(i=>{const P=U2.P[i],c=core(P.p),ln=L.scene.find(l=>U2RE[i].test(l[1]));if(!S.phrases.some(x=>x.p.toLowerCase()===c.toLowerCase()))S.phrases.push({id:Math.random().toString(36).slice(2),p:c,m:P.m,ex:ln?ln[1]:'',box:1,due:dkey(),src:'Lesson'})});
   mark('lesson');addXP(15,false);save();
   return finCard('trophy','Lesson complete!',`${esc(U2.t)} · Lesson ${LS.li+1} of 5 · ${esc(L.day)}`,[ST('TOTAL XP','+15',XPg),ST('ACCURACY',acc+'%',ACg),ST('TIME',tm,TMg)],`<div class="cando"><span>YOU CAN NOW</span><b>${esc(L.end.replace(/^You can now /i,'').replace(/^./,c=>c.toUpperCase()))}</b></div><div class="card" style="text-align:left"><b>New phrases</b>${L.ph.map(i=>{const t=L.q.find(x=>x.t==='say'&&U2RE[i].test(x.text));return `<div class="ph-row"><button class="hear sm" data-u2="${esc(t?t.text:U2.P[i].p)}">🔊</button><div style="flex:1"><b>${esc(U2.P[i].p)}</b><div class="small muted">${esc(U2.P[i].m)}</div></div></div>`}).join('')}</div>${p.l===5&&first?'<p class="small muted center">📖 The unit story is now open.</p>':''}`)}
  if(LS.kind==='u2s'){const first=!p.story;p.story=1;mark('read');addXP(15,false);save();return finCard('trophy','Story done!','Both stories are now in your Read library.',[ST('TOTAL XP','+15',XPg),ST('ACCURACY',acc+'%',ACg),ST('TIME',tm,TMg)],first?'<div class="card u2can"><b>🏋️ The practice block is open.</b><p class="small muted" style="margin:4px 0 0">Banty calls, speaking tasks, shadowing, listening and writing. About 3 hours, in short pieces.</p></div>':'')}
+ if(LS.kind==='u2x'){p.outTry=1;if(acc>=80){p.l=5;p.story=1;p.out=1;U2.P.forEach(P=>{const c=core(P.p);if(!S.phrases.some(x=>x.p.toLowerCase()===c.toLowerCase()))S.phrases.push({id:Math.random().toString(36).slice(2),p:c,m:P.m,ex:'',box:1,due:dkey(),src:'Lesson'})});addXP(20,false);save();return finCard('trophy','You tested out!',`${acc}% correct · ${esc(U2.t)}`,[ST('TOTAL XP','+20',XPg),ST('ACCURACY',acc+'%',ACg),ST('TIME',tm,TMg)],'<div class="card u2can"><b>🎙 The Banty calls are open.</b><p class="small muted" style="margin:4px 0 0">Do the mission call, then take the checkpoint to finish the unit. Lessons and the story stay open if you want them.</p></div>')}save();return finCard('trophy','Good try!',`${acc}% correct. You need 80% to skip.`,[ST('ACCURACY',acc+'%',ACg),ST('TIME',tm,TMg)],'<div class="card u2can"><b>Start with Lesson '+(p.l+1)+'.</b><p class="small muted" style="margin:4px 0 0">You already know a lot, so it will go fast.</p></div>')}
  if(LS.kind==='u2r'){u2Done('review');mark('review');addXP(8,false);save();return finCard('trophy','Review done!','Phrases you review on time stay in your memory.',[ST('TOTAL XP','+8',XPg),ST('ACCURACY',acc+'%',ACg)])}
  if(LS.kind==='u2t'){const n=LS.q.filter(q=>q.pass).length;if(n)u2Done('tasks',n);addXP(n*3+4,false);save();return finCard('trophy','Speaking tasks done!',`${n} of ${LS.q.length} tasks passed. Tasks you did not pass come back next time.`,[ST('TOTAL XP','+'+(n*3+4),XPg),ST('PASSED',n+'/'+LS.q.length,ACg),ST('TIME',tm,TMg)])}
  if(LS.kind==='u2w'){const n=LS.q.filter(q=>q.pass).length;if(n)u2Done('write',n);addXP(n*3+2,false);save();return finCard('trophy','Writing done!',`${n} of ${LS.q.length} messages passed.`,[ST('TOTAL XP','+'+(n*3+2),XPg),ST('PASSED',n+'/'+LS.q.length,ACg)])}
@@ -1844,7 +1847,8 @@ function u2Home(){const p=u2P(),u=U2,st=u2Steps(),nd=st.filter(Boolean).length,c
  un.style.background='';
  const LT=U2.lessons,ty=['LESSON 1','LESSON 2','LESSON 3','LESSON 4','LESSON 5','STORY','PRACTICE','CHECKPOINT'],tt=LT.map(x=>x.t).concat([U2.story[0].title,'Banty calls and speaking tasks','Unit checkpoint']);
  const IC={done:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>',cur:'<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',lock:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'};
- $('#path').innerHTML=`<div class="phead"><div><b>${U2.lv||'B1'} · Chapter ${U2.ch?U2.ch.n:1}</b><span>${esc(U2.ch?U2.ch.t:u.t)} · ${nd} of 8 steps done</span></div><div class="pbarS"><i style="width:${nd/8*100}%"></i></div></div>`+st.map((d,i)=>{const k=d?'done':i===cur?'cur':'lock';return `<button class="prow ${k}" data-n="${i}"><span class="pi">${k==='lock'&&i<5?'<b style="font-size:17px;font-weight:900">'+(i+1)+'</b>':IC[k]}</span><span class="pt"><small>${ty[i]}${d?' · DONE':i===cur?' · NOW':''}</small><b>${esc(tt[i])}</b></span></button>`}).join('');
+ $('#path').innerHTML=`<div class="phead"><div><b>${U2.lv||'B1'} · Chapter ${U2.ch?U2.ch.n:1}</b><span>${esc(U2.ch?U2.ch.t:u.t)} · ${nd} of 8 steps done</span></div><div class="pbarS"><i style="width:${nd/8*100}%"></i></div></div>`+st.map((d,i)=>{const k=d?'done':i===cur?'cur':'lock';return `<button class="prow ${k}" data-n="${i}"><span class="pi">${k==='lock'&&i<5?'<b style="font-size:17px;font-weight:900">'+(i+1)+'</b>':IC[k]}</span><span class="pt"><small>${ty[i]}${d?' · DONE':i===cur?' · NOW':''}</small><b>${esc(tt[i])}</b></span></button>`}).join('')+(!p.story&&!p.outTry?`<button class="ghost wide" id="u2Out" style="margin-top:12px">Already know these phrases? Take a 3-minute test and skip to the Banty calls</button>`:'');
+ if($('#u2Out'))$('#u2Out').onclick=u2TestOut;
  $$('#path [data-n]').forEach(b=>b.onclick=()=>{const i=+b.dataset.n;if(i<5){if(i<=p.l&&i<5)return u2Lesson(i);return toast('Finish Lesson '+(p.l+1)+' first.',3000)}if(i===5)return u2Start('story');if(i===6){if(!p.story)return u2Start('tasks');$('#unitCheck').scrollIntoView({behavior:'smooth',block:'start'});return}return u2Start('check')});
  const nx=u2Up(),go=$('#goLesson');const isL=nx[0]==='lesson'&&p.l<5,nt=isL?LT[p.l].t:nx[1].replace(/^[^A-Za-z]+/,''),ns=isL?'Lesson '+(p.l+1)+' of 5 · about 7 min':esc(u.t);
  un.innerHTML=`<div class="ucont"><div><div class="lv">UNIT ${S.cu?+S.cu.split('-')[1]:1} · ${esc(u.t.toUpperCase())}</div><h2>${esc(nt)}</h2><p>${ns}</p></div>${bantySvg(64,'happy')}</div>`;un.appendChild(go);go.textContent=nd===0&&p.l===0?'Start':'Continue';go.onclick=()=>u2Start(nx[0]);
@@ -1879,7 +1883,7 @@ async function courseInit(){try{const [m,ix]=await Promise.all([fetch('course/ma
  S.us=S.us||{};if(!S.cu){S.cu='b1-01';S.us['b1-01']=S.u2||S.us['b1-01']}
  if(S.cu==='b1-01'){S.us['b1-01']=S.us['b1-01']||{l:0,story:0,tasks:{},sec:0};S.u2=S.us['b1-01']}else if(!(await cLoad(S.cu))){const keep=S.cu;cUse('b1-01');S.cu=keep;save();try{const pop=$('#wpop');pop.textContent="Can't load your unit right now. Check your internet — your progress is safe.";pop.classList.remove('hide');clearTimeout(pop._t);pop._t=setTimeout(()=>pop.classList.add('hide'),6000)}catch(e){}return}
  await cAdvance();save();if(!location.hash||location.hash==='#home')renderHome()}
-window.__cmap=()=>CMAP;window.__u2=()=>({U2,U2RE,U2PB});try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}courseInit();
+window.__cmap=()=>CMAP;window.__u2=()=>({U2,U2RE,U2PB});window.cStart=cStart;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}courseInit();
 
 function u2Lib(){return S.u2&&S.u2.story?U2.story.map(P=>({n:P.n,level:P.level,title:P.title,text:P.text,hard:P.hard})):[]}
 
