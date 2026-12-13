@@ -79,7 +79,8 @@
    "c1-18": "ok audio 170",
    "c1-19": "ok audio 168",
    "c1-20": "ok audio 161",
-   "c1-23": "error"
+   "c1-23": "error",
+   "c1-22": "ok audio 173"
   }
  },
  "errors": [
@@ -87,7 +88,7 @@
   "unit c1-16: c1-16 still invalid: ['P[2].k does not match its own phrase p', 'lesson 2 q12: ex does not use any of its phrases ph (fix the ex or widen the phrase pattern k)']",
   "unit c1-23: c1-23 write: answer was cut off (max_tokens)"
  ],
- "usd": 25.211776199999992,
- "el_chars": 208498,
- "updated": 1797126115.47662
+ "usd": 26.18666819999999,
+ "el_chars": 230704,
+ "updated": 1797126157.3190308
 }
