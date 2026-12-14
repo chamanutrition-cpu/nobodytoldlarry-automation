@@ -231,13 +231,13 @@ def write_unit(uid):
     user = (f'UNIT PLAN\nLevel: {lv}. {LEVELS[lv]["desc"]}\nChapter {ch["n"]}: {ch["t"]}\nUnit id: {uid}\nTitle: {x["t"]}\n'
             f'Premise: {x["d"]}\nGoal: {x["goal"]}\nLesson skills: {"; ".join(x["skills"])}\nGrammar: {x["grammar"]}\n'
             f'Key phrases (P, in this order): {json.dumps(x["phrases"])}\nWrite the full unit now as JSON.')
-    u = parse_json(ask(system_blocks(), user, 32000, uid + ' write'))
+    u = parse_json(ask(system_blocks(), user, 56000, uid + ' write'))
     for attempt in range(2):
         e = validate(u)
         if not e: break
         print('  fixing', e[:8], flush=True)
         u = parse_json(ask(system_blocks(), user + '\n\nYour previous answer had these problems:\n- ' + '\n- '.join(e[:40]) +
-                           '\nPrevious answer:\n' + json.dumps(u) + '\nReturn the full corrected unit as JSON.', 32000, uid + ' fix'))
+                           '\nPrevious answer:\n' + json.dumps(u) + '\nReturn the full corrected unit as JSON.', 56000, uid + ' fix'))
     r = parse_json(ask([{'type': 'text', 'text': REVIEW}], 'UNIT:\n' + json.dumps(u), 32000, uid + ' review'))
     if not validate(r): u = r
     else: print('  review result invalid, keeping writer version', validate(r)[:5], flush=True)
