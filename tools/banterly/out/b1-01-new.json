@@ -1,0 +1,24 @@
+{
+ "run": "b1-01-new",
+ "request": {
+  "run": "b1-01-new",
+  "steps": [
+   "units"
+  ],
+  "ids": [
+   "b1-01"
+  ],
+  "parallel": 1,
+  "audio_after": true,
+  "checkpoint": true,
+  "max_minutes": 60,
+  "tts_model": "eleven_v4_turbo",
+  "tts_parallel": 6
+ },
+ "started": 1797275408.3953435,
+ "steps": {},
+ "errors": [],
+ "usd": 0.862411,
+ "el_chars": 9082,
+ "updated": 1797275717.0165348
+}
