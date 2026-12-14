@@ -1,1 +1,1 @@
-{"run":"lt-1","ai":false,"journey":false,"play":true,"browsers":4}
+{"run":"lt-2","ai":true,"play":true,"journey":true,"browsers":4,"parallel":6}
