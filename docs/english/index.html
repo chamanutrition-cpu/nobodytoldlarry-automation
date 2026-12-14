@@ -730,7 +730,8 @@ async function sayWord(w){w=wkey(w);if(!w)return;const pk=wordPack(w);let p=awai
  if(p[w])return playData(p[w],0.95);for(const q of PASSAGES.concat(u2Lib())){const pp=await pack('w'+q.n);if(pp[w])return playData(pp[w],0.95)}return fallbackSay(w,0.8)}
 
 /* ---------- header & routing ---------- */
-function streak(){let k=dkey(),n=0;if(!S.days[k])k=addDays(k,-1);while(S.days[k]){n++;k=addDays(k,-1)}return n}
+function realDay(d){return !!d&&['lesson','checkpoint','talk','review','quick','shadow','readrec','diary'].some(x=>d[x])}
+function streak(){let k=dkey(),n=0;if(!realDay(S.days[k]))k=addDays(k,-1);while(realDay(S.days[k])){n++;k=addDays(k,-1)}return n}
 function level(){const t=S.tests.at(-1),s=[...S.sessions].reverse().find(x=>x.level);return (s&&(!t||s.date>t.date))?s.level:(t?t.level:'?')}
 function renderHeader(){$('#stStreak').textContent=streak();$('#stLevel').textContent=level()!=='?'?level():(S.lvk?String(S.lvk).replace('+',''):'Level ?');
  const h=new Date().getHours(),v=location.hash.slice(1),T={talk:'Talk with Banty',read:'Read',listen:'Listen',words:'Review',progress:'Me',test:'Level test'};$('#hello').textContent=T[v]||(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+(S.name?', '+S.name:'');
