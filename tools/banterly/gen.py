@@ -175,8 +175,8 @@ def validate(u):
             if not re.search('(' + p['k'] + r')\b', p.get('p', ''), re.I): e.append(f'P[{i}].k does not match its own phrase p')
     cast = u['cast']
     def uses(ex, ph):
-        try: return any(re.search(r'\b(' + P[i]['k'] + r')\b', ex or '', re.I) or re.search('(' + P[i]['k'] + r')\b', ex or '', re.I) for i in (ph or []) if 0 <= i < len(P))
-        except Exception: return True
+        from near import uses as _u
+        return any(_u(P, i, ex) for i in (ph or []) if 0 <= i < len(P))
     items = [(f'lesson {li+1} q{qi+1}', q) for li, L in enumerate(u.get('lessons', [])) for qi, q in enumerate(L.get('q', [])) if q.get('t') in ('play', 'mine')]
     items += [(f'tasks[{i}]', q) for i, q in enumerate(u.get('tasks', []))] + [(f'check[{i}]', q) for i, q in enumerate(u.get('check', [])) if q.get('t') == 'play']
     for w_, q in items:

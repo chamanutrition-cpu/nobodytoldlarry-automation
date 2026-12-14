@@ -47,7 +47,7 @@ def data_check(uid):
     items += [(f'task {i+1}', q) for i, q in enumerate(u['tasks'])] + [(f'check {i+1}', q) for i, q in enumerate(u['check']) if q['t'] == 'play']
     for w_, q in items:
         ph = [i for i in q.get('ph') or [] if 0 <= i < len(u['P'])]
-        if q.get('ex') and ph and not any(re.search('(' + u['P'][i]['k'] + r')\b', q['ex'], re.I) for i in ph):
+        if q.get('ex') and ph and not any(__import__('near').uses(u['P'], i, q['ex']) for i in ph):
             P.append(f'{w_}: the example answer does not use its target phrase ("{u["P"][ph[0]]["p"]}") — learners saying it would fail')
     stems = collections.Counter()
     for li, L in enumerate(u['lessons']):
