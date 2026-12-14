@@ -135,11 +135,12 @@
    "c2-38": "exists",
    "c1-34": "ok audio 166",
    "c2-40": "exists",
-   "c2-04": "ok audio 177"
+   "c2-04": "ok audio 177",
+   "c2-27": "ok audio 161"
   }
  },
  "errors": [],
  "usd": 15.054464000000003,
- "el_chars": 154502,
- "updated": 1797274179.683161
+ "el_chars": 160641,
+ "updated": 1797274191.506533
 }
