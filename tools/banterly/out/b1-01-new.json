@@ -16,9 +16,14 @@
   "tts_parallel": 6
  },
  "started": 1797275408.3953435,
- "steps": {},
+ "steps": {
+  "units": {
+   "b1-01": "ok audio 155"
+  }
+ },
  "errors": [],
- "usd": 0.862411,
+ "usd": 0.862,
  "el_chars": 9082,
- "updated": 1797275717.0165348
+ "updated": 1797275720.5875025,
+ "finished": 1797275720.5874953
 }
