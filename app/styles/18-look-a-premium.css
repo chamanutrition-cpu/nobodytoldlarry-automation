@@ -223,3 +223,5 @@ nav.tabs{background:rgba(255,255,255,.72)!important;;backdrop-filter:saturate(1.
 nav.tabs a[aria-current=page]::after{background:linear-gradient(90deg,#5B4BE8,#FF8A6B)!important;;width:16px;;margin-left:-8px;;border-radius:3px;;height:4px;}
 button.main:disabled,.main:disabled,.lfoot .main:disabled{background:rgba(23,20,43,.07)!important;;color:#9C99AE!important;;box-shadow:none!important;}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--glass:rgba(255,255,255,.95);}}
+
+.prow.cur .pt small{color:#B3361A!important}

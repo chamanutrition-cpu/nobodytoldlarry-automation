@@ -25,6 +25,7 @@ function summary(r){bubble('sum',`✅ Saved <b>${r.fixes}</b> fix${r.fixes===1?'
 function liveMark(txt){if(!cur)return;const {ok}=lcs(cur.text,txt);let last=-1;ok.forEach((v,i)=>{if(v)last=i});let k=0;
  $$('#rText .w').forEach(sp=>{if(!norm(sp.textContent)[0])return;sp.classList.toggle('hit',k<=last&&ok[k]);sp.classList.toggle('miss',k<=last&&!ok[k]);if(k===last){const r=sp.getBoundingClientRect(),bottom=innerHeight-callEl.offsetHeight-40;if(r.bottom>bottom||r.top<100)scrollBy({top:r.top-130,behavior:'smooth'})}k++})}
 async function startCall(who,opt={}){window.blog&&blog('call','start '+(opt.title||opt.u2||''));who='sam';if(call&&!call.done)return;stopReading();stopAll();
+ if(!window.ElevenLabsClient&&window.loadEL)await loadEL();
  const c=COACH[who],C=window.ElevenLabsClient&&window.ElevenLabsClient.Conversation;call={who,opt,t0:0,notes:null,heard:'',done:false,warm:opt.warm||warmFor(opt.title||'')};$('#u2Ph')&&$('#u2Ph').remove();if(opt.u2){call.u2set=new Set();const d=document.createElement('div');d.id='u2Ph';$('#callLog').before(d);u2PhBar(call)}$('#helpP').classList.add('hide');
  avatar($('#callAv'),who);$('#callName').textContent=c.n+(opt.reading?' · Reading':opt.title?' · '+opt.title:'');$('#callLog').innerHTML='';
  callEl.className=opt.reading?'dock':'full';document.body.classList.toggle('calling',!opt.reading);document.body.classList.toggle('docked',!!opt.reading);setEnd('End');
