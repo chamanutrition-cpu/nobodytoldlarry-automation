@@ -32,6 +32,12 @@ def cut(im, tol=34):
 for name, url in LIST.items():
     try:
         data = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'banterly'}), timeout=60).read()
+        if name.startswith('scene-'):
+            # full scene pictures: keep the background, 960 px wide
+            sd = os.path.join(os.path.dirname(OUT), 'scenes'); os.makedirs(sd, exist_ok=True)
+            im = Image.open(io.BytesIO(data)).convert('RGB'); s = 960 / im.width
+            im = im.resize((960, round(im.height * s)), Image.LANCZOS)
+            im.save(os.path.join(sd, name[6:] + '.webp'), 'WEBP', quality=84); print('ok', name, im.size); continue
         im = cut(Image.open(io.BytesIO(data)))
         im.save(os.path.join(OUT, f'{name}.webp'), 'WEBP', quality=90)
         im.save(os.path.join(OUT, f'{name}.png'), optimize=False)
