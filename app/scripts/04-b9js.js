@@ -33,3 +33,5 @@ const home=document.getElementById('v-home');if(home)new MutationObserver(()=>re
  function deco(){document.querySelectorAll('.tiles .tile:not([data-ic])').forEach(t=>{const k=IC[t.getAttribute('href')]||(t.id==='tileShadow'?'speak':t.id==='tileDiary'?'pen':'spark');const ic=t.querySelector('.tico,.wd');if(ic&&window.__icon){const n=document.createElement('span');n.className='tico2';n.innerHTML=__icon(k);ic.replaceWith(n);t.dataset.ic=k}});
   const qr=document.querySelector('#goQuick .qi');if(qr&&!qr.dataset.ic&&window.__icon){qr.innerHTML=__icon('zap');qr.dataset.ic=1}}
  new MutationObserver(()=>requestAnimationFrame(deco)).observe(document.getElementById('v-home')||document.body,{childList:true,subtree:true});setTimeout(deco,300)})();
+
+(function(){function peek(){const g=document.getElementById('goalCard'),b=document.querySelector('#brandB svg');if(g&&b&&!g.querySelector('.bpeek')){const d=document.createElement('div');d.className='bpeek';d.setAttribute('aria-hidden','true');d.appendChild(b.cloneNode(true));g.appendChild(d)}}setTimeout(peek,400);setTimeout(peek,2000)})();
