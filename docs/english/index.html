@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Banterly</title>
 <meta name="robots" content="noindex">
-<meta name="app-version" content="v41">
+<meta name="app-version" content="v42">
 <meta name="theme-color" content="#F6F6FA">
 <script>document.documentElement.dataset.theme="light"</script>
 <meta name="mobile-web-app-capable" content="yes">
@@ -1067,6 +1067,31 @@ header.top{z-index:2}main.col{position:relative;z-index:1}
 .sgf{flex:none;width:22px;height:26px}.sgf svg{width:100%;height:100%;fill:#FF8A3D}
 .sgt{flex:1;font-weight:800;font-size:14px;color:#8A3A0E}
 .sgbar{flex:none;width:72px;height:8px;border-radius:99px;background:#FFD9C2;overflow:hidden}.sgbar i{display:block;height:100%;background:#FF8A3D;border-radius:99px}
+
+/* Big Banty scenes */
+.scnband{border-radius:28px;overflow:hidden;margin:2px 0 16px;box-shadow:0 5px 0 #D8D0FF;background:#E9E4FF;aspect-ratio:16/8.4}
+.scnband .scn,.scnw .scn{display:block;width:100%;height:100%;object-fit:cover;object-position:62% 62%}
+.has-scn #goalCard .bpeek{display:none}
+.scncard{padding-top:0!important;overflow:hidden!important;min-height:0!important}
+.scncard .bp-banner,.scncard .bp-hero,.scncard #talkHeroB{display:none!important}
+.scnw{position:relative;margin:0 -18px 14px;aspect-ratio:16/8;overflow:hidden;background:var(--accsoft)}
+.bhero.scncard{flex-direction:column;align-items:stretch;gap:0}
+.scnw .mchip{font-size:12px;padding:6px 10px;color:var(--accbg,#C8431D)!important;border-color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.scnw .mchip0{top:16px;left:14px}.scnw .mchip1{top:56px;left:30%}.scnw .mchip2{top:100px;left:12px}
+
+/* Lesson: new phrase hangs on a pin, teacher Banty points at it */
+.lph.hang{position:relative;margin-top:44px!important;border:3px solid #2A2552!important;border-radius:22px!important;box-shadow:0 5px 0 #2A2552!important;overflow:visible!important}
+.hpin{position:absolute;left:50%;top:-44px;width:140px;height:44px;transform:translateX(-50%);pointer-events:none;
+ background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 44'><path d='M70 9 12 44M70 9l58 35' stroke='%23A7A3BF' stroke-width='3' fill='none'/><circle cx='70' cy='10' r='9' fill='%232A2552'/></svg>") center/contain no-repeat}
+.hlab{display:block;font-weight:800;font-size:13px;color:var(--accink,#3B2FB0);margin:0 0 4px}
+.bp-teach{position:fixed;right:-6px;bottom:104px;height:188px;width:auto;z-index:3;pointer-events:none;animation:mteach .5s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes mteach{from{transform:translateX(70px);opacity:0}to{transform:none;opacity:1}}
+@media (max-height:740px){.bp-teach{display:none}}
+@media (prefers-reduced-motion:reduce){.bp-teach{animation:none}}
+#v-words .unit.scncard{display:block!important}
+.scncard>.scnw{width:auto;max-width:none!important;flex:none;align-self:stretch}
+.lph.hang{padding-top:34px!important}
+.lph.hang .hlab{position:absolute;top:12px;left:18px;margin:0}
 </style>
 </head>
 <body>
@@ -2856,7 +2881,7 @@ function place(){
 }
 function S_done(){try{const t=document.querySelectorAll('#todayL .tdr');return t.length&&[...t].every(x=>x.classList.contains('ok'))}catch(e){return false}}
 let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;place()})}).observe(document.body,{childList:true,subtree:true});setTimeout(place,300);
-['cheer','oops','think','sleep','phone','read','trophy','bell','winter'].forEach(n=>{const i=new Image();i.src=P(n)});
+['cheer','oops','think','sleep','phone','read','trophy','bell','winter','teach'].forEach(n=>{const i=new Image();i.src=P(n)});
 })();
 
 /* seasonal theme: winter (Dec to Feb) */
@@ -2898,7 +2923,7 @@ window.readyPeek=function(done){var r=window.matchMedia&&matchMedia('(prefers-re
  stage.appendChild(el('div','rpcloud','<svg viewBox="0 0 400 90" preserveAspectRatio="none"><path d="M0 90V62c18-4 30-2 40 4 6-24 34-36 58-26 14-22 48-26 66-6 18-10 40-4 50 10 16-10 38-8 50 6 14-14 40-14 54 2 22-8 40 0 82 4v44z"/></svg>'));
  o.appendChild(stage);var t=document.createElement('p');t.textContent='Getting your plan ready…';o.appendChild(t);
  document.body.appendChild(o);
- setTimeout(function(){o.classList.add('out');done&&done()},1700);
+ setTimeout(function(){t.remove();o.setAttribute('aria-hidden','true');o.classList.add('out');done&&done()},1700);
  setTimeout(function(){o.remove()},2300)};
 
 function small(){document.querySelectorAll('.obhero.obsm:empty').forEach(function(h){h.appendChild(clouds(3));if(window.bantyPose)h.appendChild(window.bantyPose(h.classList.contains('obbell')?'bell':'trophy','bp-ob'))})}
@@ -2938,6 +2963,39 @@ function sgoal(){var g=document.getElementById('goalCard');if(!g)return;var S={}
  var w=Math.min(100,Math.round(n/goal*100))+'%';if(row.querySelector('.sgt').textContent!==txt)row.querySelector('.sgt').textContent=txt;var bar=row.querySelector('.sgbar i');if(bar.style.width!==w)bar.style.width=w}
 var _a=apply;apply=function(){_a();sgoal()};
 setTimeout(apply,300);
+})();
+</script>
+<script id="scenejs">/* Airlearn ideas #1 and #5: big Banty scenes at the top of each tab,
+   and a "new phrase" card hanging on a pin with teacher Banty pointing at it. */
+(function(){
+function scene(name,alt){var i=new Image();i.src='img/scenes/'+name+'.webp';i.alt='';i.setAttribute('aria-hidden','true');i.className='scn';i.width=960;i.height=540;i.decoding='async';return i}
+
+function home(){var v=document.getElementById('v-home'),g=document.getElementById('goalCard');if(!v||!g||v.querySelector('.scnband'))return;
+ var b=document.createElement('div');b.className='scnband';b.appendChild(scene('learn'));g.parentNode.insertBefore(b,g);document.documentElement.classList.add('has-scn')}
+
+function banner(card,name){if(!card||card.classList.contains('scncard'))return;card.classList.add('scncard');var w=document.createElement('div');w.className='scnw';w.appendChild(scene(name));card.insertBefore(w,card.firstChild);return w}
+
+function tabs(){
+ banner(document.querySelector('#v-words .unit'),'review');
+ banner(document.querySelector('#v-progress>.card:first-of-type'),'me');
+ var h=document.querySelector('#v-talk .bhero');if(h&&!h.classList.contains('scncard')){var w=banner(h,'talk');
+  var c=document.querySelector('#talkHeroB .mchips');if(w&&c)w.appendChild(c)}
+}
+
+/* lesson: "say it" phrase on a hanging card, teacher Banty pointing */
+function lesson(){var body=document.getElementById('lBody');if(!body)return;var card=body.querySelector('.lph');
+ var t=null;try{var L=window.__ls&&__ls();t=L&&!L.fin&&L.q[L.i]?L.q[L.i].t:null}catch(e){}
+ var teach=body.querySelector('.bp-teach');
+ if(!card||t!=='say'){if(teach)teach.remove();return}
+ if(!card.classList.contains('hang')){card.classList.add('hang');
+  var pin=document.createElement('span');pin.className='hpin';pin.setAttribute('aria-hidden','true');card.insertBefore(pin,card.firstChild);
+  var lab=document.createElement('span');lab.className='hlab';lab.textContent='New phrase';card.insertBefore(lab,pin.nextSibling)}
+ if(!teach&&window.bantyPose){teach=window.bantyPose('teach','bp-teach');body.appendChild(teach)}}
+
+function run(){home();tabs();lesson()}
+var q=0;new MutationObserver(function(){if(q)return;q=requestAnimationFrame(function(){q=0;run()})}).observe(document.body,{childList:true,subtree:true});
+setTimeout(run,250);
+['learn','review','talk','me'].forEach(function(n,k){setTimeout(function(){var i=new Image();i.src='img/scenes/'+n+'.webp'},2500+k*400)});
 })();
 </script>
 </body>

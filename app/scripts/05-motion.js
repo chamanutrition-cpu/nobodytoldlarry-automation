@@ -29,7 +29,7 @@ window.readyPeek=function(done){var r=window.matchMedia&&matchMedia('(prefers-re
  stage.appendChild(el('div','rpcloud','<svg viewBox="0 0 400 90" preserveAspectRatio="none"><path d="M0 90V62c18-4 30-2 40 4 6-24 34-36 58-26 14-22 48-26 66-6 18-10 40-4 50 10 16-10 38-8 50 6 14-14 40-14 54 2 22-8 40 0 82 4v44z"/></svg>'));
  o.appendChild(stage);var t=document.createElement('p');t.textContent='Getting your plan ready…';o.appendChild(t);
  document.body.appendChild(o);
- setTimeout(function(){o.classList.add('out');done&&done()},1700);
+ setTimeout(function(){t.remove();o.setAttribute('aria-hidden','true');o.classList.add('out');done&&done()},1700);
  setTimeout(function(){o.remove()},2300)};
 
 function small(){document.querySelectorAll('.obhero.obsm:empty').forEach(function(h){h.appendChild(clouds(3));if(window.bantyPose)h.appendChild(window.bantyPose(h.classList.contains('obbell')?'bell':'trophy','bp-ob'))})}

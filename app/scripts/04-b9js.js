@@ -54,7 +54,7 @@ function place(){
 }
 function S_done(){try{const t=document.querySelectorAll('#todayL .tdr');return t.length&&[...t].every(x=>x.classList.contains('ok'))}catch(e){return false}}
 let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;place()})}).observe(document.body,{childList:true,subtree:true});setTimeout(place,300);
-['cheer','oops','think','sleep','phone','read','trophy','bell','winter'].forEach(n=>{const i=new Image();i.src=P(n)});
+['cheer','oops','think','sleep','phone','read','trophy','bell','winter','teach'].forEach(n=>{const i=new Image();i.src=P(n)});
 })();
 
 /* seasonal theme: winter (Dec to Feb) */

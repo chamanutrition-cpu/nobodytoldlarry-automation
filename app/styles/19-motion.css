@@ -90,3 +90,28 @@ header.top{z-index:2}main.col{position:relative;z-index:1}
 .sgf{flex:none;width:22px;height:26px}.sgf svg{width:100%;height:100%;fill:#FF8A3D}
 .sgt{flex:1;font-weight:800;font-size:14px;color:#8A3A0E}
 .sgbar{flex:none;width:72px;height:8px;border-radius:99px;background:#FFD9C2;overflow:hidden}.sgbar i{display:block;height:100%;background:#FF8A3D;border-radius:99px}
+
+/* Big Banty scenes */
+.scnband{border-radius:28px;overflow:hidden;margin:2px 0 16px;box-shadow:0 5px 0 #D8D0FF;background:#E9E4FF;aspect-ratio:16/8.4}
+.scnband .scn,.scnw .scn{display:block;width:100%;height:100%;object-fit:cover;object-position:62% 62%}
+.has-scn #goalCard .bpeek{display:none}
+.scncard{padding-top:0!important;overflow:hidden!important;min-height:0!important}
+.scncard .bp-banner,.scncard .bp-hero,.scncard #talkHeroB{display:none!important}
+.scnw{position:relative;margin:0 -18px 14px;aspect-ratio:16/8;overflow:hidden;background:var(--accsoft)}
+.bhero.scncard{flex-direction:column;align-items:stretch;gap:0}
+.scnw .mchip{font-size:12px;padding:6px 10px;color:var(--accbg,#C8431D)!important;border-color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.scnw .mchip0{top:16px;left:14px}.scnw .mchip1{top:56px;left:30%}.scnw .mchip2{top:100px;left:12px}
+
+/* Lesson: new phrase hangs on a pin, teacher Banty points at it */
+.lph.hang{position:relative;margin-top:44px!important;border:3px solid #2A2552!important;border-radius:22px!important;box-shadow:0 5px 0 #2A2552!important;overflow:visible!important}
+.hpin{position:absolute;left:50%;top:-44px;width:140px;height:44px;transform:translateX(-50%);pointer-events:none;
+ background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 44'><path d='M70 9 12 44M70 9l58 35' stroke='%23A7A3BF' stroke-width='3' fill='none'/><circle cx='70' cy='10' r='9' fill='%232A2552'/></svg>") center/contain no-repeat}
+.hlab{display:block;font-weight:800;font-size:13px;color:var(--accink,#3B2FB0);margin:0 0 4px}
+.bp-teach{position:fixed;right:-6px;bottom:104px;height:188px;width:auto;z-index:3;pointer-events:none;animation:mteach .5s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes mteach{from{transform:translateX(70px);opacity:0}to{transform:none;opacity:1}}
+@media (max-height:740px){.bp-teach{display:none}}
+@media (prefers-reduced-motion:reduce){.bp-teach{animation:none}}
+#v-words .unit.scncard{display:block!important}
+.scncard>.scnw{width:auto;max-width:none!important;flex:none;align-self:stretch}
+.lph.hang{padding-top:34px!important}
+.lph.hang .hlab{position:absolute;top:12px;left:18px;margin:0}
