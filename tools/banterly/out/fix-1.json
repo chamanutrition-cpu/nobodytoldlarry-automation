@@ -12,9 +12,17 @@
   "tts_parallel": 6
  },
  "started": 1797421817.9400656,
- "steps": {},
- "errors": [],
- "usd": 0.291348,
- "el_chars": 0,
- "updated": 1797421897.6316817
+ "steps": {
+  "fix": {
+   "a2-10": "fixed 1 problems, 0 new clips",
+   "a2-15": "error",
+   "a2-18": "fixed 1 problems, 1 new clips"
+  }
+ },
+ "errors": [
+  "fix a2-15: still invalid ['P[5].k does not match its own phrase p']"
+ ],
+ "usd": 1.195996,
+ "el_chars": 85,
+ "updated": 1797422145.705134
 }
