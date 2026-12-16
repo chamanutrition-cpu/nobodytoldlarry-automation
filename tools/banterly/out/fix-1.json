@@ -18,13 +18,14 @@
    "a2-15": "error",
    "a2-18": "fixed 1 problems, 1 new clips",
    "b1-02": "fixed 1 problems, 1 new clips",
-   "b1-11": "fixed 1 problems, 0 new clips"
+   "b1-11": "fixed 1 problems, 0 new clips",
+   "b1-20": "fixed 1 problems, 0 new clips"
   }
  },
  "errors": [
   "fix a2-15: still invalid ['P[5].k does not match its own phrase p']"
  ],
- "usd": 1.816548,
+ "usd": 2.141468,
  "el_chars": 162,
- "updated": 1797422315.0945375
+ "updated": 1797422403.937747
 }
