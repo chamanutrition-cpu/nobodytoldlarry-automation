@@ -46,7 +46,7 @@ function place(){
  set('#v-progress>.card:first-of-type','trophy','bp-banner');
  set('#v-read .unit','read','bp-banner');set('#v-listen .unit','think','bp-banner');
  const th=document.getElementById('talkHeroB');if(th&&!th.querySelector('.bpose')){th.innerHTML='';th.appendChild(img('phone','bp-hero'))}
- const g=document.getElementById('goalCard');if(g){const pk=g.querySelector('.bpeek');const d=(S_done());const want=d?'cheer':'bell';if(pk&&pk.dataset.p!==want){pk.innerHTML='';pk.appendChild(img(want));pk.dataset.p=want}}
+ const g=document.getElementById('goalCard');if(g){const pk=g.querySelector('.bpeek');const d=(S_done());const want=d?'cheer':(document.documentElement.classList.contains('winter')?'winter':'bell');if(pk&&pk.dataset.p!==want){pk.innerHTML='';pk.appendChild(img(want));pk.dataset.p=want}}
  document.querySelectorAll('.fbb.ok svg,.fbb.bad svg').forEach(s=>{const ok=s.closest('.fbb').classList.contains('ok');s.replaceWith(img(ok?'cheer':'oops','bp-fb'))});
  document.querySelectorAll('.fin .banty,.fin .sq').forEach(s=>{if(!s.dataset.bp){s.dataset.bp=1;s.replaceWith(img('trophy','bp-fin'))}});
  const fl=document.querySelector('#flash .card.center');if(fl&&!fl.querySelector('.bpose')){const e=fl.firstElementChild;if(e&&/font-size:56px/.test(e.getAttribute('style')||'')){e.replaceWith(img(/No phrases/.test(fl.textContent)?'think':'sleep','bp-empty'))}}
@@ -54,5 +54,13 @@ function place(){
 }
 function S_done(){try{const t=document.querySelectorAll('#todayL .tdr');return t.length&&[...t].every(x=>x.classList.contains('ok'))}catch(e){return false}}
 let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;place()})}).observe(document.body,{childList:true,subtree:true});setTimeout(place,300);
-['cheer','oops','think','sleep','phone','read','trophy','bell'].forEach(n=>{const i=new Image();i.src=P(n)});
+['cheer','oops','think','sleep','phone','read','trophy','bell','winter'].forEach(n=>{const i=new Image();i.src=P(n)});
+})();
+
+/* seasonal theme: winter (Dec to Feb) */
+(function(){const m=new Date().getMonth();if(!(m===11||m<=1))return;document.documentElement.classList.add('winter');
+ function snow(){if(document.getElementById('snowfx')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const d=document.createElement('div');d.id='snowfx';d.setAttribute('aria-hidden','true');
+  for(let i=0;i<16;i++){const f=document.createElement('i');const s=4+Math.random()*6;f.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${9+Math.random()*9}s;animation-delay:-${Math.random()*15}s;opacity:${.45+Math.random()*.45}`;d.appendChild(f)}document.body.appendChild(d)}
+ function cap(){const u=document.querySelector('#v-home .unit');if(u&&!u.querySelector(':scope>.snowcap')){const c=document.createElement('div');c.className='snowcap';c.setAttribute('aria-hidden','true');c.innerHTML='<svg viewBox="0 0 360 30" preserveAspectRatio="none"><path d="M0 14c18-14 40-14 58 0 10 8 18 14 30 6 14-10 30-14 46-2 12 9 22 12 36 2 18-12 40-12 58 2 9 7 20 9 32 0 16-12 40-14 58-2 10 7 20 12 30 4 6-5 9-8 12-10V0H0z" fill="#fff"/></svg>';u.prepend(c)}}
+ snow();new MutationObserver(()=>requestAnimationFrame(cap)).observe(document.getElementById('v-home')||document.body,{childList:true,subtree:true});setTimeout(cap,500);setTimeout(cap,2500);
 })();

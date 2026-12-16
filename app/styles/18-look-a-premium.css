@@ -429,3 +429,12 @@ nav.tabs a[aria-current=page] svg.tic{transform:translateY(-2px) scale(1.12)}
 .lvfoot b{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em}.lvfoot span{font-size:13.5px;color:#4D5A73}
 .lvn{font-weight:800;color:#1E58B5!important;white-space:nowrap}
 .lvbar{height:10px;border-radius:99px;background:#fff;margin-top:8px;overflow:hidden}.lvbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#6B5CFF,#3D8BFF)}
+/* winter */
+#snowfx{position:fixed;inset:0;pointer-events:none;z-index:15;overflow:hidden}
+#snowfx i{position:absolute;top:-12px;border-radius:50%;background:#C9DDFF;box-shadow:0 0 6px rgba(160,190,255,.6);animation:snowfall linear infinite}
+@keyframes snowfall{0%{transform:translate3d(0,-10px,0)}50%{transform:translate3d(14px,50vh,0)}100%{transform:translate3d(-8px,105vh,0)}}
+body:has(#lesson:not(.hide)) #snowfx,body.calling #snowfx{display:none}
+.winter #v-home .unit{overflow:visible!important}
+.snowcap{position:absolute;left:-4px;right:-4px;top:-10px;height:30px;z-index:3;pointer-events:none;filter:drop-shadow(0 3px 0 rgba(200,215,255,.7))}
+.snowcap svg{width:100%;height:100%;display:block}
+.winter #v-home .unit .uhero{margin-top:8px}

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Banterly</title>
 <meta name="robots" content="noindex">
-<meta name="app-version" content="v37">
+<meta name="app-version" content="v38">
 <meta name="theme-color" content="#F6F6FA">
 <script>document.documentElement.dataset.theme="light"</script>
 <meta name="mobile-web-app-capable" content="yes">
@@ -966,6 +966,15 @@ nav.tabs a[aria-current=page] svg.tic{transform:translateY(-2px) scale(1.12)}
 .lvfoot b{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em}.lvfoot span{font-size:13.5px;color:#4D5A73}
 .lvn{font-weight:800;color:#1E58B5!important;white-space:nowrap}
 .lvbar{height:10px;border-radius:99px;background:#fff;margin-top:8px;overflow:hidden}.lvbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#6B5CFF,#3D8BFF)}
+/* winter */
+#snowfx{position:fixed;inset:0;pointer-events:none;z-index:15;overflow:hidden}
+#snowfx i{position:absolute;top:-12px;border-radius:50%;background:#C9DDFF;box-shadow:0 0 6px rgba(160,190,255,.6);animation:snowfall linear infinite}
+@keyframes snowfall{0%{transform:translate3d(0,-10px,0)}50%{transform:translate3d(14px,50vh,0)}100%{transform:translate3d(-8px,105vh,0)}}
+body:has(#lesson:not(.hide)) #snowfx,body.calling #snowfx{display:none}
+.winter #v-home .unit{overflow:visible!important}
+.snowcap{position:absolute;left:-4px;right:-4px;top:-10px;height:30px;z-index:3;pointer-events:none;filter:drop-shadow(0 3px 0 rgba(200,215,255,.7))}
+.snowcap svg{width:100%;height:100%;display:block}
+.winter #v-home .unit .uhero{margin-top:8px}
 </style>
 </head>
 <body>
@@ -2742,7 +2751,7 @@ function place(){
  set('#v-progress>.card:first-of-type','trophy','bp-banner');
  set('#v-read .unit','read','bp-banner');set('#v-listen .unit','think','bp-banner');
  const th=document.getElementById('talkHeroB');if(th&&!th.querySelector('.bpose')){th.innerHTML='';th.appendChild(img('phone','bp-hero'))}
- const g=document.getElementById('goalCard');if(g){const pk=g.querySelector('.bpeek');const d=(S_done());const want=d?'cheer':'bell';if(pk&&pk.dataset.p!==want){pk.innerHTML='';pk.appendChild(img(want));pk.dataset.p=want}}
+ const g=document.getElementById('goalCard');if(g){const pk=g.querySelector('.bpeek');const d=(S_done());const want=d?'cheer':(document.documentElement.classList.contains('winter')?'winter':'bell');if(pk&&pk.dataset.p!==want){pk.innerHTML='';pk.appendChild(img(want));pk.dataset.p=want}}
  document.querySelectorAll('.fbb.ok svg,.fbb.bad svg').forEach(s=>{const ok=s.closest('.fbb').classList.contains('ok');s.replaceWith(img(ok?'cheer':'oops','bp-fb'))});
  document.querySelectorAll('.fin .banty,.fin .sq').forEach(s=>{if(!s.dataset.bp){s.dataset.bp=1;s.replaceWith(img('trophy','bp-fin'))}});
  const fl=document.querySelector('#flash .card.center');if(fl&&!fl.querySelector('.bpose')){const e=fl.firstElementChild;if(e&&/font-size:56px/.test(e.getAttribute('style')||'')){e.replaceWith(img(/No phrases/.test(fl.textContent)?'think':'sleep','bp-empty'))}}
@@ -2750,7 +2759,15 @@ function place(){
 }
 function S_done(){try{const t=document.querySelectorAll('#todayL .tdr');return t.length&&[...t].every(x=>x.classList.contains('ok'))}catch(e){return false}}
 let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;place()})}).observe(document.body,{childList:true,subtree:true});setTimeout(place,300);
-['cheer','oops','think','sleep','phone','read','trophy','bell'].forEach(n=>{const i=new Image();i.src=P(n)});
+['cheer','oops','think','sleep','phone','read','trophy','bell','winter'].forEach(n=>{const i=new Image();i.src=P(n)});
+})();
+
+/* seasonal theme: winter (Dec to Feb) */
+(function(){const m=new Date().getMonth();if(!(m===11||m<=1))return;document.documentElement.classList.add('winter');
+ function snow(){if(document.getElementById('snowfx')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const d=document.createElement('div');d.id='snowfx';d.setAttribute('aria-hidden','true');
+  for(let i=0;i<16;i++){const f=document.createElement('i');const s=4+Math.random()*6;f.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${9+Math.random()*9}s;animation-delay:-${Math.random()*15}s;opacity:${.45+Math.random()*.45}`;d.appendChild(f)}document.body.appendChild(d)}
+ function cap(){const u=document.querySelector('#v-home .unit');if(u&&!u.querySelector(':scope>.snowcap')){const c=document.createElement('div');c.className='snowcap';c.setAttribute('aria-hidden','true');c.innerHTML='<svg viewBox="0 0 360 30" preserveAspectRatio="none"><path d="M0 14c18-14 40-14 58 0 10 8 18 14 30 6 14-10 30-14 46-2 12 9 22 12 36 2 18-12 40-12 58 2 9 7 20 9 32 0 16-12 40-14 58-2 10 7 20 12 30 4 6-5 9-8 12-10V0H0z" fill="#fff"/></svg>';u.prepend(c)}}
+ snow();new MutationObserver(()=>requestAnimationFrame(cap)).observe(document.getElementById('v-home')||document.body,{childList:true,subtree:true});setTimeout(cap,500);setTimeout(cap,2500);
 })();
 </script>
 </body>
