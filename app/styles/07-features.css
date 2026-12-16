@@ -1,10 +1,10 @@
 
-.game{text-align:center}
-.bigplay{width:110px;height:110px;border-radius:50%;font-size:40px;padding:0;margin:8px auto 6px}
-.prog{height:8px;border-radius:4px;background:var(--sky);overflow:hidden;margin:6px 0 14px}.prog i{display:block;height:100%;background:var(--green);transition:width .3s}
-.ans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:12px}
-.ans button{font-size:24px;min-height:72px}
-.ans button.right{background:var(--green);color:#fff}.ans button.wrong{background:var(--red);color:#fff}
-.diff span{padding:2px 4px;border-radius:6px;margin:1px;display:inline-block}.diff .hit{background:var(--greensoft)}.diff .miss{background:var(--redsoft);color:var(--red);font-weight:700}
-.fb{border-radius:16px;padding:12px 14px;margin-top:12px;text-align:left}
-.fb.ok{background:var(--greensoft)}.fb.no{background:var(--redsoft)}
+.game{text-align:center;}
+.bigplay{width:110px;;height:110px;;border-radius:50%;;font-size:40px;;padding:0;;margin:8px auto 6px;}
+.prog{height:8px;;border-radius:4px;;background:var(--sky);;overflow:hidden;;margin:6px 0 14px;}.prog i{display:block;;height:100%;;background:var(--green);;transition:width .3s;}
+.ans{display:grid;;grid-template-columns:minmax(0,1fr) minmax(0,1fr);;gap:10px;;margin-top:12px;}
+.ans button{font-size:24px;;min-height:72px;}
+.ans button.right{background:var(--green);;color:#fff;}.ans button.wrong{background:var(--red);;color:#fff;}
+.diff span{padding:2px 4px;;border-radius:6px;;margin:1px;;display:inline-block;}.diff .hit{background:var(--greensoft);}.diff .miss{background:var(--redsoft);;color:var(--red);;font-weight:700;}
+.fb{border-radius:16px;;padding:12px 14px;;margin-top:12px;;text-align:left;}
+.fb.ok{background:var(--greensoft);}.fb.no{background:var(--redsoft);}

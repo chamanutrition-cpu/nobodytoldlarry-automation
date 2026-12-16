@@ -1,0 +1,41 @@
+/* Banterly design tokens (Look A). Change colours, depth and motion here.
+   --ink text and dark surfaces · --vio progress and selection · --bty Banty coral · --ok right · --bad wrong
+   --glass cards · --depth1 card shadow · --depth2 hero shadow · --bgA page background · --spring/--out motion */
+:root{
+  --paper:#F6F6FA;
+  --ink:#17142B;
+  --ink2:#2A2645;
+  --muted:#6B6880;
+  --faint:#9C99AE;
+  --line:#E8E7F0;
+  --line2:#DCDAE7;
+  --card:#FFFFFF;
+  --bty:#FF5E3A;
+  --btyd:#D9431F;
+  --btysoft:#FFE9E2;
+  --vio:#5B4BE8;
+  --viod:#4637C9;
+  --viosoft:#EFEDFF;
+  --ok:#12946B;
+  --okd:#0B7354;
+  --oksoft:#E4F7EF;
+  --bad:#D93848;
+  --badsoft:#FDECEE;
+  --bg:var(--paper);
+  --tint:var(--viosoft);
+  --cdark:var(--vio);
+  --sky:#F0EFF6;
+  --coral:var(--bty);
+  --coralD:var(--btyd);
+  --shadow:0 1px 2px rgba(23,20,43,.04),0 10px 30px rgba(23,20,43,.06);
+  --spring:cubic-bezier(.34,1.4,.64,1);
+  --out:cubic-bezier(.2,.8,.2,1);
+}
+:root{
+  --glass:rgba(255,255,255,.74);
+  --glass2:rgba(255,255,255,.9);
+  --edge:rgba(255,255,255,.85);
+  --depth1:0 1px 0 rgba(255,255,255,.9) inset,0 2px 6px rgba(23,20,43,.04),0 14px 34px -10px rgba(59,47,208,.20);
+  --depth2:0 1px 0 rgba(255,255,255,.25) inset,0 26px 50px -16px rgba(59,47,208,.55),0 8px 18px -8px rgba(23,20,43,.35);
+  --bgA:radial-gradient(110% 55% at 0% 0%,#D9D0FF 0%,rgba(217,208,255,0) 62%),radial-gradient(90% 55% at 100% 35%,#FFD6C6 0%,rgba(255,214,198,0) 64%),radial-gradient(90% 50% at 10% 100%,#FFE9DE 0%,rgba(255,233,222,0) 60%),linear-gradient(180deg,#F2EFFF 0%,#FBF3F4 55%,#FFF0E8 100%);
+}

@@ -1,15 +1,15 @@
 
-.u2sc{display:flex;flex-direction:column;gap:8px;margin:8px 0}
-.u2sc .sl{background:var(--panel2);border-radius:14px;padding:10px 12px;border:2px solid transparent;font-size:17px;line-height:1.4;cursor:pointer}
-.u2sc .sl b{display:block;font-size:13px;opacity:.7;margin-bottom:2px}
-.u2sc .sl.me{border-color:#3B82F666}
-.u2sc .sl.on{border-color:#F59E0B;background:#F59E0B26}
-.u2sc .sl.good{border-color:#10B981}.u2sc .sl.weak{border-color:#F97316}
-.u2sc mark,.u2pass mark,.u2can mark,.ph-row mark{background:#F5B70059;color:inherit;border-radius:4px;padding:0 2px}
-.u2sit{background:var(--panel2);border-radius:14px;padding:14px;font-size:18px;line-height:1.45;border-left:5px solid #3B82F6}
-.u2chip{display:inline-block;background:#3B82F622;border:1px solid #3B82F666;border-radius:999px;padding:3px 10px;margin:2px;font-size:14px;font-weight:600}
-.u2fb{margin-top:10px;background:var(--panel2);border-radius:12px;padding:10px 12px;line-height:1.8}
-.u2pass{font-size:18px;line-height:1.65;text-align:left}.u2pass .s.on{background:#F59E0B33;border-radius:6px}
-.u2can{border-left:5px solid #10B981;text-align:left}
-.uci.u2lock{opacity:.55}
-#u2Ph{margin:0 12px 8px;padding:8px 12px;border-radius:12px;background:#3B82F626;border:1px solid #3B82F666;font-weight:700;font-size:15px}
+.u2sc{display:flex;;flex-direction:column;;gap:8px;;margin:8px 0;}
+.u2sc .sl{background:var(--panel2);;border-radius:14px;;padding:10px 12px;;border:2px solid transparent;;font-size:17px;;line-height:1.4;;cursor:pointer;}
+.u2sc .sl b{display:block;;font-size:13px;;opacity:.7;;margin-bottom:2px;}
+.u2sc .sl.me{border-color:#3B82F666;}
+.u2sc .sl.on{border-color:#F59E0B;;background:#F59E0B26;}
+.u2sc .sl.good{border-color:#10B981;}.u2sc .sl.weak{border-color:#F97316;}
+.u2sc mark,.u2pass mark,.u2can mark,.ph-row mark{background:#F5B70059;;color:inherit;;border-radius:4px;;padding:0 2px;}
+.u2sit{padding:14px;;font-size:18px;;line-height:1.45;}
+.u2chip{display:inline-block;;border-radius:999px;;padding:3px 10px;;margin:2px;;font-size:14px;;font-weight:600;}
+.u2fb{margin-top:10px;;padding:10px 12px;;line-height:1.8;}
+.u2pass{font-size:18px;;line-height:1.65;;text-align:left;}.u2pass .s.on{background:#F59E0B33;;border-radius:6px;}
+.u2can{text-align:left;}
+.uci.u2lock{opacity:.55;}
+#u2Ph{margin:0 12px 8px;;padding:8px 12px;;border-radius:12px;;border:1px solid #3B82F666;;font-weight:700;;font-size:15px;}
