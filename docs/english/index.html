@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Banterly</title>
 <meta name="robots" content="noindex">
-<meta name="app-version" content="v28">
+<meta name="app-version" content="v29">
 <meta name="theme-color" content="#F6F6FA">
 <script>document.documentElement.dataset.theme="light"</script>
 <meta name="mobile-web-app-capable" content="yes">
@@ -2503,6 +2503,13 @@ addButtons();setTimeout(addButtons,1500);
 })();
 </script>
 <script id="b9js">
+/* auto-update: when a newer version is online, reload at a safe moment */
+(function(){const mine=+(((document.querySelector('meta[name=app-version]')||{}).content||'v0').slice(1));let busy=false;
+async function check(){if(busy||!navigator.onLine)return;busy=true;try{const t=await (await fetch('sw.js?t='+Date.now(),{cache:'no-store'})).text();const m=t.match(/banterly-v(\d+)/);const live=m?+m[1]:0;
+ if(live>mine){const safe=!document.querySelector('#lesson:not(.hide)')&&!document.body.classList.contains('calling');
+  if(safe){let tried='';try{tried=sessionStorage.getItem('bl_upd')||''}catch(e){}if(tried==String(live)){busy=false;return}try{sessionStorage.setItem('bl_upd',String(live))}catch(e){}try{const reg=await navigator.serviceWorker?.getRegistration();await reg?.update()}catch(e){}location.replace(location.pathname+'?v='+live+location.hash)}else window.__updWait=1}}catch(e){}busy=false}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});addEventListener('hashchange',()=>{if(window.__updWait)check()});setTimeout(check,2500)})();
+
 /* daily reminder via the phone calendar (works without a server) */
 (function(){function sheet(){if(document.getElementById('rmSheet'))return;const d=document.createElement('div');d.id='rmSheet';d.className='rmS';
  const times=['0700','0730','0800','1200','1230','1700','1800','1900','1930','2000','2030','2100'];const lab=t=>{let h=+t.slice(0,2),m=t.slice(2);const ap=h<12?'am':'pm';h=h%12||12;return h+':'+m+' '+ap};
