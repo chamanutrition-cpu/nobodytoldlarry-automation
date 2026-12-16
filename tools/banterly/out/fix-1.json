@@ -1,0 +1,20 @@
+{
+ "run": "fix-1",
+ "request": {
+  "run": "fix-1",
+  "steps": [
+   "fix"
+  ],
+  "fix_from": "learner-test-lt-2.json",
+  "fix_min_severity": "high",
+  "checkpoint": true,
+  "tts_model": "eleven_v4_turbo",
+  "tts_parallel": 6
+ },
+ "started": 1797421817.9400656,
+ "steps": {},
+ "errors": [],
+ "usd": 0.291348,
+ "el_chars": 0,
+ "updated": 1797421897.6316817
+}
