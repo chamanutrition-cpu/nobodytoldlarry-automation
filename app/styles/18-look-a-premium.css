@@ -263,48 +263,6 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
 /* stats: gradient numbers */
 .dstats b,.fstats b,#v-progress .card b{background:linear-gradient(135deg,#4B3BD6,#FF7A55);-webkit-background-clip:text;background-clip:text;color:transparent!important}
 
-/* ===== Look A+ : more colour ===== */
-:root{--t-vio:linear-gradient(145deg,#F1EDFF 0%,#E4DCFF 100%);--t-coral:linear-gradient(145deg,#FFF1EB 0%,#FFDCCF 100%);--t-mint:linear-gradient(145deg,#ECFBF4 0%,#CFF3E2 100%);--t-sky:linear-gradient(145deg,#EDF6FF 0%,#D3E7FF 100%);--t-amber:linear-gradient(145deg,#FFF8E6 0%,#FFE9B8 100%);--t-pink:linear-gradient(145deg,#FFF0FA 0%,#FAD5EE 100%)}
-html,body{background:#EDE6FF!important}
-/* Today: colourful card */
-#goalCard{background:linear-gradient(140deg,#7C6BFF 0%,#A57BFF 45%,#FF8FA3 85%,#FFA97E 100%)!important;color:#fff!important;border:0!important;box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 26px 50px -22px rgba(124,107,255,.75)!important}
-#goalCard h2,#goalCard #gTitle,#goalCard .tdr,#goalCard .tdr span{color:#fff!important}
-#goalCard .muted,#goalCard #gSub{color:rgba(255,255,255,.85)!important}
-#goalCard .ring circle:first-of-type{stroke:rgba(255,255,255,.28)!important}#gRing{stroke:#fff!important;filter:drop-shadow(0 2px 6px rgba(0,0,0,.18))}#goalCard #gTxt{fill:#fff!important}
-#todayL .tdl{border-top-color:rgba(255,255,255,.3)!important}
-#goalCard .tdr .tdc{background:rgba(255,255,255,.22)!important;color:#fff!important;border:1px solid rgba(255,255,255,.35)!important;box-shadow:none!important}
-#goalCard .tdr.ok .tdc{background:#fff!important;color:#7C6BFF!important}
-#goalCard .tdr.ok span:last-child{color:rgba(255,255,255,.75)!important;text-decoration-color:rgba(255,255,255,.6)}
-#goalCard #rmLink{color:#fff!important;text-decoration:underline!important;text-underline-offset:3px}
-/* path: colourful steps */
-.prow:not(.cur):not(.done) .pi{background:var(--t-vio)!important;color:#4B3BD6!important;border:0!important}
-.prow.done .pi{background:linear-gradient(145deg,#3FD3A0,#139B70)!important;color:#fff!important}
-.prow.cur .pi{background:linear-gradient(145deg,#FF9A7A,#F2603E)!important;color:#fff!important;box-shadow:0 0 0 5px rgba(255,138,107,.25),0 10px 18px -8px rgba(242,96,62,.6)!important}
-/* tinted sections */
-#unitCheck{background:var(--t-mint)!important}
-#courseCard{background:var(--t-sky)!important}
-#goQuick.qrcard{background:var(--t-amber)!important}
-#u2Out{background:var(--t-coral)!important;border:0!important}
-#v-home .tiles{background:rgba(255,255,255,.8)!important}
-/* Talk: colourful hero and mission */
-.bhero{background:linear-gradient(140deg,#FFB199 0%,#FF8FA3 55%,#C78BFF 100%)!important;color:#fff!important;border:0!important;box-shadow:0 24px 46px -22px rgba(255,120,140,.75)!important}
-.bhero b,.bhero span{color:#fff!important}
-.tcall{background:var(--t-vio)!important}
-.mode:nth-child(5n+1){background:var(--t-vio)!important}.mode:nth-child(5n+2){background:var(--t-coral)!important}.mode:nth-child(5n+3){background:var(--t-mint)!important}.mode:nth-child(5n+4){background:var(--t-sky)!important}.mode:nth-child(5n+5){background:var(--t-amber)!important}
-/* Me: each card its own colour */
-#v-progress .card:nth-of-type(6n+1){background:var(--t-vio)!important}
-#v-progress .card:nth-of-type(6n+2){background:var(--t-mint)!important}
-#v-progress .card:nth-of-type(6n+3){background:var(--t-sky)!important}
-#v-progress .card:nth-of-type(6n+4){background:var(--t-amber)!important}
-#v-progress .card:nth-of-type(6n+5){background:var(--t-pink)!important}
-#v-progress .card:nth-of-type(6n+6){background:var(--t-coral)!important}
-#v-progress .card .card{background:rgba(255,255,255,.7)!important}
-/* Review: coloured flashcard frame and tabs */
-.fcard{background:linear-gradient(160deg,#FFFFFF 0%,#F3EFFF 55%,#FFEDE5 100%)!important}
-.seg button.on{background:linear-gradient(145deg,#7B6BFF,#4B3BD6)!important;color:#fff!important}
-/* lesson: colourful frame */
-.lq{background:linear-gradient(90deg,#3B2FD0,#B04BD6 60%,#F2603E);-webkit-background-clip:text;background-clip:text;color:transparent!important}
-
 /* ===== Look A+ : decoration ===== */
 /* soft shapes and sparkles floating behind every screen */
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.9;background:
@@ -315,18 +273,66 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 /* colourful path line */
 .prow{position:relative}
 .path .prow .pi{position:relative;z-index:1}
-/* page banners for Review and Me */
-.view:not(#v-home) .unit,#v-progress>.col>.card:first-child{position:relative}
-.view:not(#v-home) .unit{padding:18px 18px 16px!important;border-radius:28px!important;background:linear-gradient(140deg,#7C6BFF 0%,#A57BFF 50%,#FF9AB0 100%)!important;box-shadow:0 24px 46px -24px rgba(124,107,255,.8)!important;overflow:hidden!important}
-.view:not(#v-home) .unit h2,.view:not(#v-home) .unit p,.view:not(#v-home) .unit .muted{color:#fff!important;text-shadow:none!important}
-.view:not(#v-home) .unit::after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;border:18px solid rgba(255,255,255,.18)}
-.view:not(#v-home) .unit::before{content:"";position:absolute;right:60px;bottom:-40px;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.14)}
-#v-listen .unit{background:linear-gradient(140deg,#3FD3A0,#2F9DE0)!important}
-#v-read .unit{background:linear-gradient(140deg,#FFB199,#FF7A9A)!important}
 /* Talk and Today cards get the same playful rings */
-#goalCard::after,.bhero::after{content:"";position:absolute;right:-36px;bottom:-36px;width:130px;height:130px;border-radius:50%;border:16px solid rgba(255,255,255,.16);pointer-events:none}
+#goalCard::after{display:none}
+.bhero::after{content:"";position:absolute;right:-36px;bottom:-36px;width:130px;height:130px;border-radius:50%;border:16px solid rgba(255,255,255,.16);pointer-events:none}
 .bhero{position:relative;overflow:hidden}
 #goalCard{overflow:visible!important}
 /* lesson: Banty prompt bubble */
 .bty+*,.lbody .bty~div:first-of-type{border-radius:18px 18px 18px 6px}
 html{overflow-x:clip}#goalCard::after{right:-20px;bottom:-30px}
+
+/* ===== Colour system: each tab owns one colour ===== */
+:root{--acc:#6B5CFF;--acc2:#9B7BFF;--accsoft:#EFECFF;--accink:#3B2FB0}
+#v-home,#v-read,#v-listen,#v-test,#lesson{--acc:#6B5CFF;--acc2:#9B7BFF;--accsoft:#EFECFF;--accink:#3B2FB0}
+#v-words{--acc:#14B884;--acc2:#0E9A86;--accsoft:#E2F7EE;--accink:#0B6E52}
+#v-talk,#call{--acc:#FF7A5C;--acc2:#FF5F86;--accsoft:#FFEDE7;--accink:#B3381C}
+#v-progress{--acc:#3D8BFF;--acc2:#6B6BFF;--accsoft:#E5EFFF;--accink:#1E58B5}
+/* page banner: the one strong card on Review, Talk, Me, Read, Listen */
+.view:not(#v-home) .unit{padding:18px 18px 16px!important;border-radius:28px!important;background:linear-gradient(140deg,var(--acc) 0%,var(--acc2) 100%)!important;box-shadow:0 24px 46px -24px var(--acc)!important;overflow:hidden!important;position:relative}
+.view:not(#v-home) .unit h2,.view:not(#v-home) .unit p,.view:not(#v-home) .unit .muted{color:#fff!important;text-shadow:none!important}
+.view:not(#v-home) .unit::after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;border:18px solid rgba(255,255,255,.18)}
+.bhero{background:linear-gradient(140deg,var(--acc) 0%,var(--acc2) 100%)!important;color:#fff!important;border:0!important;box-shadow:0 24px 46px -24px var(--acc)!important}
+.bhero b,.bhero span{color:#fff!important}
+#v-progress>.col>.card:first-of-type,#v-progress>.card:first-of-type{background:linear-gradient(140deg,var(--acc),var(--acc2))!important;color:#fff!important;border:0!important;box-shadow:0 24px 46px -24px var(--acc)!important}
+#v-progress>.col>.card:first-of-type h2,#v-progress>.card:first-of-type h2,#v-progress>.col>.card:first-of-type .muted{color:#fff!important}
+#v-progress>.col>.card:first-of-type .card,#v-progress>.card:first-of-type .card{background:rgba(255,255,255,.2)!important;border:1px solid rgba(255,255,255,.3)!important;box-shadow:none!important;color:#fff!important}
+#v-progress>.col>.card:first-of-type .card b,#v-progress>.card:first-of-type .card b{background:none!important;color:#fff!important;-webkit-text-fill-color:#fff}
+#v-progress>.col>.card:first-of-type .card span,#v-progress>.card:first-of-type .card span{color:rgba(255,255,255,.85)!important}
+/* calm cards everywhere else */
+#goalCard,#unitCheck,#courseCard,#goQuick.qrcard,.tcall,.mode,#v-progress .card,.fcard{background:var(--glass)!important}
+#u2Out{background:var(--glass)!important;border:1px solid var(--edge)!important}
+/* Today: light card with Learn colour */
+#goalCard{color:var(--ink)!important;border:1px solid var(--edge)!important;box-shadow:var(--depth1)!important}
+#gRing{stroke:url(#gg)!important}#goalCard .ring circle:first-of-type{stroke:var(--accsoft)!important}
+#goalCard .tdr .tdc{background:var(--accsoft)!important;color:var(--accink)!important;border:0!important;box-shadow:none!important}
+#goalCard .tdr.ok .tdc{background:linear-gradient(145deg,var(--acc),var(--accink))!important;color:#fff!important}
+#goalCard #rmLink{color:var(--accink)!important}
+/* accents use the tab colour */
+.main{background:linear-gradient(180deg,var(--acc) 0%,var(--accink) 100%)!important;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 12px 26px -12px var(--acc)!important}
+#v-home .unit .main,#v-home .unit #goLesson{background:linear-gradient(180deg,#fff,#F1EEFF)!important;color:#17142B!important}
+.seg button.on{background:linear-gradient(145deg,var(--acc),var(--accink))!important;color:#fff!important}
+.linkbtn{color:var(--accink)!important}
+.pbar i,#lPbar{background:linear-gradient(90deg,var(--acc),var(--acc2))!important}
+.mode .sq,#v-home .tico2,#goQuick .qi{background:linear-gradient(145deg,var(--acc2),var(--accink))!important}
+#v-home .tiles a[href="#talk"] .tico2{background:linear-gradient(145deg,#FF8A6B,#E0482A)!important}
+#v-home .tiles a[href="#words"] .tico2{background:linear-gradient(145deg,#2FD39A,#0B8A66)!important}
+#v-home .tiles a[href="#progress"] .tico2{background:linear-gradient(145deg,#5FA0FF,#2F63D6)!important}
+.prow:not(.cur):not(.done) .pi{background:var(--accsoft)!important;color:var(--accink)!important;border:0!important}
+.prow.cur .pi{background:linear-gradient(145deg,var(--acc2),var(--accink))!important;color:#fff!important;box-shadow:0 0 0 5px var(--accsoft),0 10px 18px -8px var(--acc)!important}
+.prow.cur .pt small{color:var(--accink)!important}
+.prow.done .pi{background:linear-gradient(145deg,#2FD39A,#0B8A66)!important;color:#fff!important}
+.phead b::before,#v-home .h3sec::before{background:linear-gradient(180deg,var(--acc),var(--acc2))!important}
+#v-progress .card b{background:none!important;-webkit-text-fill-color:currentColor;color:var(--accink)!important}
+/* tab bar: active tab in its own colour */
+nav.tabs a[href="#home"][aria-current=page]{color:#3B2FB0!important;background:#EFECFF!important}
+nav.tabs a[href="#words"][aria-current=page]{color:#0B6E52!important;background:#E2F7EE!important}
+nav.tabs a[href="#talk"][aria-current=page]{color:#B3381C!important;background:#FFEDE7!important}
+nav.tabs a[href="#progress"][aria-current=page]{color:#1E58B5!important;background:#E5EFFF!important}
+/* lessons stay calm: solid titles */
+.lq{background:none!important;-webkit-text-fill-color:currentColor;color:var(--ink)!important}
+.lfoot.ok .main{background:linear-gradient(180deg,#19A97B,#0E8460)!important}
+#v-talk .mode .sq,#v-talk .mode:nth-child(n) .sq{background:linear-gradient(145deg,var(--acc2),var(--accink))!important}
+#v-home .tiles .tile.tile:nth-child(n) .tico2{background:linear-gradient(145deg,#8B7BFF,#3B2FB0)!important}
+#v-home .tiles .tile.tile[href="#talk"] .tico2{background:linear-gradient(145deg,#FF8A6B,#E0482A)!important}
+#v-home .tiles .tile.tile[href="#words"] .tico2{background:linear-gradient(145deg,#2FD39A,#0B8A66)!important}
