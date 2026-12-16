@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Banterly</title>
 <meta name="robots" content="noindex">
-<meta name="app-version" content="v27">
+<meta name="app-version" content="v28">
 <meta name="theme-color" content="#F6F6FA">
 <script>document.documentElement.dataset.theme="light"</script>
 <meta name="mobile-web-app-capable" content="yes">
@@ -15,8 +15,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="https://d8j0ntlcm91z4.cloudfront.net/user_3FohKdcf9NhijWIRCTsjqT5Oa7X/hf_20261207_012207_fee727fe-001f-43e4-a51a-a13ec55bd940.png">
 <link rel="icon" href="https://d8j0ntlcm91z4.cloudfront.net/user_3FohKdcf9NhijWIRCTsjqT5Oa7X/hf_20261207_012207_fee727fe-001f-43e4-a51a-a13ec55bd940.png">
-<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<style>@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(fonts/bricolage.woff2) format("woff2")}@font-face{font-family:Figtree;font-style:normal;font-display:swap;font-weight:300 900;src:url(fonts/figtree.woff2) format("woff2")}</style>
+<link rel="preload" href="fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-display:swap;font-weight:200 800;src:url(fonts/jakarta.woff2) format("woff2")}@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(fonts/jakarta.woff2) format("woff2")}@font-face{font-family:Figtree;font-style:normal;font-display:swap;font-weight:200 800;src:url(fonts/jakarta.woff2) format("woff2")}</style>
 <style>
 /* VOICE: a calm personal coach — one clear next step at a time, big friendly targets.
    IDEA: a pocket coach app: Today's session is a 4-step path you walk through; every screen has one main button.
@@ -2348,6 +2348,45 @@ nav.tabs a[aria-current=page]::after{content:"";position:absolute;bottom:4px;lef
 .rmS{position:fixed;inset:0;z-index:200;background:rgba(23,20,43,.45);display:flex;align-items:flex-end;justify-content:center;animation:b7in .25s var(--out)}
 .rmS .rpin{background:#fff;width:100%;max-width:560px;border-radius:28px 28px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom));animation:b7sheet .4s var(--spring)}
 .rmg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.rmg .chip{justify-content:center;margin:0!important;min-height:48px}
+
+/* b10: Look A — Plus Jakarta Sans, violet-to-peach depth */
+:root{--glass:rgba(255,255,255,.74);--glass2:rgba(255,255,255,.9);--edge:rgba(255,255,255,.85);--depth1:0 1px 0 rgba(255,255,255,.9) inset,0 2px 6px rgba(23,20,43,.04),0 14px 34px -10px rgba(59,47,208,.20);--depth2:0 1px 0 rgba(255,255,255,.25) inset,0 26px 50px -16px rgba(59,47,208,.55),0 8px 18px -8px rgba(23,20,43,.35);--bgA:radial-gradient(110% 55% at 0% 0%,#D9D0FF 0%,rgba(217,208,255,0) 62%),radial-gradient(90% 55% at 100% 35%,#FFD6C6 0%,rgba(255,214,198,0) 64%),radial-gradient(90% 50% at 10% 100%,#FFE9DE 0%,rgba(255,233,222,0) 60%),linear-gradient(180deg,#F2EFFF 0%,#FBF3F4 55%,#FFF0E8 100%)}
+html,body{background:#F3F0FF!important}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bgA);pointer-events:none}
+body,button,.btn,input,textarea,.chip,.pill{font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif!important}
+h1,h2,h3,.lq,.fbt,#hello,.unit h2,.phead b,.mode b,.fcard .ph,.warmb b,.dstats b,.fstats b{font-family:"Plus Jakarta Sans",system-ui,sans-serif!important;font-weight:800!important;letter-spacing:-.035em!important}
+.lq{font-weight:700!important;letter-spacing:-.025em!important}
+.top,header.top{background:rgba(243,240,255,.55)!important;backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px)}
+nav.tabs{background:rgba(255,255,255,.72)!important;backdrop-filter:saturate(1.8) blur(22px);-webkit-backdrop-filter:saturate(1.8) blur(22px);border-top:1px solid rgba(255,255,255,.8)!important;box-shadow:0 -10px 30px -12px rgba(59,47,208,.18)!important}
+.card,.tcall,#goalCard,#courseCard,#unitCheck,.u2fb,.mode,.fcard,.cando,.bhero,.u2sit,#goQuick.qrcard,#v-home .tiles,.dstats div,.fstats div,.prow.cur,.badge,.heardbox{background:var(--glass)!important;backdrop-filter:saturate(1.5) blur(20px);-webkit-backdrop-filter:saturate(1.5) blur(20px);border:1px solid var(--edge)!important;box-shadow:var(--depth1)!important}
+.unit,#unitCard,#v-home .unit{background:radial-gradient(120% 90% at 100% 0%,#6B5CFF 0%,rgba(107,92,255,0) 55%),linear-gradient(155deg,#3B2FD0 0%,#251D86 45%,#17142B 100%)!important;box-shadow:var(--depth2)!important;border:0!important}
+.view:not(#v-home) .unit{background:transparent!important;box-shadow:none!important;backdrop-filter:none!important}
+.uhero{box-shadow:0 12px 28px -12px rgba(0,0,0,.5)!important}
+.main,.lfoot .main{background:linear-gradient(180deg,#2A2550 0%,#17142B 100%)!important;box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 12px 26px -10px rgba(23,20,43,.6)!important}
+.main:active:not(:disabled){box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 4px 10px -6px rgba(23,20,43,.6)!important}
+.unit .main,.unit #goLesson{background:linear-gradient(180deg,#fff,#F1EEFF)!important;color:#17142B!important;box-shadow:0 10px 24px -10px rgba(0,0,0,.55)!important}
+.lfoot.ok .main{background:linear-gradient(180deg,#19A97B,#0E8460)!important;box-shadow:0 12px 26px -10px rgba(18,148,107,.6)!important}
+.ghost,.linkbtn.ghost,.seg button.on,.lx,.onbback,.rpbtn{background:var(--glass2)!important;border:1px solid var(--edge)!important;box-shadow:0 1px 2px rgba(23,20,43,.05),0 8px 18px -10px rgba(59,47,208,.25)!important}
+.opt,.lvopt{background:var(--glass2)!important;border:1px solid var(--edge)!important;box-shadow:0 1px 0 #fff inset,0 2px 4px rgba(23,20,43,.04),0 10px 22px -12px rgba(59,47,208,.25)!important}
+.opt.sel,.lvopt.sel{background:#F3F0FF!important;border-color:#8C80F5!important;box-shadow:0 0 0 3px rgba(91,75,232,.18),0 14px 26px -12px rgba(91,75,232,.45)!important}
+.opt.ok{background:#E6F8F0!important;border-color:#2FB98B!important;box-shadow:0 0 0 3px rgba(18,148,107,.16),0 14px 26px -12px rgba(18,148,107,.45)!important}
+.opt.bad{background:#FFEFF0!important;border-color:#F08A94!important}
+#lesson,#onb,#lBody,#done{background:var(--bgA),#F3F0FF!important}
+.lfoot,#lFoot,.dfoot{background:rgba(255,255,255,.8)!important;backdrop-filter:saturate(1.6) blur(22px);-webkit-backdrop-filter:saturate(1.6) blur(22px);box-shadow:0 -16px 40px -16px rgba(59,47,208,.25)!important}
+.pbar i,#lPbar,.ucbar i,.ubar i,.onbprog i,.pbarS i{background:linear-gradient(90deg,#5B4BE8,#9B7BFF 60%,#FF8A6B)!important}
+.pbar,.onbprog,.pbarS{background:rgba(91,75,232,.12)!important}
+.tico2,.mode .sq,.tdr .tdc,#goQuick .qi{box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 6px 14px -8px rgba(59,47,208,.35)}
+.tico2{background:linear-gradient(160deg,#F1EEFF,#E1DBFF)!important}
+#goQuick .qi{background:linear-gradient(160deg,#FFF6DF,#FFE6B0)!important}
+.tdr.ok .tdc{background:linear-gradient(160deg,#1FBF8C,#0E8460)!important;border:0!important}
+.mic{background:radial-gradient(circle at 30% 25%,#FF8A6B,#FF5E3A 55%,#E2421F)!important;box-shadow:0 18px 36px -12px rgba(255,94,58,.6),0 0 0 10px rgba(255,94,58,.12)!important}
+.hear,.bigplay2{box-shadow:0 14px 28px -12px rgba(23,20,43,.55)!important}
+.warmb{background:radial-gradient(120% 90% at 100% 0%,#6B5CFF 0%,rgba(107,92,255,0) 55%),linear-gradient(155deg,#3B2FD0,#17142B)!important;box-shadow:var(--depth2)!important}
+#toast{background:rgba(23,20,43,.92)!important;backdrop-filter:blur(16px)}
+#rpSheet .rpin,.rmS .rpin{background:rgba(255,255,255,.92)!important;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+nav.tabs a[aria-current=page]::after{background:linear-gradient(90deg,#5B4BE8,#FF8A6B)!important;width:16px;margin-left:-8px;border-radius:3px;height:4px}
+button.main:disabled,.main:disabled,.lfoot .main:disabled{background:rgba(23,20,43,.07)!important;color:#9C99AE!important;box-shadow:none!important}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--glass:rgba(255,255,255,.95)}}
 </style>
 <script id="b7js">
 /* b7: line icons instead of emoji + iPhone haptics */
