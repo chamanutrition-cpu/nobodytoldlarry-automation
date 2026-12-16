@@ -1,1 +1,1 @@
-{"run": "b1-01-new", "steps": ["units"], "ids": ["b1-01"], "parallel": 1, "audio_after": true, "checkpoint": true, "max_minutes": 60, "tts_model": "eleven_v4_turbo", "tts_parallel": 6}
+{"run": "fix-1", "steps": ["fix"], "fix_from": "learner-test-lt-2.json", "fix_min_severity": "high", "checkpoint": true, "tts_model": "eleven_v4_turbo", "tts_parallel": 6}
