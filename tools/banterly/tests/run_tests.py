@@ -17,6 +17,7 @@ run('extra.py', lambda t: [('8-step lesson finishes', 'lesson done 1' in t), ('e
 run('resume.py', lambda t: [('lesson resumes after reload', bool(re.search(r'resumed at 3', t))), ('no page errors', t.strip().endswith('[]'))])
 run('levels.py', lambda t: [('level choice opens the right unit', 'c1-01' in t), ('no page errors', t.strip().endswith('[]'))])
 run('iphone_rules.py', lambda t: [('all iPhone rules pass', 'iphone rules: all passed' in t)] + [(l[5:], False) for l in t.splitlines() if l.startswith('FAIL ')])
+run('warmup.py', lambda t: [('daily warm-up review runs before the lesson', 'banner True' in t and 'lesson open True' in t and 'errors []' in t)])
 srv.terminate()
 print('\n'.join(log)); print('\nFAILS:', fails or 'none')
 sys.exit(1 if fails else 0)
