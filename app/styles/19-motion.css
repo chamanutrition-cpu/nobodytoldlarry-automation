@@ -59,3 +59,19 @@ header.top{z-index:2}main.col{position:relative;z-index:1}
  .obhero .bp-ob{transform:translateX(-50%)}
 }
 .obhero~.row>:first-child{display:none}
+
+/* Locked-feature teasers */
+.tzcard>:not(.tz){display:none!important}
+.tz{text-align:center}
+.tzpic{position:relative;height:150px;margin:-2px -2px 14px;border-radius:20px;overflow:hidden;
+ background:linear-gradient(180deg,var(--accsoft,#EFECFF) 0%,#fff 100%)}
+.tzpic .bp-tz{position:absolute;left:50%;bottom:-4px;height:128px;width:auto;transform:translateX(-50%);animation:mbreathe2 3.6s ease-in-out infinite;transform-origin:50% 100%}
+.tzpic .mchip{z-index:2}
+.tzpic .mchip0{top:18px;left:14%}
+.tzpic .mchip1{top:52px;right:12%}
+.tzlock{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--accsoft,#EFECFF);color:var(--accink,#3B2FB0);font-weight:800;font-size:13px}
+.tzlock svg{width:14px;height:14px;fill:currentColor}
+.tz h3{margin:10px 0 6px!important;font-size:22px!important}
+.tz p{margin:0 auto 14px;max-width:32ch;color:var(--muted)}
+.tz .btn.main{display:flex;align-items:center;justify-content:center;text-decoration:none}
+@media (prefers-reduced-motion:reduce){.tzpic .bp-tz{animation:none!important}}

@@ -1,0 +1,25 @@
+/* Locked-feature teasers (Airlearn idea #4): an empty section shows a picture,
+   what unlocks it, and one button, instead of "Nothing yet." */
+(function(){
+var T=[
+ {box:'fluBars',pose:'phone',chips:['7/10','8/10'],title:'Your speaking score',
+  text:'Have one talk with Banty. He gives you a score out of 10 after every call.',lock:'Unlocks after 1 talk',btn:'Talk to Banty',href:'#talk'},
+ {box:'wpmBars',pose:'read',chips:['120 wpm','150 wpm'],title:'Your reading speed',
+  text:'Read one short text out loud. We count your words per minute and show your progress here.',lock:'Unlocks after 1 reading',btn:'Read a text',href:'#read'}
+];
+function apply(){T.forEach(function(t){var b=document.getElementById(t.box);if(!b)return;var card=b.closest('.card');if(!card)return;
+ var empty=/Nothing yet/.test(b.textContent);
+ var tz=card.querySelector('.tz');
+ if(!empty){if(tz){tz.remove();card.classList.remove('tzcard')}return}
+ if(tz)return;
+ card.classList.add('tzcard');
+ var d=document.createElement('div');d.className='tz';
+ var pic=document.createElement('div');pic.className='tzpic';pic.setAttribute('aria-hidden','true');
+ t.chips.forEach(function(c,i){var s=document.createElement('span');s.className='mchip mchip'+i;s.textContent=c;pic.appendChild(s)});
+ if(window.bantyPose)pic.appendChild(window.bantyPose(t.pose,'bp-tz'));
+ d.appendChild(pic);
+ d.insertAdjacentHTML('beforeend','<span class="tzlock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V8a3 3 0 0 0-6 0z"/></svg>'+t.lock+'</span><h3>'+t.title+'</h3><p>'+t.text+'</p><a class="btn main wide" href="'+t.href+'">'+t.btn+'</a>');
+ card.insertBefore(d,card.firstChild)})}
+var q=0;new MutationObserver(function(){if(q)return;q=requestAnimationFrame(function(){q=0;apply()})}).observe(document.body,{childList:true,subtree:true});
+setTimeout(apply,300);
+})();
