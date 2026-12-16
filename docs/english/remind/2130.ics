@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Banterly//Daily practice//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:banterly-daily-2130@banterly.app
+DTSTAMP:20261216T120000Z
+DTSTART:20261217T213000
+DTEND:20261217T214000
+RRULE:FREQ=DAILY
+SUMMARY:Banterly: 5 minutes of English
+DESCRIPTION:Your warm-up and one short lesson with Banty. Open the app: https://chamanutrition-cpu.github.io/nobodytoldlarry-automation/english/
+URL:https://chamanutrition-cpu.github.io/nobodytoldlarry-automation/english/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Time for 5 minutes of English with Banty
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

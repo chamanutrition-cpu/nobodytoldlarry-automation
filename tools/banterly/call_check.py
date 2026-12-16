@@ -36,11 +36,13 @@ def check(conv):
     if long_turns:
         issues.append(('medium', 'Banty talks too long', f"{len(long_turns)} turn(s) over 70 words, longest {max(words(m['message']) for m in long_turns)} words"))
     slow = []
-    for a, b in zip(tr, tr[1:]):
-        if a.get('role') == 'user' and b.get('role') == 'agent':
-            gap = (b.get('time_in_call_secs') or 0) - (a.get('time_in_call_secs') or 0)
-            if gap > 6: slow.append(gap)
-    if slow: issues.append(('medium', 'slow replies', f"{len(slow)} reply gap(s) over 6s, longest {max(slow)}s"))
+    for m in agent:
+        mt = ((m.get('conversation_turn_metrics') or {}).get('metrics') or {})
+        v = (mt.get('convai_ttf_audio_since_silence') or {}).get('elapsed_time')
+        if v is None:
+            v = sum((mt.get(k) or {}).get('elapsed_time') or 0 for k in ('convai_llm_service_ttfb', 'convai_tts_service_ttfb'))
+        if v and v > 2.5: slow.append(round(v, 1))
+    if slow: issues.append(('medium', 'slow replies', f"{len(slow)} reply(ies) took over 2.5s after the learner stopped, slowest {max(slow)}s"))
     if 0 < dur < 40 and len(user) <= 2:
         issues.append(('medium', 'very short call', f'{dur}s with {len(user)} learner turn(s): learner may have given up'))
     conf = [m['message'] for m in user if CONFUSED.search(m.get('message') or '')]

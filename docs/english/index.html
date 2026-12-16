@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Banterly</title>
 <meta name="robots" content="noindex">
-<meta name="app-version" content="v25">
+<meta name="app-version" content="v26">
 <meta name="theme-color" content="#F6F6FA">
 <script>document.documentElement.dataset.theme="light"</script>
 <meta name="mobile-web-app-capable" content="yes">
@@ -898,7 +898,7 @@ $('#callSpk').onclick=()=>{spkKick();callStatus('Speaker on 🔊 — if it is st
 $('#callHelp').onclick=()=>{const p=$('#helpP');p.classList.toggle('hide');if(!p.classList.contains('hide')){$('#helpWho').textContent=COACH[(call&&call.who)||'sam'].n;$('#helpWarm').innerHTML=warmHtml((call&&call.warm)||WARM['Daily Chat'],true);$('#helpRes').innerHTML=warmHtml(RESCUE,true)}};
 $('#helpX').onclick=()=>$('#helpP').classList.add('hide');
 $('#helpAsk').onclick=()=>{$('#helpP').classList.add('hide');if(!call||call.done||!conv)return;const t='APP: The learner tapped Help. Give two short example answers they could say to your last question, then wait for them to try.';call.sent=t;try{conv.sendUserMessage(t)}catch(e){};callStatus(COACH[call.who].n+' is giving you ideas…')};
-$('#callEnd').onclick=async()=>{if(call&&!call.done&&conv){const c=conv;$('#callEnd').disabled=true;try{await c.endSession()}catch(e){}$('#callEnd').disabled=false;finishCall(call)}else if(call&&!call.done&&!conv){call.done=true;closeCall()}else closeCall()};
+$('#callEnd').onclick=async()=>{if(call&&!call.done&&conv&&!call.notes&&!call.endAsked&&call.t0&&Date.now()-call.t0>60000){const me=call;me.endAsked=true;me.closing=true;try{conv.sendContextualUpdate('APP: The learner tapped End. Save the session notes now with save_session_notes, then say a one-sentence goodbye and end the call.')}catch(e){}callStatus('Saving your fixes… tap End again to stop now');setEnd('End');me.endT=setTimeout(()=>autoEnd(me),20000);return}if(call&&!call.done&&conv){const c=conv;$('#callEnd').disabled=true;try{await c.endSession()}catch(e){}$('#callEnd').disabled=false;finishCall(call)}else if(call&&!call.done&&!conv){call.done=true;closeCall()}else closeCall()};
 $('#callMute').onclick=()=>{if(!conv)return;const m=$('#callMute').dataset.m!=='1';try{conv.setMicMuted(m)}catch(e){}$('#callMute').dataset.m=m?'1':'';$('#callMute').textContent=m?'🔇':'🎤';callStatus(m?'Your microphone is off':'Listening… go ahead')};
 $('#callLog').addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeCall()});
 $('#rSam').onclick=()=>{if(cur){$('#dOut').textContent='';$$('#rText .w').forEach(w=>w.classList.remove('hit','miss'));startCall('sam',{reading:cur});setTimeout(()=>{const r=$('#rTitle').getBoundingClientRect();scrollBy({top:r.top-100,behavior:'smooth'})},60)}};
@@ -2340,6 +2340,10 @@ nav.tabs a[aria-current=page]::after{content:"";position:absolute;bottom:4px;lef
 .folded .pill{display:none}
 .prow.pfold{display:none!important}
 .pmore{margin:4px 0 0!important}
+
+.rmS{position:fixed;inset:0;z-index:200;background:rgba(23,20,43,.45);display:flex;align-items:flex-end;justify-content:center;animation:b7in .25s var(--out)}
+.rmS .rpin{background:#fff;width:100%;max-width:560px;border-radius:28px 28px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom));animation:b7sheet .4s var(--spring)}
+.rmg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.rmg .chip{justify-content:center;margin:0!important;min-height:48px}
 </style>
 <script id="b7js">
 /* b7: line icons instead of emoji + iPhone haptics */
@@ -2456,6 +2460,20 @@ addButtons();setTimeout(addButtons,1500);
 })();
 </script>
 <script id="b9js">
+/* daily reminder via the phone calendar (works without a server) */
+(function(){function sheet(){if(document.getElementById('rmSheet'))return;const d=document.createElement('div');d.id='rmSheet';d.className='rmS';
+ const times=['0700','0730','0800','1200','1230','1700','1800','1900','1930','2000','2030','2100'];const lab=t=>{let h=+t.slice(0,2),m=t.slice(2);const ap=h<12?'am':'pm';h=h%12||12;return h+':'+m+' '+ap};
+ d.innerHTML='<div class="rpin"><h2>Remind me daily</h2><p class="muted small">Pick a time. Your phone calendar will remind you every day. You can delete it any time in the Calendar app.</p><div class="rmg">'+times.map(t=>'<button class="chip" data-t="'+t+'">'+lab(t)+'</button>').join('')+'</div><button class="ghost wide" id="rmClose" style="margin-top:12px">Not now</button></div>';
+ document.body.appendChild(d);d.querySelector('#rmClose').onclick=()=>d.remove();d.addEventListener('click',e=>{if(e.target===d)d.remove()});
+ d.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{try{const st=JSON.parse(localStorage.ec_state||'{}');st.remindAt=b.dataset.t;localStorage.ec_state=JSON.stringify(st)}catch(e){}try{localStorage.bl_remind=b.dataset.t}catch(e){}
+  window.blog&&blog('remind',b.dataset.t);location.href='remind/'+b.dataset.t+'.ics';d.remove();setTimeout(()=>{window.toast&&toast('Tap "Add" or "Add All" to save the reminder.',6000);place()},400)})}
+window.openRemind=sheet;
+function place(){let set='';try{set=localStorage.bl_remind||''}catch(e){}
+ const g=document.getElementById('todayL');if(g&&!document.getElementById('rmLink')){const b=document.createElement('button');b.id='rmLink';b.className='linkbtn';b.style.margin='6px 0 0';b.onclick=sheet;g.after(b)}
+ const l=document.getElementById('rmLink');if(l)l.textContent=set?'Daily reminder is on · change':'Remind me daily';
+ const me=document.getElementById('rpMe');if(me&&!document.getElementById('rmMe')){const b=document.createElement('button');b.id='rmMe';b.className='ghost wide';b.textContent='Daily reminder';b.onclick=sheet;me.before(b)}}
+setInterval(place,1500);place()})();
+
 /* folds: keep Home short */
 (function(){const F={unitCheck:true,courseCard:true},PX={path:false};
 function fold(){['unitCheck','courseCard'].forEach(id=>{const e=document.getElementById(id);if(!e)return;const avail=id==='unitCheck'&&document.querySelector('#ucCheck:not([disabled])');if(avail)F[id]=false;e.classList.toggle('folded',!!F[id]);e.dataset.fold=1});
