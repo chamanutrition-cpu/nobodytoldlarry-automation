@@ -1,0 +1,37 @@
+
+/* VOICE: a calm personal coach — one clear next step at a time, big friendly targets.
+   IDEA: a pocket coach app: Today's session is a 4-step path you walk through; every screen has one main button.
+   PICTURE: the session path with a progress ring on Home; the passage as a karaoke page with a player bar on Read.
+   COLOUR+TYPE: lake blue band, white cards, maple red for the one main action, green for done; Bricolage Grotesque,system-ui,sans-serif + Figtree.
+   LAYOUT: phone-first single column, bottom tab bar, sticky player; wider screens centre a 760px column. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f5f8,#0d1014);--card:light-dark(#fff,#171b21);--ink:light-dark(#15171c,#eef1f5);--muted:light-dark(#5d6674,#9aa4b2);
+--line:light-dark(#e2e6ed,#29303a);--blue:light-dark(#1c4a7a,#5f9be0);--band:light-dark(#1c4a7a,#132c47);--sky:light-dark(#e8f0fa,#1a2838);
+--red:light-dark(#d01f3c,#ff5d71);--redsoft:light-dark(#fdebee,#3a1b21);--green:light-dark(#1d7a4c,#4fd08f);--greensoft:light-dark(#e3f4ea,#16301f);
+--chloe:light-dark(#b8233c,#ff7b8c);--shadow:0 2px 10px light-dark(#1c2a4014,#0006)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:Bricolage Grotesque,system-ui,sans-serif;line-height:1.12;margin:0 0 .35em;text-wrap:balance}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:18px}p{margin:.25em 0 .7em}
+button,.btn{font:600 17px/1.2 Bricolage Grotesque,system-ui,sans-serif;border:0;border-radius:16px;padding:13px 18px;min-height:50px;cursor:pointer;background:var(--sky);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s}
+button:active,.btn:active{transform:scale(.97)}
+button:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button:disabled{opacity:.55}
+.main{background:var(--red);color:#fff}.wide{width:100%}.ghost{background:transparent;border:1.5px solid var(--line)}
+input,textarea{font:17px Figtree,system-ui;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.col{max-width:760px;margin:0 auto;padding:0 16px}
+.card{background:var(--card);border-radius:22px;padding:18px;margin:14px 0;box-shadow:var(--shadow)}
+.muted{color:var(--muted)}.small{font-size:15px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:var(--sky);font:600 15px Bricolage Grotesque,system-ui,sans-serif;border:0;min-height:40px;margin:3px 4px 3px 0;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--blue);color:#fff}
+.pill{font:700 12px Bricolage Grotesque,system-ui,sans-serif;padding:4px 9px;border-radius:999px;background:var(--sky);color:var(--muted);letter-spacing:.02em}
+.hide{display:none!important}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--sky);border-radius:14px;padding:4px;gap:4px}
+.seg button{min-height:42px;background:transparent;border-radius:11px;font-size:15px;padding:8px}
+.seg button.on{background:var(--card);box-shadow:var(--shadow)}
+@keyframes pop{0%{transform:scale(.9);opacity:0}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .25s ease-out}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #d01f3c55}50%{box-shadow:0 0 0 14px #d01f3c00}}
+.playing{animation:pulse 1.2s infinite}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

@@ -1,0 +1,16 @@
+"""Builds the Banterly app: app/index.template.html + app/styles + app/scripts -> docs/english/index.html.
+Run: python3 tools/banterly/build.py   (add --check to only compare with the current file)."""
+import re, os, sys
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+APP = os.path.join(ROOT, 'app'); OUT = os.path.join(ROOT, 'docs', 'english', 'index.html')
+def read(p): return open(os.path.join(APP, p), encoding='utf-8').read()
+def build():
+    t = read('index.template.html')
+    t = re.sub(r'<!--#include-list ([^>]+?)-->', lambda m: ''.join(read(p) for p in m.group(1).split()), t)
+    return re.sub(r'<!--#include ([^>]+?)-->', lambda m: read(m.group(1).strip()), t)
+if __name__ == '__main__':
+    html = build()
+    if '--check' in sys.argv:
+        same = open(OUT, encoding='utf-8').read() == html
+        print('same as live file' if same else 'DIFFERENT from live file'); sys.exit(0 if same else 1)
+    open(OUT, 'w', encoding='utf-8').write(html); print('built', OUT, len(html), 'bytes')

@@ -1,6 +1,8 @@
 """Runs the Banterly app tests. Exit code 0 = all pass. Used by the agents before any change can be proposed."""
 import subprocess, sys, os, time, tempfile, re
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
+bc = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'banterly', 'build.py'), '--check'], capture_output=True, text=True)
+if bc.returncode: print('FAILS: [\'built app is not up to date with app/ source: run tools/banterly/build.py\']'); sys.exit(1)
 srv = subprocess.Popen([sys.executable, '-m', 'http.server', '8765'], cwd=os.path.join(ROOT, 'docs'), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 time.sleep(1.5); tmp = tempfile.mkdtemp(); fails = []; log = []
 def run(name, checks):

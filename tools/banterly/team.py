@@ -10,6 +10,8 @@ Agents, in order:
   5. report    - one short weekly report in simple English (also opened as a GitHub issue so Osama gets a notification).
 Reads tools/banterly/team-request.json. Writes tools/banterly/out/team-<run>/*.md and .json"""
 import json, os, re, sys, time, glob, datetime, subprocess
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import appsrc
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 T = os.path.join(ROOT, 'tools', 'banterly'); OUTROOT = os.path.join(T, 'out')
 APP = os.path.join(ROOT, 'docs', 'english')
@@ -151,39 +153,36 @@ def apply_edits(src, edits):
     return src
 
 def coder(adv):
-    path = os.path.join(APP, 'index.html'); sw = os.path.join(APP, 'sw.js')
-    base = open(path).read(); base_sw = open(sw).read()
+    snap = appsrc.snapshot(); sw = os.path.join(APP, 'sw.js'); base_sw = open(sw).read()
     result = {'status': 'not started'}
     for key in ('product_change', 'backup_change'):
         ch = adv.get(key)
         if not ch: continue
         feedback = ''
         for attempt in range(2):
-            q = f"""You are the coder for BANTERLY (single-file web app). Make this ONE change:
+            q = f"""You are the coder for BANTERLY. The app source is split into files (marked === FILE: path ===); they are joined in order into one web page. Make this ONE change:
 {json.dumps(ch, indent=1)}
 {feedback}
-Rules: keep the current design (cream background, coral #FF6B4A, Fredoka headings, Nunito body, Banty mascot).
+Rules: keep the current design (Look A: Plus Jakarta Sans, violet-to-peach background, glass cards, Banty coral).
 Do not break existing features, saved progress (localStorage 'ec_state') or tests. Simple English in all app text.
-New JS goes inside the main script. Keep the change as small as possible.
-Return ONLY JSON: {{"edits": [{{"old": "exact text copied from the file, unique, 1-30 lines", "new": "replacement"}}],
+Keep the change as small as possible. Each "old" text must appear exactly once in all files together.
+Return ONLY JSON: {{"edits": [{{"old": "exact text copied from a file, unique, 1-30 lines", "new": "replacement"}}],
  "summary": "what you changed, 2-3 simple sentences", "how_to_check": "what the founder should try on his phone"}}
 
-The full file:
-{base}"""
+The source:
+{appsrc.bundle()}"""
             try:
                 r = ask_json('You are a careful senior front-end developer. ' + RULES, q, 32000, f'coder-{key}-{attempt}')
-                new = apply_edits(base, r.get('edits', []))
+                appsrc.apply_edits(r.get('edits', [])); appsrc.bump_version(); appsrc.build()
             except OverBudget: raise
             except Exception as e:
+                appsrc.restore(snap); open(sw, 'w').write(base_sw)
                 feedback = f'Your last answer failed: {e}. Copy the old text exactly.'; continue
-            open(path, 'w').write(new)
-            m = re.search(r"banterly-v(\d+)", base_sw)
-            if m: open(sw, 'w').write(base_sw.replace(m.group(0), f'banterly-v{int(m.group(1)) + 1}'))
             ok, log = run_tests()
             if ok:
                 result = {'status': 'ready', 'change': ch, 'summary': r.get('summary', ''), 'how_to_check': r.get('how_to_check', ''), 'edits': len(r.get('edits', []))}
                 return open_pr(result)
-            open(path, 'w').write(base); open(sw, 'w').write(base_sw)
+            appsrc.restore(snap); open(sw, 'w').write(base_sw); appsrc.build()
             feedback = 'Your last change made the app tests fail. Test log:\n' + log[-3000:]
             result = {'status': 'tests failed', 'change': ch, 'log': log[-1500:]}
     return result
@@ -194,7 +193,7 @@ def open_pr(res):
     br = f'team/{RUN}'
     git('config', 'user.name', 'banterly-bot'); git('config', 'user.email', 'banterly-bot@users.noreply.github.com')
     git('checkout', '-B', br)
-    git('add', 'docs/english/index.html', 'docs/english/sw.js')
+    git('add', 'app', 'docs/english/index.html', 'docs/english/sw.js')
     git('commit', '-m', f"team {RUN}: {res['change'].get('title','change')}")
     git('push', '-f', 'origin', br)
     body = (f"**What changed:** {res['summary']}\n\n**Why:** {res['change'].get('why','')}\n\n"

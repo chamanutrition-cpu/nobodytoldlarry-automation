@@ -1,0 +1,3 @@
+.bars .b{display:grid;grid-template-columns:70px minmax(0,1fr) 46px;gap:8px;align-items:center;margin:7px 0;font-size:14px}.bars .bar{height:14px;border-radius:7px;background:var(--sky);overflow:hidden}.bars .bar i{display:block;height:100%;background:var(--blue)}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:9px 6px;border-top:1px solid var(--line);text-align:left}
+.mli{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}

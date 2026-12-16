@@ -1,0 +1,22 @@
+
+.flash{text-align:center;padding:10px 0}
+.fcard{background:var(--sky);border-radius:22px;padding:26px 18px;margin:12px 0;min-height:210px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;text-align:center}
+.fcard.ok{background:var(--greensoft)}
+.pbar{height:12px;border-radius:99px;background:var(--sky);overflow:hidden}.pbar i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .35s}
+.hear{width:56px;height:56px;min-height:56px;border-radius:50%;padding:0;font-size:24px;background:var(--card);box-shadow:var(--shadow)}
+.hear.sm{width:42px;height:42px;min-height:42px;font-size:18px;flex:none}
+.mean{font-size:19px;font-weight:700;margin:4px 0}.ex{color:var(--muted);font-style:italic;margin:0}
+.grade2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grade2 .again{background:var(--redsoft);color:var(--red)}.grade2 .got{background:var(--green);color:#fff}
+.center{text-align:center}
+.fix{background:var(--card);border-radius:18px;padding:14px 16px;margin:10px 0;box-shadow:var(--shadow)}
+.fix .lbl{display:block;font:700 12px Bricolage Grotesque,system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.fix .said{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--red)}
+.fix .better{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:8px}
+.fix .better b{color:var(--green);font-size:18px;line-height:1.35}
+.fix .lbl.ok{color:var(--green)}
+.dayh{font:700 14px Bricolage Grotesque,system-ui,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:18px 4px 0}
+.fcard .ph{font:800 28px/1.2 Bricolage Grotesque,system-ui,sans-serif}
+.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.mist{padding:11px 0;border-top:1px solid var(--line)}.mist s{color:var(--red)}.mist b{color:var(--green)}

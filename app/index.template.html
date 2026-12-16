@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Banterly</title>
+<meta name="robots" content="noindex">
+<meta name="app-version" content="v29">
+<meta name="theme-color" content="#F6F6FA">
+<script>document.documentElement.dataset.theme="light"</script>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Banterly">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="https://d8j0ntlcm91z4.cloudfront.net/user_3FohKdcf9NhijWIRCTsjqT5Oa7X/hf_20261207_012207_fee727fe-001f-43e4-a51a-a13ec55bd940.png">
+<link rel="icon" href="https://d8j0ntlcm91z4.cloudfront.net/user_3FohKdcf9NhijWIRCTsjqT5Oa7X/hf_20261207_012207_fee727fe-001f-43e4-a51a-a13ec55bd940.png">
+<link rel="preload" href="fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<style><!--#include-list styles/01-fonts.css styles/02-base.css styles/03-features.css styles/04-features.css styles/05-features.css styles/06-features.css styles/07-features.css styles/08-features.css styles/09-features.css styles/10-features.css styles/11-features.css styles/12-features.css styles/13-features.css styles/14-theme-v2.css styles/15-theme-v4.css styles/16-fixes-and-layout.css styles/17-look-a-premium.css--></style>
+</head>
+<body>
+
+<header class="top"><div class="col row">
+ <div><div class="brand"><span id="brandB" style="display:inline-flex"></span>Banterly<span id="dateLine" style="font-weight:500;opacity:.85;overflow:hidden;text-overflow:ellipsis"></span></div><h1 id="hello">Hi there</h1></div>
+ <div class="row" style="gap:6px;flex-wrap:nowrap"><span class="badge" title="Day streak">🔥 <span id="stStreak">0</span></span><span class="badge" title="Your level"><span id="stLevel">?</span></span><button class="thbtn" id="thBtn" aria-label="Switch between dark and light look">☀️</button></div>
+</div></header>
+<nav class="tabs" aria-label="Sections">
+ <a href="#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Learn</a>
+ <a href="#words"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V11"/><path d="M12 11c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 14c0-3-2-5-6-5 0 3 2 5 6 5z"/></svg>Review</a>
+ <a href="#talk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Talk</a>
+ <a href="#progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Me</a>
+</nav>
+
+<main class="col">
+
+<!-- HOME -->
+<section id="v-home" class="view">
+<div class="card" id="goalCard" style="margin-top:16px"><div class="goal">
+ <svg class="ring" viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDE68A"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient></defs><circle cx="48" cy="48" r="40" fill="none" stroke="var(--sky)" stroke-width="11"/><circle id="gRing" cx="48" cy="48" r="40" fill="none" stroke="url(#gg)" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 252" transform="rotate(-90 48 48)" style="transition:stroke-dasharray .6s"/><text id="gTxt" x="48" y="55" text-anchor="middle" font-family="Bricolage Grotesque,system-ui,sans-serif" font-weight="800" font-size="20" fill="currentColor">0%</text></svg>
+ <div><h2 id="gTitle">Daily goal</h2><div class="small muted" id="gSub">0 / 30 XP today</div><div class="streak" id="gChips"></div></div>
+ <div class="sq" id="gFlame"></div>
+</div></div>
+<div class="card" id="planCard" style="margin-top:14px"></div>
+<div class="unit" id="unitCard"></div>
+<div class="path" id="path"></div>
+<button class="main wide" id="goLesson" style="margin-top:18px;min-height:58px;font-size:19px">Start lesson</button>
+<div class="card" id="unitCheck" style="margin-top:14px"></div>
+<button class="qrcard" id="goQuick"><span class="qi">⚡</span><span><b>Quick Reply</b><span>Hear a question, answer in 5 seconds. 2 minutes.</span></span></button>
+<p class="h3sec">Practice more</p>
+<div class="tiles">
+ <a class="tile" href="#talk"><div class="tico" id="tileTalkB" style="background:#FFF1EC"></div><b>Talk</b><span>Real conversations with Banty</span></a>
+ <a class="tile" href="#words" id="tileRev"><div class="wd" data-wd="words"></div><b>Review</b><span>Phrases waiting</span></a>
+ <a class="tile" href="#read"><div class="wd" data-wd="read"></div><b>Read</b><span>Read aloud, get feedback</span></a>
+ <a class="tile" href="#listen"><div class="wd" data-wd="listen"></div><b>Listen</b><span>Train your ear</span></a>
+ <a class="tile" href="#" id="tileShadow"><div class="tico" style="background:linear-gradient(135deg,#14B8A6,#0EA5E9)">🦜</div><b>Shadowing</b><span>Copy a native, hear yourself</span></a>
+ <a class="tile" href="#" id="tileDiary"><div class="tico" style="background:linear-gradient(135deg,#EC4899,#8B5CF6)">🎙️</div><b>Voice diary</b><span id="diarySub">1 minute a week</span></a>
+</div>
+<div class="card" id="futCard" style="margin-top:16px"></div>
+<div class="card hide" id="installCard">
+ <div class="sync"><div style="font-size:30px">📲</div>
+ <div style="flex:1"><h3 style="margin:0">Put Banterly on your phone</h3><p class="small muted" style="margin:2px 0 0" id="installTxt"></p></div></div>
+ <div class="row" style="margin-top:10px"><button class="main hide" id="installBtn" style="flex:1">Install</button><button class="ghost" id="installLater" style="flex:1">Later</button></div>
+</div>
+<div class="card" id="missionCard" style="margin-top:16px"></div>
+<div class="card" id="statsCard">
+ <div class="stats" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center">
+  <div><b id="hMin" style="display:block;font:800 24px Bricolage Grotesque,system-ui,sans-serif;color:var(--pri)">0</b><span class="small muted">minutes spoken</span></div>
+  <div><b id="hPh" style="display:block;font:800 24px Bricolage Grotesque,system-ui,sans-serif;color:var(--pink)">0</b><span class="small muted">phrases</span></div>
+  <div><b id="hWpm" style="display:block;font:800 24px Bricolage Grotesque,system-ui,sans-serif;color:var(--mint)">–</b><span class="small muted">reading speed</span></div>
+  <div><b id="hLvl" style="display:block;font:800 24px Bricolage Grotesque,system-ui,sans-serif;color:var(--coral)">?</b><span class="small muted">level</span></div>
+ </div>
+ <div class="row" style="margin-top:12px"><a class="btn ghost" href="#progress" style="flex:1">My progress</a><a class="btn ghost" href="#test" style="flex:1">Level test</a></div>
+ <button class="ghost wide" id="chgLevel" style="margin-top:10px">Change my name, goal or daily XP</button>
+</div>
+</section>
+
+<!-- TALK -->
+<section id="v-talk" class="view hide">
+<div class="bhero"><div id="talkHeroB"></div><div><b>Talk with Banty</b><span>Real conversations. Banty fixes your mistakes and saves new phrases for you.</span></div></div>
+<div class="coachsel"><button id="cSam" class="on"><span class="sq" data-sq="sam"></span><b>Banty</b><span>English coach</span></button><button id="cChloe"><span class="sq" data-sq="chloe"></span><b>Chloe</b><span>Social coach</span></button></div>
+<div class="card" style="margin-top:14px"><div class="coachhead"><div class="av" id="coachAv">S</div><div><h2 style="margin:0" id="coachName">Banty</h2><p class="small muted" style="margin:2px 0 0" id="coachDesc"></p></div></div></div>
+<p class="small muted" style="margin:6px 2px">Tap what you want to practise.</p>
+<div class="modes" id="modes"></div>
+<div class="card small muted">Tip: tell Banty "strict mode" to fix every mistake, or "light mode" to just keep talking.</div>
+<div class="sheet hide" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="in">
+ <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2 id="shT" style="margin:0"></h2><button class="ghost" id="shX" aria-label="Close" style="min-height:42px;padding:8px 12px">✕</button></div>
+ <ol class="how">
+  <li><div>Tap <b>Start talking</b>. The first time, allow the microphone.</div></li>
+  <li><div>Your coach starts this practice right away. Just talk. Everything you both say appears on the screen.</div></li>
+  <li><div>Say <b>"wrap up"</b> when you're done. Your fixes and new phrases are saved in Words automatically.</div></li>
+ </ol>
+ <div class="hide" id="shSay"></div>
+ <div id="shWarmBox"><p class="small" style="margin:14px 0 8px"><b>Warm-up:</b> phrases to try in this call. Tap to hear them.</p><div class="warms" id="shWarm"></div></div>
+ <p class="small" style="margin:16px 0 0"><b>How nervous do you feel right now?</b> <span class="muted">(optional)</span></p><div id="shNerveBox"></div>
+ <button class="main wide" id="shGo" style="margin-top:16px">🎙 Start talking</button>
+</div></div>
+</section>
+
+<!-- READ -->
+<section id="v-read" class="view hide">
+<div id="readList">
+ <div class="unit" style="background:linear-gradient(135deg,#7C3AED,#A855F7 60%,#C084FC)"><div><div class="lv">Reading</div><h2>Read &amp; speak</h2><p>Read aloud and get instant feedback</p></div><div class="wd" style="background-image:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3FohKdcf9NhijWIRCTsjqT5Oa7X/3f0591e6-9eaf-4c5f-a824-6933391b3105.webp);background-position:0% 75.0%"></div></div>
+ <div class="card"><h2>Reading</h2><p class="small muted" style="margin:0">Pick a text. You can listen to it, tap any word to hear it, time yourself, then read it to Banty.</p></div>
+ <div class="plist" id="plist"></div>
+ <div class="card hide" id="genBox"><h3>Make a new text on any topic</h3><div class="row"><input id="genTopic" placeholder="e.g. cooking, football, space"><button id="btnGen" class="wide">Make it</button></div><p class="small muted" id="genNote"></p></div>
+</div>
+<div id="reader" class="hide">
+ <div class="player">
+  <div class="row">
+   <button class="ghost rbtn" id="rBack" aria-label="Back to list">←</button>
+   <button class="rbtn" id="rPrev" aria-label="Previous sentence">⏮</button>
+   <button class="main pbtn" id="rPlay" aria-label="Play">▶</button>
+   <button class="rbtn" id="rNext" aria-label="Next sentence">⏭</button>
+   <div class="speed" id="speed"><button data-r="0.8">0.8×</button><button data-r="1" class="on">1×</button><button data-r="1.2">1.2×</button></div>
+  </div>
+ </div>
+ <div class="card">
+  <div class="row" style="justify-content:space-between"><span class="pill" id="rLevel"></span><span class="small muted">Tap any word to hear it</span></div>
+  <h2 id="rTitle" style="margin-top:8px"></h2>
+  <div class="text" id="rText"></div>
+  <button class="ghost wide" id="rRec" style="margin-top:12px">🎙 Record yourself &amp; compare with the native</button>
+  <div id="rCmp"></div>
+ </div>
+ <div class="card">
+  <div class="seg" id="rTabs"><button class="on" data-t="time">⏱ Time it</button><button data-t="sam">🎙 Read with Banty</button><button data-t="hard">★ Hard words</button></div>
+  <div data-p="time" style="margin-top:14px">
+   <p class="small">Read the text at your normal speed, out loud or silently. Do it 3 times — you get faster each time.</p>
+   <div class="row"><button class="main" id="tBtn" style="flex:1">Start timer</button><span class="timerbig" id="tShow">0:00</span></div>
+   <p id="tOut" class="small"></p>
+  </div>
+  <div data-p="sam" class="hide" style="margin-top:14px">
+   <ol class="how" style="margin-top:4px">
+    <li><div>Tap <b>Read with Banty</b>. The text stays right here on your screen.</div></li>
+    <li><div>Read it out loud. Words turn <span style="background:var(--greensoft);padding:0 4px;border-radius:4px">green</span> as Banty hears them, <span style="background:var(--redsoft);color:var(--red);padding:0 4px;border-radius:4px">red</span> if he missed them.</div></li>
+    <li><div>Banty then helps you fix the hard words. Want to hear it first? Say <b>"Read it to me first"</b>.</div></li>
+   </ol>
+   <button class="main wide" id="rSam">🎙 Read with Banty</button>
+   <p id="dOut" class="small" style="margin-top:10px"></p>
+   <div class="hide"><div id="rSay"></div><div id="copyBox"></div><button id="rCopy"></button><div id="dictBox"></div><button id="dBtn"></button></div>
+  </div>
+  <div data-p="hard" class="hide" style="margin-top:14px"><div id="rHard"></div></div>
+ </div>
+</div>
+</section>
+
+<!-- LISTEN -->
+<section id="v-listen" class="view hide">
+<div class="unit" style="background:linear-gradient(135deg,#0D9488,#14B8A6 60%,#2DD4BF)"><div><div class="lv">Listening</div><h2>Train your ear</h2><p>Fast, real English. Type it, hear the difference.</p></div><div class="wd" style="background-image:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3FohKdcf9NhijWIRCTsjqT5Oa7X/3f0591e6-9eaf-4c5f-a824-6933391b3105.webp);background-position:100% 75.0%"></div></div>
+<div class="seg" style="margin-top:14px"><button id="gDict" class="on">✍️ Type what you hear</button><button id="gPairs">👂 Hear the difference</button></div>
+<div class="card game" id="gameDict">
+ <div class="row" style="justify-content:space-between"><span class="pill" id="dRound">Sentence 1 of 5</span><span class="pill" id="dScore">0 perfect</span></div>
+ <div class="prog"><i id="dProg" style="width:0%"></i></div>
+ <button class="main bigplay" id="dPlay" aria-label="Play sentence">▶</button>
+ <div class="row" style="justify-content:center"><button class="chip" id="dSlow">🐢 Slower</button><button class="chip" id="dFast">🐇 Faster</button></div>
+ <textarea id="dIn" rows="2" placeholder="Type what you heard…" style="margin-top:12px" autocomplete="off" autocapitalize="sentences"></textarea>
+ <button class="main wide" id="dCheck" style="margin-top:10px">Check</button>
+ <div id="dFb"></div>
+</div>
+<div class="card game hide" id="gamePairs">
+ <div class="row" style="justify-content:space-between"><span class="pill" id="pRound">Word 1 of 10</span><span class="pill" id="pScore">0 right</span></div>
+ <div class="prog"><i id="pProg" style="width:0%"></i></div>
+ <p class="small muted">Sounds that Arabic and French speakers often mix up. Listen, then tap the word you heard.</p>
+ <button class="main bigplay" id="pPlay" aria-label="Play word">▶</button>
+ <div class="ans" id="pAns"></div>
+ <div id="pFb"></div>
+</div>
+<div class="card small muted">For more listening with a real voice, open Banty and say <b>"Listening drill"</b>.</div>
+</section>
+
+<!-- WORDS -->
+<section id="v-words" class="view hide">
+<div class="unit" style="background:linear-gradient(135deg,#D97706,#F59E0B 60%,#FBBF24)"><div><div class="lv">Review</div><h2>Your words</h2><p>Phrases, fixes and sounds from your practice</p></div><div class="wd" style="background-image:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3FohKdcf9NhijWIRCTsjqT5Oa7X/3f0591e6-9eaf-4c5f-a824-6933391b3105.webp);background-position:0% 100.0%"></div></div>
+<div class="seg" style="margin-top:14px" id="wTabs"><button class="on" data-t="rev">Practise</button><button data-t="list">Phrases</button><button data-t="mis">Fixes</button><button data-t="snd">Sounds</button></div>
+<div data-w="rev"><div id="flash"></div></div>
+<div data-w="list" class="hide">
+ <div class="card"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h3 style="margin:0">My phrases <span class="muted small" id="pCount"></span></h3><button class="ghost" id="addTgl" style="min-height:42px;padding:8px 14px">+ Add</button></div>
+ <form id="addForm" class="hide" style="margin-top:12px"><input id="fP" placeholder="Phrase, e.g. fair enough" required><input id="fM" placeholder="Meaning in simple words" style="margin-top:8px"><input id="fE" placeholder="Example sentence" style="margin-top:8px"><button class="main wide" type="submit" style="margin-top:10px">Save phrase</button></form>
+ <input id="pSearch" placeholder="Search my phrases" style="margin-top:12px"><div id="pList" style="margin-top:4px"></div></div>
+</div>
+<div data-w="mis" class="hide"><div id="mistTip"></div><div id="mistList"></div></div>
+<div data-w="snd" class="hide"><div class="card"><h3>Words to say better</h3><p class="small muted">Tap a word to hear it, then say it 3 times.</p><div id="wordBank"></div></div></div>
+</section>
+
+<!-- PROGRESS -->
+<section id="v-progress" class="view hide">
+<div class="card"><h2 style="margin-top:8px">My progress</h2>
+ <div class="stats" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+  <div class="card" style="margin:0;background:var(--sky);box-shadow:none"><b style="font:800 28px Bricolage Grotesque,system-ui,sans-serif" id="pSes">0</b><div class="small muted">talk sessions</div></div>
+  <div class="card" style="margin:0;background:var(--sky);box-shadow:none"><b style="font:800 28px Bricolage Grotesque,system-ui,sans-serif" id="pStr">0</b><div class="small muted">day streak</div></div>
+ </div></div>
+<div class="card"><h3>Speaking score</h3><p class="small muted">Banty's 1–10 rating after each talk.</p><div class="bars" id="fluBars"></div></div>
+<div class="card"><h3>Reading speed (words per minute)</h3><p class="small muted">Native adults read about 200–250. Aim for +10% a month.</p><div class="bars" id="wpmBars"></div></div>
+<div class="card"><h3>Level history</h3><div id="lvlTable"></div><div class="row" style="margin-top:10px"><a class="btn main" href="#test" style="flex:1">Level test</a><button style="flex:1" id="pInterview">Speaking test with Banty</button></div><p class="small muted">Do both once a month. Banty's test is recorded so you can hear yourself improve. Every month or two, also book 30 minutes with a real tutor.</p></div>
+<div class="card"><h3>Weekly missions</h3><div id="missionList"></div></div>
+<div class="card" id="backupCard"><h3>💾 Back up your progress</h3><p class="small muted">Your progress is saved on this phone. Save a backup file now and then, so you never lose it if you change phones.</p>
+ <label class="small" style="display:flex;gap:8px;align-items:center;margin:6px 0 10px"><input type="checkbox" id="bkVoice" style="width:20px;height:20px"> Include my voice diary recordings (bigger file)</label>
+ <div class="row" style="gap:8px"><button class="main" id="bkSave" style="flex:1">Save backup</button><button class="ghost" id="bkLoad" style="flex:1">Restore</button></div>
+ <input type="file" id="bkFile" accept=".json,application/json" class="hide"><p class="small muted" id="bkMsg" style="margin:8px 0 0"></p></div>
+</section>
+
+<!-- TEST -->
+<section id="v-test" class="view hide">
+<div class="card"><h2 style="margin-top:8px">Level test</h2><p class="small muted">About 10 minutes: 16 grammar and word questions, 4 listening questions and a timed reading. Then do the speaking test with Banty.</p><div id="testBody"></div><button class="main wide" id="testSubmit" style="margin-top:14px">See my level</button><div id="testOut"></div></div>
+</section>
+</main>
+
+<div id="call" class="hide" role="dialog" aria-modal="false" aria-label="Talking with your coach">
+ <div class="chead"><div class="av" id="callAv">S</div><div style="flex:1;min-width:0"><b id="callName" style="font-family:Bricolage Grotesque,system-ui,sans-serif;font-size:18px">Banty</b> <span class="ctime" id="callTime"></span><div class="small muted" id="callStatus">Connecting…</div></div>
+ <button class="ghost" id="callSpk" aria-label="Use the loud speaker">🔊</button><button class="ghost" id="callMute" aria-label="Mute my microphone">🎤</button><button class="main" id="callEnd">End</button></div>
+ <div class="clog" id="callLog" aria-live="polite"></div>
+ <button id="callHelp" class="helpfab" aria-label="Help me answer">💡 Help me answer</button>
+ <div class="helpp hide" id="helpP" role="dialog" aria-label="Help me answer"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><b style="font:800 19px Bricolage Grotesque,system-ui,sans-serif">Stuck? Try one of these</b><button class="ghost" id="helpX" aria-label="Close" style="min-height:40px;padding:6px 12px">✕</button></div>
+ <button class="main wide" id="helpAsk" style="margin:10px 0 12px"><span>💡 Ask <span id="helpWho">Banty</span> for 2 example answers</span></button>
+ <p class="small muted" style="margin:6px 0">Phrases for this practice</p><div class="warms" id="helpWarm"></div>
+ <p class="small muted" style="margin:14px 0 6px">Rescue phrases</p><div class="warms" id="helpRes"></div></div>
+</div>
+<div id="done" class="hide" role="dialog" aria-label="Session complete"><div class="col" id="doneBody"></div><div class="dfoot"><div class="col"><button class="main wide" id="dPrac">Practise new phrases</button><button class="ghost wide" id="dClose">Done</button></div></div></div>
+<div id="toast" class="hide" role="status"><span id="toastMsg" style="flex:1"></span><button id="toastX" style="min-height:38px;padding:6px 12px;background:transparent;color:inherit;border:1.5px solid currentColor">OK</button></div>
+<div id="wpop" class="wpop hide" aria-live="polite"></div>
+
+<div id="lesson" class="hide" role="dialog" aria-label="Lesson"><div class="lhead"><button class="lx" id="lX" aria-label="Close lesson">✕</button><div class="pbar"><i id="lPbar" style="width:0%"></i></div></div><div class="lbody" id="lBody"></div><div class="lfoot" id="lFoot"><div class="col"><div id="lFb"></div><button class="main wide" id="lBtn" disabled style="min-height:56px">Check</button></div></div></div>
+<div id="onb" class="hide" role="dialog" aria-label="Welcome"><div class="onbin" id="onbIn"></div><div class="lfoot"><div class="col" style="max-width:560px"><button class="main wide" id="onbBtn" style="min-height:56px">Continue</button></div></div></div>
+<script src="elevenlabs-client.js"></script>
+<script><!--#include-list scripts/main/00-core.js scripts/main/01-state.js scripts/main/02-capabilities.js scripts/main/03-sound.js scripts/main/04-header-routing.js scripts/main/05-home.js scripts/main/06-talk.js scripts/main/07-sync.js scripts/main/08-natural-voice-for-any-phrase-elevenlabs-.js scripts/main/09-live-talk-inside-the-app.js scripts/main/10-install-on-the-phone.js scripts/main/11-read.js scripts/main/12-listen.js scripts/main/13-words.js scripts/main/14-progress.js scripts/main/15-test.js scripts/main/16-banterly-2-0-sprites-xp-path-lessons-onb.js scripts/main/17-home.js scripts/main/18-lessons.js scripts/main/19-speaking-time.js scripts/main/20-warm.js scripts/main/21-quick-reply-bank.js scripts/main/22-quick-reply-drill.js scripts/main/23-record-your-own-voice.js scripts/main/24-shadowing-drill.js scripts/main/25-voice-diary-saved-only-on-this-phone.js scripts/main/26-future-me-promise-nervous-meter.js scripts/main/27-unit-structure-checklist-checkpoint-test.js scripts/main/28-unit-v2-written-lessons-story-practice-b.js scripts/main/29-start-each-part.js scripts/main/30-finish-each-part.js scripts/main/31-home-screen-for-the-unit.js scripts/main/32-course-levels-a2.js scripts/main/33-onboarding.js--></script>
+<script>try{document.getElementById('brandB').innerHTML=bantySvg(30,'happy');document.getElementById('talkHeroB').innerHTML=bantySvg(110,'talk');document.getElementById('tileTalkB').innerHTML=bantySvg(84,'talk')}catch(e){}</script>
+<script id="b7js"><!--#include scripts/02-b7js.js--></script>
+<script id="b8js"><!--#include scripts/03-b8js.js--></script>
+<script id="b9js"><!--#include scripts/04-b9js.js--></script>
+</body>
+</html>

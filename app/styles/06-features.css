@@ -1,0 +1,21 @@
+
+.plist{display:grid;gap:10px}
+.pitem{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border-radius:18px;padding:12px 14px;box-shadow:var(--shadow);border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}
+.pitem .n{width:44px;height:44px;border-radius:12px;background:var(--sky);display:grid;place-items:center;font:800 18px Bricolage Grotesque,system-ui,sans-serif}
+.pitem.done .n{background:var(--greensoft);color:var(--green)}
+.player{position:sticky;top:0;z-index:10;background:var(--card);border-radius:0 0 20px 20px;padding:12px 14px;margin:0 -16px;box-shadow:var(--shadow)}
+.player .row{flex-wrap:nowrap;justify-content:space-between}
+.pbtn{width:64px;height:64px;border-radius:50%;padding:0;font-size:26px;flex:none}
+.rbtn{width:50px;height:50px;border-radius:50%;padding:0;font-size:20px;flex:none}
+.speed{display:flex;gap:4px}
+.speed button{min-height:40px;padding:6px 10px;font-size:14px;border-radius:12px}
+.speed button.on{background:var(--blue);color:#fff}
+.text{font:400 22px/1.8 Figtree,system-ui;margin:6px 0}
+.text .s{border-radius:8px;padding:2px 0;transition:background .2s}
+.text .s.now{background:light-dark(#fff1b8,#4a3f12)}
+.text .w{cursor:pointer;border-bottom:1px dashed transparent}
+.text .w:active,.text .w.lit{background:var(--sky);border-radius:5px}
+.text .w.hit{background:var(--greensoft);border-radius:5px}
+.text .w.miss{background:var(--redsoft);color:var(--red);font-weight:700;border-radius:5px}
+.wpop{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:16px;padding:10px 16px;font:700 18px Bricolage Grotesque,system-ui,sans-serif;z-index:30;display:flex;gap:10px;align-items:center;box-shadow:0 8px 30px #0005}
+.timerbig{font:800 40px Bricolage Grotesque,system-ui,sans-serif}

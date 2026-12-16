@@ -3,6 +3,8 @@
 makes the smallest safe fix, runs the app tests, pushes a branch and asks Osama to approve.
 It never merges. Env: ANTHROPIC_API_KEY, GH_TOKEN, ISSUE_NUMBER, GITHUB_REPOSITORY."""
 import json, os, re, sys, subprocess
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import appsrc
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 T = os.path.join(ROOT, 'tools', 'banterly'); APP = os.path.join(ROOT, 'docs', 'english')
 N = os.environ['ISSUE_NUMBER']; REPO = os.environ.get('GITHUB_REPOSITORY', '')
@@ -34,8 +36,7 @@ def run_tests():
 def main():
     issue = json.loads(sh('gh', 'issue', 'view', N, '--json', 'title,body').stdout)
     report = (issue['title'] + '\n\n' + (issue['body'] or ''))[:12000]
-    path = os.path.join(APP, 'index.html'); swp = os.path.join(APP, 'sw.js')
-    base = open(path).read(); sw = open(swp).read()
+    swp = os.path.join(APP, 'sw.js'); snap = appsrc.snapshot(); sw = open(swp).read()
     rules = ("You fix bugs in BANTERLY, a single-file English-speaking web app used mostly on iPhone Safari "
              "(installed to the home screen) and Android Chrome. Think about real-phone behaviour: iPhone silent switch "
              "and audio sessions, speech recognition sending results twice, user-gesture rules for sound, WebRTC calls. "
@@ -52,8 +53,8 @@ Return ONLY JSON: {{"cause": "1-2 simple sentences", "edits": [{{"old": "exact u
  "summary": "what you changed, simple English", "how_to_check": "what to try on the phone", "confidence": "high|medium|low"}}
 If the report is not a bug (or you cannot find it), return {{"cause": "...", "edits": [], "summary": "...", "how_to_check": "", "confidence": "low"}}.
 
-App source:
-{base}"""
+App source (files marked === FILE: path ===, joined in order into one page; each "old" must appear exactly once in all files together):
+{appsrc.bundle()}"""
         try:
             r = parse(ask(rules, q))
         except Exception as e:
@@ -61,23 +62,18 @@ App source:
         if not r.get('edits'):
             comment(f"**Report checker:** {r.get('cause','')}\n\n{r.get('summary','')}\n\nNo change made. Cost ${USD[0]:.2f}.")
             return
-        new = base
         try:
-            for e in r['edits']:
-                if new.count(e['old']) != 1: raise ValueError(f"text found {new.count(e['old'])} times: {e['old'][:80]!r}")
-                new = new.replace(e['old'], e['new'])
+            appsrc.apply_edits(r['edits']); appsrc.bump_version(); appsrc.build()
         except Exception as e:
+            appsrc.restore(snap); open(swp, 'w').write(sw)
             feedback = f'Your edit failed: {e}. Copy the old text exactly.'; continue
-        open(path, 'w').write(new)
-        m = re.search(r'banterly-v(\d+)', sw)
-        if m: open(swp, 'w').write(sw.replace(m.group(0), f'banterly-v{int(m.group(1)) + 1}'))
         ok, log = run_tests()
         if not ok:
-            open(path, 'w').write(base); open(swp, 'w').write(sw)
+            appsrc.restore(snap); open(swp, 'w').write(sw); appsrc.build()
             feedback = 'Your change made the app tests fail:\n' + log[-2500:]; continue
         br = f'fix/report-{N}'
         sh('git', 'config', 'user.name', 'banterly-bot'); sh('git', 'config', 'user.email', 'banterly-bot@users.noreply.github.com')
-        sh('git', 'checkout', '-B', br); sh('git', 'add', 'docs/english/index.html', 'docs/english/sw.js')
+        sh('git', 'checkout', '-B', br); sh('git', 'add', 'app', 'docs/english/index.html', 'docs/english/sw.js')
         sh('git', 'commit', '-m', f"Fix app report #{N}: {r.get('summary','')[:60]}"); sh('git', 'push', '-f', 'origin', br)
         body = (f"Fixes #{N}\n\n**Cause:** {r.get('cause','')}\n\n**What changed:** {r.get('summary','')}\n\n"
                 f"**Try it on your phone after merging:** {r.get('how_to_check','')}\n\nAll app tests passed. Merge = approve, Close = reject.")
