@@ -4920,6 +4920,555 @@
      ]
     }
    ]
+  },
+  "A1": {
+   "level": "A1",
+   "chapters": [
+    {
+     "n": 1,
+     "t": "Hello and Me",
+     "units": [
+      {
+       "id": "a1-01",
+       "t": "Hello, I'm Leo",
+       "d": "Leo goes to his first evening class and says hello to his teacher, Anna.",
+       "goal": "I can say hello and goodbye, say my name and ask someone's name.",
+       "skills": [
+        "Say hello and goodbye",
+        "Say my name",
+        "Ask someone's name",
+        "Spell my name",
+        "Ask how someone is and answer"
+       ],
+       "grammar": "verb be (I am, you are) + my/your",
+       "phrases": [
+        "Hello, I'm...",
+        "Hi!",
+        "What's your name?",
+        "My name is Anna.",
+        "How are you?",
+        "I'm fine, thanks.",
+        "And you?",
+        "How do you spell that?",
+        "Goodbye!",
+        "See you tomorrow!"
+       ]
+      },
+      {
+       "id": "a1-02",
+       "t": "Where Are You From?",
+       "d": "At the class break, Leo meets Mia, and they talk about their countries, cities and jobs.",
+       "goal": "I can say where I'm from and what my job is, and ask other people.",
+       "skills": [
+        "Say my country",
+        "Ask where someone is from",
+        "Say where I live",
+        "Say my job",
+        "Give short yes/no answers"
+       ],
+       "grammar": "be questions and short answers (Are you...? Yes, I am.)",
+       "phrases": [
+        "Where are you from?",
+        "I'm from...",
+        "Are you from here?",
+        "Yes, I am.",
+        "No, I'm not.",
+        "I live in...",
+        "It's a big city.",
+        "I speak two languages.",
+        "What's your job?",
+        "I'm a teacher."
+       ]
+      },
+      {
+       "id": "a1-03",
+       "t": "Numbers and Age",
+       "d": "Mia joins a gym and gives her age, phone number and address at the front desk.",
+       "goal": "I can give and ask for my age, phone number, email and address.",
+       "skills": [
+        "Count from 1 to 100",
+        "Say my age",
+        "Give my phone number",
+        "Give my email and address",
+        "Check that information is right"
+       ],
+       "grammar": "numbers + What's your...? / How old...?",
+       "phrases": [
+        "How old are you?",
+        "I'm twenty-five years old.",
+        "What's your phone number?",
+        "My number is...",
+        "What's your email address?",
+        "My address is...",
+        "Can you say that again?",
+        "Yes, that's right.",
+        "No, that's wrong.",
+        "One, two, three..."
+       ]
+      },
+      {
+       "id": "a1-04",
+       "t": "My Family",
+       "d": "Leo shows Mia photos of his family on his phone.",
+       "goal": "I can talk about the people in my family.",
+       "skills": [
+        "Name family members",
+        "Say who people are in a photo",
+        "Say how many brothers and sisters I have",
+        "Ask about someone's family",
+        "Say what a person is like"
+       ],
+       "grammar": "have got + possessive 's and his/her/their",
+       "phrases": [
+        "Who's this?",
+        "This is my mother.",
+        "He's my dad.",
+        "Her name is Rosa.",
+        "They're my grandparents.",
+        "I've got two brothers.",
+        "I haven't got a sister.",
+        "Have you got any children?",
+        "my brother's wife",
+        "She's very nice."
+       ]
+      },
+      {
+       "id": "a1-05",
+       "t": "What's This?",
+       "d": "Mia visits Leo's new office and asks about the things on his desk.",
+       "goal": "I can name everyday things and ask what they are and whose they are.",
+       "skills": [
+        "Name everyday objects",
+        "Use a and an",
+        "Say this, that, these and those",
+        "Ask who something belongs to",
+        "Ask for a word in English"
+       ],
+       "grammar": "this/that/these/those + plurals + a/an",
+       "phrases": [
+        "What's this?",
+        "What's that?",
+        "It's a pen.",
+        "It's an umbrella.",
+        "These are my keys.",
+        "Those are your glasses.",
+        "Is this your bag?",
+        "No, it isn't.",
+        "Whose is this?",
+        "What's this in English?"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "t": "Everyday Life",
+     "units": [
+      {
+       "id": "a1-06",
+       "t": "What Time Is It?",
+       "d": "Sara is late for everything this week, so her friend Tom helps her check the time and the days.",
+       "goal": "I can ask and say the time, the day and when things happen.",
+       "skills": [
+        "Ask the time",
+        "Say o'clock and half past",
+        "Say quarter past and quarter to",
+        "Say the days of the week",
+        "Arrange a time to meet"
+       ],
+       "grammar": "telling the time + at (time) / on (day)",
+       "phrases": [
+        "What time is it?",
+        "It's ten o'clock.",
+        "It's half past two.",
+        "It's quarter to six.",
+        "What day is it today?",
+        "Today is Monday.",
+        "at nine o'clock",
+        "on Friday",
+        "See you at five.",
+        "Hurry up!"
+       ]
+      },
+      {
+       "id": "a1-07",
+       "t": "My Day",
+       "d": "Tom tells Sara about a normal day in his job as a nurse.",
+       "goal": "I can describe my normal day in simple sentences.",
+       "skills": [
+        "Say when I wake up",
+        "Talk about meals in my day",
+        "Say how I go to work",
+        "Say what I do in the evening",
+        "Ask about someone's day"
+       ],
+       "grammar": "present simple (I/you) + yes/no questions",
+       "phrases": [
+        "I wake up at six.",
+        "I have coffee in the morning.",
+        "I go to work by bus.",
+        "I work in a hospital.",
+        "I have lunch at one.",
+        "I get home at seven.",
+        "I watch TV in the evening.",
+        "Do you work at night?",
+        "Yes, I do.",
+        "No, I don't."
+       ]
+      },
+      {
+       "id": "a1-08",
+       "t": "My Home",
+       "d": "Sara visits Tom's new flat for the first time.",
+       "goal": "I can describe my home and say what is in it.",
+       "skills": [
+        "Name rooms in a home",
+        "Say what is in a room",
+        "Ask if a home has something",
+        "Welcome a visitor",
+        "Say where my home is"
+       ],
+       "grammar": "there is / there are (positive, negative, questions)",
+       "phrases": [
+        "Come in!",
+        "Sit down, please.",
+        "This is my living room.",
+        "There's a big sofa.",
+        "There are three chairs.",
+        "Is there a garden?",
+        "No, there isn't.",
+        "Are there any shops near here?",
+        "My flat is small.",
+        "It's on the second floor."
+       ]
+      },
+      {
+       "id": "a1-09",
+       "t": "Food I Like",
+       "d": "Sara and Tom go to the supermarket and talk about the food they like.",
+       "goal": "I can say what food and drink I like and don't like.",
+       "skills": [
+        "Name common food and drink",
+        "Say what I like",
+        "Say what I don't like",
+        "Ask what someone likes",
+        "Say if I'm hungry or thirsty"
+       ],
+       "grammar": "present simple negatives and questions (like / don't like / Do you...?)",
+       "phrases": [
+        "I like fish.",
+        "I don't like coffee.",
+        "Do you like rice?",
+        "Yes, I love it!",
+        "What's your favourite food?",
+        "I eat a lot of fruit.",
+        "I don't eat meat.",
+        "I'm hungry.",
+        "I'm thirsty.",
+        "It's very good."
+       ]
+      },
+      {
+       "id": "a1-10",
+       "t": "Her Busy Week",
+       "d": "Tom tells his mum about Sara's busy week of work, sport and English class.",
+       "goal": "I can talk about another person's week.",
+       "skills": [
+        "Say what someone does",
+        "Say what someone does on different days",
+        "Ask about another person",
+        "Answer with does and doesn't",
+        "Talk about pets and things people have"
+       ],
+       "grammar": "present simple he/she (-s, does/doesn't)",
+       "phrases": [
+        "She works on Saturdays.",
+        "He plays football.",
+        "She goes to the gym on Mondays.",
+        "He lives near me.",
+        "She has a dog.",
+        "Does she like her job?",
+        "Yes, she does.",
+        "No, he doesn't.",
+        "on Tuesday and Thursday",
+        "every day"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "t": "Out and About",
+     "units": [
+      {
+       "id": "a1-11",
+       "t": "At the Caf\u00e9",
+       "d": "Omar orders breakfast at a busy caf\u00e9 near his new job.",
+       "goal": "I can order food and drink politely in a caf\u00e9.",
+       "skills": [
+        "Order a drink",
+        "Order food politely",
+        "Choose a size",
+        "Say eat in or take away",
+        "Finish an order and say thank you"
+       ],
+       "grammar": "polite requests (Can I have...? / I'd like...)",
+       "phrases": [
+        "A coffee, please.",
+        "Can I have a tea?",
+        "I'd like a sandwich, please.",
+        "Small or large?",
+        "Anything else?",
+        "No, that's all.",
+        "Eat in or take away?",
+        "To take away, please.",
+        "Here's your coffee.",
+        "Thank you very much."
+       ]
+      },
+      {
+       "id": "a1-12",
+       "t": "At the Market",
+       "d": "Omar buys fruit and vegetables at the Saturday market.",
+       "goal": "I can ask for things in a shop and understand prices.",
+       "skills": [
+        "Ask the price of things",
+        "Say and understand prices",
+        "Ask for an amount",
+        "Ask if a shop has something",
+        "Pay and get change"
+       ],
+       "grammar": "How much is/are...? + plurals + prices",
+       "phrases": [
+        "How much are the apples?",
+        "One kilo, please.",
+        "Six of those, please.",
+        "Have you got bananas?",
+        "Sorry, we haven't.",
+        "That's cheap!",
+        "That's expensive.",
+        "That's five ninety.",
+        "Here you are.",
+        "Here's your change."
+       ]
+      },
+      {
+       "id": "a1-13",
+       "t": "Where's the Bank?",
+       "d": "Omar is new in town and asks people the way to the bank.",
+       "goal": "I can ask the way and understand simple directions.",
+       "skills": [
+        "Ask where a place is",
+        "Understand turn left and right",
+        "Understand next to, opposite and between",
+        "Ask if a place is near",
+        "Ask someone to show me on a map"
+       ],
+       "grammar": "imperatives + prepositions of place",
+       "phrases": [
+        "Excuse me, where's the bank?",
+        "Turn right.",
+        "Walk to the end of the street.",
+        "It's next to the caf\u00e9.",
+        "It's opposite the park.",
+        "It's between the shop and the hotel.",
+        "Is it near here?",
+        "Yes, two minutes.",
+        "Sorry, I don't know.",
+        "Show me on the map, please."
+       ]
+      },
+      {
+       "id": "a1-14",
+       "t": "On the Bus",
+       "d": "Omar takes the bus to visit his sister and later takes a taxi home.",
+       "goal": "I can use a bus or taxi and ask simple travel questions.",
+       "skills": [
+        "Find the bus stop",
+        "Ask where a bus goes",
+        "Buy a ticket",
+        "Ask when the next bus is",
+        "Tell a driver where to go"
+       ],
+       "grammar": "wh- questions (where, when, how much) + Does this...?",
+       "phrases": [
+        "Where's the bus stop?",
+        "Does this bus go to the hospital?",
+        "When is the next bus?",
+        "It's at ten past four.",
+        "How much is a ticket?",
+        "One ticket, please.",
+        "Is this seat free?",
+        "This is my stop.",
+        "Get off here.",
+        "Taxi! To the station, please."
+       ]
+      },
+      {
+       "id": "a1-15",
+       "t": "Weather and Clothes",
+       "d": "Lina packs a bag for a weekend trip and checks the weather with her friend Ben.",
+       "goal": "I can talk about the weather and say what clothes to wear.",
+       "skills": [
+        "Ask about the weather",
+        "Describe the weather",
+        "Name common clothes",
+        "Tell someone what to wear",
+        "Describe my clothes"
+       ],
+       "grammar": "It's + weather adjectives + imperatives",
+       "phrases": [
+        "What's the weather like?",
+        "It's sunny today.",
+        "It's cold and windy.",
+        "It's cloudy and grey.",
+        "It's hot in summer.",
+        "Take a coat.",
+        "Put on your hat.",
+        "I've got a red jacket.",
+        "These shoes are new.",
+        "Where are my gloves?"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "t": "Help and Health",
+     "units": [
+      {
+       "id": "a1-16",
+       "t": "I Can Swim",
+       "d": "Lina joins a sports club and tells the coach what she can and can't do.",
+       "goal": "I can say what I can and can't do and ask about other people's abilities.",
+       "skills": [
+        "Say what I can do",
+        "Say what I can't do",
+        "Ask about someone's abilities",
+        "Answer with can and can't",
+        "Encourage and praise someone"
+       ],
+       "grammar": "can / can't for ability",
+       "phrases": [
+        "I can swim.",
+        "I can't drive.",
+        "Can you cook?",
+        "Yes, I can.",
+        "No, I can't.",
+        "I can speak a little English.",
+        "I can play the guitar.",
+        "I can't sing very well.",
+        "Let's try!",
+        "Well done!"
+       ]
+      },
+      {
+       "id": "a1-17",
+       "t": "I'm Not Well",
+       "d": "Lina feels ill at work and calls her friend Ben for help.",
+       "goal": "I can say I'm ill and understand simple advice.",
+       "skills": [
+        "Say I'm ill",
+        "Say what hurts",
+        "Name common illnesses",
+        "Ask if someone is OK",
+        "Understand simple advice"
+       ],
+       "grammar": "have got for illness + imperatives for advice",
+       "phrases": [
+        "Are you OK?",
+        "I'm ill today.",
+        "My head hurts.",
+        "I've got a cold.",
+        "I've got a temperature.",
+        "I'm very tired.",
+        "I can't come to work.",
+        "Go home and rest.",
+        "Drink lots of water.",
+        "Stay in bed."
+       ]
+      },
+      {
+       "id": "a1-18",
+       "t": "At the Pharmacy",
+       "d": "Ben goes to the pharmacy to buy something for Lina's cold.",
+       "goal": "I can ask for medicine and understand simple instructions.",
+       "skills": [
+        "Ask for something for an illness",
+        "Say who the medicine is for",
+        "Describe a problem simply",
+        "Understand how often to take medicine",
+        "Wish someone well"
+       ],
+       "grammar": "wh- questions (what, who) + numbers for instructions",
+       "phrases": [
+        "I need something for a cold.",
+        "What's the problem?",
+        "Who is it for?",
+        "It's for my friend.",
+        "She's got a cough.",
+        "Is it strong?",
+        "One tablet, three times a day.",
+        "Not for children.",
+        "Is that everything?",
+        "Feel better soon!"
+       ]
+      },
+      {
+       "id": "a1-19",
+       "t": "Can You Help Me?",
+       "d": "Ben's phone is dead at the train station, so he asks a kind stranger for help.",
+       "goal": "I can ask for help and say when I don't understand.",
+       "skills": [
+        "Ask for help politely",
+        "Say I don't understand",
+        "Ask someone to speak slowly",
+        "Ask what a word means",
+        "Ask to use something"
+       ],
+       "grammar": "can for requests and permission (Can you...? / Can I...?)",
+       "phrases": [
+        "Can you help me, please?",
+        "I'm lost.",
+        "My phone is dead.",
+        "Can I use your phone?",
+        "Of course.",
+        "Sure, no problem.",
+        "I don't understand.",
+        "Please speak slowly.",
+        "What does this mean?",
+        "You're very kind."
+       ]
+      },
+      {
+       "id": "a1-20",
+       "t": "The Class Party",
+       "d": "Leo, Mia, Sara, Tom, Omar, Lina and Ben meet at an end-of-course party and chat about their lives.",
+       "goal": "I can chat with new people at a party using simple questions and answers.",
+       "skills": [
+        "Welcome guests",
+        "Introduce a friend",
+        "Ask who someone is",
+        "Talk about birthdays and dates",
+        "Thank a host and say good night"
+       ],
+       "grammar": "wh- question review (who, what, where, when) + months",
+       "phrases": [
+        "Welcome to the party!",
+        "This is my friend Ben.",
+        "Who's that man?",
+        "Have some cake!",
+        "When is your birthday?",
+        "My birthday is in May.",
+        "Happy birthday!",
+        "What a nice party!",
+        "Thanks for coming.",
+        "Good night!"
+       ]
+      }
+     ]
+    }
+   ]
   }
  }
 }
