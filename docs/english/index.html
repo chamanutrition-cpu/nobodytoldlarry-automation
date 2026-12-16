@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Banterly</title>
 <meta name="robots" content="noindex">
-<meta name="app-version" content="v26">
+<meta name="app-version" content="v27">
 <meta name="theme-color" content="#F6F6FA">
 <script>document.documentElement.dataset.theme="light"</script>
 <meta name="mobile-web-app-capable" content="yes">
@@ -2339,6 +2339,10 @@ nav.tabs a[aria-current=page]::after{content:"";position:absolute;bottom:4px;lef
 .folded>*:not(:first-child){visibility:hidden}
 .folded .pill{display:none}
 .prow.pfold{display:none!important}
+#unitCheck,#courseCard{position:relative}
+.fclose{position:absolute;top:12px;right:12px;width:36px!important;height:36px!important;min-height:36px!important;padding:0!important;border-radius:50%!important;background:var(--paper)!important;color:var(--muted)!important;border:1px solid var(--line)!important;z-index:2}
+.fclose .ic{width:16px;height:16px}
+.folded .fclose{display:none!important}
 .pmore{margin:4px 0 0!important}
 
 .rmS{position:fixed;inset:0;z-index:200;background:rgba(23,20,43,.45);display:flex;align-items:flex-end;justify-content:center;animation:b7in .25s var(--out)}
@@ -2476,7 +2480,7 @@ setInterval(place,1500);place()})();
 
 /* folds: keep Home short */
 (function(){const F={unitCheck:true,courseCard:true},PX={path:false};
-function fold(){['unitCheck','courseCard'].forEach(id=>{const e=document.getElementById(id);if(!e)return;const avail=id==='unitCheck'&&document.querySelector('#ucCheck:not([disabled])');if(avail)F[id]=false;e.classList.toggle('folded',!!F[id]);e.dataset.fold=1});
+function fold(){['unitCheck','courseCard'].forEach(id=>{const e=document.getElementById(id);if(!e)return;const avail=id==='unitCheck'&&document.querySelector('#ucCheck:not([disabled])');if(avail)F[id]=false;e.classList.toggle('folded',!!F[id]);e.dataset.fold=1;let x=e.querySelector(':scope>.fclose');if(!x){x=document.createElement('button');x.className='fclose';x.setAttribute('aria-label','Close');x.innerHTML=window.__icon?__icon('x'):'×';x.onclick=ev=>{ev.preventDefault();ev.stopPropagation();F[id]=true;e.classList.add('folded');e.scrollIntoView({block:'nearest',behavior:'smooth'})};e.appendChild(x)}x.classList.toggle('hide',!!F[id])});
  const pa=document.getElementById('path');if(pa){const rows=[...pa.querySelectorAll('.prow')];const c=rows.findIndex(r=>r.classList.contains('cur'));const ci=c<0?0:c;
   rows.forEach((r,i)=>r.classList.toggle('pfold',!PX.path&&(i>ci+2||i<ci-1)));let mb=pa.querySelector('.pmore');const hidden=rows.filter(r=>r.classList.contains('pfold')).length;
   if(!mb&&rows.length){mb=document.createElement('button');mb.className='pmore linkbtn';pa.insertBefore(mb,pa.querySelector('#u2Out'))}if(mb){mb.textContent=PX.path?'Show less':'Show all '+rows.length+' steps';mb.classList.toggle('hide',!PX.path&&!hidden);mb.onclick=e=>{e.preventDefault();PX.path=!PX.path;fold()}}}}
