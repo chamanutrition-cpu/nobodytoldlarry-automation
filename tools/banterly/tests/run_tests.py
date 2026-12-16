@@ -1,0 +1,21 @@
+"""Runs the Banterly app tests. Exit code 0 = all pass. Used by the agents before any change can be proposed."""
+import subprocess, sys, os, time, tempfile, re
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
+srv = subprocess.Popen([sys.executable, '-m', 'http.server', '8765'], cwd=os.path.join(ROOT, 'docs'), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+time.sleep(1.5); tmp = tempfile.mkdtemp(); fails = []; log = []
+def run(name, checks):
+    try:
+        out = subprocess.run([sys.executable, os.path.join(HERE, name)], cwd=tmp, capture_output=True, text=True, timeout=420)
+        txt = out.stdout + out.stderr
+    except subprocess.TimeoutExpired:
+        txt = 'TIMEOUT'
+    log.append(f'### {name}\n' + '\n'.join(l for l in txt.splitlines() if 'agent-proxy' not in l)[-3000:])
+    for desc, ok in checks(txt):
+        if not ok: fails.append(f'{name}: {desc}')
+run('full_run.py', lambda t: [('a new student finishes unit 1 (passed 1)', bool(re.search(r'^passed 1 ', t, re.M))), ('no page errors', 'errors []' in t)])
+run('extra.py', lambda t: [('8-step lesson finishes', 'lesson done 1' in t), ('extra practice finishes', 'extra done 1' in t), ('no page errors', t.strip().endswith('[]'))])
+run('resume.py', lambda t: [('lesson resumes after reload', bool(re.search(r'resumed at 3', t))), ('no page errors', t.strip().endswith('[]'))])
+run('levels.py', lambda t: [('level choice opens the right unit', 'c1-01' in t), ('no page errors', t.strip().endswith('[]'))])
+srv.terminate()
+print('\n'.join(log)); print('\nFAILS:', fails or 'none')
+sys.exit(1 if fails else 0)
