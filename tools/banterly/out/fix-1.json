@@ -35,14 +35,15 @@
    "b2-27": "fixed 1 problems, 0 new clips",
    "b2-29": "fixed 1 problems, 0 new clips",
    "b2-35": "fixed 1 problems, 1 new clips",
-   "b2-37": "fixed 1 problems, 0 new clips"
+   "b2-37": "fixed 1 problems, 0 new clips",
+   "b2-39": "fixed 1 problems, 0 new clips"
   }
  },
  "errors": [
   "fix a2-15: still invalid ['P[5].k does not match its own phrase p']",
   "fix b1-26: still invalid ['P[6].k does not match its own phrase p']"
  ],
- "usd": 8.261104,
+ "usd": 8.937164,
  "el_chars": 831,
- "updated": 1797424063.5464947
+ "updated": 1797424247.094276
 }
