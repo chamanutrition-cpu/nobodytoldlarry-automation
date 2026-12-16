@@ -1,0 +1,36 @@
+[
+ {
+  "id": "conv_4601m9zs6ge1fvybf8pqmz06ez63",
+  "title": "AI Job Replacement Debate",
+  "dur": 311,
+  "issues": [
+   [
+    "medium",
+    "slow replies",
+    "8 reply gap(s) over 6s, longest 16s"
+   ],
+   [
+    "medium",
+    "notes not saved",
+    "311s call ended without save_session_notes, so no fixes reached the app"
+   ]
+  ]
+ },
+ {
+  "id": "conv_9701m9zq3nm3fvnv0z5xzye8gaty",
+  "title": "Barbershop Chat Practice",
+  "dur": 267,
+  "issues": [
+   [
+    "high",
+    "hello cut off",
+    "Banty's first sentence was interrupted (next user turn at 2s: 'Small talk at the barbershop')"
+   ],
+   [
+    "medium",
+    "Banty talks too long",
+    "1 turn(s) over 70 words, longest 92 words"
+   ]
+  ]
+ }
+]
