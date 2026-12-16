@@ -16,6 +16,7 @@ run('full_run.py', lambda t: [('a new student finishes unit 1 (passed 1)', bool(
 run('extra.py', lambda t: [('8-step lesson finishes', 'lesson done 1' in t), ('extra practice finishes', 'extra done 1' in t), ('no page errors', t.strip().endswith('[]'))])
 run('resume.py', lambda t: [('lesson resumes after reload', bool(re.search(r'resumed at 3', t))), ('no page errors', t.strip().endswith('[]'))])
 run('levels.py', lambda t: [('level choice opens the right unit', 'c1-01' in t), ('no page errors', t.strip().endswith('[]'))])
+run('iphone_rules.py', lambda t: [('all iPhone rules pass', 'iphone rules: all passed' in t)] + [(l[5:], False) for l in t.splitlines() if l.startswith('FAIL ')])
 srv.terminate()
 print('\n'.join(log)); print('\nFAILS:', fails or 'none')
 sys.exit(1 if fails else 0)

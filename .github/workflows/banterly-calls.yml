@@ -1,0 +1,30 @@
+name: banterly-calls
+on:
+  schedule:
+    - cron: "37 4 * * *"   # every night (Toronto ~11:37 pm)
+  push:
+    paths: ["tools/banterly/call-check.json"]
+  workflow_dispatch: {}
+permissions: {contents: write, issues: write}
+concurrency: {group: banterly-calls, cancel-in-progress: false}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install anthropic
+      - run: python tools/banterly/call_check.py
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Save report
+        if: always()
+        run: |
+          git config user.name banterly-bot && git config user.email banterly-bot@users.noreply.github.com
+          git add tools/banterly/out
+          git commit -m "banterly: calls check $(date -u +%F)" || echo "nothing to save"
+          for i in 1 2 3 4 5; do git pull --rebase --autostash -q origin main && git push -q origin HEAD:main && break; sleep 5; done
