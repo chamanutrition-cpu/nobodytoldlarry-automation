@@ -419,3 +419,13 @@ nav.tabs a[aria-current=page] svg.tic{transform:translateY(-2px) scale(1.12)}
 @keyframes qopen{0%{transform:scale(1) rotate(0)}40%{transform:scale(1.25) rotate(-8deg)}100%{transform:scale(.6) rotate(8deg);opacity:0}}
 #goalCard .tdr .tdc{flex:none}
 .tdr.qrow.ok span,.tdr.qrow.ok b{text-decoration:none!important}
+/* level cards: Banty says a real phrase from the level */
+.lvcard{position:relative;border-radius:22px;background:#EAF4FF;border:2px solid #D3E5FA;box-shadow:0 4px 0 #D3E5FA;padding:14px 14px 12px;margin:2px 0 14px;overflow:hidden}
+.lvsay{position:relative;background:#fff;border-radius:18px;padding:12px 14px;max-width:72%;box-shadow:0 2px 0 #D3E5FA;min-height:56px}
+.lvsay::after{content:"";position:absolute;right:-9px;bottom:14px;border:10px solid transparent;border-left-color:#fff;border-right:0}
+.lvsay p{margin:0;font-weight:700;font-size:16px;line-height:1.35;color:var(--ink)}
+.lvb{position:absolute;right:6px;top:8px;height:104px;width:auto}
+.lvfoot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:16px;gap:8px}
+.lvfoot b{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em}.lvfoot span{font-size:13.5px;color:#4D5A73}
+.lvn{font-weight:800;color:#1E58B5!important;white-space:nowrap}
+.lvbar{height:10px;border-radius:99px;background:#fff;margin-top:8px;overflow:hidden}.lvbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#6B5CFF,#3D8BFF)}
