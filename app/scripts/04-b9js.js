@@ -35,3 +35,24 @@ const home=document.getElementById('v-home');if(home)new MutationObserver(()=>re
  new MutationObserver(()=>requestAnimationFrame(deco)).observe(document.getElementById('v-home')||document.body,{childList:true,subtree:true});setTimeout(deco,300)})();
 
 (function(){function peek(){const g=document.getElementById('goalCard'),b=document.querySelector('#brandB svg');if(g&&b&&!g.querySelector('.bpeek')){const d=document.createElement('div');d.className='bpeek';d.setAttribute('aria-hidden','true');d.appendChild(b.cloneNode(true));g.appendChild(d)}}setTimeout(peek,400);setTimeout(peek,2000)})();
+
+/* Banty poses everywhere (img/banty/<pose>.webp) */
+(function(){const P=n=>'img/banty/'+n+'.webp';
+function img(n,cls){const i=new Image();i.src=P(n);i.alt='';i.className='bpose '+(cls||'');i.setAttribute('aria-hidden','true');i.decoding='async';return i}
+window.bantyPose=img;
+function place(){
+ const set=(sel,n,cls)=>{const host=document.querySelector(sel);if(host&&!host.querySelector(':scope>.bpose'))host.appendChild(img(n,cls))};
+ set('#v-words .unit','read','bp-banner');
+ set('#v-progress>.card:first-of-type','trophy','bp-banner');
+ set('#v-read .unit','read','bp-banner');set('#v-listen .unit','think','bp-banner');
+ const th=document.getElementById('talkHeroB');if(th&&!th.querySelector('.bpose')){th.innerHTML='';th.appendChild(img('phone','bp-hero'))}
+ const g=document.getElementById('goalCard');if(g){const pk=g.querySelector('.bpeek');const d=(S_done());const want=d?'cheer':'bell';if(pk&&pk.dataset.p!==want){pk.innerHTML='';pk.appendChild(img(want));pk.dataset.p=want}}
+ document.querySelectorAll('.fbb.ok svg,.fbb.bad svg').forEach(s=>{const ok=s.closest('.fbb').classList.contains('ok');s.replaceWith(img(ok?'cheer':'oops','bp-fb'))});
+ document.querySelectorAll('.fin .banty,.fin .sq').forEach(s=>{if(!s.dataset.bp){s.dataset.bp=1;s.replaceWith(img('trophy','bp-fin'))}});
+ const fl=document.querySelector('#flash .card.center');if(fl&&!fl.querySelector('.bpose')){const e=fl.firstElementChild;if(e&&/font-size:56px/.test(e.getAttribute('style')||'')){e.replaceWith(img(/No phrases/.test(fl.textContent)?'think':'sleep','bp-empty'))}}
+ const wb=document.querySelector('.warmb');if(wb&&!wb.querySelector('.bpose'))wb.appendChild(img('think','bp-warm'));
+}
+function S_done(){try{const t=document.querySelectorAll('#todayL .tdr');return t.length&&[...t].every(x=>x.classList.contains('ok'))}catch(e){return false}}
+let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;place()})}).observe(document.body,{childList:true,subtree:true});setTimeout(place,300);
+['cheer','oops','think','sleep','phone','read','trophy','bell'].forEach(n=>{const i=new Image();i.src=P(n)});
+})();
