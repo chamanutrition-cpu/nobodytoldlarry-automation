@@ -396,3 +396,7 @@ nav.tabs{background:#fff!important;backdrop-filter:none!important;border:2px sol
 nav.tabs a{color:#6B6880!important}
 #v-progress>.card:first-of-type .card .muted,#v-progress>.card:first-of-type .card .small{color:#fff!important}
 #v-progress>.card:first-of-type .card{background:rgba(10,30,90,.28)!important;border-color:rgba(255,255,255,.25)!important}
+/* illustrated tab icons */
+nav.tabs svg.tic{width:30px!important;height:30px!important;stroke:none!important;transition:transform .25s var(--spring),filter .2s}
+nav.tabs a:not([aria-current=page]) svg.tic{filter:saturate(.55) opacity(.8)}
+nav.tabs a[aria-current=page] svg.tic{transform:translateY(-2px) scale(1.12)}
