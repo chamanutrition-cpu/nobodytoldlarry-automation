@@ -65,13 +65,14 @@ EXAMPLE = open(os.path.join(T, 'example_unit.json')).read()
 
 # ---------------- course plan ----------------
 LEVELS = {
+ 'A1': dict(units=20, chapters=4, hours=90, desc='A1 beginner (absolute starters who know only a few words): verb be, have got, present simple, can/can\'t, there is/are, this/that, plurals, possessives, imperatives, wh- questions (what, where, when, who, how much), numbers, time, days, prices, polite requests (Can I have...? I\'d like...). Very short sentences (3-8 words), the 600 most common words, slow and clear dialogues, lots of repetition of each phrase. Topics: hello and introductions, family, numbers and time, food and ordering, shopping and prices, my home, my day, getting around and directions, weather and clothes, feeling ill, asking for help.'),
  'A2': dict(units=20, chapters=4, hours=100, desc='A2 elementary: everyday survival English. Present simple/continuous, past simple, going to, can/could, comparatives, basic modals, countable/uncountable. Short sentences (6-12 words), the 2,000 most common words. Topics: daily routine, shopping, food, transport, health basics, home, work basics, free time, travel basics, appointments.'),
  'B1': dict(units=40, chapters=8, hours=200, desc='B1 intermediate (learners who feel stuck): present perfect, past continuous, first/second conditional, used to, passive basics, reported speech basics, phrasal verbs, natural fixed phrases. Sentences 8-16 words. Topics: work, social life, travel problems, health, money, home and neighbours, technology, plans and opinions.'),
  'B2': dict(units=40, chapters=8, hours=200, desc='B2 upper-intermediate: all conditionals, passive, modals of deduction, wish/if only, relative clauses, linking words, discourse markers, idioms in context. Topics: career, negotiation, opinions and debate, media, relationships, culture, problem solving, presentations.'),
  'C1': dict(units=40, chapters=8, hours=200, desc='C1 advanced: nuance, hedging, emphasis, inversion, cleft sentences, collocations, register switching, persuasion, diplomacy, humour and irony. Topics: leadership, ethics, science and technology debates, storytelling, complex workplace situations, public speaking.'),
  'C2': dict(units=40, chapters=8, hours=200, desc='C2 mastery: native-like precision, idiomatic and figurative language, subtle tone, rhetoric, debate at speed, cultural references explained, very natural spoken style. Topics: abstract ideas, high-stakes negotiation, mediation, comedy and wordplay, literature and film talk, expert explanations.'),
 }
-ORDER = ['A2', 'B1', 'B2', 'C1', 'C2']
+ORDER = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
 MAP_F = os.path.join(COURSE, 'map.json')
 
 def load_map():

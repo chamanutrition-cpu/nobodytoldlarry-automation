@@ -80,7 +80,7 @@ async def worker(br, ids):
     await pg.route('**/elevenlabs-client.js', lambda r: r.fulfill(body=MOCK, content_type='application/javascript'))
     await pg.route('**fonts.g**', lambda r: r.abort()); await pg.route('**cloudfront.net/**', lambda r: r.abort())
     await pg.goto('http://localhost:8765/english/'); await pg.evaluate('localStorage.clear()'); await pg.reload(); await pg.wait_for_timeout(900)
-    await pg.click('#onbBtn'); await pg.click('.lvopt >> nth=1')
+    await pg.click('#onbBtn'); await pg.click('.lvopt >> nth=2')
     for _ in range(3): await pg.click('#onbBtn'); await pg.click('.lvopt >> nth=1')
     await pg.click('#onbBtn'); await pg.wait_for_timeout(2500)
     pg.set_default_timeout(15000)

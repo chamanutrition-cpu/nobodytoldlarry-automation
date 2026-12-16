@@ -23,7 +23,7 @@ async def main():
         await pg.goto(U); await pg.evaluate('localStorage.clear()'); await pg.reload(); await pg.wait_for_timeout(1200)
         await shot('01-onboarding-welcome')
         await pg.click('#onbBtn'); await pg.wait_for_timeout(500); await shot('02-onboarding-step2')
-        await pg.click('.lvopt >> nth=1')
+        await pg.click('.lvopt >> nth=2')
         for i in range(3):
             await pg.click('#onbBtn'); await pg.wait_for_timeout(400)
             if i == 1: await shot('03-onboarding-step4')
