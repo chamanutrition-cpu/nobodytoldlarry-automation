@@ -197,7 +197,7 @@ def journey_one(lv, who, imgs):
     content.append({'type': 'text', 'text': f"""You are: {who} Your level: {lv}.
 The screenshots show the app from the first launch: onboarding, home path, a lesson, speaking step, lesson complete,
 the Talk tab (live voice calls with Banty, the AI coach), Review and Me. Below are full units from your level
-(each unit = 5 lessons of about 12 steps, a story, practice sets, 3 Banty calls, a checkpoint).
+(each unit = 5 short lessons of 8 steps, about 5 minutes each, with an optional 4-step 'extra practice' and a 30-second speed round after each lesson; a story; practice sets; 3 Banty calls; a checkpoint). Other features: a 3-minute test to skip a unit and go straight to the Banty calls, quiet mode for speaking steps when you cannot talk out loud, stars and streaks, a 'Today's call' card, and Talk modes including Job Interview, Small Talk, Phone Call and Humour Lab.
 Steps a test learner went through per part: {json.dumps(stats)}
 {units}
 Imagine using Banterly every day for a month as this person. Write your honest experience. Return ONLY JSON:
@@ -278,5 +278,5 @@ if __name__ == '__main__':
         fut = ex.submit(ai_all) if use_ai else None
         if REQ.get('play', True): asyncio.run(play_all())
         if fut: fut.result()
-    if use_ai and REQ.get('journey', True): journeys()
+    if os.environ.get('ANTHROPIC_API_KEY') and REQ.get('journey', True): journeys()
     report()

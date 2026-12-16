@@ -37,7 +37,7 @@ and a CONCRETE fix a developer can do. Judge against what top competitors actual
 
 About Banterly:
 - Learners: adults stuck at A2-B1 who can read English but freeze when speaking. Course covers A2 to C2 (A1 later).
-- Course shape: level > chapters > units. Each unit = 5 lessons + a story + practice tasks + a checkpoint.
+- Course shape: level > chapters > units. Each unit = 5 short lessons (8 core steps, about 5 min, plus an optional 4-step extra practice and a speed round) + a story + practice tasks + a checkpoint. Learners can test out of a unit and go to the calls; quiet mode lets them do speaking steps silently.
   Every lesson mixes listening (gist), noticing, saying phrases aloud (speech recognition), choosing the best reply,
   fixing/building sentences, review, a role-play read, a live role-play, and a 'make it mine' step.
 - Mascot and AI voice coach: Banty (coral). Talk tab = live voice calls with Banty (ElevenLabs agent), modes like
