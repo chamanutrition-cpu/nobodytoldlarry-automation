@@ -20,6 +20,7 @@ run('resume.py', lambda t: [('lesson resumes after reload', bool(re.search(r'res
 run('levels.py', lambda t: [('level choice opens the right unit', 'c1-01' in t), ('no page errors', t.strip().endswith('[]'))])
 run('iphone_rules.py', lambda t: [('all iPhone rules pass', 'iphone rules: all passed' in t)] + [(l[5:], False) for l in t.splitlines() if l.startswith('FAIL ')])
 run('warmup.py', lambda t: [('daily warm-up review runs before the lesson', 'banner True' in t and 'lesson open True' in t and 'errors []' in t)])
+run('quests.py', lambda t: [('daily quest chest can be opened', 'opened 1 errors []' in t)])
 os.environ['A11Y_MAX_SERIOUS']='0'
 run('a11y_speed.py', lambda t: [('no serious accessibility problems and fast first paint', 'a11y_speed: PASS' in t)])
 srv.terminate()

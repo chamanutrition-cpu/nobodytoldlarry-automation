@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Banterly</title>
 <meta name="robots" content="noindex">
-<meta name="app-version" content="v35">
+<meta name="app-version" content="v36">
 <meta name="theme-color" content="#F6F6FA">
 <script>document.documentElement.dataset.theme="light"</script>
 <meta name="mobile-web-app-capable" content="yes">
@@ -937,6 +937,25 @@ nav.tabs a{color:#6B6880!important}
 nav.tabs svg.tic{width:30px!important;height:30px!important;stroke:none!important;transition:transform .25s var(--spring),filter .2s}
 nav.tabs a:not([aria-current=page]) svg.tic{filter:saturate(.55) opacity(.8)}
 nav.tabs a[aria-current=page] svg.tic{transform:translateY(-2px) scale(1.12)}
+/* daily quests */
+.qrow{align-items:center!important}
+.qrow .qt{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}
+.qrow .ql{font-weight:700;font-size:15px}
+.qbar{position:relative;height:14px;border-radius:99px;background:#F1F0F6;overflow:hidden;display:block}
+.qbar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#FFC65C,#F0A21C);transition:width .5s var(--spring)}
+.qbar b{position:relative;display:block;text-align:center;font-size:10.5px;line-height:14px;color:#6B6880;font-weight:800}
+.qrow.ok .qbar i{background:linear-gradient(90deg,#2FD39A,#16B27E)}.qrow.ok .qbar b{color:#fff}
+.tdr.qrow.ok span.ql{text-decoration:none!important;color:var(--ink)!important}
+.qchest svg,.qclaim svg{width:38px;height:38px;display:block}
+.qchest:not(.got) svg{filter:grayscale(.85) opacity(.55)}
+.qchest.got svg{filter:none}
+.qclaim{display:flex;flex-direction:column;align-items:center;gap:1px;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;min-height:0!important;color:#6D3FE0;font-weight:800;font-size:11px;animation:qbob 1.1s ease-in-out infinite}
+.qclaim svg{filter:drop-shadow(0 0 8px rgba(255,198,92,.9))}
+.qclaim.opening svg{animation:qopen .38s ease-in forwards}
+@keyframes qbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes qopen{0%{transform:scale(1) rotate(0)}40%{transform:scale(1.25) rotate(-8deg)}100%{transform:scale(.6) rotate(8deg);opacity:0}}
+#goalCard .tdr .tdc{flex:none}
+.tdr.qrow.ok span,.tdr.qrow.ok b{text-decoration:none!important}
 </style>
 </head>
 <body>
@@ -2493,11 +2512,19 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#u2
 new MutationObserver(()=>{const L={u2Mic:'Start or stop recording',lMic:'Start or stop recording',u2H:'Play the sentence',u2Play:'Play the audio',u2PL:'Listen to the story',callMute:'Mute my microphone',callSpk:'Use the loud speaker'};for(const id in L){const el=document.getElementById(id);if(el&&!el.getAttribute('aria-label'))el.setAttribute('aria-label',L[id])}document.querySelectorAll('.hear:not([aria-label])').forEach(b=>b.setAttribute('aria-label','Hear this'));const fb=document.getElementById('lFb');if(fb&&!fb.getAttribute('role')){fb.setAttribute('role','status');fb.setAttribute('aria-live','polite')}}).observe(document.body,{childList:true,subtree:true});
 try{const _onb=onboard;onboard=function(step=0,pick={}){_onb(step,pick);if(pick.only)return;const I=document.getElementById('onbIn');if(!I||I.querySelector('.onbtop'))return;const h=document.createElement('div');h.className='onbtop';h.innerHTML=`${step>0?'<button class="onbback" aria-label="Back">‹</button>':'<span style="width:44px"></span>'}<div class="onbprog" role="progressbar" aria-label="Setup progress" aria-valuemin="1" aria-valuemax="5" aria-valuenow="${step+1}"><i style="width:${(step+1)*20}%"></i></div>`;I.prepend(h);const bk=h.querySelector('.onbback');if(bk)bk.onclick=()=>onboard(step-1,pick)}}catch(e){}
 try{const _rq=renderQ;renderQ=function(){const r=_rq.apply(this,arguments);try{if(LS&&LS.kind==='u2l'&&!LS.fin&&LS.i>0){S.resume={cu:S.cu,li:LS.li,i:LS.i,done:LS.done,errs:LS.errs,tries:LS.tries,at:Date.now()};save()}}catch(e){}return r}}catch(e){}
-window.startCall=startCall;window.finishCall=finishCall;window.closeCall=closeCall;window.todayList=function(){try{const g=document.getElementById('goalCard');if(!g)return;let el=document.getElementById('todayL');if(!el){el=document.createElement('div');el.id='todayL';g.appendChild(el)}
- const k=dkey(),d=(S.days&&S.days[k])||{},q=due().length,warmed=S.warmDay===k&&!!d.lesson||!!d.review;
- const rows=[[warmed||(!q&&!!d.lesson),q?'Warm-up review · '+Math.min(5,q)+' phrase'+(Math.min(5,q)===1?'':'s'):'Warm-up review','rep'],[!!d.lesson,'One lesson · about 5 min','book'],[!!d.talk,'Talk with Banty · 5 min','mic']];
- el.innerHTML='<div class="tdl">'+rows.map(r=>'<div class="tdr'+(r[0]?' ok':'')+'"><span class="tdc">'+(r[0]?__icon('check'):__icon(r[2]))+'</span><span>'+r[1]+'</span></div>').join('')+'</div>';
- const h=document.getElementById('gTitle');if(h)h.textContent='Today';}catch(e){}};
+window.startCall=startCall;window.finishCall=finishCall;window.closeCall=closeCall;const CHEST=o=>o?'<svg viewBox="0 0 48 48" class="chest open" aria-hidden="true"><path d="M8 22h32v16a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z" fill="#8B5CF6"/><path d="M8 22h32v5H8z" fill="#6D3FE0"/><path d="M6 12l34-8 2 9-34 8z" fill="#A78BFA"/><rect x="21" y="24" width="6" height="8" rx="2" fill="#FFC65C"/><circle cx="16" cy="16" r="2.5" fill="#FFE27A"/><circle cx="33" cy="9" r="2" fill="#FFE27A"/></svg>':'<svg viewBox="0 0 48 48" class="chest" aria-hidden="true"><path d="M8 18a6 6 0 0 1 6-6h20a6 6 0 0 1 6 6v4H8z" fill="#A78BFA"/><path d="M8 22h32v16a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z" fill="#8B5CF6"/><path d="M8 22h32v4H8z" fill="#6D3FE0"/><path d="M14 12v30M34 12v30" stroke="#FFC65C" stroke-width="3"/><rect x="20" y="20" width="8" height="10" rx="2.5" fill="#FFC65C"/><circle cx="24" cy="25" r="1.6" fill="#6D3FE0"/></svg>';
+function questsToday(){const k=dkey(),d=(S.days&&S.days[k])||{},q=due().length,goal=S.goal||30,xp=(S.xp&&S.xp[k])||0,rv=S.revToday&&S.revToday.d===k?S.revToday.n:0;
+ const warmed=(S.warmDay===k&&(!!d.lesson||!q))||!!d.review||rv>0;
+ const pool=[['xp','Earn '+goal+' XP',Math.min(xp,goal),goal,'zap'],['rev5','Review 5 phrases',Math.min(rv,5),5,'rep'],['quick','Do a Quick Reply round',d.quick?1:0,1,'zap'],['read','Read a text out loud',(d.read||d.readrec)?1:0,1,'book'],['listen','Train your ear once',d.listen?1:0,1,'head']];
+ const di=Math.floor(Date.parse(k+'T12:00')/864e5),bonus=pool[di%pool.length];
+ return [['warm',q?'Warm-up review · '+Math.min(5,q)+' phrase'+(Math.min(5,q)===1?'':'s'):'Warm-up review',warmed?1:0,1,'rep'],['lesson','Finish one lesson',d.lesson?1:0,1,'book'],['talk','Talk with Banty',d.talk?1:0,1,'mic'],bonus]}
+window.claimQuest=function(id){const k=dkey();S.qc=S.qc&&S.qc.d===k?S.qc:{d:k,c:{}};if(S.qc.c[id])return;S.qc.c[id]=1;addXP(10,true);try{window.__sfx&&__sfx.win();window.haptic&&haptic('ok')}catch(e){}
+ const qs=questsToday();if(qs.every(r=>S.qc.c[r[0]])&&!S.qc.all){S.qc.all=1;addXP(20,false);toast('All daily quests done! +20 bonus XP',4000);mark('quests')}save();window.todayList()};
+window.todayList=function(){try{const g=document.getElementById('goalCard');if(!g)return;let el=document.getElementById('todayL');if(!el){el=document.createElement('div');el.id='todayL';g.appendChild(el)}
+ const k=dkey(),qc=S.qc&&S.qc.d===k?S.qc.c:{},qs=questsToday();
+ el.innerHTML='<div class="tdl">'+qs.map(r=>{const done=r[2]>=r[3],cl=!!qc[r[0]];return '<div class="tdr qrow'+(done?' ok':'')+(cl?' cl':'')+'"><span class="tdc">'+(done?__icon('check'):__icon(r[4]))+'</span><span class="qt"><span class="ql">'+r[1]+'</span><span class="qbar"><i style="width:'+Math.round(r[2]/r[3]*100)+'%"></i><b>'+r[2]+' / '+r[3]+'</b></span></span>'+(done&&!cl?'<button class="qclaim" data-q="'+r[0]+'" aria-label="Open chest for '+r[1]+'">'+CHEST(0)+'<span>Claim</span></button>':'<span class="qchest'+(cl?' got':'')+'">'+CHEST(cl)+'</span>')+'</div>'}).join('')+'</div>';
+ el.querySelectorAll('.qclaim').forEach(b=>b.onclick=()=>{b.classList.add('opening');setTimeout(()=>claimQuest(b.dataset.q),380)});
+ const h=document.getElementById('gTitle');if(h)h.textContent='Daily quests';const sub=document.getElementById('gSub');if(sub){const n=qs.filter(r=>qc[r[0]]).length;sub.textContent=n+' of '+qs.length+' chests opened · '+((S.xp&&S.xp[k])||0)+' XP today'}}catch(e){}};
 window.__cmap=()=>CMAP;window.__u2=()=>({U2,U2RE,U2PB});window.cStart=cStart;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}courseInit();
 
 function u2Lib(){return S.u2&&S.u2.story?U2.story.map(P=>({n:P.n,level:P.level,title:P.title,text:P.text,hard:P.hard})):[]}

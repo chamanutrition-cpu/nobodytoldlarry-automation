@@ -400,3 +400,22 @@ nav.tabs a{color:#6B6880!important}
 nav.tabs svg.tic{width:30px!important;height:30px!important;stroke:none!important;transition:transform .25s var(--spring),filter .2s}
 nav.tabs a:not([aria-current=page]) svg.tic{filter:saturate(.55) opacity(.8)}
 nav.tabs a[aria-current=page] svg.tic{transform:translateY(-2px) scale(1.12)}
+/* daily quests */
+.qrow{align-items:center!important}
+.qrow .qt{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}
+.qrow .ql{font-weight:700;font-size:15px}
+.qbar{position:relative;height:14px;border-radius:99px;background:#F1F0F6;overflow:hidden;display:block}
+.qbar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#FFC65C,#F0A21C);transition:width .5s var(--spring)}
+.qbar b{position:relative;display:block;text-align:center;font-size:10.5px;line-height:14px;color:#6B6880;font-weight:800}
+.qrow.ok .qbar i{background:linear-gradient(90deg,#2FD39A,#16B27E)}.qrow.ok .qbar b{color:#fff}
+.tdr.qrow.ok span.ql{text-decoration:none!important;color:var(--ink)!important}
+.qchest svg,.qclaim svg{width:38px;height:38px;display:block}
+.qchest:not(.got) svg{filter:grayscale(.85) opacity(.55)}
+.qchest.got svg{filter:none}
+.qclaim{display:flex;flex-direction:column;align-items:center;gap:1px;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;min-height:0!important;color:#6D3FE0;font-weight:800;font-size:11px;animation:qbob 1.1s ease-in-out infinite}
+.qclaim svg{filter:drop-shadow(0 0 8px rgba(255,198,92,.9))}
+.qclaim.opening svg{animation:qopen .38s ease-in forwards}
+@keyframes qbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes qopen{0%{transform:scale(1) rotate(0)}40%{transform:scale(1.25) rotate(-8deg)}100%{transform:scale(.6) rotate(8deg);opacity:0}}
+#goalCard .tdr .tdc{flex:none}
+.tdr.qrow.ok span,.tdr.qrow.ok b{text-decoration:none!important}
