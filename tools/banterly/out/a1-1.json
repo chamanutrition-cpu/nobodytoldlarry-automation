@@ -33,11 +33,12 @@
    "a1-06": "ok audio 160",
    "a1-08": "ok audio 159",
    "a1-09": "ok audio 159",
-   "a1-10": "ok audio 157"
+   "a1-10": "ok audio 157",
+   "a1-07": "ok audio 162"
   }
  },
  "errors": [],
- "usd": 9.2116282,
- "el_chars": 50292,
- "updated": 1797429680.2920485
+ "usd": 11.6955752,
+ "el_chars": 55034,
+ "updated": 1797429873.7609897
 }
