@@ -52,7 +52,8 @@
   "fix a2-15: still invalid ['P[5].k does not match its own phrase p']",
   "fix b1-26: still invalid ['P[6].k does not match its own phrase p']"
  ],
- "usd": 12.200923999999997,
+ "usd": 12.201,
  "el_chars": 932,
- "updated": 1797425126.7120812
+ "updated": 1797425128.2363422,
+ "finished": 1797425128.2363348
 }
