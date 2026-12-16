@@ -1,0 +1,61 @@
+/* Gentle movement: sky band, drifting clouds, floating phrases, breathing Banty, ready peek */
+#skyfx{position:absolute;top:0;left:0;right:0;height:300px;z-index:0;pointer-events:none;overflow:hidden;
+ background:linear-gradient(180deg,var(--accsoft,#EFECFF) 0%,color-mix(in srgb,var(--accsoft,#EFECFF) 45%,#fff) 55%,rgba(255,255,255,0) 100%)}
+header.top{z-index:2}main.col{position:relative;z-index:1}
+.mcl{position:absolute;inset:0;pointer-events:none}
+.mc{position:absolute;left:0;display:block;width:120px;animation:mdrift 70s linear infinite;will-change:transform}
+.mc svg{display:block;width:100%;height:auto;fill:#fff}
+.mc0{top:18px;width:132px;opacity:.95;animation-delay:-12s}
+.mc1{top:84px;width:92px;opacity:.75;animation-duration:95s;animation-delay:-60s}
+.mc2{top:150px;width:110px;opacity:.6;animation-duration:82s;animation-delay:-35s}
+@keyframes mdrift{from{transform:translateX(-160px)}to{transform:translateX(calc(100vw + 40px))}}
+
+/* floating phrase chips */
+.mchips{position:absolute;inset:0;pointer-events:none;z-index:2}
+.mchip{position:absolute;white-space:nowrap;background:#fff;color:var(--accink,#3B2FB0);font-weight:800;font-size:13px;line-height:1;
+ padding:8px 11px;border-radius:999px;border:2px solid color-mix(in srgb,var(--acc,#6B5CFF) 35%,#fff);box-shadow:0 3px 0 color-mix(in srgb,var(--acc,#6B5CFF) 25%,#fff);
+ animation:mfloat 4.2s ease-in-out infinite}
+.mchip1{animation-delay:-1.4s;animation-duration:4.8s}.mchip2{animation-delay:-2.6s;animation-duration:5.2s}.mchip3{animation-delay:-.7s;animation-duration:4.5s}
+@keyframes mfloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
+
+/* Talk hero: room for phrases around Banty */
+#talkHeroB{position:relative;width:132px;height:126px;display:flex;align-items:flex-end;justify-content:center}
+#talkHeroB .bp-hero{height:112px}
+#talkHeroB .mchip{font-size:11px;padding:6px 8px;color:var(--accbg,#C8431D)!important;border-color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+#talkHeroB .mchip0{top:-2px;left:-4px}
+#talkHeroB .mchip1{top:-8px;right:-4px}
+#talkHeroB .mchip2{bottom:6px;left:-8px}
+
+/* Welcome screen hero */
+.obhero{position:relative;height:250px;border-radius:28px;overflow:hidden;margin:0 0 6px;
+ background:linear-gradient(180deg,#CFE7FF 0%,#E9E4FF 62%,#FFF4EE 100%);box-shadow:0 5px 0 #DCD6F5}
+.obhero .mc svg{fill:#fff}
+.obhero .mc0{top:16px}.obhero .mc1{top:70px}.obhero .mc2{top:118px}
+.obhero .bp-ob{position:absolute;left:50%;bottom:-6px;height:178px;width:auto;transform:translateX(-50%)}
+.obhero .mchip{font-size:15px;padding:9px 13px}
+.obhero .mchip0{top:22px;left:16px}
+.obhero .mchip1{top:16px;right:14px}
+.obhero .mchip2{top:150px;left:10px}
+.obhero .mchip3{top:176px;right:10px}
+
+/* Banty breathes */
+.bp-hero,.bp-banner,.bpeek .bpose{animation:mbreathe 3.6s ease-in-out infinite;transform-origin:50% 100%}
+.obhero .bp-ob{animation:mbreathe2 3.6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes mbreathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.015,1.035)}}
+@keyframes mbreathe2{0%,100%{transform:translateX(-50%) scale(1,1)}50%{transform:translateX(-50%) scale(1.015,1.035)}}
+
+/* After onboarding: Banty peeks over a cloud */
+#readyfx{position:fixed;inset:0;z-index:90;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;transition:opacity .5s ease}
+#readyfx.out{opacity:0}
+#readyfx p{margin:18px 0 0;font-weight:800;font-size:18px;color:var(--ink,#1C1833)}
+.rpstage{position:relative;width:100%;max-width:420px;height:170px;overflow:hidden}
+.rpstage .bp-peek{position:absolute;left:50%;bottom:28px;height:130px;width:auto;transform:translate(-50%,110px);animation:mpeek 1.1s cubic-bezier(.2,1.4,.4,1) .15s forwards}
+.rpcloud{position:absolute;left:0;right:0;bottom:0;height:90px}
+.rpcloud svg{width:100%;height:100%;fill:#fff;stroke:#D6E4FF;stroke-width:3}
+@keyframes mpeek{to{transform:translate(-50%,0)}}
+
+@media (prefers-reduced-motion:reduce){
+ .mc,.mchip,.bp-hero,.bp-banner,.bpeek .bpose,.obhero .bp-ob{animation:none!important}
+ .obhero .bp-ob{transform:translateX(-50%)}
+}
+.obhero~.row>:first-child{display:none}
