@@ -26,8 +26,9 @@ async def main():
         await pg.click('.lvopt >> nth=2')
         for i in range(3):
             await pg.click('#onbBtn'); await pg.wait_for_timeout(400)
-            if i == 1: await shot('03-onboarding-step4')
+            if i == 2: await shot("03-onboarding-step4")
             await pg.click('.lvopt >> nth=1')
+        await pg.click('#onbBtn'); await pg.wait_for_timeout(400); await shot('03b-onboarding-habit'); await pg.click('.lvopt >> nth=1')
         await pg.click('#onbBtn'); await pg.wait_for_timeout(3500)
         await shot('04-home-top'); await shot('05-home-full', True)
         await safe(pg.click('#goLesson'), 'open lesson'); await pg.wait_for_timeout(1500)

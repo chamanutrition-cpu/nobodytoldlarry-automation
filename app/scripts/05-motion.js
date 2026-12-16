@@ -32,7 +32,8 @@ window.readyPeek=function(done){var r=window.matchMedia&&matchMedia('(prefers-re
  setTimeout(function(){o.classList.add('out');done&&done()},1700);
  setTimeout(function(){o.remove()},2300)};
 
-function run(){sky();talkHero();welcome()}
+function small(){document.querySelectorAll('.obhero.obsm:empty').forEach(function(h){h.appendChild(clouds(3));if(window.bantyPose)h.appendChild(window.bantyPose(h.classList.contains('obbell')?'bell':'trophy','bp-ob'))})}
+function run(){sky();talkHero();welcome();small()}
 var q=0;new MutationObserver(function(){if(q)return;q=requestAnimationFrame(function(){q=0;run()})}).observe(document.body,{childList:true,subtree:true});
 setTimeout(run,200);
 })();

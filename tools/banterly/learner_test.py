@@ -82,6 +82,7 @@ async def worker(br, ids):
     await pg.goto('http://localhost:8765/english/'); await pg.evaluate('localStorage.clear()'); await pg.reload(); await pg.wait_for_timeout(900)
     await pg.click('#onbBtn'); await pg.click('.lvopt >> nth=2')
     for _ in range(3): await pg.click('#onbBtn'); await pg.click('.lvopt >> nth=1')
+    await pg.click('#onbBtn'); await pg.click('.lvopt >> nth=1')
     await pg.click('#onbBtn'); await pg.wait_for_timeout(2500)
     pg.set_default_timeout(15000)
     for uid in ids:

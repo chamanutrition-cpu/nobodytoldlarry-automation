@@ -10,6 +10,7 @@ async def run():
         await pg.goto('http://localhost:8765/english/'); await pg.wait_for_timeout(800)
         await pg.click('#onbBtn'); await pg.click('.lvopt >> nth=4')
         for i in range(3): await pg.click('#onbBtn'); await pg.click('.lvopt >> nth=1')
+        await pg.click('#onbBtn'); await pg.click('.lvopt >> nth=1')
         await pg.click('#onbBtn'); await pg.wait_for_timeout(3000)
         print('unit after choosing C1:', await pg.evaluate('__u2().U2.id'), await pg.inner_text('#stLevel'))
         await pg.click('#u2Out'); await pg.wait_for_timeout(600)

@@ -43,6 +43,7 @@ async def run():
         await page.screenshot(path='z_onb.png')
         await page.click('#onbBtn'); await page.click('.lvopt >> nth=2')
         for i in range(3): await page.click('#onbBtn'); await page.click('.lvopt >> nth=2')
+        await page.click('#onbBtn'); await page.click('.lvopt >> nth=1')
         await page.click('#onbBtn'); await page.wait_for_timeout(2500)
         await page.screenshot(path='z_home.png', full_page=True)
         # lesson 1, screenshots of some steps

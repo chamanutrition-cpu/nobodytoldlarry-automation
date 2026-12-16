@@ -6,7 +6,7 @@ async def m():
     pg.on('pageerror',lambda x:e.append(str(x)))
     await pg.route('**cloudfront.net/**',lambda r:r.abort())
     await pg.goto('http://localhost:8765/english/');await pg.wait_for_timeout(800)
-    for i in range(5):
+    for i in range(7):
       if not await pg.is_visible('#onb'):break
       opts=await pg.query_selector_all('.lvopt')
       if opts: await opts[min(2,len(opts)-1)].click()

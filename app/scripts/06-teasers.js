@@ -21,5 +21,12 @@ function apply(){T.forEach(function(t){var b=document.getElementById(t.box);if(!
  d.insertAdjacentHTML('beforeend','<span class="tzlock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V8a3 3 0 0 0-6 0z"/></svg>'+t.lock+'</span><h3>'+t.title+'</h3><p>'+t.text+'</p><a class="btn main wide" href="'+t.href+'">'+t.btn+'</a>');
  card.insertBefore(d,card.firstChild)})}
 var q=0;new MutationObserver(function(){if(q)return;q=requestAnimationFrame(function(){q=0;apply()})}).observe(document.body,{childList:true,subtree:true});
+function sgoal(){var g=document.getElementById('goalCard');if(!g)return;var S={};try{S=JSON.parse(localStorage.ec_state||'{}')}catch(e){}
+ var goal=S.streakGoal;var row=g.querySelector('.sgoal');if(!goal){if(row)row.remove();return}
+ var n=parseInt((document.getElementById('stStreak')||{}).textContent,10)||0,done=n>=goal;
+ var txt=done?'You reached your '+goal+'-day goal!':(n?'Day '+n+' of your '+goal+'-day streak goal':'Practise today to start your '+goal+'-day goal');
+ if(!row){row=document.createElement('div');row.className='sgoal';row.innerHTML='<span class="sgf" aria-hidden="true"><svg viewBox="0 0 48 56"><path d="M24 2c4 10 16 16 16 31a16 16 0 0 1-32 0c0-7 3-11 6-14 0 5 2 8 5 9-1-12 3-20 5-26z"/></svg></span><span class="sgt"></span><span class="sgbar"><i></i></span>';g.appendChild(row)}
+ var w=Math.min(100,Math.round(n/goal*100))+'%';if(row.querySelector('.sgt').textContent!==txt)row.querySelector('.sgt').textContent=txt;var bar=row.querySelector('.sgbar i');if(bar.style.width!==w)bar.style.width=w}
+var _a=apply;apply=function(){_a();sgoal()};
 setTimeout(apply,300);
 })();

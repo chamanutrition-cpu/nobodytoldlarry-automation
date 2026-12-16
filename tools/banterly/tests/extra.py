@@ -10,6 +10,7 @@ async def run():
         await pg.goto('http://localhost:8765/english/'); await pg.wait_for_timeout(800)
         await pg.click('#onbBtn'); await pg.click('.lvopt >> nth=1')
         for i in range(3): await pg.click('#onbBtn'); await pg.click('.lvopt >> nth=1')
+        await pg.click('#onbBtn'); await pg.click('.lvopt >> nth=1')
         await pg.click('#onbBtn'); await pg.wait_for_timeout(3000)
         print('home label:', (await pg.inner_text('#unitCard'))[:120].replace('\n',' | '))
         await pg.click('#goLesson'); await pg.wait_for_timeout(800)

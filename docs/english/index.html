@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Banterly</title>
 <meta name="robots" content="noindex">
-<meta name="app-version" content="v40">
+<meta name="app-version" content="v41">
 <meta name="theme-color" content="#F6F6FA">
 <script>document.documentElement.dataset.theme="light"</script>
 <meta name="mobile-web-app-capable" content="yes">
@@ -1052,6 +1052,21 @@ header.top{z-index:2}main.col{position:relative;z-index:1}
 .tz p{margin:0 auto 14px;max-width:32ch;color:var(--muted)}
 .tz .btn.main{display:flex;align-items:center;justify-content:center;text-decoration:none}
 @media (prefers-reduced-motion:reduce){.tzpic .bp-tz{animation:none!important}}
+
+/* Onboarding: streak goal + daily habit */
+.obhero.obsm{height:150px;margin-top:4px}
+.obhero.obsm .bp-ob{height:128px}
+.lvopt.dgo,.lvopt.cmo{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;overflow:visible}
+.lvopt.dgo>span:not(.flb):not(.dgtag),.lvopt.cmo>span:first-child{flex:1;min-width:0}
+.lvopt .dgtag{position:absolute;top:-11px;right:16px;background:var(--accbg,#5B4BE0)!important;color:#fff!important;font-weight:800!important;font-size:12px!important;line-height:1.2;padding:4px 10px;border-radius:999px}
+.lvopt .flb{position:relative;flex:none;width:52px;height:60px;display:grid!important;place-items:center}
+.flb svg{position:absolute;inset:0;width:100%;height:100%;fill:#FF8A3D;filter:drop-shadow(0 3px 0 #D9601C)}
+.flb .fln{position:relative;top:9px;color:#fff!important;font-size:17px!important;font-weight:900!important;font-style:normal}
+.lvopt .cmi{flex:none;font-size:34px!important;line-height:1!important}.cmi.off{filter:grayscale(1);opacity:.55}
+.sgoal{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 12px;border-radius:16px;background:#FFF3EA}
+.sgf{flex:none;width:22px;height:26px}.sgf svg{width:100%;height:100%;fill:#FF8A3D}
+.sgt{flex:1;font-weight:800;font-size:14px;color:#8A3A0E}
+.sgbar{flex:none;width:72px;height:8px;border-radius:99px;background:#FFD9C2;overflow:hidden}.sgbar i{display:block;height:100%;background:#FF8A3D;border-radius:99px}
 </style>
 </head>
 <body>
@@ -2641,9 +2656,14 @@ function onboard(step=0,pick={}){const O=$('#onb'),I=$('#onbIn');O.classList.rem
  if(step===3){I.innerHTML=`<h1 style="margin-top:6px">Make a small promise</h1><p class="muted">Pick a moment you already have every day. Linking practice to it is the easiest way to build a habit.</p><p style="margin:4px 0 10px"><b>If it's…</b></p>${PROM.map((p,i)=>`<button class="lvopt" data-i="${i}"><span class="lvb" style="background:#E0F2FE;font-size:26px">${p[0]}</span><span><b>${p[1]}</b><span>…then I do 5 minutes of Banterly</span></span></button>`).join('')}`;
   $('#onbBtn').textContent=pick.only?'Save':'Continue';$('#onbBtn').disabled=true;$$('.lvopt').forEach(b=>b.onclick=()=>{$$('.lvopt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');pick.prom=+b.dataset.i;$('#onbBtn').disabled=false});
   $('#onbBtn').onclick=()=>{if(pick.fut)S.future=pick.fut;if(pick.prom!=null)S.promise=pick.prom;if(pick.only){save();O.classList.add('hide');document.body.style.overflow='';$('#onbBtn').disabled=false;renderHome();sfx.ok();return}onboard(4,pick)}}
- if(step===4){const G=[[20,'Casual','About 5 minutes a day','#10B981'],[30,'Regular','About 10 minutes a day','#3B82F6'],[50,'Serious','About 20 minutes a day','#EC4899']];I.innerHTML=`<h1 style="margin-top:6px">Pick a daily goal</h1><p class="muted">Small and steady beats big and rare.</p>${G.map((g,i)=>`<button class="lvopt" data-i="${i}"><span class="lvb" style="background:${g[3]};font-size:16px">${g[0]}<br>XP</span><span><b>${g[1]}</b><span>${g[2]}</span></span></button>`).join('')}`;
-  $('#onbBtn').textContent='Start learning';$('#onbBtn').disabled=true;$$('.lvopt').forEach(b=>b.onclick=()=>{$$('.lvopt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');pick.g=G[+b.dataset.i][0];$('#onbBtn').disabled=false});
-  $('#onbBtn').onclick=()=>{S.goal=pick.g||30;if(pick.fut)S.future=pick.fut;if(pick.prom!=null)S.promise=pick.prom;if(pick.name!==undefined)S.name=pick.name;if(pick.lv&&!S.onb){S.path={u:pick.lv.u,l:0,best:{}};S.lvk=pick.lv.k;if(window.cStart)cStart(pick.lv.k)}S.onb=1;save();O.classList.add('hide');document.body.style.overflow='';$('#onbBtn').disabled=false;renderHome();window.readyPeek?readyPeek(confetti):confetti()}}}
+ if(step===4){const FL=n=>`<span class="flb" aria-hidden="true"><svg viewBox="0 0 48 56"><path d="M24 2c4 10 16 16 16 31a16 16 0 0 1-32 0c0-7 3-11 6-14 0 5 2 8 5 9-1-12 3-20 5-26z"/></svg><i class="fln">${n}</i></span>`,G=[[30,'30-day goal','The best start for real progress.',1],[14,'14-day goal','Build the habit, learn new phrases.'],[7,'7-day goal','A short try to see how it feels.']];
+  I.innerHTML=`<div class="obhero obsm"></div><h1 style="margin-top:6px">Set your streak goal</h1><p class="muted">How many days in a row do you want to practise?</p>${G.map((g,i)=>`<button class="lvopt dgo" data-i="${i}">${g[3]?'<span class="dgtag">Recommended</span>':''}<span><b>${g[1]}</b><span>${g[2]}</span></span>${FL(g[0])}</button>`).join('')}`;
+  $('#onbBtn').textContent="Let's commit";$('#onbBtn').disabled=true;$$('.lvopt').forEach(b=>b.onclick=()=>{$$('.lvopt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');pick.days=G[+b.dataset.i][0];$('#onbBtn').disabled=false});$('#onbBtn').onclick=()=>onboard(5,pick)}
+ if(step===5){I.innerHTML=`<div class="obhero obsm obbell"></div><h1 style="margin-top:6px">Let's build a daily habit</h1><p class="muted">People who get a daily reminder keep their streak much longer.</p>
+  <button class="lvopt cmo" data-i="0"><span><b>Yes, I'm committed</b><span>Banty reminds you once a day.</span></span><span class="cmi" aria-hidden="true">🔔</span></button>
+  <button class="lvopt cmo" data-i="1"><span><b>Not now</b><span>No reminders. You can turn them on later.</span></span><span class="cmi off" aria-hidden="true">🔕</span></button>`;
+  $('#onbBtn').textContent='Start learning';$('#onbBtn').disabled=true;$$('.lvopt').forEach(b=>b.onclick=()=>{$$('.lvopt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');pick.rem=b.dataset.i==='0';$('#onbBtn').disabled=false});
+  $('#onbBtn').onclick=()=>{S.goal=S.goal||30;S.streakGoal=pick.days||30;S.commit=pick.rem?1:0;if(pick.fut)S.future=pick.fut;if(pick.prom!=null)S.promise=pick.prom;if(pick.name!==undefined)S.name=pick.name;if(pick.lv&&!S.onb){S.path={u:pick.lv.u,l:0,best:{}};S.lvk=pick.lv.k;if(window.cStart)cStart(pick.lv.k)}S.onb=1;save();O.classList.add('hide');document.body.style.overflow='';$('#onbBtn').disabled=false;renderHome();const fin=()=>{confetti();if(pick.rem&&window.openRemind)setTimeout(openRemind,900)};window.readyPeek?readyPeek(fin):fin()}}}
 
 function renderAll(){if($('#sheet').parentNode!==document.body)document.body.appendChild($('#sheet'));renderHeader();renderTalk();renderPlist();newDictSet();newPairs();route();installCard();$$('[data-sq]').forEach(e=>e.setAttribute('style',sq(e.dataset.sq)));$$('[data-wd]').forEach(e=>e.setAttribute('style',wd(e.dataset.wd)))}
 $('#goQuick').onclick=()=>startQuick();
@@ -2881,7 +2901,8 @@ window.readyPeek=function(done){var r=window.matchMedia&&matchMedia('(prefers-re
  setTimeout(function(){o.classList.add('out');done&&done()},1700);
  setTimeout(function(){o.remove()},2300)};
 
-function run(){sky();talkHero();welcome()}
+function small(){document.querySelectorAll('.obhero.obsm:empty').forEach(function(h){h.appendChild(clouds(3));if(window.bantyPose)h.appendChild(window.bantyPose(h.classList.contains('obbell')?'bell':'trophy','bp-ob'))})}
+function run(){sky();talkHero();welcome();small()}
 var q=0;new MutationObserver(function(){if(q)return;q=requestAnimationFrame(function(){q=0;run()})}).observe(document.body,{childList:true,subtree:true});
 setTimeout(run,200);
 })();
@@ -2909,6 +2930,13 @@ function apply(){T.forEach(function(t){var b=document.getElementById(t.box);if(!
  d.insertAdjacentHTML('beforeend','<span class="tzlock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V8a3 3 0 0 0-6 0z"/></svg>'+t.lock+'</span><h3>'+t.title+'</h3><p>'+t.text+'</p><a class="btn main wide" href="'+t.href+'">'+t.btn+'</a>');
  card.insertBefore(d,card.firstChild)})}
 var q=0;new MutationObserver(function(){if(q)return;q=requestAnimationFrame(function(){q=0;apply()})}).observe(document.body,{childList:true,subtree:true});
+function sgoal(){var g=document.getElementById('goalCard');if(!g)return;var S={};try{S=JSON.parse(localStorage.ec_state||'{}')}catch(e){}
+ var goal=S.streakGoal;var row=g.querySelector('.sgoal');if(!goal){if(row)row.remove();return}
+ var n=parseInt((document.getElementById('stStreak')||{}).textContent,10)||0,done=n>=goal;
+ var txt=done?'You reached your '+goal+'-day goal!':(n?'Day '+n+' of your '+goal+'-day streak goal':'Practise today to start your '+goal+'-day goal');
+ if(!row){row=document.createElement('div');row.className='sgoal';row.innerHTML='<span class="sgf" aria-hidden="true"><svg viewBox="0 0 48 56"><path d="M24 2c4 10 16 16 16 31a16 16 0 0 1-32 0c0-7 3-11 6-14 0 5 2 8 5 9-1-12 3-20 5-26z"/></svg></span><span class="sgt"></span><span class="sgbar"><i></i></span>';g.appendChild(row)}
+ var w=Math.min(100,Math.round(n/goal*100))+'%';if(row.querySelector('.sgt').textContent!==txt)row.querySelector('.sgt').textContent=txt;var bar=row.querySelector('.sgbar i');if(bar.style.width!==w)bar.style.width=w}
+var _a=apply;apply=function(){_a();sgoal()};
 setTimeout(apply,300);
 })();
 </script>
