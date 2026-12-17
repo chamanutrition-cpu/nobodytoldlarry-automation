@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Banterly</title>
 <meta name="robots" content="noindex">
-<meta name="app-version" content="v42">
+<meta name="app-version" content="v43">
 <meta name="theme-color" content="#F6F6FA">
 <script>document.documentElement.dataset.theme="light"</script>
 <meta name="mobile-web-app-capable" content="yes">
@@ -1092,6 +1092,42 @@ header.top{z-index:2}main.col{position:relative;z-index:1}
 .scncard>.scnw{width:auto;max-width:none!important;flex:none;align-self:stretch}
 .lph.hang{padding-top:34px!important}
 .lph.hang .hlab{position:absolute;top:12px;left:18px;margin:0}
+
+/* Live Banty (4 stacked frames) */
+.lb{position:relative;display:inline-block;flex:none;aspect-ratio:351/420}
+.lbf{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;user-select:none}
+.lb[data-f="0"] .lbf0,.lb[data-f="1"] .lbf1,.lb[data-f="2"] .lbf2,.lb[data-f="3"] .lbf3{opacity:1}
+.lb-sm{height:58px;cursor:pointer}
+.bty .lb-sm{margin-right:2px}
+
+/* call stage */
+#call.has-stage .chead .av{display:none}
+#call.has-stage .chead>div[style*="flex:1"]{flex:1 1 100%!important}
+#bstage{position:relative;flex:none;height:min(34vh,250px);display:flex;align-items:flex-end;justify-content:center;margin-top:-4px;--iv:0}
+#bstage .lb-call{height:88%;transform-origin:50% 100%;transition:transform .35s ease;animation:mbreathe 3.6s ease-in-out infinite;z-index:1}
+#bstage.listening .lb-call{transform:rotate(-4deg) translateY(2px)}
+#bstage.speaking .lb-call{animation:mtalkbob .5s ease-in-out infinite}
+#bstage .ring{position:absolute;left:50%;bottom:8%;width:min(52vw,230px);aspect-ratio:1;border-radius:50%;transform:translateX(-50%) scale(calc(.82 + var(--iv)*.32));
+ background:radial-gradient(circle,rgba(155,123,255,.28),rgba(155,123,255,0) 70%);transition:transform .12s linear}
+#bstage .ring.r2{width:min(70vw,300px);opacity:calc(.25 + var(--iv)*.75);background:radial-gradient(circle,rgba(255,122,92,.18),rgba(255,122,92,0) 68%);transform:translateX(-50%) scale(calc(.75 + var(--iv)*.45))}
+@keyframes mtalkbob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-3px) scale(1.01,1.025)}}
+
+/* reactions */
+.hop{animation:mhop .6s cubic-bezier(.3,1.6,.5,1)!important}
+.shake{animation:mshake .5s ease!important}
+@keyframes mhop{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-16px) scale(1.06,.96)}70%{transform:translateY(0) scale(1.04,.94)}100%{transform:none}}
+@keyframes mshake{0%,100%{transform:none}20%{transform:translateX(-7px) rotate(-4deg)}40%{transform:translateX(6px) rotate(3deg)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.bsay{position:fixed;z-index:95;max-width:240px;background:#fff;color:#1C1833;font-weight:800;font-size:15px;padding:9px 13px;border-radius:16px;border:2px solid #ECEAF3;box-shadow:0 4px 0 #ECEAF3;pointer-events:none;animation:msay .25s cubic-bezier(.2,1.4,.4,1) both;transition:opacity .35s}
+.bsay.out{opacity:0}
+@keyframes msay{from{transform:translateY(6px) scale(.9);opacity:0}to{transform:none;opacity:1}}
+
+/* hello once a day */
+#bhello{position:fixed;right:10px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:70;display:flex;align-items:flex-end;gap:6px;pointer-events:none;animation:mhello .55s cubic-bezier(.2,1.4,.4,1) both;transition:transform .5s ease,opacity .5s}
+#bhello.out{transform:translateY(40px);opacity:0}
+#bhello .lb-hi{height:110px}
+#bhello .bhb{margin-bottom:58px;max-width:200px;background:#fff;color:#1C1833;font-weight:800;font-size:15px;padding:10px 14px;border-radius:18px 18px 4px 18px;border:2px solid #ECEAF3;box-shadow:0 4px 0 #ECEAF3}
+@keyframes mhello{from{transform:translateY(130px)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){#bstage .lb-call,#bhello{animation:none!important}.hop,.shake{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1544,7 +1580,7 @@ async function prefetchVoices(list){if(prefetching||!navigator.onLine)return;pre
 const phraseText=p=>p.p+(p.ex?'. '+p.ex:'');
 
 /* ---------- live talk inside the app ---------- */
-let conv=null,call=null,wake=null,gumHold=null;window.__call=()=>call;
+let conv=null,call=null,wake=null,gumHold=null;window.__call=()=>call;window.__conv=()=>conv;
 /* iPhone: when the mic is on, iOS can send sound to the small ear speaker. These steps push it back to the loud speaker. */
 function aSess(t){try{if(navigator.audioSession)navigator.audioSession.type=t}catch(e){}}
 function spkKick(){aSess('auto');aSess('play-and-record');$$('audio').forEach(a=>{try{a.volume=1;a.play().catch(()=>{})}catch(e){}})}
@@ -2996,6 +3032,84 @@ function run(){home();tabs();lesson()}
 var q=0;new MutationObserver(function(){if(q)return;q=requestAnimationFrame(function(){q=0;run()})}).observe(document.body,{childList:true,subtree:true});
 setTimeout(run,250);
 ['learn','review','talk','me'].forEach(function(n,k){setTimeout(function(){var i=new Image();i.src='img/scenes/'+n+'.webp'},2500+k*400)});
+})();
+</script>
+<script id="alivejs">/* Banty comes alive: a front-facing Banty made of 4 frames (mouth closed / half / open, and blink).
+   - Call screen: big Banty, mouth follows his real voice level, rings follow your voice.
+   - Lessons: the small Banty blinks and moves his mouth while a phrase is playing.
+   - Reactions: hop on a right answer, shake on a wrong one, tap Banty for a bounce and a line.
+   - Once a day on opening the app, Banty pops up and says hi. */
+(function(){
+var F=['talk0','talk1','talk2','blink'],RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+F.forEach(function(n){var i=new Image();i.src='img/banty/'+n+'.webp'});
+function live(cls){var d=document.createElement('div');d.className='lb '+(cls||'');d.setAttribute('aria-hidden','true');d.dataset.f='0';
+ F.forEach(function(n,k){var i=document.createElement('img');i.src='img/banty/'+n+'.webp';i.alt='';i.className='lbf lbf'+k;i.draggable=false;d.appendChild(i)});
+ d._nb=performance.now()+1500+Math.random()*2500;return d}
+window.liveBanty=live;
+
+/* who is talking? */
+var aud=null,_play=HTMLMediaElement.prototype.play;
+HTMLMediaElement.prototype.play=function(){aud=this;return _play.apply(this,arguments)};
+function lessonTalking(){try{if(window.speechSynthesis&&speechSynthesis.speaking)return true}catch(e){}return !!(aud&&!aud.paused&&!aud.ended)}
+function conv(){try{return window.__conv&&__conv()}catch(e){return null}}
+
+/* call stage */
+function stage(){var c=document.getElementById('call');if(!c)return null;var s=document.getElementById('bstage');
+ if(c.classList.contains('hide')){if(s)s.remove();c.classList.remove('has-stage');return null}
+ if(!s){s=document.createElement('div');s.id='bstage';s.setAttribute('aria-hidden','true');
+  s.innerHTML='<span class="ring r1"></span><span class="ring r2"></span>';s.appendChild(live('lb-call'));
+  var log=document.getElementById('callLog');c.insertBefore(s,log);c.classList.add('has-stage')}
+ return s}
+
+/* lessons: swap the small header Banty for the live one */
+function lesson(){document.querySelectorAll('.bty').forEach(function(b){if(b.querySelector('.lb'))return;var first=b.firstElementChild;if(!first||first.tagName==='P')return;
+ var l=live('lb-sm');first.replaceWith(l)})}
+
+/* animation loop */
+var ov=0,iv=0,pk=.15,last=0;
+function tick(t){requestAnimationFrame(tick);if(t-last<60)return;last=t;
+ var s=stage(),c=conv(),av=document.getElementById('callAv');
+ if(s){var speaking=av&&av.classList.contains('playing'),o=0,i=0;
+  try{if(c){o=c.getOutputVolume?c.getOutputVolume():0;i=c.getInputVolume?c.getInputVolume():0}}catch(e){}
+  if(speaking&&!o)o=Math.random()<.3?0:Math.random()*.3; /* no level available: natural flapping */
+  ov=ov*.35+o*.65;iv=iv*.6+(speaking?0:i)*.4;pk=Math.max(.06,pk*.985,ov);
+  var r=ov/pk,lb=s.querySelector('.lb');lb._talk=speaking?(r<.28?0:r<.62?1:2):-1;
+  s.classList.toggle('speaking',!!speaking);s.classList.toggle('listening',!speaking&&iv>.03);
+  s.style.setProperty('--iv',Math.min(1,iv*3).toFixed(3))}
+ var lt=lessonTalking();
+ document.querySelectorAll('.lb').forEach(function(lb){var f=0;
+  if(lb.classList.contains('lb-call')){f=lb._talk>=0?lb._talk:0}
+  else if(lt&&lb.classList.contains('lb-sm')||lb._say>t){f=Math.random()<.5?(Math.random()<.5?1:2):0}
+  if(f===0&&!RM){if(t>lb._nb){lb._be=t+130;lb._nb=t+2200+Math.random()*3800}if(lb._be>t)f=3}
+  if(lb.dataset.f!==String(f))lb.dataset.f=f})}
+requestAnimationFrame(tick);
+
+/* reactions */
+function pop(el,cls){if(!el||RM)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);setTimeout(function(){el.classList.remove(cls)},700)}
+function react(){document.querySelectorAll('.fbb').forEach(function(f){if(f._r)return;f._r=1;var ok=f.classList.contains('ok');pop(f.querySelector('.bpose,.bp-fb,svg'),ok?'hop':'shake')})}
+var LINES=["Let's go!","You've got this!","Nice to see you!","One more?","Keep going!","I'm proud of you!","Practice makes progress!"];
+function say(el,text){var r=el.getBoundingClientRect(),b=document.createElement('div');b.className='bsay';b.textContent=text;b.setAttribute('role','status');
+ document.body.appendChild(b);var x=Math.min(innerWidth-12-b.offsetWidth,Math.max(12,r.left+r.width/2-b.offsetWidth/2));
+ b.style.left=x+'px';b.style.top=Math.max(8,r.top-b.offsetHeight-8)+'px';setTimeout(function(){b.classList.add('out')},1600);setTimeout(function(){b.remove()},2000)}
+document.addEventListener('click',function(e){var el=e.target.closest&&e.target.closest('.bpose,.lb');if(!el||el.closest('#bstage'))return;
+ if(el.closest('button,a,.lvopt'))return;
+ pop(el,'hop');if(window.haptic)try{haptic('light')}catch(_){}
+ if(el.classList.contains('lb'))el._say=performance.now()+900;
+ say(el,LINES[Math.floor(Math.random()*LINES.length)])});
+
+/* hello once a day */
+function hello(){var S={};try{S=JSON.parse(localStorage.ec_state||'{}')}catch(e){}if(!S.onb)return;
+ var d=new Date().toDateString();try{if(localStorage.bl_hi===d)return;localStorage.bl_hi=d}catch(e){return}
+ if(document.getElementById('call')&&!document.getElementById('call').classList.contains('hide'))return;
+ var w=document.createElement('div');w.id='bhello';w.setAttribute('role','status');var l=live('lb-hi');l._say=performance.now()+1700;
+ var b=document.createElement('div');b.className='bhb';var h=new Date().getHours();
+ b.textContent=(h<12?'Good morning':h<18?'Hi':'Good evening')+(S.name?', '+S.name:'')+'! Ready for today?';
+ w.appendChild(b);w.appendChild(l);document.body.appendChild(w);
+ w.addEventListener('click',function(){w.classList.add('out')});
+ setTimeout(function(){w.classList.add('out')},3600);setTimeout(function(){w.remove()},4300)}
+setTimeout(hello,1400);
+
+var q=0;new MutationObserver(function(){if(q)return;q=requestAnimationFrame(function(){q=0;lesson();react()})}).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
 </body>

@@ -1,5 +1,5 @@
 /* ---------- live talk inside the app ---------- */
-let conv=null,call=null,wake=null,gumHold=null;window.__call=()=>call;
+let conv=null,call=null,wake=null,gumHold=null;window.__call=()=>call;window.__conv=()=>conv;
 /* iPhone: when the mic is on, iOS can send sound to the small ear speaker. These steps push it back to the loud speaker. */
 function aSess(t){try{if(navigator.audioSession)navigator.audioSession.type=t}catch(e){}}
 function spkKick(){aSess('auto');aSess('play-and-record');$$('audio').forEach(a=>{try{a.volume=1;a.play().catch(()=>{})}catch(e){}})}

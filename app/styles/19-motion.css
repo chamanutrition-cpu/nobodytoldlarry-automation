@@ -115,3 +115,39 @@ header.top{z-index:2}main.col{position:relative;z-index:1}
 .scncard>.scnw{width:auto;max-width:none!important;flex:none;align-self:stretch}
 .lph.hang{padding-top:34px!important}
 .lph.hang .hlab{position:absolute;top:12px;left:18px;margin:0}
+
+/* Live Banty (4 stacked frames) */
+.lb{position:relative;display:inline-block;flex:none;aspect-ratio:351/420}
+.lbf{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;user-select:none}
+.lb[data-f="0"] .lbf0,.lb[data-f="1"] .lbf1,.lb[data-f="2"] .lbf2,.lb[data-f="3"] .lbf3{opacity:1}
+.lb-sm{height:58px;cursor:pointer}
+.bty .lb-sm{margin-right:2px}
+
+/* call stage */
+#call.has-stage .chead .av{display:none}
+#call.has-stage .chead>div[style*="flex:1"]{flex:1 1 100%!important}
+#bstage{position:relative;flex:none;height:min(34vh,250px);display:flex;align-items:flex-end;justify-content:center;margin-top:-4px;--iv:0}
+#bstage .lb-call{height:88%;transform-origin:50% 100%;transition:transform .35s ease;animation:mbreathe 3.6s ease-in-out infinite;z-index:1}
+#bstage.listening .lb-call{transform:rotate(-4deg) translateY(2px)}
+#bstage.speaking .lb-call{animation:mtalkbob .5s ease-in-out infinite}
+#bstage .ring{position:absolute;left:50%;bottom:8%;width:min(52vw,230px);aspect-ratio:1;border-radius:50%;transform:translateX(-50%) scale(calc(.82 + var(--iv)*.32));
+ background:radial-gradient(circle,rgba(155,123,255,.28),rgba(155,123,255,0) 70%);transition:transform .12s linear}
+#bstage .ring.r2{width:min(70vw,300px);opacity:calc(.25 + var(--iv)*.75);background:radial-gradient(circle,rgba(255,122,92,.18),rgba(255,122,92,0) 68%);transform:translateX(-50%) scale(calc(.75 + var(--iv)*.45))}
+@keyframes mtalkbob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-3px) scale(1.01,1.025)}}
+
+/* reactions */
+.hop{animation:mhop .6s cubic-bezier(.3,1.6,.5,1)!important}
+.shake{animation:mshake .5s ease!important}
+@keyframes mhop{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-16px) scale(1.06,.96)}70%{transform:translateY(0) scale(1.04,.94)}100%{transform:none}}
+@keyframes mshake{0%,100%{transform:none}20%{transform:translateX(-7px) rotate(-4deg)}40%{transform:translateX(6px) rotate(3deg)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.bsay{position:fixed;z-index:95;max-width:240px;background:#fff;color:#1C1833;font-weight:800;font-size:15px;padding:9px 13px;border-radius:16px;border:2px solid #ECEAF3;box-shadow:0 4px 0 #ECEAF3;pointer-events:none;animation:msay .25s cubic-bezier(.2,1.4,.4,1) both;transition:opacity .35s}
+.bsay.out{opacity:0}
+@keyframes msay{from{transform:translateY(6px) scale(.9);opacity:0}to{transform:none;opacity:1}}
+
+/* hello once a day */
+#bhello{position:fixed;right:10px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:70;display:flex;align-items:flex-end;gap:6px;pointer-events:none;animation:mhello .55s cubic-bezier(.2,1.4,.4,1) both;transition:transform .5s ease,opacity .5s}
+#bhello.out{transform:translateY(40px);opacity:0}
+#bhello .lb-hi{height:110px}
+#bhello .bhb{margin-bottom:58px;max-width:200px;background:#fff;color:#1C1833;font-weight:800;font-size:15px;padding:10px 14px;border-radius:18px 18px 4px 18px;border:2px solid #ECEAF3;box-shadow:0 4px 0 #ECEAF3}
+@keyframes mhello{from{transform:translateY(130px)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){#bstage .lb-call,#bhello{animation:none!important}.hop,.shake{animation:none!important}}
