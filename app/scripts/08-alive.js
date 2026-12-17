@@ -37,13 +37,14 @@ function tick(t){requestAnimationFrame(tick);if(t-last<60)return;last=t;
   try{if(c){o=c.getOutputVolume?c.getOutputVolume():0;i=c.getInputVolume?c.getInputVolume():0}}catch(e){}
   if(speaking&&!o)o=Math.random()<.3?0:Math.random()*.3; /* no level available: natural flapping */
   ov=ov*.35+o*.65;iv=iv*.6+(speaking?0:i)*.4;pk=Math.max(.06,pk*.985,ov);
-  var r=ov/pk,lb=s.querySelector('.lb');lb._talk=speaking?(r<.28?0:r<.62?1:2):-1;
+  var r=ov/pk,lb=s.querySelector('.lb'),want=speaking?(r<.38?0:r<.85?1:2):-1;
+  if(want!==lb._talk&&(t-(lb._ts||0)>130||want===-1)){lb._talk=want;lb._ts=t}
   s.classList.toggle('speaking',!!speaking);s.classList.toggle('listening',!speaking&&iv>.03);
   s.style.setProperty('--iv',Math.min(1,iv*3).toFixed(3))}
  var lt=lessonTalking();
  document.querySelectorAll('.lb').forEach(function(lb){var f=0;
   if(lb.classList.contains('lb-call')){f=lb._talk>=0?lb._talk:0}
-  else if(lt&&lb.classList.contains('lb-sm')||lb._say>t){f=Math.random()<.5?(Math.random()<.5?1:2):0}
+  else if(lt&&lb.classList.contains('lb-sm')||lb._say>t){if(t-(lb._ts||0)>140){lb._sf=Math.random()<.45?0:(Math.random()<.75?1:2);lb._ts=t}f=lb._sf||0}
   if(f===0&&!RM){if(t>lb._nb){lb._be=t+130;lb._nb=t+2200+Math.random()*3800}if(lb._be>t)f=3}
   if(lb.dataset.f!==String(f))lb.dataset.f=f})}
 requestAnimationFrame(tick);

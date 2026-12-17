@@ -38,12 +38,18 @@ async def main():
         await page.goto(U); await page.wait_for_timeout(800)
 
         # 1. speaker buttons speak inside the tap (iPhone blocks sound later) and switch to playback (plays on silent mode)
-        await page.evaluate("""(()=>{const b=document.createElement('button');b.id='tSay';b.style.cssText='position:fixed;top:0;left:0;z-index:99999;width:60px;height:60px';b.dataset.say='Sorry for the delay';b.textContent='x';document.body.appendChild(b)})()""")
+        await page.evaluate("""(()=>{const b=document.createElement('button');b.id='tSay';b.style.cssText='position:fixed;top:0;left:0;z-index:99999;width:60px;height:60px';b.dataset.say='Zebra quilt marmalade today';b.textContent='x';document.body.appendChild(b)})()""")
         await page.evaluate("navigator.audioSession.type='play-and-record'")
         await page.click('#tSay'); await page.wait_for_timeout(300)
         sp = await page.evaluate('window.__spoke')
         ok('speaker speaks', len(sp) == 1, json.dumps(sp))
         ok('speaker speaks inside the tap', bool(sp) and sp[0]['sync'], json.dumps(sp))
+        # 1b. a phrase we have recorded plays the real voice (iPhones mute the phone voice in silent mode)
+        await page.evaluate("window.__spoke=[];window.__src=[];const _p=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){window.__src.push((this.src||'').slice(0,22));return _p.apply(this,arguments).catch(()=>{})};document.getElementById('tSay').dataset.say='Sorry for the delay.'")
+        await page.wait_for_timeout(2500)
+        await page.click('#tSay'); await page.wait_for_timeout(2500)
+        rec = await page.evaluate('[window.__spoke, window.__src]')
+        ok('recorded phrase uses the real voice', not rec[0] and any(s.startswith('data:audio/mpeg') for s in rec[1]), json.dumps(rec))
         ok('speaker plays on silent mode (playback session)', bool(sp) and sp[0]['session'] == 'playback', json.dumps(sp))
 
         # 2. iPhone sends the spoken sentence twice -> shown once

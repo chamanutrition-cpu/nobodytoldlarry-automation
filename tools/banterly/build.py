@@ -14,3 +14,6 @@ if __name__ == '__main__':
         same = open(OUT, encoding='utf-8').read() == html
         print('same as live file' if same else 'DIFFERENT from live file'); sys.exit(0 if same else 1)
     open(OUT, 'w', encoding='utf-8').write(html); print('built', OUT, len(html), 'bytes')
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import audio_index; audio_index.main()
+    except Exception as e: print('audio index skipped:', e)

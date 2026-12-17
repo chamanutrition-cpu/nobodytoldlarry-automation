@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Banterly</title>
 <meta name="robots" content="noindex">
-<meta name="app-version" content="v43">
+<meta name="app-version" content="v44">
 <meta name="theme-color" content="#F6F6FA">
 <script>document.documentElement.dataset.theme="light"</script>
 <meta name="mobile-web-app-capable" content="yes">
@@ -1106,7 +1106,7 @@ header.top{z-index:2}main.col{position:relative;z-index:1}
 #bstage{position:relative;flex:none;height:min(34vh,250px);display:flex;align-items:flex-end;justify-content:center;margin-top:-4px;--iv:0}
 #bstage .lb-call{height:88%;transform-origin:50% 100%;transition:transform .35s ease;animation:mbreathe 3.6s ease-in-out infinite;z-index:1}
 #bstage.listening .lb-call{transform:rotate(-4deg) translateY(2px)}
-#bstage.speaking .lb-call{animation:mtalkbob .5s ease-in-out infinite}
+
 #bstage .ring{position:absolute;left:50%;bottom:8%;width:min(52vw,230px);aspect-ratio:1;border-radius:50%;transform:translateX(-50%) scale(calc(.82 + var(--iv)*.32));
  background:radial-gradient(circle,rgba(155,123,255,.28),rgba(155,123,255,0) 70%);transition:transform .12s linear}
 #bstage .ring.r2{width:min(70vw,300px);opacity:calc(.25 + var(--iv)*.75);background:radial-gradient(circle,rgba(255,122,92,.18),rgba(255,122,92,0) 68%);transform:translateX(-50%) scale(calc(.75 + var(--iv)*.45))}
@@ -1483,7 +1483,22 @@ let playTok=0;
 function playData(b64,rate=1){const tok=++playTok;return new Promise(res=>{try{AUD.pause();AUD.src='data:audio/mpeg;base64,'+b64;AUD.playbackRate=rate;AUD.preservesPitch=true;AUD.webkitPreservesPitch=true;
  AUD.onended=()=>res(tok===playTok);AUD.onerror=()=>res(false);const p=AUD.play();p&&p.catch(()=>res(false))}catch(e){res(false)}})}
 function stopAll(){playTok++;try{AUD.pause()}catch(e){};try{tts&&tts.stop()}catch(e){};try{speechSynthesis.cancel()}catch(e){}}
-async function fallbackSay(text,rate=1){window.blog&&blog('say',text);if(!window.PAID_TTS){if(await browserSay(text,rate))return true;return cloudSay(text,rate)}if(await cloudSay(text,rate))return true;return browserSay(text,rate)}
+let AIDX=null,AIDXS=null;function aidx(){return AIDX||(AIDX=fetch('audio/index.json').then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>(AIDXS=j,j)))}
+setTimeout(aidx,1200);
+/* sync check: true/false when the index is loaded, null when not loaded yet */
+function hasClip(t){if(!AIDXS)return null;if(AIDXS[anorm(t)])return true;const parts=String(t).match(/[^.!?]+[.!?]+["')]*|[^.!?]+$/g)||[];return parts.length>1&&parts.every(s=>AIDXS[anorm(s)])}
+function anorm(t){return String(t||'').toLowerCase().replace(/\u2019/g,"'").replace(/\s+/g,' ').trim().replace(/[.!?]+$/,'')}
+async function packClip(t){const k=anorm(t);if(!k)return null;const ix=await aidx();const n=ix[k];if(!n)return null;const p=await pack(n);if(!p)return null;if(p[t])return p[t];for(const key in p)if(anorm(key)===k)return p[key];return null}
+/* play the real recorded voice when we have it: whole text, or every sentence of it */
+async function packSay(text,rate=1){let c=await packClip(text);if(c)return playData(c,rate);
+ const parts=String(text).match(/[^.!?]+[.!?]+["')]*|[^.!?]+$/g)||[];if(parts.length<2)return false;const clips=[];
+ for(const s of parts){const x=await packClip(s.trim());if(!x)return false;clips.push(x)}
+ for(const x of clips){if(!await playData(x,rate))return false}return true}
+let muteHint=0;
+async function fallbackSay(text,rate=1){window.blog&&blog('say',text);const hc=hasClip(text);
+ /* not recorded: the phone voice must start inside the tap (iPhone rule), so no waiting before it */
+ if(hc!==true){if(!window.PAID_TTS&&await browserSay(text,rate))return true;return cloudSay(text,rate)}
+ if(await packSay(text,rate))return true;if(!muteHint){muteHint=1;setTimeout(()=>toast('Using the phone voice. If you hear nothing, turn off silent mode.',5000),300)}if(!window.PAID_TTS){if(await browserSay(text,rate))return true;return cloudSay(text,rate)}if(await cloudSay(text,rate))return true;return browserSay(text,rate)}
 function browserSay(text,rate=1){return new Promise(async res=>{if(tts){try{await tts.speak(text,{rate});return res(true)}catch(e){}}
  if('speechSynthesis' in window){try{if(!(call&&!call.done))aSess('playback');const ss=speechSynthesis;if(ss.speaking||ss.pending)ss.cancel();try{ss.resume()}catch(_){}const u=new SpeechSynthesisUtterance(text);u.lang='en-US';const vv=ss.getVoices().filter(v=>/^en[-_]US/i.test(v.lang));const pv=vv.find(v=>/Samantha|Ava|Allison|Google US/i.test(v.name))||vv[0];if(pv)u.voice=pv;u.rate=rate;let st=false;u.onstart=()=>st=true;u.onend=()=>res(true);u.onerror=()=>res(st);speechSynthesis.speak(u);setTimeout(()=>{if(!st&&!speechSynthesis.speaking)res(false)},2500);return}catch(e){}}res(false)})}
 async function play(packName,key,text,rate=1){const p=await pack(packName);const b=p&&p[key];let ok=false;
@@ -1782,7 +1797,7 @@ function renderWords(){$$('#wTabs button').forEach(b=>b.classList.toggle('on',b.
   <div class="fcard pop" id="fCard"><div class="ph">${esc(p.p)}</div><button class="hear" id="fHear" aria-label="Hear it">🔊</button><div id="fBack" class="hide">${p.m?`<p class="mean">${esc(p.m)}</p>`:''}${p.ex?`<p class="ex">"${esc(p.ex)}"</p>`:''}</div></div>
   <p class="small muted center" id="fHint">Say it out loud. Do you know what it means?</p>
   <button class="main wide" id="fShow">Show answer</button><div class="grade2 hide" id="fGrade"><button class="again" id="gA">Not yet</button><button class="got" id="gG">I knew it ✓</button></div></div>`);
- if(p){$('#fHear').onclick=()=>fallbackSay(p.p+(p.ex?'. '+p.ex:''),0.9).then(ok=>{if(!ok)toast('Could not play the phrase. Check your internet and the volume, then tap again.')});
+ if(p){$('#fHear').onclick=async()=>{stopAll();let ok=await fallbackSay(p.p,0.9);if(ok&&p.ex&&anorm(p.ex)!==anorm(p.p))ok=await fallbackSay(p.ex,0.9);if(!ok)toast('Could not play the phrase. Check your internet and the volume, then tap again.')};
   $('#fShow').onclick=()=>{$('#fBack').classList.remove('hide');$('#fHint').classList.add('hide');$('#fShow').classList.add('hide');$('#fGrade').classList.remove('hide')};
   const k=dkey(),gr=g=>{p.box=g==='A'?0:Math.min(6,(p.box||0)+1);p.due=g==='A'?k:addDays(k,Math.max(1,GAP[p.box]));p.seen=Date.now();S.revToday=S.revToday&&S.revToday.d===k?S.revToday:{d:k,n:0};if(g!=='A'){S.revToday.n++;addXP(2,false)}if(!due().length)mark('review');save();
    if(WUP){const w=WUP;setTimeout(()=>{if(WUP===w)warmStep()},g!=='A'?560:10)}if(g!=='A'){$('#fCard').classList.add('ok');$('#fGrade').innerHTML='<p class="center" style="grid-column:1/-1;font:700 18px Bricolage Grotesque,system-ui,sans-serif;color:var(--green);margin:12px 0">Nice! ✓</p>';setTimeout(renderWords,550)}else renderWords()};
@@ -3073,13 +3088,14 @@ function tick(t){requestAnimationFrame(tick);if(t-last<60)return;last=t;
   try{if(c){o=c.getOutputVolume?c.getOutputVolume():0;i=c.getInputVolume?c.getInputVolume():0}}catch(e){}
   if(speaking&&!o)o=Math.random()<.3?0:Math.random()*.3; /* no level available: natural flapping */
   ov=ov*.35+o*.65;iv=iv*.6+(speaking?0:i)*.4;pk=Math.max(.06,pk*.985,ov);
-  var r=ov/pk,lb=s.querySelector('.lb');lb._talk=speaking?(r<.28?0:r<.62?1:2):-1;
+  var r=ov/pk,lb=s.querySelector('.lb'),want=speaking?(r<.38?0:r<.85?1:2):-1;
+  if(want!==lb._talk&&(t-(lb._ts||0)>130||want===-1)){lb._talk=want;lb._ts=t}
   s.classList.toggle('speaking',!!speaking);s.classList.toggle('listening',!speaking&&iv>.03);
   s.style.setProperty('--iv',Math.min(1,iv*3).toFixed(3))}
  var lt=lessonTalking();
  document.querySelectorAll('.lb').forEach(function(lb){var f=0;
   if(lb.classList.contains('lb-call')){f=lb._talk>=0?lb._talk:0}
-  else if(lt&&lb.classList.contains('lb-sm')||lb._say>t){f=Math.random()<.5?(Math.random()<.5?1:2):0}
+  else if(lt&&lb.classList.contains('lb-sm')||lb._say>t){if(t-(lb._ts||0)>140){lb._sf=Math.random()<.45?0:(Math.random()<.75?1:2);lb._ts=t}f=lb._sf||0}
   if(f===0&&!RM){if(t>lb._nb){lb._be=t+130;lb._nb=t+2200+Math.random()*3800}if(lb._be>t)f=3}
   if(lb.dataset.f!==String(f))lb.dataset.f=f})}
 requestAnimationFrame(tick);
