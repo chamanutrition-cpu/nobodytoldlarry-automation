@@ -1,5 +1,5 @@
 // Network first for the app, so updates show up right away; pictures are kept after the first load.
-const CACHE='banterly-v43';
+const CACHE='banterly-v44';
 self.addEventListener('install',e=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{

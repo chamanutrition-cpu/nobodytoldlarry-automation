@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Banterly</title>
 <meta name="robots" content="noindex">
-<meta name="app-version" content="v43">
+<meta name="app-version" content="v44">
 <meta name="theme-color" content="#F6F6FA">
 <script>document.documentElement.dataset.theme="light"</script>
 <meta name="mobile-web-app-capable" content="yes">
@@ -1774,6 +1774,9 @@ const FTYPE={grammar:'grammar',vocabulary:'word choice',pronunciation:'pronuncia
 const ftype=t=>FTYPE[(t||'').toLowerCase()]||(t||'other');
 function dayLabel(k){const t=dkey();if(k===t)return 'Today';if(k===addDays(t,-1))return 'Yesterday';try{return new Date(k+'T12:00').toLocaleDateString('en-CA',{weekday:'long',month:'short',day:'numeric'})}catch(e){return k}}
 function fixCard(m){return `<div class="fix"><span class="lbl">You said</span><div class="said">${esc(m.said)}</div><div class="better"><div><span class="lbl ok">Say it like this</span><b>${esc(m.better)}</b></div><button class="hear sm" data-say="${esc(m.better)}" aria-label="Hear it">🔊</button></div></div>`}
+async function hearPhrase(p){const found=[];for(const t of [p.p,p.ex].filter(Boolean)){let b=null;for(const n of ((typeof U2!=='undefined'&&U2.pk)||['u2a','u2b'])){const k=await pack(n);if(k&&k[t]){b=k[t];break}}if(b)found.push(b)}
+ if(found.length){let ok=false;for(let i=0;i<found.length;i++){ok=await playData(found[i],1);if(!ok)break;if(i<found.length-1)await new Promise(r=>setTimeout(r,250))}if(ok)return true}
+ return fallbackSay(p.p+(p.ex?'. '+p.ex:''),0.9)}
 function renderWords(){$$('#wTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===wTab));$$('#v-words [data-w]').forEach(p=>p.classList.toggle('hide',p.dataset.w!==wTab));
  const q=due(),p=q[0],k0=dkey(),doneN=S.revToday&&S.revToday.d===k0?S.revToday.n:0,total=doneN+q.length;
  const wb=WUP&&p?`<div class="warmb"><b>Warm-up · ${WUP.k+1} of ${WUP.n}</b><span>A quick review first, then your lesson.</span></div>`:'';
@@ -1782,7 +1785,7 @@ function renderWords(){$$('#wTabs button').forEach(b=>b.classList.toggle('on',b.
   <div class="fcard pop" id="fCard"><div class="ph">${esc(p.p)}</div><button class="hear" id="fHear" aria-label="Hear it">🔊</button><div id="fBack" class="hide">${p.m?`<p class="mean">${esc(p.m)}</p>`:''}${p.ex?`<p class="ex">"${esc(p.ex)}"</p>`:''}</div></div>
   <p class="small muted center" id="fHint">Say it out loud. Do you know what it means?</p>
   <button class="main wide" id="fShow">Show answer</button><div class="grade2 hide" id="fGrade"><button class="again" id="gA">Not yet</button><button class="got" id="gG">I knew it ✓</button></div></div>`);
- if(p){$('#fHear').onclick=()=>fallbackSay(p.p+(p.ex?'. '+p.ex:''),0.9).then(ok=>{if(!ok)toast('Could not play the phrase. Check your internet and the volume, then tap again.')});
+ if(p){$('#fHear').onclick=()=>hearPhrase(p).then(ok=>{if(!ok)toast('Could not play the phrase. Turn off silent mode, turn the volume up, then tap again.')});
   $('#fShow').onclick=()=>{$('#fBack').classList.remove('hide');$('#fHint').classList.add('hide');$('#fShow').classList.add('hide');$('#fGrade').classList.remove('hide')};
   const k=dkey(),gr=g=>{p.box=g==='A'?0:Math.min(6,(p.box||0)+1);p.due=g==='A'?k:addDays(k,Math.max(1,GAP[p.box]));p.seen=Date.now();S.revToday=S.revToday&&S.revToday.d===k?S.revToday:{d:k,n:0};if(g!=='A'){S.revToday.n++;addXP(2,false)}if(!due().length)mark('review');save();
    if(WUP){const w=WUP;setTimeout(()=>{if(WUP===w)warmStep()},g!=='A'?560:10)}if(g!=='A'){$('#fCard').classList.add('ok');$('#fGrade').innerHTML='<p class="center" style="grid-column:1/-1;font:700 18px Bricolage Grotesque,system-ui,sans-serif;color:var(--green);margin:12px 0">Nice! ✓</p>';setTimeout(renderWords,550)}else renderWords()};
