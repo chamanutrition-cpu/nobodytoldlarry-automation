@@ -141,7 +141,7 @@ def git(*a, check=True):
     return subprocess.run(['git', *a], cwd=ROOT, check=check, capture_output=True, text=True)
 
 def run_tests():
-    p = subprocess.run([sys.executable, os.path.join(T, 'tests', 'run_tests.py')], cwd=ROOT, capture_output=True, text=True, timeout=1800)
+    p = subprocess.run([sys.executable, os.path.join(T, 'tests', 'run_tests.py')], cwd=ROOT, capture_output=True, text=True, timeout=2400, env=dict(os.environ, VISUAL_SOFT='1'))
     return p.returncode == 0, (p.stdout + p.stderr)[-6000:]
 
 def apply_edits(src, edits):

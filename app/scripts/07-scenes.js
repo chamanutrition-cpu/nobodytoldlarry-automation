@@ -25,7 +25,7 @@ function lesson(){var body=document.getElementById('lBody');if(!body)return;var 
   var lab=document.createElement('span');lab.className='hlab';lab.textContent='New phrase';card.insertBefore(lab,pin.nextSibling)}
  if(!teach&&window.bantyPose){teach=window.bantyPose('teach','bp-teach');body.appendChild(teach)}}
 
-function run(){home();tabs();lesson()}
+function run(){tabs();lesson()}
 var q=0;new MutationObserver(function(){if(q)return;q=requestAnimationFrame(function(){q=0;run()})}).observe(document.body,{childList:true,subtree:true});
 setTimeout(run,250);
 ['learn','review','talk','me'].forEach(function(n,k){setTimeout(function(){var i=new Image();i.src='img/scenes/'+n+'.webp'},2500+k*400)});

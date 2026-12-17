@@ -10,13 +10,22 @@ U = 'http://localhost:8765/english/'
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(args=['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--autoplay-policy=no-user-gesture-required'])
-        ctx = await b.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=2, is_mobile=True, has_touch=True, service_workers='block')
+        VIS = os.environ.get('VIS')  # visual check: same pictures every run (no motion, fixed clock, fixed randomness)
+        ctx = await b.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=2, is_mobile=True, has_touch=True, service_workers='block', reduced_motion='reduce' if VIS else 'no-preference')
         await ctx.add_init_script(SR)
+        if VIS:
+            await ctx.add_init_script("""(()=>{HTMLMediaElement.prototype.play=function(){const a=this;setTimeout(()=>{try{a.onended&&a.onended()}catch(e){}},5);return Promise.resolve()};let x=12345;Math.random=()=>{x=(x*1103515245+12345)%2147483648;return x/2147483648};
+             const st=()=>{const s=document.createElement('style');s.textContent='*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}#snowfx,#bhello,.bsay,#readyfx,.confetti,#confetti,canvas{display:none!important}';(document.head||document.documentElement).appendChild(s)};
+             if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',st);else st()})()""")
         pg = await ctx.new_page(); errs = []
+        if VIS: await pg.clock.set_fixed_time('2026-12-17T10:00:00')
         pg.on('pageerror', lambda e: errs.append(str(e)))
         await pg.route('**/elevenlabs-client.js', lambda r: r.fulfill(body=MOCK, content_type='application/javascript'))
         async def shot(name, full=False):
-            await pg.wait_for_timeout(700); await pg.screenshot(path=os.path.join(OUTD, name + '.png'), full_page=full); print('shot', name, flush=True)
+            await pg.wait_for_timeout(700)
+            if os.environ.get('VIS'):
+                await pg.evaluate("(()=>{document.documentElement.style.scrollBehavior='auto';window.scrollTo(0,0);document.querySelectorAll('*').forEach(e=>{if(e.scrollTop)e.scrollTop=0})})()"); await pg.wait_for_timeout(150)
+            await pg.screenshot(path=os.path.join(OUTD, name + '.png'), full_page=full); print('shot', name, flush=True)
         async def safe(coro, label):
             try: await coro
             except Exception as e: errs.append(f'{label}: {str(e)[:200]}')

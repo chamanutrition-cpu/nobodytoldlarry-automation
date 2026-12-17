@@ -23,6 +23,12 @@ run('warmup.py', lambda t: [('daily warm-up review runs before the lesson', 'ban
 run('quests.py', lambda t: [('daily quest chest can be opened', 'opened 1 errors []' in t)])
 os.environ['A11Y_MAX_SERIOUS']='0'
 run('a11y_speed.py', lambda t: [('no serious accessibility problems and fast first paint', 'a11y_speed: PASS' in t)])
-srv.terminate()
+srv.terminate(); time.sleep(1)
+# visual check: every main screen compared with the saved pictures (catches layout bugs)
+vo = subprocess.run([sys.executable, os.path.join(HERE, 'visual.py')], cwd=ROOT, capture_output=True, text=True, timeout=900)
+vt = vo.stdout + vo.stderr; log.append('### visual.py\n' + vt[-2500:])
+if 'visual: PASS' not in vt:
+    if os.environ.get('VISUAL_SOFT'): log.append('VISUAL CHANGED (warning only): ' + (vt.strip().splitlines() or [''])[-1])
+    else: fails.append('visual.py: screens look the same as the saved pictures (see visual_diff/)')
 print('\n'.join(log)); print('\nFAILS:', fails or 'none')
 sys.exit(1 if fails else 0)

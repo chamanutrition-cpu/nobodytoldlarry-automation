@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Banterly</title>
 <meta name="robots" content="noindex">
-<meta name="app-version" content="v45">
+<meta name="app-version" content="v46">
 <meta name="theme-color" content="#F6F6FA">
 <script>document.documentElement.dataset.theme="light"</script>
 <meta name="mobile-web-app-capable" content="yes">
@@ -1128,6 +1128,17 @@ header.top{z-index:2}main.col{position:relative;z-index:1}
 #bhello .bhb{margin-bottom:58px;max-width:200px;background:#fff;color:#1C1833;font-weight:800;font-size:15px;padding:10px 14px;border-radius:18px 18px 4px 18px;border:2px solid #ECEAF3;box-shadow:0 4px 0 #ECEAF3}
 @keyframes mhello{from{transform:translateY(130px)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){#bstage .lb-call,#bhello{animation:none!important}.hop,.shake{animation:none!important}}
+/* Home order: one big Start card first, then quests (folded), path, then everything else */
+#v-home:not(.hide){display:flex;flex-direction:column}
+#v-home>*{order:5}
+#v-home>#unitCard{order:1;margin-top:14px}
+#v-home>#goLesson{order:1}
+#v-home>#goalCard{order:2;margin-top:16px!important}
+#v-home>#path{order:3}
+#v-home>#unitCheck{order:4}
+#goalCard.qcol #todayL{display:none}
+#goalCard .qtog{display:block;margin:10px 0 0;padding:6px 0;font-weight:800;font-size:15px;color:var(--accink,#3B2FB0);background:none;border:0;text-align:left;min-height:44px}
+#goalCard.qcol .sgoal{margin-top:6px}
 </style>
 </head>
 <body>
@@ -3012,7 +3023,13 @@ function sgoal(){var g=document.getElementById('goalCard');if(!g)return;var S={}
  var txt=done?'You reached your '+goal+'-day goal!':(n?'Day '+n+' of your '+goal+'-day streak goal':'Practise today to start your '+goal+'-day goal');
  if(!row){row=document.createElement('div');row.className='sgoal';row.innerHTML='<span class="sgf" aria-hidden="true"><svg viewBox="0 0 48 56"><path d="M24 2c4 10 16 16 16 31a16 16 0 0 1-32 0c0-7 3-11 6-14 0 5 2 8 5 9-1-12 3-20 5-26z"/></svg></span><span class="sgt"></span><span class="sgbar"><i></i></span>';g.appendChild(row)}
  var w=Math.min(100,Math.round(n/goal*100))+'%';if(row.querySelector('.sgt').textContent!==txt)row.querySelector('.sgt').textContent=txt;var bar=row.querySelector('.sgbar i');if(bar.style.width!==w)bar.style.width=w}
-var _a=apply;apply=function(){_a();sgoal()};
+var qOpen=false;
+function qfold(){var g=document.getElementById('goalCard'),L=document.getElementById('todayL');if(!g||!L)return;
+ var rows=L.querySelectorAll('.qrow'),done=L.querySelectorAll('.qchest.got').length,claim=L.querySelector('.qclaim');
+ var open=qOpen||!!claim;g.classList.toggle('qcol',!open);
+ var b=g.querySelector('.qtog');if(!b){b=document.createElement('button');b.className='qtog linkbtn';b.type='button';b.onclick=function(){qOpen=!qOpen;qfold()};g.insertBefore(b,L)}
+ var txt=open?'Hide quests':"See today's quests ("+done+' of '+rows.length+')';if(b.textContent!==txt)b.textContent=txt;b.setAttribute('aria-expanded',open?'true':'false');b.classList.toggle('hide',!!claim)}
+var _a=apply;apply=function(){_a();sgoal();qfold()};
 setTimeout(apply,300);
 })();
 </script>
@@ -3043,7 +3060,7 @@ function lesson(){var body=document.getElementById('lBody');if(!body)return;var 
   var lab=document.createElement('span');lab.className='hlab';lab.textContent='New phrase';card.insertBefore(lab,pin.nextSibling)}
  if(!teach&&window.bantyPose){teach=window.bantyPose('teach','bp-teach');body.appendChild(teach)}}
 
-function run(){home();tabs();lesson()}
+function run(){tabs();lesson()}
 var q=0;new MutationObserver(function(){if(q)return;q=requestAnimationFrame(function(){q=0;run()})}).observe(document.body,{childList:true,subtree:true});
 setTimeout(run,250);
 ['learn','review','talk','me'].forEach(function(n,k){setTimeout(function(){var i=new Image();i.src='img/scenes/'+n+'.webp'},2500+k*400)});

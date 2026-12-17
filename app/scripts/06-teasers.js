@@ -27,6 +27,12 @@ function sgoal(){var g=document.getElementById('goalCard');if(!g)return;var S={}
  var txt=done?'You reached your '+goal+'-day goal!':(n?'Day '+n+' of your '+goal+'-day streak goal':'Practise today to start your '+goal+'-day goal');
  if(!row){row=document.createElement('div');row.className='sgoal';row.innerHTML='<span class="sgf" aria-hidden="true"><svg viewBox="0 0 48 56"><path d="M24 2c4 10 16 16 16 31a16 16 0 0 1-32 0c0-7 3-11 6-14 0 5 2 8 5 9-1-12 3-20 5-26z"/></svg></span><span class="sgt"></span><span class="sgbar"><i></i></span>';g.appendChild(row)}
  var w=Math.min(100,Math.round(n/goal*100))+'%';if(row.querySelector('.sgt').textContent!==txt)row.querySelector('.sgt').textContent=txt;var bar=row.querySelector('.sgbar i');if(bar.style.width!==w)bar.style.width=w}
-var _a=apply;apply=function(){_a();sgoal()};
+var qOpen=false;
+function qfold(){var g=document.getElementById('goalCard'),L=document.getElementById('todayL');if(!g||!L)return;
+ var rows=L.querySelectorAll('.qrow'),done=L.querySelectorAll('.qchest.got').length,claim=L.querySelector('.qclaim');
+ var open=qOpen||!!claim;g.classList.toggle('qcol',!open);
+ var b=g.querySelector('.qtog');if(!b){b=document.createElement('button');b.className='qtog linkbtn';b.type='button';b.onclick=function(){qOpen=!qOpen;qfold()};g.insertBefore(b,L)}
+ var txt=open?'Hide quests':"See today's quests ("+done+' of '+rows.length+')';if(b.textContent!==txt)b.textContent=txt;b.setAttribute('aria-expanded',open?'true':'false');b.classList.toggle('hide',!!claim)}
+var _a=apply;apply=function(){_a();sgoal();qfold()};
 setTimeout(apply,300);
 })();

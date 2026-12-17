@@ -1,0 +1,11 @@
+/* Home order: one big Start card first, then quests (folded), path, then everything else */
+#v-home:not(.hide){display:flex;flex-direction:column}
+#v-home>*{order:5}
+#v-home>#unitCard{order:1;margin-top:14px}
+#v-home>#goLesson{order:1}
+#v-home>#goalCard{order:2;margin-top:16px!important}
+#v-home>#path{order:3}
+#v-home>#unitCheck{order:4}
+#goalCard.qcol #todayL{display:none}
+#goalCard .qtog{display:block;margin:10px 0 0;padding:6px 0;font-weight:800;font-size:15px;color:var(--accink,#3B2FB0);background:none;border:0;text-align:left;min-height:44px}
+#goalCard.qcol .sgoal{margin-top:6px}

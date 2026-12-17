@@ -1,1 +1,4 @@
 tools/banterly/tests/axe.min.js
+visual_diff/
+__pycache__/
+*.pyc
