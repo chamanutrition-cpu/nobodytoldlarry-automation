@@ -424,7 +424,7 @@ nav.tabs a[aria-current=page] svg.tic{transform:translateY(-2px) scale(1.12)}
 .lvsay{position:relative;background:#fff;border-radius:18px;padding:12px 14px;max-width:72%;box-shadow:0 2px 0 #D3E5FA;min-height:56px}
 .lvsay::after{content:"";position:absolute;right:-9px;bottom:14px;border:10px solid transparent;border-left-color:#fff;border-right:0}
 .lvsay p{margin:0;font-weight:700;font-size:16px;line-height:1.35;color:var(--ink)}
-.lvb{position:absolute;right:6px;top:8px;height:104px;width:auto}
+.lvcard .lvb{position:absolute;right:6px;top:8px;height:104px;width:auto}
 .lvfoot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:16px;gap:8px}
 .lvfoot b{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em}.lvfoot span{font-size:13.5px;color:#4D5A73}
 .lvn{font-weight:800;color:#1E58B5!important;white-space:nowrap}
