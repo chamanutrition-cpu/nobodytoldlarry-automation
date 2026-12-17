@@ -444,10 +444,55 @@ def step_check():
     except Exception as e: c['elevenlabs'] = 'FAILED: ' + str(e)[:300]
     LOG['steps']['check'] = c; save_log(); print(json.dumps(c, indent=1), flush=True)
 
+# ---------------- phrase cards (Review) ----------------
+def core_p(p): return re.sub(r'[?!.]+$', '', re.sub(r'\.\.\.|\u2026', '', p)).strip()
+def unit_phrases(u):
+    """The exact texts the Review cards play for this unit: each phrase, and its example line from the lesson scene."""
+    out = []
+    if not isinstance(u, dict) or not isinstance(u.get('P'), list): return out
+    for L in u.get('lessons', []):
+        for i in L.get('ph', []):
+            try: P = u['P'][i]
+            except Exception: continue
+            if not isinstance(P, dict): continue
+            c = core_p(P.get('p', ''))
+            if c: out.append(c)
+            k = str(P.get('k') or '').replace('\u2019', "'").replace('\u2018', "'")
+            ex = ''
+            for pat in (r'\b(' + k + r')\b', '(' + k + r')\b'):
+                try:
+                    rx = re.compile(pat, re.I)
+                    ex = next((t for _, t in L.get('scene', []) if rx.search(t.replace('\u2019', "'"))), '')
+                except re.error: ex = ''
+                if ex: break
+            if ex: out.append(ex)
+    seen = set(); return [t for t in out if not (t in seen or seen.add(t))]
+def step_phrases():
+    """Records every Review card phrase + example in one clear voice: docs/english/audio/ph-<unit>.json"""
+    F, Mv = voices(); vid = F[0]
+    have = set()
+    try: have = set(json.load(open(os.path.join(APPAUDIO, 'index.json'))).keys())
+    except Exception: pass
+    def norm(t): return re.sub(r'[.!?\u2026]+$', '', ' '.join(t.lower().replace('\u2019', "'").split()))
+    ids = sorted(f[:-5] for f in os.listdir(UNITS) if f.endswith('.json'))
+    if REQ.get('ids'): ids = [i for i in ids if i in REQ['ids']]
+    res = {}
+    for uid in ids:
+        try:
+            u = json.load(open(os.path.join(UNITS, uid + '.json')))
+            path = os.path.join(APPAUDIO, 'ph-' + uid + '.json'); D = _old(path)
+            todo = [t for t in unit_phrases(u) if t not in D and norm(t) not in have]
+            with cf.ThreadPoolExecutor(int(REQ.get('tts_parallel', 6))) as ex:
+                for t, b in zip(todo, ex.map(lambda t: tts(t, vid), todo)): D[t] = b
+            if D: json.dump(D, open(path, 'w'), separators=(',', ':'))
+            res[uid] = len(todo)
+        except Exception as e: res[uid] = 'error'; err(f'phrases {uid}: {e}')
+        print('phrases', uid, res[uid], 'chars so far', LOG['el_chars'], flush=True); LOG['steps']['phrases'] = res; save_log()
+
 if __name__ == '__main__':
     for st in REQ.get('steps', []):
         print('==== step', st, flush=True)
-        try: {'check': step_check, 'map': step_map, 'units': step_units, 'audio': step_audio, 'index': write_index, 'fix': step_fix}[st]()
+        try: {'check': step_check, 'map': step_map, 'units': step_units, 'audio': step_audio, 'index': write_index, 'fix': step_fix, 'phrases': step_phrases}[st]()
         except Exception as e: err(f'step {st}: {e}')
     LOG['finished'] = time.time(); LOG['usd'] = round(LOG['usd'], 3); save_log()
     print('DONE usd', LOG['usd'], 'el_chars', LOG['el_chars'], flush=True)

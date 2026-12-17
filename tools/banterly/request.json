@@ -1,1 +1,1 @@
-{"run": "a1-1", "steps": ["map", "units"], "levels": ["A1"], "all_levels": ["A1"], "parallel": 5, "audio_after": true, "checkpoint": true, "max_minutes": 240, "tts_model": "eleven_v4_turbo", "tts_parallel": 6}
+{"run": "phrases-1", "steps": ["phrases"], "tts_model": "eleven_v4_turbo", "tts_parallel": 6}
