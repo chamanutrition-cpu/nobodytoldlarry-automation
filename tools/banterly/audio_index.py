@@ -4,7 +4,7 @@ instead of the phone's built-in voice, which iPhones mute in silent mode."""
 import json, glob, os
 D = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'docs', 'english', 'audio')
 import re
-def norm(t): return re.sub(r'[.!?]+$', '', ' '.join(t.lower().replace('\u2019', "'").split()))
+def norm(t): return re.sub(r'[.!?\u2026]+$', '', ' '.join(t.lower().replace('\u2019', "'").split()))
 def main():
     idx = {}
     for f in sorted(glob.glob(os.path.join(D, '*.json'))):

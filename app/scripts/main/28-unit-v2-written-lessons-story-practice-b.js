@@ -36,7 +36,12 @@ const u2Hl=(t,ph)=>{let s=esc(t);(ph||[]).forEach(i=>{s=s.replace(new RegExp('('
 function u2Scene(lines,me,ph){return `<div class="u2sc" id="u2Sc">${lines.map(([w,t],i)=>`<div class="sl ${w===me?'me':''}" data-i="${i}"><b>${esc(U2.cast[w])}</b><span>${u2Hl(t,ph)}</span></div>`).join('')}</div>`}
 function u2Open(kind,q,extra){LS=Object.assign({kind,u2r:1,q,i:0,done:0,errs:0,tries:0,t0:Date.now(),total:q.length},extra||{});$('#lesson').classList.remove('hide');document.body.style.overflow='hidden';renderQ()}
 function u2Opts(q){q.opts=q.opts||shuffle(q.o);return `<div class="opts">${q.opts.map(x=>`<button class="opt" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>`}
-function u2Wire(q){$$('#lBody .opt').forEach(b=>b.onclick=()=>{if(b.disabled)return;$$('#lBody .opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b.dataset.v;setBtn('Check',false,()=>u2Check(q))});setBtn('Check',true,()=>{})}
+function u2Wire(q){const pick=b=>{if(!b||b.disabled||!b.isConnected)return;$$('#lBody .opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b.dataset.v;setBtn('Check',false,()=>u2Check(q))};window.__optPick=pick;$$('#lBody .opt').forEach(b=>b.onclick=()=>pick(b));setBtn('Check',true,()=>{})}
+/* iPhone safety net: an answer tap always selects, even if the button lost its click handler or the tap ended a scroll */
+(()=>{const lb=document.getElementById('lBody');if(!lb||lb._optNet)return;lb._optNet=1;let sx=0,sy=0;
+ lb.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});
+ lb.addEventListener('touchend',e=>{const b=e.target.closest&&e.target.closest('.opt');if(!b||b.classList.contains('sel')||b.disabled)return;const t=e.changedTouches[0];if(Math.abs(t.clientX-sx)>12||Math.abs(t.clientY-sy)>12)return;setTimeout(()=>{if(!b.classList.contains('sel')&&window.__optPick){window.blog&&blog('tap','answer (safety net)');__optPick(b)}},250)},{passive:true});
+ lb.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.opt');if(b&&!b.onclick&&window.__optPick)__optPick(b)})})();
 function u2Hint(q){const L=q.L||LS.L;if(q.t==='notice'){const ln=L&&L.scene.find(l=>U2RE[q.ph].test(l[1]));return ln?`Look at the scene: “${esc(ln[1])}”`:''}
  return {gist:'Listen to the scene again 🔊 and think about what the people want.',best:'The right answer is polite, correct English, and means the right thing.',fix:'Look at the small words.',rev:'Say each option inside the sentence. Which sounds right?',revl:'Listen again 🔊.',cq:'Listen again 🔊.',sq:'Look at the text again.'}[q.t]||''}
 function u2Check(q){const ok=sel===q.o[0];

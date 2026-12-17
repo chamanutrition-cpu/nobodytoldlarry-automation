@@ -15,7 +15,7 @@ let AIDX=null,AIDXS=null;function aidx(){return AIDX||(AIDX=fetch('audio/index.j
 setTimeout(aidx,1200);
 /* sync check: true/false when the index is loaded, null when not loaded yet */
 function hasClip(t){if(!AIDXS)return null;if(AIDXS[anorm(t)])return true;const parts=String(t).match(/[^.!?]+[.!?]+["')]*|[^.!?]+$/g)||[];return parts.length>1&&parts.every(s=>AIDXS[anorm(s)])}
-function anorm(t){return String(t||'').toLowerCase().replace(/\u2019/g,"'").replace(/\s+/g,' ').trim().replace(/[.!?]+$/,'')}
+function anorm(t){return String(t||'').toLowerCase().replace(/\u2019/g,"'").replace(/\s+/g,' ').trim().replace(/[.!?\u2026]+$/,'')}
 async function packClip(t){const k=anorm(t);if(!k)return null;const ix=await aidx();const n=ix[k];if(!n)return null;const p=await pack(n);if(!p)return null;if(p[t])return p[t];for(const key in p)if(anorm(key)===k)return p[key];return null}
 /* play the real recorded voice when we have it: whole text, or every sentence of it */
 async function packSay(text,rate=1){let c=await packClip(text);if(c)return playData(c,rate);
