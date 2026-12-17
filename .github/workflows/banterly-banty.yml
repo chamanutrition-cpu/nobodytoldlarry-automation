@@ -14,6 +14,6 @@ jobs:
       - run: pip install pillow && python tools/banterly/banty_dl.py
       - run: |
           git config user.name banterly-bot && git config user.email banterly-bot@users.noreply.github.com
-          git add docs/english/img/banty docs/english/img/scenes
+          git add docs/english/img/banty docs/english/img/scenes tools/banterly/raw
           git commit -m "banterly: Banty poses" || echo "nothing to save"
           for i in 1 2 3 4 5; do git pull --rebase --autostash -q origin main && git push -q origin HEAD:main && break; sleep 5; done

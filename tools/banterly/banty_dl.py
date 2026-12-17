@@ -32,6 +32,10 @@ def cut(im, tol=34):
 for name, url in LIST.items():
     try:
         data = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'banterly'}), timeout=60).read()
+        if name.startswith('raw-'):
+            # untouched download, processed later by hand
+            rd = 'tools/banterly/raw'; os.makedirs(rd, exist_ok=True)
+            Image.open(io.BytesIO(data)).convert('RGB').save(os.path.join(rd, name[4:] + '.png')); print('ok', name); continue
         if name.startswith('scene-'):
             # full scene pictures: keep the background, 960 px wide
             sd = os.path.join(os.path.dirname(OUT), 'scenes'); os.makedirs(sd, exist_ok=True)
