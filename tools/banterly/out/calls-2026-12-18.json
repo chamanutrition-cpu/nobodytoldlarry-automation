@@ -1,0 +1,31 @@
+[
+ {
+  "id": "conv_7201ma293eb1f11tjtv80w82zt3c",
+  "title": "Doctor's Office Roleplay",
+  "dur": 259,
+  "issues": [
+   [
+    "high",
+    "hello cut off",
+    "Banty's first sentence was interrupted (next user turn at 6s: 'Real-life scene at the bank')"
+   ],
+   [
+    "medium",
+    "slow replies",
+    "1 reply(ies) took over 2.5s after the learner stopped, slowest 2.5s"
+   ]
+  ]
+ },
+ {
+  "id": "conv_0901ma25rrr0f07bvbgnbdnby9kx",
+  "title": "Coffee Break Role-play",
+  "dur": 12,
+  "issues": [
+   [
+    "medium",
+    "very short call",
+    "12s with 2 learner turn(s): learner may have given up"
+   ]
+  ]
+ }
+]
