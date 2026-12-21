@@ -1,0 +1,57 @@
+{
+ "product_change": {
+  "title": "Replace the scary '0 of 200 hours' bars on Home with a short next goal and a 7-day calendar",
+  "why": "All three test learners said '0.0 of 200 hours' and '0 of 285 min' made them feel they would never finish, and two named it as a reason to quit. In the first days, a near and reachable goal plus a gentle weekly view keeps new learners coming back better than one huge number.",
+  "what": "In docs/english/index.html, in the Home render (u2Home() and the goal card), make three changes. (1) Remove the level bar text 'X of 200 hours' and the unit bar text 'X of 285 min'. Keep the bar code in the file, but stop rendering it on Home. (2) Add one line in the goal card: 'Next: Banty call after N more steps'. N is the number of required unit steps (lessons plus story) that are not done yet and that come before the unit call unlocks. Count it from the same unit data and progress that the path uses (S.us[S.cu]). Do not estimate minutes and do not invent any number. If the call is already open, show 'Your Banty call is open'. (3) Add a row of 7 small dots for the last 7 days, with a label 'This week: N lessons'. A dot is filled if the learner finished at least one lesson that day. Then, at the point where a lesson finishes, add Date.now() to a new capped list S.done7. Keep only entries from the last 14 days so the list cannot grow. If S.done7 does not exist in old saved state, create it as an empty list so nothing breaks. A missed day shows an empty dot, with no red colour and no warning text. Do not change the streak logic, the XP logic, the Me page or the lesson engine.",
+  "done_when": "1) Fresh start: finish onboarding. Home shows no 'of 200 hours' and no 'of 285 min'. It shows 'Next: Banty call after N more steps' with the real count, and 7 empty dots with 'This week: 0 lessons'. 2) Finish one lesson and go back to Home. Today's dot is filled, the label says '1 lesson', and N went down by 1. 3) Reload the page. The dot and the count are still the same. 4) Open the app with old saved progress from before the change. Home loads with no console errors, and earlier progress and the streak are unchanged. 5) Finish all steps before the call. The line says 'Your Banty call is open'. 6) Check on a phone-size screen (375px wide). The dots fit on one line, and the sticky Continue bar does not cover them."
+ },
+ "backup_change": {
+  "title": "Explain the stars on the lesson complete screen",
+  "why": "Two test learners got 2 of 3 stars and did not know why, which feels unfair and gives no next step. A one-line reason turns the stars into clear, honest feedback.",
+  "what": "In docs/english/index.html, on the lesson complete screen (#done), add one line under the stars. Build it from the same values the star rule already uses, and do not change the star rule. Examples: 3 stars: 'All answers right on the first try!'. Fewer than 3 stars: 'Got N of M right on the first try. 3rd star: answer all on the first try.' If quiet mode or a skipped speaking step affected the stars, add: 'Speaking steps you skip don't count for stars.' Also rename the 'Monday' label to 'Story day: Monday', and use the same pattern for the other days.",
+  "done_when": "Finish a lesson with every answer right on the first try: 3 stars and the 'All answers right' line. Finish another lesson with one wrong first try: the line shows the correct N of M and the 3rd-star rule. Skip a speaking step: the skip line appears. The day label reads 'Story day: ...'. No console errors, and saved progress is unchanged after reload."
+ },
+ "growth_actions": [
+  {
+   "action": "Write 3 faceless short-video scripts (under 30 seconds, YouTube Shorts first) in a 'Pause and answer Banty out loud' format about phone moments where people freeze. Banty asks a question, the video pauses for 3 seconds, then a natural answer appears. Examples: 'Can I call you back?', 'Sorry, could you say that more slowly?', 'I'm on my way.' Use only phrases and screens that already exist in the app. Put a 'From Banterly' label on screen and in the caption. No fake learners and no results claims. No dating mode.",
+   "who": "agent",
+   "why": "The research shows faceless, interactive videos and talking scenes do well. Phone phrases were the part a test learner found most useful. This is a new format, not a repeat of last week's 'fix a mistake' scripts."
+  },
+  {
+   "action": "Read the rules of the Discord servers in the research (English, The English Hub, English Speaking Practice, English House, English Convo, Learn English) and of r/languageexchange. Make a table: is self-promotion allowed, and is there a channel for apps or resources? Post nothing.",
+   "who": "agent",
+   "why": "Last week covered subreddits and Quora. Discord is where learners look for speaking practice. We must know the rules before the founder approves anything, so the Banterly account does not get banned."
+  },
+  {
+   "action": "Check the price claims against official pages only: Speak (US$18/month, US$84/year), Praktika, Cambly's new tiers, and whether Busuu became free on September 1, 2026. Mark each one 'confirmed', 'not confirmed' or 'changed'. Also look up today's CAD to USD rate from an official source.",
+   "who": "agent",
+   "why": "The research marks several prices as unsure or from competitor blogs. The founder needs true numbers before deciding on the test price the audit suggests."
+  },
+  {
+   "action": "Draft a plain-words 'Honest billing promise' for the future store listing and paywall: price in plain words, a reminder before the 7-day trial ends, easy cancel, and what the free tier includes. Mark it clearly as a draft for later. Do not publish it.",
+   "who": "agent",
+   "why": "Billing surprises are a top complaint about ELSA, Praktika and Speak. Writing the promise now helps shape the product and the store page before launch."
+  },
+  {
+   "action": "Draft an outline (titles and 5 key phrases each) for 3 possible units on phone and shift-work English: calling in sick, asking a supervisor about a shift change, and saying you didn't understand on the phone. Mark it as a proposal for the founder to review. Do not add it to the app yet.",
+   "who": "agent",
+   "why": "A test learner said the people in the lessons are nurses and office workers, not people like them. Workers who freeze on the phone are a clear group that rival apps mostly ignore. This must be confirmed with real testers before any build."
+  }
+ ],
+ "content_theme": "Phone freeze: short, ready phrases that buy you time on a call ('Can I call you back?', 'Sorry, could you say that again more slowly?'), in a 'pause and answer Banty out loud' format, posted only from the Banterly account after approval.",
+ "founder_todo": [
+  "Review and approve (or reject) last week's change, 'normalizeSaid' (branch team/week-1). The bot could not open the pull request, so please open it yourself from the link in last week's report. This week's Home change touches the same file, so merge one before the other.",
+  "Decide on one English style for the whole app: North American (what the app promises) or British (what the audit suggests). The content agents are waiting for this rule.",
+  "Read the drafts from last week and this week (forum answers, video scripts, tester invite) and say yes or no. Nothing gets posted until you approve it."
+ ],
+ "risks": [
+  "Two open branches change the same file. If both wait too long, they may conflict. Merge last week's change first.",
+  "The Home change must show only real counts from saved progress. Do not add any estimated minutes or made-up numbers.",
+  "Old saved progress may not have the new list (S.done7). The app must create an empty list, or Home could break for current users.",
+  "The test learners are simulated. Do not quote their words in marketing. Confirm the '200 hours' problem and the shift-work idea with real testers.",
+  "Many research claims come from competitor blogs or second-hand news, for example the WIRED story about Duolingo. Do not use them in public posts until they are checked against the original source.",
+  "Testers asked for calls from day one. Unlocking calls now would raise voice costs before the cost fixes (F4, F7) are done, so keep calls locked this week.",
+  "Dating mode still has no safety rules, age gate or report button. Keep it out of all videos and posts.",
+  "Speaking still does not work in the native app builds (F1). Do not promise speaking features in store-style marketing yet."
+ ]
+}
