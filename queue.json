@@ -49,8 +49,8 @@
         "youtube": "zJSrABV2YBU"
       },
       "errors": {
-        "facebook": "Graph 1431521050041052/video_reels: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AOiBP3Ju0z4wF-WftQiTexA\"}}",
-        "instagram": "Graph 17841475162339082/media: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":460,\"fbtrace_id\":\"AYZCqRW8u00JbDyPDpRdvmc\"}}"
+        "facebook": "Graph 1431521050041052/video_reels: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AAKR1viyyxnh1a3YTPKsqWv\"}}",
+        "instagram": "Graph 17841475162339082/media: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":460,\"fbtrace_id\":\"AtHy3lLL5BxreboOLa10sIQ\"}}"
       }
     },
     {
