@@ -123,7 +123,7 @@ function addCmp(id,label,nat){['#lMic','#lMicT'].forEach(k=>{const e=$(k);e&&e.r
 function finishLesson(){const s=Math.round((Date.now()-LS.t0)/1000),acc=Math.round(LS.done/(LS.done+LS.errs+(LS.tries||0)*.5)*100),xp=15+(LS.errs||LS.tries?0:5),u=UNITS[LS.ui];LS.fin=1;
  if(LS.ui===S.path.u&&LS.li===S.path.l){S.path.l=Math.min(5,S.path.l+1)}
  const its=u.items.slice(LS.li*2,LS.li*2+2);its.forEach(it=>{const p=core(it.p);if(!S.phrases.some(x=>x.p.toLowerCase()===p.toLowerCase()))S.phrases.push({id:Math.random().toString(36).slice(2),p,m:it.m,ex:it.ex,box:1,due:dkey(),src:'Lesson'})});
- mark('lesson');addXP(xp,false);save();sfx.win();confetti();$('#lPbar').style.width='100%';
+ done7Add();mark('lesson');addXP(xp,false);save();sfx.win();confetti();$('#lPbar').style.width='100%';
  $('#lBody').innerHTML=`<div class="fin pop"><div class="sq" style="${sq('trophy')}"></div><h1>Lesson complete!</h1><p class="muted">${esc(u.t)} · lesson ${LS.li+1} of 5</p>
  <div class="fstats"><div style="background:linear-gradient(135deg,#F5B700,#F59E0B)">TOTAL XP<b>+${xp}</b></div><div style="background:linear-gradient(135deg,#10B981,#059669)">ACCURACY<b>${acc}%</b></div><div style="background:linear-gradient(135deg,#6246EA,#8B5CF6)">TIME<b>${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}</b></div></div>
  <div class="card" style="text-align:left"><b>New phrases</b>${its.map(it=>`<div class="ph-row"><button class="hear sm" data-say="${esc(it.ex)}">🔊</button><div style="flex:1"><b>${esc(it.p)}</b><div class="small muted">${esc(it.m)}</div></div></div>`).join('')}</div></div>`;

@@ -9,3 +9,11 @@
 #goalCard.qcol #todayL{display:none}
 #goalCard .qtog{display:block;margin:10px 0 0;padding:6px 0;font-weight:800;font-size:15px;color:var(--accink,#3B2FB0);background:none;border:0;text-align:left;min-height:44px}
 #goalCard.qcol .sgoal{margin-top:6px}
+#gNext{margin-top:6px;font-weight:700;font-size:15px;line-height:1.3;color:var(--ink)}
+#gNext:empty{display:none}
+#gWeek{margin-top:8px}
+#gWeek .g7l{display:block;font-size:13.5px;font-weight:600;color:var(--muted)}
+#gWeek .g7d{display:flex;flex-wrap:nowrap;gap:6px;margin-top:5px}
+#gWeek .g7d i{flex:none;width:14px;height:14px;border-radius:50%;border:2px solid #D6D2EA;background:#fff}
+#gWeek .g7d i.on{background:var(--acc,#6B5CFF);border-color:var(--acc,#6B5CFF)}
+#gWeek .g7d i.td{box-shadow:0 0 0 2px var(--accsoft,#EFECFF)}

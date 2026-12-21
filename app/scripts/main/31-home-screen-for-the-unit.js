@@ -1,6 +1,7 @@
 /* ---------- home screen for the unit ---------- */
 function u2Up(){const p=u2P();if(p.l<5)return ['lesson','Lesson '+(p.l+1)+' · '+U2.lessons[p.l].t];if(!p.story)return ['story','Unit story 📖'];const m=U2PB.find(r=>u2Cnt(r[0])<r[3]);if(m)return [m[0],m[2]];return ['check','Checkpoint 🏁']}
 function u2Home(){const p=u2P(),u=U2,st=u2Steps(),nd=st.filter(Boolean).length,cur=st.indexOf(false);
+ {const gp=(S.us&&S.cu&&S.us[S.cu])||p,left=Math.max(0,5-Math.min(5,gp.l||0))+(gp.story?0:1),gn=$('#gNext');if(gn)gn.textContent=left?'Next: Banty call after '+left+' more step'+(left===1?'':'s'):'Your Banty call is open'}
  const un=$('#unitCard');un.style.background=`linear-gradient(135deg,${u.c},${u.c}cc 60%,${u.c}99)`;
  un.style.background='';
  const LT=U2.lessons,ty=['Lesson 1','Lesson 2','Lesson 3','Lesson 4','Lesson 5','Story','Practice','Checkpoint'],tt=LT.map(x=>x.t).concat([U2.story[0].title,'Banty calls and speaking tasks','Unit checkpoint']);
@@ -12,11 +13,11 @@ function u2Home(){const p=u2P(),u=U2,st=u2Steps(),nd=st.filter(Boolean).length,c
  un.innerHTML=(uPic(S.cu)?`<div class="uhero" style="background-image:url(${uPic(S.cu)})"></div>`:'')+`<div class="ucont"><div><div class="lv">Unit ${S.cu?+S.cu.split('-')[1]:1} · ${esc(u.t)}</div><h2>${esc(nt)}</h2><p>${ns}</p></div>${bantySvg(64,'happy')}</div>`;un.appendChild(go);go.textContent=nd===0&&p.l===0?'Start':'Continue';go.onclick=()=>u2Start(nx[0]);const rs=S.resume;if(rs&&rs.cu===S.cu&&Date.now()-rs.at<864e5&&rs.li===p.l){go.textContent='Resume Lesson '+(rs.li+1)+' · step '+(rs.i+1);go.onclick=()=>{u2Lesson(rs.li);if(LS&&LS.kind==='u2l'&&rs.i<LS.q.length){Object.assign(LS,{i:rs.i,done:rs.done,errs:rs.errs,tries:rs.tries});renderQ()}}}
  {const g0=go.onclick;go.onclick=()=>warmThen(g0)}if(window.todayList)todayList();if(window.cCard)cCard();['planCard','futCard','missionCard'].forEach(id=>{const e=$('#'+id);if(e)e.classList.add('hide')});const sc=$('#statsCard');if(sc&&sc.closest('#v-home'))$('#v-progress').appendChild(sc);
  const um=Math.round((p.sec||0)/60),hrs=(p.sec||0)/3600;
+ /* big total bars: kept here, but not shown on Home (they made new learners feel they would never finish) */
+ const bigBars=`<p class="small muted" style="margin:6px 0 2px">Unit study time: <b>${um} of ${U2MIN} min</b></p><div class="ucbar"><i style="width:${Math.min(100,um/U2MIN*100)}%"></i></div><p class="small muted" style="margin:8px 0 2px">B1 level: <b>${hrs<1?hrs.toFixed(1):Math.round(hrs)} of 200 hours</b></p><div class="ucbar"><i style="width:${Math.max(.5,Math.min(100,hrs/2))}%"></i></div>`;void bigBars;
  const rows=[['lesson','📚',`5 lessons (${p.l}/5)`,p.l>=5,'25 min'],['story','📖','Unit story: 2 stories + reading aloud',!!p.story,'35 min']].concat(U2PB.map(r=>[r[0],r[1],r[2]+(r[3]>1?` (${Math.min(u2Cnt(r[0]),r[3])}/${r[3]})`:''),u2Cnt(r[0])>=r[3],r[4]+' min',!p.story]));
  const el=$('#unitCheck');el.style.setProperty('--uc',u.c);
  el.innerHTML=`<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><b style="font:800 18px Bricolage Grotesque,system-ui,sans-serif">Unit steps</b><span class="pill">${nd}/8</span></div>
- <p class="small muted" style="margin:6px 0 2px">Unit study time: <b>${um} of ${U2MIN} min</b></p><div class="ucbar"><i style="width:${Math.min(100,um/U2MIN*100)}%"></i></div>
- <p class="small muted" style="margin:8px 0 2px">B1 level: <b>${hrs<1?hrs.toFixed(1):Math.round(hrs)} of 200 hours</b></p><div class="ucbar"><i style="width:${Math.max(.5,Math.min(100,hrs/2))}%"></i></div>
  <div class="ucl" style="margin-top:10px">${rows.map(r=>`<button class="uci ${r[3]?'ok':''} ${r[5]?'u2lock':''}" data-uk="${r[0]}"><span class="ico">${r[3]?'✓':r[5]?'🔒':r[1]}</span><span style="flex:1">${esc(r[2])}</span><span class="small muted">${r[4]}</span></button>`).join('')}</div>
  <button class="main wide" id="ucCheck" ${p.story&&u2PBdone()?'':'disabled'} style="margin-top:10px">${p.check?'✓ Checkpoint passed':p.story&&u2PBdone()?'🏁 Take the checkpoint':'🔒 Checkpoint (finish the practice block)'}</button>`;
  $$('#unitCheck [data-uk]').forEach(b=>b.onclick=()=>u2Start(b.dataset.uk));$('#ucCheck').onclick=()=>u2Start('check');

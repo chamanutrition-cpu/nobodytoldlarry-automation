@@ -5,6 +5,7 @@ function renderHome(){{const gl=document.getElementById('goLesson'),pa=document.
  $('#gTitle').textContent=x>=g?'Daily goal done! 🎉':'Daily goal';$('#gSub').textContent=x+' / '+g+' XP today';
  $('#gChips').innerHTML=`<span>🎙 ${fmtMin(speakToday())} min spoken</span><span>🔥 ${st} day${st===1?'':'s'}</span><span>⭐ ${Object.values(S.xp).reduce((a,b)=>a+b,0)} XP</span><span>🎓 ${esc(level())==='?'?esc(String(S.lvk||'B1').replace('+','')):esc(level())}</span>`;
  $('#gFlame').setAttribute('style',sq('flame')+';width:64px');
+ renderWeek();{const gn=$('#gNext');if(gn)gn.textContent=''}
  const un=$('#unitCard');un.style.background=`linear-gradient(135deg,${u.c},${u.c}cc 60%,${u.c}99)`;
  un.innerHTML=`<div><div class="lv">Unit ${S.path.u+1} · ${u.lv}</div><h2>${esc(u.t)}</h2><p>${esc(u.d)}</p><div class="ubar"><i style="width:${Math.min(5,L)/5*100}%"></i></div></div><div class="wd" style="${wd(u.img)}"></div>`;
  const nodes=[0,1,2,3,4].map(i=>{const cls=i<L?'done':i===L?'cur':'lock',off=[0,-48,-70,-48,0][i];return `<button class="node ${cls}" style="--c:${u.c};margin-left:${off*2}px" data-l="${i}" aria-label="Lesson ${i+1}">${i<L?'★':i===L?'▶':'🔒'}${i===L?'<span class="tip">START</span>':''}</button>`});
