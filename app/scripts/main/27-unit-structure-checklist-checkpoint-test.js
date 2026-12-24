@@ -61,7 +61,7 @@ function startLesson(ui,li){const qs=buildLesson(ui,li);LS={ui,li,q:qs,i:0,done:
  [...new Set(LS.q.flatMap(q=>[q.it.p,q.it.good,q.it.ex]))].forEach(t=>speechBlob(t,true));
  $('#lesson').classList.remove('hide');document.body.style.overflow='hidden';renderQ()}
 function closeLesson(){stopVoice();$('#lesson').classList.add('hide');document.body.style.overflow='';LS=null;stopRec();renderHome()}
-$('#lX').onclick=()=>{if(!LS||LS.fin||confirm('Quit this lesson? Your progress in it will be lost.'))closeLesson()};
+$('#lX').onclick=()=>{if(LS&&LS.kind==='tp'){if(LS.fin||!LS.full||confirm('Stop the practice test?'))tpBack();return}if(!LS||LS.fin||confirm('Quit this lesson? Your progress in it will be lost.'))closeLesson()};
 function distract(q,field,n=2){return shuffle(q.u.items.filter(x=>x!==q.it).map(x=>x[field])).slice(0,n)}
 let sel=null,built=[],rec=null;
 function foot(state,title,sub){state&&window.blog&&blog('answer',state+' '+(title||''));const f=$('#lFoot');try{if(state&&navigator.vibrate)navigator.vibrate(state==='ok'?30:[40,60,40])}catch(e){}f.className='lfoot'+(state?' '+state:'');$('#lFb').innerHTML=title?`<div class="fbrow">${state?`<span class="fbb ${state}">${bantySvg(46,state==='bad'?'oops':state==='ok'?'party':'talk')}</span>`:''}<div style="flex:1;min-width:0"><p class="fbt">${title}</p>${sub?`<p class="small" style="margin:0 0 10px">${sub}</p>`:''}</div></div>`:''}

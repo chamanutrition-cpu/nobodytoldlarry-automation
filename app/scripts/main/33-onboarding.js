@@ -33,7 +33,7 @@ $('#bkFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const
  $('#bkMsg').textContent='Restored ✓ Reloading…';setTimeout(()=>location.reload(),600)}catch(_){$('#bkMsg').textContent='That file is not a Banterly backup.'}e.target.value=''};
 $('#tileShadow').onclick=e=>{e.preventDefault();startShadow()};$('#tileDiary').onclick=e=>{e.preventDefault();openDiary()};
 $('#chgLevel').onclick=()=>onboard(0,{edit:1});
-setTimeout(()=>{if(!S.onb)onboard()},300);
+setTimeout(()=>{if(TPGO)tpMenu();else if(!S.onb)onboard()},300);
 setTimeout(()=>{const ago=k=>k?(Date.now()-new Date(k+'T12:00'))/864e5:999;if(S.onb&&Object.keys(S.days||{}).length>=7&&ago(S.lastBackup)>30&&ago(S.bkNudge)>30){S.bkNudge=dkey();save();toast('💾 Tip: save a backup of your progress (My progress → Back up), so you never lose it.',9000)}},4000);
 renderAll();
 }
