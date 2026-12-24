@@ -14,11 +14,12 @@ R = [(A, "i'm swamped this week because we have a big order"), (A, "honestly i'm
  (C, "um i work in a hotel and uh i clean the rooms"), (C, "i like working with my team"), (C, "can you explain the new system to me"), (C, "it depends on the day"), (C, "i'm 30 and i work in a hotel"), (C, "the work is easier than before"), (C, "i get bored in the afternoon because there are no customers"), (C, "i have a stomach ache so i need to leave early"),
  (A, "that works for me but i can't come on friday"), (A, "let me get back to you tomorrow about the meeting"), (A, "could we push it to friday because i'm busy today"), (A, "i wanted to follow up on the report from last week"), (A, "sorry for the delay i was in a meeting"), (A, "can you walk me through it one more time"),
  (C, "my sister cooks dinner for us every day"), (C, "i missed the bus this morning so i was late"), (C, "how many hours do you work"), (C, "i've been living in canada since 2023"), (C, "she's taller than me"), (C, "the kids were happy yesterday"), (B, "next week i'll be visiting my parents"), (C, "i have to finish this today"), (C, "he asked me where i live"), (C, "i don't understand what he's saying"), (C, "i went home after work"), (C, "we talked about the problem"), (C, "please send me the email on monday"), (C, "i look forward to meeting you"), (C, "yeah no worries take your time")]
+REQ = json.load(open(os.path.join(H, '..', 'checker-request.json'))); SITE = REQ.get('site') or 'http://localhost:8766/english/'; W = W[:REQ.get('n', 999)]; R = R[:REQ.get('n', 999)]
 async def run():
     srv = subprocess.Popen([sys.executable, '-m', 'http.server', '8766'], cwd=os.path.join(ROOT, 'docs'), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1.5); out = []
     try:
         async with async_playwright() as p:
-            b = await p.chromium.launch(); pg = await b.new_page(); await pg.goto('http://localhost:8766/english/'); await pg.wait_for_timeout(2500)
+            b = await p.chromium.launch(); pg = await b.new_page(); await pg.goto(SITE); await pg.wait_for_timeout(2500)
             for want, L in ((False, W), (True, R)):
                 for t, s in L:
                     t0 = time.time(); r = await pg.evaluate("([q,s])=>__bc({q,ph:[3],ex:''},s)", [t, s]); out.append(dict(said=s, want_ok=want, got=r, sec=round(time.time() - t0, 1))); print('OK ' if r and r['ok'] == want else 'BAD', s, '=>', r, out[-1]['sec'])

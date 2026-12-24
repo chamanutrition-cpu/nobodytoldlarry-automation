@@ -5,7 +5,7 @@
   "title": "App praises wrong or nonsense spoken answers",
   "found_by": "Osama; auditor F12 in part",
   "first_seen": "2026-12-16",
-  "status": "open"
+  "status": "fixed in v49 (2026-12-24)"
  },
  {
   "id": "same-lessons",
@@ -13,7 +13,7 @@
   "title": "Every lesson has the same steps in the same order",
   "found_by": "fake students (2 reports), auditor (2 reports), Osama",
   "first_seen": "2026-12-14",
-  "status": "open"
+  "status": "fixed in v49 (2026-12-24)"
  },
  {
   "id": "call-wrong-correction",
