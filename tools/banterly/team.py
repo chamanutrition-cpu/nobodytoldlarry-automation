@@ -103,6 +103,11 @@ Return markdown with sections 1-5 and a final section 'Top 5 takeaways for Bante
     r = ask('You are a careful market researcher. Cite sources with links. ' + RULES, q, 16000, 'research', tools)
     save('research.md', r); return r
 
+def findings():
+    try: L = [x for x in json.load(open(os.path.join(T, 'findings.json'))) if x.get('status') == 'open']
+    except Exception: return []
+    return sorted(L, key=lambda x: x.get('p', 'P9'))
+
 # ---------------- 2. advisor ----------------
 def advisor(res):
     an, audit = latest('audit-'); ln, learner = latest('learner-test-')
@@ -118,6 +123,9 @@ Latest app audit ({an}):
 
 Latest fake-learner test ({ln}):
 {learner}
+
+OPEN FINDINGS (nothing may be forgotten; your product change should fix one of these, P0 first, unless you explain why not):
+{json.dumps(findings())}
 
 Last week's team report (avoid repeating work that was already done or rejected):
 {prev_team() or '(first week)'}
@@ -235,6 +243,9 @@ Keep everything honest: no fake results, no 'fluent in 7 days', no fake testimon
 def report(adv, code, mk):
     lines = [f'# Banterly weekly team report — {RUN}', '',
              f"**Cost of this run:** ${LOG['usd']:.2f} (limit ${BUDGET:.0f})", '']
+    op = findings()
+    if op:
+        lines += [f'## Known problems not fixed yet: {len(op)}'] + [f"- **{x['p']}** {x['title']} (since {x['first_seen']}, found by {x['found_by']})" for x in op if x['p'] == 'P0'] + ['- The full list is in tools/banterly/findings.json', '']
     if code:
         lines += ['## App change', f"- Status: **{code.get('status')}**"]
         if code.get('change'): lines.append(f"- Change: {code['change'].get('title','')} — {code['change'].get('why','')}")

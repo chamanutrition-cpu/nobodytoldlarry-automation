@@ -1,0 +1,330 @@
+[
+ {
+  "id": "grammar-praise",
+  "p": "P0",
+  "title": "App praises wrong or nonsense spoken answers",
+  "found_by": "Osama; auditor F12 in part",
+  "first_seen": "2026-12-16",
+  "status": "open"
+ },
+ {
+  "id": "same-lessons",
+  "p": "P0",
+  "title": "Every lesson has the same steps in the same order",
+  "found_by": "fake students (2 reports), auditor (2 reports), Osama",
+  "first_seen": "2026-12-14",
+  "status": "open"
+ },
+ {
+  "id": "call-wrong-correction",
+  "p": "P0",
+  "title": "Banty corrected English that was already right in a call (stomach pain)",
+  "found_by": "call checker",
+  "first_seen": "2026-12-18",
+  "status": "open"
+ },
+ {
+  "id": "call-hello-cut",
+  "p": "P1",
+  "title": "Banty's first hello was cut off again in a call",
+  "found_by": "call checker",
+  "first_seen": "2026-12-18",
+  "status": "open"
+ },
+ {
+  "id": "audit3-F1",
+  "p": "P0",
+  "title": "Make speaking work in every build, and fail safely",
+  "found_by": "auditor",
+  "first_seen": "2026-12-16",
+  "status": "open"
+ },
+ {
+  "id": "audit3-F2",
+  "p": "P0",
+  "title": "Ask for the microphone in onboarding, and add native permission text",
+  "found_by": "auditor",
+  "first_seen": "2026-12-16",
+  "status": "open"
+ },
+ {
+  "id": "audit3-F3",
+  "p": "P0",
+  "title": "Stop losing progress while the unit loads or when saving fails",
+  "found_by": "auditor",
+  "first_seen": "2026-12-16",
+  "status": "open"
+ },
+ {
+  "id": "audit3-F4",
+  "p": "P0",
+  "title": "Stop opening paid AI sessions just to read sentences aloud",
+  "found_by": "auditor",
+  "first_seen": "2026-12-16",
+  "status": "open"
+ },
+ {
+  "id": "audit3-F5",
+  "p": "P0",
+  "title": "Safety rules for dating and humour, an age gate, and a 'Report' button",
+  "found_by": "auditor",
+  "first_seen": "2026-12-16",
+  "status": "open"
+ },
+ {
+  "id": "audit3-F6",
+  "p": "P0",
+  "title": "Never ask for the learner's real personal data in calls or lessons",
+  "found_by": "auditor",
+  "first_seen": "2026-12-16",
+  "status": "open"
+ },
+ {
+  "id": "audit3-F7",
+  "p": "P0",
+  "title": "Make each live voice minute affordable before you set a price",
+  "found_by": "auditor",
+  "first_seen": "2026-12-16",
+  "status": "open"
+ },
+ {
+  "id": "audit3-F8",
+  "p": "P0",
+  "title": "Fix the features that break inside the native app, and the back button",
+  "found_by": "auditor",
+  "first_seen": "2026-12-16",
+  "status": "open"
+ },
+ {
+  "id": "audit3-F9",
+  "p": "P0",
+  "title": "Place learners at the right level, and fix the first B1 unit",
+  "found_by": "auditor",
+  "first_seen": "2026-12-16",
+  "status": "open"
+ },
+ {
+  "id": "audit3-F10",
+  "p": "P1",
+  "title": "Launch with A2-B2 in depth, and fill A2's grammar gaps",
+  "found_by": "auditor",
+  "first_seen": "2026-12-16",
+  "status": "open"
+ },
+ {
+  "id": "audit3-F11",
+  "p": "P1",
+  "title": "Make each unit really practise the grammar it names, and balance B1",
+  "found_by": "auditor",
+  "first_seen": "2026-12-16",
+  "status": "open"
+ },
+ {
+  "id": "audit3-F13",
+  "p": "P1",
+  "title": "A call recap after every call, and never lose call results",
+  "found_by": "auditor",
+  "first_seen": "2026-12-16",
+  "status": "open"
+ },
+ {
+  "id": "audit3-F14",
+  "p": "P1",
+  "title": "A call screen that helps a learner who freezes",
+  "found_by": "auditor",
+  "first_seen": "2026-12-16",
+  "status": "open"
+ },
+ {
+  "id": "audit3-F15",
+  "p": "P1",
+  "title": "Review that makes you speak, on a real schedule",
+  "found_by": "auditor",
+  "first_seen": "2026-12-16",
+  "status": "open"
+ },
+ {
+  "id": "audit3-F16",
+  "p": "P1",
+  "title": "Banty remembers you between calls",
+  "found_by": "auditor",
+  "first_seen": "2026-12-16",
+  "status": "open"
+ },
+ {
+  "id": "audit3-F17",
+  "p": "P1",
+  "title": "One clear next step on Home, and a fair checkpoint",
+  "found_by": "auditor",
+  "first_seen": "2026-12-16",
+  "status": "open"
+ },
+ {
+  "id": "audit3-F18",
+  "p": "P1",
+  "title": "Honest, clear feedback after each answer",
+  "found_by": "auditor",
+  "first_seen": "2026-12-16",
+  "status": "open"
+ },
+ {
+  "id": "audit3-F19",
+  "p": "P1",
+  "title": "Simpler speaking step and better listening controls",
+  "found_by": "auditor",
+  "first_seen": "2026-12-16",
+  "status": "open"
+ },
+ {
+  "id": "audit3-F20",
+  "p": "P1",
+  "title": "Lesson complete: show the win clearly",
+  "found_by": "auditor",
+  "first_seen": "2026-12-16",
+  "status": "open"
+ },
+ {
+  "id": "audit3-F21",
+  "p": "P1",
+  "title": "Make the habit promise real: reminders, streak freeze, weekly goal",
+  "found_by": "auditor",
+  "first_seen": "2026-12-16",
+  "status": "open"
+ },
+ {
+  "id": "audit3-F22",
+  "p": "P1",
+  "title": "One course system and one set of names",
+  "found_by": "auditor",
+  "first_seen": "2026-12-16",
+  "status": "open"
+ },
+ {
+  "id": "audit3-F23",
+  "p": "P1",
+  "title": "Remove prototype leftovers and split the file before wrapping",
+  "found_by": "auditor",
+  "first_seen": "2026-12-16",
+  "status": "open"
+ },
+ {
+  "id": "audit3-F24",
+  "p": "P1",
+  "title": "Basic accessibility for dialogs, buttons and contrast",
+  "found_by": "auditor",
+  "first_seen": "2026-12-16",
+  "status": "open"
+ },
+ {
+  "id": "audit3-F25",
+  "p": "P1",
+  "title": "Faster word audio and fonts, and no memory leaks",
+  "found_by": "auditor",
+  "first_seen": "2026-12-16",
+  "status": "open"
+ },
+ {
+  "id": "audit3-F26",
+  "p": "P1",
+  "title": "Content clean-up pass with automatic checks",
+  "found_by": "auditor",
+  "first_seen": "2026-12-16",
+  "status": "open"
+ },
+ {
+  "id": "audit3-F27",
+  "p": "P1",
+  "title": "Measure retention, drop-off and cost before the beta",
+  "found_by": "auditor",
+  "first_seen": "2026-12-16",
+  "status": "open"
+ },
+ {
+  "id": "audit3-F28",
+  "p": "P1",
+  "title": "Name and show the Confidence Ladder",
+  "found_by": "auditor",
+  "first_seen": "2026-12-16",
+  "status": "open"
+ },
+ {
+  "id": "audit3-L1",
+  "p": "P1",
+  "title": "Pronunciation score for each word",
+  "found_by": "auditor",
+  "first_seen": "2026-12-16",
+  "status": "open"
+ },
+ {
+  "id": "audit3-L2",
+  "p": "P1",
+  "title": "Freeze meter: your main selling point",
+  "found_by": "auditor",
+  "first_seen": "2026-12-16",
+  "status": "open"
+ },
+ {
+  "id": "audit3-L3",
+  "p": "P1",
+  "title": "Translations of glosses and instructions at A2-B1",
+  "found_by": "auditor",
+  "first_seen": "2026-12-16",
+  "status": "open"
+ },
+ {
+  "id": "audit3-L4",
+  "p": "P1",
+  "title": "Upper-level content that feels new and less corporate",
+  "found_by": "auditor",
+  "first_seen": "2026-12-16",
+  "status": "open"
+ },
+ {
+  "id": "audit3-L6",
+  "p": "P1",
+  "title": "'Rehearse for real' plan",
+  "found_by": "auditor",
+  "first_seen": "2026-12-16",
+  "status": "open"
+ },
+ {
+  "id": "audit3-L7",
+  "p": "P2",
+  "title": "Me tab as the home for progress",
+  "found_by": "auditor",
+  "first_seen": "2026-12-16",
+  "status": "open"
+ },
+ {
+  "id": "audit3-L8",
+  "p": "P2",
+  "title": "Visual polish: icons, headers, Talk grid, Banty bubble",
+  "found_by": "auditor",
+  "first_seen": "2026-12-16",
+  "status": "open"
+ },
+ {
+  "id": "audit3-L9",
+  "p": "P2",
+  "title": "Celebration moment and fuller resume",
+  "found_by": "auditor",
+  "first_seen": "2026-12-16",
+  "status": "open"
+ },
+ {
+  "id": "audit3-L10",
+  "p": "P2",
+  "title": "Several accents and Canada-life units",
+  "found_by": "auditor",
+  "first_seen": "2026-12-16",
+  "status": "open"
+ },
+ {
+  "id": "audit3-L11",
+  "p": "P2",
+  "title": "Offline lessons and a shareable can-do card",
+  "found_by": "auditor",
+  "first_seen": "2026-12-16",
+  "status": "open"
+ }
+]

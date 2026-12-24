@@ -71,6 +71,7 @@ def data_check(uid):
 
 # ---------------- 2. play-through ----------------
 STEP = open(os.path.join(T, 'step.js')).read(); SR = open(os.path.join(T, 'fake_sr.js')).read(); MOCK = open(os.path.join(T, 'mock_el.js')).read()
+OPEN = """async id=>{const W=ms=>new Promise(r=>setTimeout(r,ms));for(let k=0;k<40;k++){const c=document.querySelector(`[data-clv='${id.slice(0,2).toUpperCase()}']`);if(c)c.click();document.querySelectorAll('#courseCard details').forEach(d=>d.open=true);const b=document.querySelector(`[data-cu='${id}']`);if(b){b.click();return}await W(200)}}"""
 async def worker(br, ids):
     from playwright.async_api import TimeoutError as TE
     ctx = await br.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True, service_workers='block')
@@ -90,9 +91,8 @@ async def worker(br, ids):
         errs.clear(); t0 = time.time()
         try:
             await pg.evaluate("location.hash='#home'"); await pg.wait_for_timeout(400)
-            await pg.click(f'[data-clv="{uid[:2].upper()}"]'); await pg.wait_for_timeout(300)
             await pg.evaluate("document.querySelectorAll('#courseCard details').forEach(d=>d.open=true)")
-            await pg.click(f'[data-cu="{uid}"]'); await pg.wait_for_timeout(1500)
+            await pg.evaluate(OPEN, uid); await pg.wait_for_timeout(1500)
             cur = await pg.evaluate('__u2().U2.id')
             if cur != uid: res['stuck'].append(f'could not open unit (got {cur})'); continue
             await pg.evaluate('window.__miss=[]')
