@@ -3,9 +3,10 @@
   "caught_pct": 100,
   "correct_marked_wrong_pct": 0,
   "no_answer": 0,
-  "median_sec": 0.9,
-  "slowest_sec": 2.5,
-  "version": "v51"
+  "median_sec": 1.3,
+  "slowest_sec": 2.3,
+  "version": "v52",
+  "celpip_link_opens": true
  },
  "results": [
   {
@@ -14,10 +15,10 @@
    "got": {
     "ok": false,
     "fixed": "I am swamped because my boss gives me a lot of work.",
-    "why": "After \"boss\", use \"gives\". Also say \"a lot of work\", not \"many works\".",
+    "why": "After \"boss\", say \"gives\", not \"give\". \"Work\" has no plural form.",
     "on_task": true
    },
-   "sec": 2.5
+   "sec": 2.3
   },
   {
    "said": "i'm swamped this week and i no have time",
@@ -25,10 +26,10 @@
    "got": {
     "ok": false,
     "fixed": "I'm swamped this week and I don't have time.",
-    "why": "For negatives, use \"don't have\", not \"no have\".",
+    "why": "For negatives, say \"don't have\", not \"no have\".",
     "on_task": true
    },
-   "sec": 0.9
+   "sec": 1.3
   },
   {
    "said": "i'm swamped this week because we have a big order",
@@ -39,7 +40,7 @@
     "why": "",
     "on_task": true
    },
-   "sec": 0.6
+   "sec": 0.5
   },
   {
    "said": "honestly i'm swamped but friday works for me",
@@ -50,7 +51,7 @@
     "why": "",
     "on_task": true
    },
-   "sec": 0.7
+   "sec": 0.8
   }
  ]
 }
