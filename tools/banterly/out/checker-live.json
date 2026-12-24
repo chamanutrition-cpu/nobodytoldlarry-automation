@@ -3,8 +3,8 @@
   "caught_pct": 100,
   "correct_marked_wrong_pct": 0,
   "no_answer": 0,
-  "median_sec": 0.9,
-  "slowest_sec": 2.4,
+  "median_sec": 0.6,
+  "slowest_sec": 1.0,
   "version": "v49"
  },
  "results": [
@@ -14,10 +14,10 @@
    "got": {
     "ok": false,
     "fixed": "I am swamped because my boss gives me a lot of work.",
-    "why": "Use \"gives\" after \"boss\", and \"work\" has no plural form.",
+    "why": "After \"boss\", say \"gives\"; also \"work\" is uncountable, so say \"a lot of work\".",
     "on_task": true
    },
-   "sec": 2.4
+   "sec": 1.0
   },
   {
    "said": "i'm swamped this week and i no have time",
@@ -25,21 +25,10 @@
    "got": {
     "ok": false,
     "fixed": "I'm swamped this week and I don't have time.",
-    "why": "For negatives, say \"don't have\", not \"no have\".",
+    "why": "Use \"don't have\" for negatives, not \"no have\".",
     "on_task": true
    },
-   "sec": 0.9
-  },
-  {
-   "said": "i have swamped with orders since monday",
-   "want_ok": false,
-   "got": {
-    "ok": false,
-    "fixed": "I have been swamped with orders since Monday.",
-    "why": "Use \"have been swamped\", because \"swamped\" needs \"been\" after \"have\".",
-    "on_task": true
-   },
-   "sec": 1.2
+   "sec": 0.6
   },
   {
    "said": "i'm swamped this week because we have a big order",
@@ -50,7 +39,7 @@
     "why": "",
     "on_task": true
    },
-   "sec": 0.5
+   "sec": 0.6
   },
   {
    "said": "honestly i'm swamped but friday works for me",
@@ -62,17 +51,6 @@
     "on_task": true
    },
    "sec": 0.6
-  },
-  {
-   "said": "it's been a busy week and i worked late on tuesday",
-   "want_ok": true,
-   "got": {
-    "ok": true,
-    "fixed": "It's been a busy week, and I worked late on Tuesday.",
-    "why": "",
-    "on_task": true
-   },
-   "sec": 0.7
   }
  ]
 }
