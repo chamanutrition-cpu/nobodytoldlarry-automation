@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Banterly</title>
 <meta name="robots" content="noindex">
-<meta name="app-version" content="v52">
+<meta name="app-version" content="v53">
 <meta name="theme-color" content="#F6F6FA">
 <script>document.documentElement.dataset.theme="light"</script>
 <meta name="mobile-web-app-capable" content="yes">
@@ -1190,8 +1190,12 @@ body:has(#lFoot.note) .bp-teach,body:has(#lFoot.bad) .bp-teach,body:has(#lFoot.o
 .tpstart{background:#fff;border:2px solid var(--edgeC,#E7E3F5);border-radius:16px;padding:0 14px;margin-top:12px}.tpstart summary{min-height:48px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 10px;font-weight:700;cursor:pointer;color:var(--ink)}.tpstart summary small{font-weight:500;color:#5B5675;font-size:14px}.tpstart p{margin:0 0 12px;font-size:16px;line-height:1.5}.tpstart .card,.tpstart .fixc{box-shadow:none}.tpres{padding-bottom:4px}
 .tpw{font-size:18px;font-weight:700;margin:16px 0 6px;color:var(--ink)}#tpA{width:100%;margin-top:12px;font-size:17px;padding:12px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink)}
 .tpp{display:flex;gap:10px;margin:8px 0 0;font-size:16px}.tpp>span:first-child{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:#D8F5E8;color:#075C41}.tpp.n>span:first-child{background:#FFE9C7;color:#7A4B00}.tpp em{font-style:normal;font-weight:700;color:#7A4B00}
-.tpgood p,.tptip p{margin:4px 0 0}.tptip{background:var(--viosoft,#EFECFF)!important}.tps{margin:18px 0 0;font-size:19px}.tpcmp{background:#E3F8EF!important}.tpcmp span{display:block;margin-top:4px}.tpcard>b{font-size:19px}.tpcard p{margin:4px 0 12px;color:#4A4568}
+.tpgood p,.tptip p{margin:4px 0 0}.tptip{background:var(--viosoft,#EFECFF)!important}.tps{margin:18px 0 0;font-size:19px}.tpcmp{background:#E3F8EF!important}.tpcmp span{display:block;margin-top:4px}
 .tpstart summary{list-style:none}.tpstart summary::-webkit-details-marker{display:none}.tpstart summary::after{content:"";width:9px;height:9px;border-right:2.5px solid #5B5675;border-bottom:2.5px solid #5B5675;transform:rotate(45deg);margin:0 4px 4px auto;flex:none}.tpstart[open] summary::after{transform:rotate(225deg);margin-bottom:-4px}.tpres summary{flex-wrap:nowrap}.tpres summary small{text-align:right;margin-left:auto}.tpres summary::after{margin-left:0}
+.tprow{display:flex;align-items:center;gap:14px;width:100%;min-height:76px;padding:12px 16px;margin:14px 0 0;background:#fff;border:2px solid var(--edgeC,#E7E3F5);border-bottom-width:5px;border-radius:22px;box-shadow:none;text-align:left;color:var(--ink)}
+#v-home>#tpHome{order:0}.tpri{flex:none;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:#0B7F5A;color:#fff;font-size:24px}.tpri svg{color:#fff}
+.tprt{flex:1;min-width:0}.tprt b{display:block;font-size:18px;line-height:1.25}.tprt small{display:block;font-size:14px;line-height:1.35;font-weight:500;color:#4A4568}.tprc{flex:none;width:10px;height:10px;border-right:2.5px solid #5B5675;border-top:2.5px solid #5B5675;transform:rotate(45deg)}
+#helloTalk .hpic{display:none}
 </style>
 </head>
 <body>
@@ -2965,7 +2969,9 @@ function tpEnd(){const L=LS;L.fin=1;$('#lPbar').style.width='100%';foot('');cons
  const draw=()=>{if(LS!==L)return;const n=L.q.filter(q=>q.wait).length;$('#lBody').innerHTML=`<div class="fin">${bantySvg(120,'party')}<h1>You did all 8 tasks</h1><p class="muted">You answered ${n} of 8. Open each task to see your mistakes and a stronger answer.</p></div>${L.q.map(row).join('')}<p class="tpd">This is not a score, and it cannot tell you your test result.</p>`};draw();L.q.forEach(q=>q.wait&&q.wait.then(draw));setBtn('Done',false,tpBack);confetti()}
 /* the door: a link like …/english/?go=celpip opens the practice at once */
 const TPGO=/[?&]go=celpip\b/.test(location.search);
-function tpCard(){const a=$('#todayCall');if(!a||$('#tpCard'))return;const c=document.createElement('div');c.id='tpCard';c.className='card tpcard';c.innerHTML='<b>CELPIP speaking practice</b><p>8 timed tasks. See your mistakes, then try again.</p><button class="main wide" id="tpOpenB">Practise for the test</button>';a.after(c);$('#tpOpenB').onclick=tpMenu}
+function tpRow(id){const c=document.createElement('button');c.id=id;c.className='tprow';c.innerHTML='<span class="tpri" aria-hidden="true">🎤</span><span class="tprt"><b>CELPIP speaking practice</b><small>8 timed tasks. See your mistakes, try again.</small></span><span class="tprc" aria-hidden="true"></span>';c.onclick=tpMenu;return c}
+function tpCard(){const a=$('#helloTalk')||$('#todayCall');if(a&&!$('#tpCard'))a.before(tpRow('tpCard'))}
+function tpHome(){if(!$('#tpHome'))$('#unitCard').before(tpRow('tpHome'))}
 window.__tp=(s,i,c,t)=>{const q=tpOf(s,i);if(c!=null)q.choice=c;return tpAsk(q,t)};
 /* ---------- home screen for the unit ---------- */
 function u2Up(){const p=u2P();if(p.l<5)return ['lesson','Lesson '+(p.l+1)+' · '+U2.lessons[p.l].t];if(!p.story)return ['story','Unit story 📖'];const m=U2PB.find(r=>u2Cnt(r[0])<r[3]);if(m)return [m[0],m[2]];return ['check','Checkpoint 🏁']}
@@ -2979,7 +2985,7 @@ function u2Home(){const p=u2P(),u=U2,st=u2Steps(),nd=st.filter(Boolean).length,c
  $$('#path [data-n]').forEach(b=>b.onclick=()=>{const i=+b.dataset.n;if(i<5){if(i<=p.l&&i<5)return u2Lesson(i);return toast('Finish Lesson '+(p.l+1)+' first.',3000)}if(i===5)return u2Start('story');if(i===6){if(!p.story)return u2Start('tasks');$('#unitCheck').scrollIntoView({behavior:'smooth',block:'start'});return}return u2Start('check')});
  const nx=u2Up(),go=$('#goLesson');const isL=nx[0]==='lesson'&&p.l<5,nt=isL?LT[p.l].t:nx[1].replace(/^[^A-Za-z]+/,''),ns=isL?'Lesson '+(p.l+1)+' of 5 · '+LTYPE[u2Type(p.l)][1]+' · about 5 min':esc(u.t);
  un.innerHTML=(uPic(S.cu)?`<div class="uhero" style="background-image:url(${uPic(S.cu)})"></div>`:'')+`<div class="ucont"><div><div class="lv">Unit ${S.cu?+S.cu.split('-')[1]:1} · ${esc(u.t)}</div><h2>${esc(nt)}</h2><p>${ns}</p></div>${bantySvg(64,'happy')}</div>`;un.appendChild(go);go.textContent=nd===0&&p.l===0?'Start':'Continue';go.onclick=()=>u2Start(nx[0]);const rs=S.resume;if(rs&&rs.cu===S.cu&&Date.now()-rs.at<864e5&&rs.li===p.l){go.textContent='Resume Lesson '+(rs.li+1)+' · step '+(rs.i+1);go.onclick=()=>{u2Lesson(rs.li);if(LS&&LS.kind==='u2l'&&rs.i<LS.q.length){Object.assign(LS,{i:rs.i,done:rs.done,errs:rs.errs,tries:rs.tries});renderQ()}}}
- {const g0=go.onclick;go.onclick=()=>warmThen(g0)}helloCard();if(window.todayList)todayList();if(window.cCard)cCard();['planCard','futCard','missionCard'].forEach(id=>{const e=$('#'+id);if(e)e.classList.add('hide')});const sc=$('#statsCard');if(sc&&sc.closest('#v-home'))$('#v-progress').appendChild(sc);
+ {const g0=go.onclick;go.onclick=()=>warmThen(g0)}helloCard();tpHome();if(window.todayList)todayList();if(window.cCard)cCard();['planCard','futCard','missionCard'].forEach(id=>{const e=$('#'+id);if(e)e.classList.add('hide')});const sc=$('#statsCard');if(sc&&sc.closest('#v-home'))$('#v-progress').appendChild(sc);
  const um=Math.round((p.sec||0)/60),hrs=(p.sec||0)/3600;
  const rows=[['lesson','📚',`5 lessons (${p.l}/5)`,p.l>=5,'25 min'],['story','📖','Unit story: 2 stories + reading aloud',!!p.story,'35 min']].concat(U2PB.map(r=>[r[0],r[1],r[2]+(r[3]>1?` (${Math.min(u2Cnt(r[0]),r[3])}/${r[3]})`:''),u2Cnt(r[0])>=r[3],r[4]+' min',!p.story]));
  const el=$('#unitCheck');el.style.setProperty('--uc',u.c);

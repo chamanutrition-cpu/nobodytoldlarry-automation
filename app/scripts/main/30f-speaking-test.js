@@ -87,5 +87,7 @@ function tpEnd(){const L=LS;L.fin=1;$('#lPbar').style.width='100%';foot('');cons
  const draw=()=>{if(LS!==L)return;const n=L.q.filter(q=>q.wait).length;$('#lBody').innerHTML=`<div class="fin">${bantySvg(120,'party')}<h1>You did all 8 tasks</h1><p class="muted">You answered ${n} of 8. Open each task to see your mistakes and a stronger answer.</p></div>${L.q.map(row).join('')}<p class="tpd">This is not a score, and it cannot tell you your test result.</p>`};draw();L.q.forEach(q=>q.wait&&q.wait.then(draw));setBtn('Done',false,tpBack);confetti()}
 /* the door: a link like …/english/?go=celpip opens the practice at once */
 const TPGO=/[?&]go=celpip\b/.test(location.search);
-function tpCard(){const a=$('#todayCall');if(!a||$('#tpCard'))return;const c=document.createElement('div');c.id='tpCard';c.className='card tpcard';c.innerHTML='<b>CELPIP speaking practice</b><p>8 timed tasks. See your mistakes, then try again.</p><button class="main wide" id="tpOpenB">Practise for the test</button>';a.after(c);$('#tpOpenB').onclick=tpMenu}
+function tpRow(id){const c=document.createElement('button');c.id=id;c.className='tprow';c.innerHTML='<span class="tpri" aria-hidden="true">🎤</span><span class="tprt"><b>CELPIP speaking practice</b><small>8 timed tasks. See your mistakes, try again.</small></span><span class="tprc" aria-hidden="true"></span>';c.onclick=tpMenu;return c}
+function tpCard(){const a=$('#helloTalk')||$('#todayCall');if(a&&!$('#tpCard'))a.before(tpRow('tpCard'))}
+function tpHome(){if(!$('#tpHome'))$('#unitCard').before(tpRow('tpHome'))}
 window.__tp=(s,i,c,t)=>{const q=tpOf(s,i);if(c!=null)q.choice=c;return tpAsk(q,t)};

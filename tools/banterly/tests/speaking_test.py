@@ -43,5 +43,9 @@ async def run():
             if await pg.evaluate("!!(__ls()&&__ls().fin)"):break
         await pg.evaluate("window.__x=1");await pg.wait_for_timeout(600);t=await pg.inner_text('#lBody');ok('full test runs by itself and shows 8 results','You did all 8 tasks' in t and t.count('parts done')==8,t[:500]);await shot()
         await pg.click('#lBtn');await pg.wait_for_timeout(300);await pg.click('#tpX');await pg.wait_for_timeout(600);ok('then the sign-up questions',await pg.is_visible('#onb'))
+        # easy to find: on Home and at the top of Talk, inside the first screen
+        await pg.evaluate("(()=>{const S=JSON.parse(localStorage.ec_state);S.onb=1;localStorage.ec_state=JSON.stringify(S)})()");await pg.goto('http://localhost:8765/english/');await pg.wait_for_timeout(1500)
+        y=await pg.evaluate("document.getElementById('tpHome').getBoundingClientRect().bottom");ok('Home shows it in the first screen',y<740,y)
+        await pg.evaluate("location.hash='#talk'");await pg.wait_for_timeout(700);y=await pg.evaluate("document.getElementById('tpCard').getBoundingClientRect().bottom");ok('Talk shows it in the first screen',y<740,y);await pg.click('#tpCard');ok('and it opens',await pg.is_visible('#tpM'))
         ok('no page errors',not errs,errs);print('speaking_test:','PASS' if all(res) else 'FAIL');await b.close()
 asyncio.run(run())
