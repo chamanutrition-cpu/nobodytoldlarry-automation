@@ -6,7 +6,7 @@ function chkClose(){clearTimeout(chkIdle);const s=chkS;chkS=null;chkN=0;if(s)try
 function chkOpen(){if(chkS&&chkN<20)return Promise.resolve(chkS);if(chkP)return chkP;chkClose();
  chkP=(async()=>{if(!window.ElevenLabsClient&&window.loadEL)await loadEL();const C=window.ElevenLabsClient&&window.ElevenLabsClient.Conversation;if(!C)return null;let s=null;
   s=await C.startSession({agentId:CHK_AGENT,textOnly:true,connectionType:'websocket',
-   onMessage:m=>{if(!m||!m.message||(m.role||m.source)==='user')return;const j=String(m.message).match(/\{[\s\S]*\}/);if(!j)return;try{const o=JSON.parse(j[0]),f=chkWait[o.id];if(f){delete chkWait[o.id];f(o)}}catch(e){}},
+   onMessage:m=>{if(!m||!m.message||(m.role||m.source)==='user')return;let o=null;try{o=JSON.parse(String(m.message).match(/\{[\s\S]*\}/)[0])}catch(e){}if(!o)return chkDrop();const f=chkWait[o.id];if(f){delete chkWait[o.id];f(o)}},
    onDisconnect:()=>{if(chkS===s||!s)chkS=null;chkDrop()},onError:()=>{}});
   chkS=s;chkN=0;return s})().catch(()=>null).finally(()=>{chkP=null});return chkP}
 function chkSoon(){if(navigator.onLine!==false)chkOpen();chkRest()}
