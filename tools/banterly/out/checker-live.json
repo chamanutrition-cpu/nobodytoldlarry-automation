@@ -3,9 +3,9 @@
   "caught_pct": 100,
   "correct_marked_wrong_pct": 0,
   "no_answer": 0,
-  "median_sec": 1.0,
-  "slowest_sec": 1.0,
-  "version": "v52",
+  "median_sec": 2.7,
+  "slowest_sec": 2.7,
+  "version": "v54",
   "celpip_link_opens": true
  },
  "results": [
@@ -14,11 +14,11 @@
    "want_ok": false,
    "got": {
     "ok": false,
-    "fixed": "I am swamped because my boss gives me a lot of work.",
-    "why": "After \"my boss\", say \"gives\"; \"work\" is uncountable, so say \"a lot of work\" not \"many works\".",
+    "fixed": "I am swamped because my boss gives me much work.",
+    "why": "Use \"gives\" after \"my boss\", and \"much work\" instead of \"many works\".",
     "on_task": true
    },
-   "sec": 1.0
+   "sec": 2.7
   },
   {
    "said": "i'm swamped this week because we have a big order",
@@ -29,7 +29,7 @@
     "why": "",
     "on_task": true
    },
-   "sec": 0.5
+   "sec": 0.4
   }
  ]
 }
