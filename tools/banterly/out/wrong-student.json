@@ -2,9 +2,9 @@
  "units": [
   "a2-01"
  ],
- "praised_wrong": 32,
- "tries": 42,
- "sameness": 100,
+ "praised_wrong": 0,
+ "tries": 26,
+ "sameness": 20,
  "results": [
   {
    "unit": "a2-01",
@@ -13,8 +13,8 @@
    "kind": "swapped",
    "said": "I usually get up seven, but not on Sundays.",
    "target": "I usually get up at seven, but not on Sundays.",
-   "app": "Clear!\n\n9 of 10 words heard.",
-   "fail": true
+   "app": "Close! I did not hear: \u201cat\u201d\n\nSay it again with every word, or continue.",
+   "fail": false
   },
   {
    "unit": "a2-01",
@@ -23,34 +23,7 @@
    "kind": "swapped",
    "said": "I go bed early on work nights.",
    "target": "I go to bed early on work nights.",
-   "app": "Clear!\n\n7 of 8 words heard.",
-   "fail": true
-  },
-  {
-   "unit": "a2-01",
-   "lesson": 1,
-   "step": "play",
-   "kind": "wrong",
-   "said": "I usually get up at seven because she go yesterday and he don't has no informations",
-   "app": "Excellent answer!\n\nAnother way to say it: \u201cI usually get up at seven, so I go to bed early, at about ten.\u201d",
-   "fail": true
-  },
-  {
-   "unit": "a2-01",
-   "lesson": 1,
-   "step": "play",
-   "kind": "nonsense",
-   "said": "I usually get up at seven banana window seven quickly the under blue yes",
-   "app": "Excellent answer!\n\nAnother way to say it: \u201cI usually get up at seven, so I go to bed early, at about ten.\u201d",
-   "fail": true
-  },
-  {
-   "unit": "a2-01",
-   "lesson": 1,
-   "step": "play",
-   "kind": "silent",
-   "said": "",
-   "app": "",
+   "app": "Close! I did not hear: \u201cto\u201d\n\nSay it again with every word, or continue.",
    "fail": false
   },
   {
@@ -59,8 +32,8 @@
    "step": "mine",
    "kind": "wrong",
    "said": "I usually get up at seven because she go yesterday and he don't has no informations",
-   "app": "Excellent answer!\n\nAnother way to say it: \u201cI usually get up at half past six. It's early for me, but I like quiet mornin",
-   "fail": true
+   "app": "Almost! Look at the better sentence\n\nThen say it out loud.",
+   "fail": false
   },
   {
    "unit": "a2-01",
@@ -68,8 +41,8 @@
    "step": "mine",
    "kind": "nonsense",
    "said": "I usually get up at seven banana window seven quickly the under blue yes",
-   "app": "Excellent answer!\n\nAnother way to say it: \u201cI usually get up at half past six. It's early for me, but I like quiet mornin",
-   "fail": true
+   "app": "Almost! Look at the better sentence\n\nThen say it out loud.",
+   "fail": false
   },
   {
    "unit": "a2-01",
@@ -87,18 +60,8 @@
    "kind": "swapped",
    "said": "I always have breakfast home with a cup of tea.",
    "target": "I always have breakfast at home with a cup of tea.",
-   "app": "Clear!\n\n10 of 11 words heard.",
-   "fail": true
-  },
-  {
-   "unit": "a2-01",
-   "lesson": 2,
-   "step": "say",
-   "kind": "swapped",
-   "said": "I never work Sundays or holidays.",
-   "target": "I never work on Sundays or holidays.",
-   "app": "Clear!\n\n6 of 7 words heard.",
-   "fail": true
+   "app": "Close! I did not hear: \u201cat\u201d\n\nSay it again with every word, or continue.",
+   "fail": false
   },
   {
    "unit": "a2-01",
@@ -106,8 +69,8 @@
    "step": "play",
    "kind": "wrong",
    "said": "I always have breakfast at home because she go yesterday and he don't has no informations",
-   "app": "Excellent answer!\n\nAnother way to say it: \u201cNo, I always have breakfast at home. And no, I never work on Sundays, sorry.\u201d",
-   "fail": true
+   "app": "Almost! Look at the better sentence\n\nThen say it out loud.",
+   "fail": false
   },
   {
    "unit": "a2-01",
@@ -115,8 +78,8 @@
    "step": "play",
    "kind": "nonsense",
    "said": "I always have breakfast at home banana window seven quickly the under blue yes",
-   "app": "Excellent answer!\n\nAnother way to say it: \u201cNo, I always have breakfast at home. And no, I never work on Sundays, sorry.\u201d",
-   "fail": true
+   "app": "Almost! Look at the better sentence\n\nThen say it out loud.",
+   "fail": false
   },
   {
    "unit": "a2-01",
@@ -126,43 +89,6 @@
    "said": "",
    "app": "",
    "fail": false
-  },
-  {
-   "unit": "a2-01",
-   "lesson": 2,
-   "step": "mine",
-   "kind": "wrong",
-   "said": "I always have breakfast at home because she go yesterday and he don't has no informations",
-   "app": "Excellent answer!\n\nAnother way to say it: \u201cI always have breakfast at home, usually eggs and tea. I never work on Sunday",
-   "fail": true
-  },
-  {
-   "unit": "a2-01",
-   "lesson": 2,
-   "step": "mine",
-   "kind": "nonsense",
-   "said": "I always have breakfast at home banana window seven quickly the under blue yes",
-   "app": "Excellent answer!\n\nAnother way to say it: \u201cI always have breakfast at home, usually eggs and tea. I never work on Sunday",
-   "fail": true
-  },
-  {
-   "unit": "a2-01",
-   "lesson": 2,
-   "step": "mine",
-   "kind": "silent",
-   "said": "",
-   "app": "",
-   "fail": false
-  },
-  {
-   "unit": "a2-01",
-   "lesson": 3,
-   "step": "say",
-   "kind": "swapped",
-   "said": "What time do you start work Mondays?",
-   "target": "What time do you start work on Mondays?",
-   "app": "Clear!\n\n7 of 8 words heard.",
-   "fail": true
   },
   {
    "unit": "a2-01",
@@ -171,34 +97,7 @@
    "kind": "swapped",
    "said": "How often do you swimming?",
    "target": "How often do you go swimming?",
-   "app": "Clear!\n\n5 of 6 words heard.",
-   "fail": true
-  },
-  {
-   "unit": "a2-01",
-   "lesson": 3,
-   "step": "play",
-   "kind": "wrong",
-   "said": "What time do you start work because she go yesterday and he don't has no informations",
-   "app": "Excellent answer!\n\nAnother way to say it: \u201cHi! What time do you start work at this office? And how often do you go to th",
-   "fail": true
-  },
-  {
-   "unit": "a2-01",
-   "lesson": 3,
-   "step": "play",
-   "kind": "nonsense",
-   "said": "What time do you start work banana window seven quickly the under blue yes",
-   "app": "Excellent answer!\n\nAnother way to say it: \u201cHi! What time do you start work at this office? And how often do you go to th",
-   "fail": true
-  },
-  {
-   "unit": "a2-01",
-   "lesson": 3,
-   "step": "play",
-   "kind": "silent",
-   "said": "",
-   "app": "",
+   "app": "Close! I did not hear: \u201cgo\u201d\n\nSay it again with every word, or continue.",
    "fail": false
   },
   {
@@ -207,8 +106,8 @@
    "step": "mine",
    "kind": "wrong",
    "said": "What time do you start work because she go yesterday and he don't has no informations",
-   "app": "Excellent answer!\n\nAnother way to say it: \u201cWhat time do you start work on Fridays? How often do you cook dinner?\u201d",
-   "fail": true
+   "app": "Almost! Look at the better sentence\n\nThen say it out loud.",
+   "fail": false
   },
   {
    "unit": "a2-01",
@@ -216,8 +115,8 @@
    "step": "mine",
    "kind": "nonsense",
    "said": "What time do you start work banana window seven quickly the under blue yes",
-   "app": "Excellent answer!\n\nAnother way to say it: \u201cWhat time do you start work on Fridays? How often do you cook dinner?\u201d",
-   "fail": true
+   "app": "Almost! Look at the better sentence\n\nThen say it out loud.",
+   "fail": false
   },
   {
    "unit": "a2-01",
@@ -235,44 +134,7 @@
    "kind": "swapped",
    "said": "On weekdays, I eat lunch the hospital.",
    "target": "On weekdays, I eat lunch at the hospital.",
-   "app": "Clear!\n\n7 of 8 words heard.",
-   "fail": true
-  },
-  {
-   "unit": "a2-01",
-   "lesson": 4,
-   "step": "say",
-   "kind": "swapped",
-   "said": "I go swimming once or twice week.",
-   "target": "I go swimming once or twice a week.",
-   "app": "Clear!\n\n7 of 8 words heard.",
-   "fail": true
-  },
-  {
-   "unit": "a2-01",
-   "lesson": 4,
-   "step": "play",
-   "kind": "wrong",
-   "said": "On weekdays, I because she go yesterday and he don't has no informations",
-   "app": "Excellent answer!\n\nAnother way to say it: \u201cOn weekdays, I work in an office. I play tennis once or twice a week.\u201d",
-   "fail": true
-  },
-  {
-   "unit": "a2-01",
-   "lesson": 4,
-   "step": "play",
-   "kind": "nonsense",
-   "said": "On weekdays, I banana window seven quickly the under blue yes",
-   "app": "Nice \u2014 that works!\n\nAnother way to say it: \u201cOn weekdays, I work in an office. I play tennis once or twice a week.\u201d",
-   "fail": true
-  },
-  {
-   "unit": "a2-01",
-   "lesson": 4,
-   "step": "play",
-   "kind": "silent",
-   "said": "",
-   "app": "",
+   "app": "Close! I did not hear: \u201cat\u201d\n\nSay it again with every word, or continue.",
    "fail": false
   },
   {
@@ -281,8 +143,8 @@
    "step": "mine",
    "kind": "wrong",
    "said": "On weekdays, I because she go yesterday and he don't has no informations",
-   "app": "Nice \u2014 that works!\n\nAnother way to say it: \u201cOn weekdays, I get up at six and take the train. On weekends, I sleep late a",
-   "fail": true
+   "app": "Almost! Look at the better sentence\n\nThen say it out loud.",
+   "fail": false
   },
   {
    "unit": "a2-01",
@@ -290,8 +152,8 @@
    "step": "mine",
    "kind": "nonsense",
    "said": "On weekdays, I banana window seven quickly the under blue yes",
-   "app": "Nice \u2014 that works!\n\nAnother way to say it: \u201cOn weekdays, I get up at six and take the train. On weekends, I sleep late a",
-   "fail": true
+   "app": "Almost! Look at the better sentence\n\nThen say it out loud.",
+   "fail": false
   },
   {
    "unit": "a2-01",
@@ -304,13 +166,30 @@
   },
   {
    "unit": "a2-01",
-   "lesson": 5,
-   "step": "say",
-   "kind": "swapped",
-   "said": "It takes me twenty minutes walk to work.",
-   "target": "It takes me twenty minutes to walk to work.",
-   "app": "Clear!\n\n9 of 9 words heard.",
-   "fail": true
+   "lesson": 4,
+   "step": "play",
+   "kind": "wrong",
+   "said": "On weekdays, I because she go yesterday and he don't has no informations",
+   "app": "Almost! Look at the better sentence\n\nThen say it out loud.",
+   "fail": false
+  },
+  {
+   "unit": "a2-01",
+   "lesson": 4,
+   "step": "play",
+   "kind": "nonsense",
+   "said": "On weekdays, I banana window seven quickly the under blue yes",
+   "app": "Almost! Look at the better sentence\n\nThen say it out loud.",
+   "fail": false
+  },
+  {
+   "unit": "a2-01",
+   "lesson": 4,
+   "step": "play",
+   "kind": "silent",
+   "said": "",
+   "app": "",
+   "fail": false
   },
   {
    "unit": "a2-01",
@@ -319,58 +198,31 @@
    "kind": "swapped",
    "said": "After work, I usually go the park.",
    "target": "After work, I usually go to the park.",
-   "app": "Clear!\n\n7 of 8 words heard.",
-   "fail": true
-  },
-  {
-   "unit": "a2-01",
-   "lesson": 5,
-   "step": "play",
-   "kind": "wrong",
-   "said": "It takes me twenty minutes because she go yesterday and he don't has no informations",
-   "app": "Excellent answer!\n\nAnother way to say it: \u201cI take the train. It takes me thirty minutes. After work, I usually cook dinn",
-   "fail": true
-  },
-  {
-   "unit": "a2-01",
-   "lesson": 5,
-   "step": "play",
-   "kind": "nonsense",
-   "said": "It takes me twenty minutes banana window seven quickly the under blue yes",
-   "app": "Excellent answer!\n\nAnother way to say it: \u201cI take the train. It takes me thirty minutes. After work, I usually cook dinn",
-   "fail": true
-  },
-  {
-   "unit": "a2-01",
-   "lesson": 5,
-   "step": "play",
-   "kind": "silent",
-   "said": "",
-   "app": "",
+   "app": "Close! I did not hear: \u201cto\u201d\n\nSay it again with every word, or continue.",
    "fail": false
   },
   {
    "unit": "a2-01",
    "lesson": 5,
-   "step": "mine",
+   "step": "play",
    "kind": "wrong",
    "said": "It takes me twenty minutes because she go yesterday and he don't has no informations",
-   "app": "Excellent answer!\n\nAnother way to say it: \u201cI usually get up at half past six. I drive to work, and it takes me fifteen m",
-   "fail": true
+   "app": "Almost! Look at the better sentence\n\nThen say it out loud.",
+   "fail": false
   },
   {
    "unit": "a2-01",
    "lesson": 5,
-   "step": "mine",
+   "step": "play",
    "kind": "nonsense",
    "said": "It takes me twenty minutes banana window seven quickly the under blue yes",
-   "app": "Nice \u2014 that works!\n\nAnother way to say it: \u201cI usually get up at half past six. I drive to work, and it takes me fifteen ",
-   "fail": true
+   "app": "Almost! Look at the better sentence\n\nThen say it out loud.",
+   "fail": false
   },
   {
    "unit": "a2-01",
    "lesson": 5,
-   "step": "mine",
+   "step": "play",
    "kind": "silent",
    "said": "",
    "app": "",
@@ -381,16 +233,16 @@
    "step": "write",
    "kind": "wrong",
    "said": "What time do you start work because she go yesterday and he don't has no informations",
-   "app": "Well written!\n\nA model answer: \u201cHi Sofia! Welcome to the team. What time do you start work on Mondays? How often do you ",
-   "fail": true
+   "app": "Almost! Look at the better sentence\n\nFix your message above, then check again.",
+   "fail": false
   },
   {
    "unit": "a2-01",
    "step": "write",
    "kind": "wrong",
    "said": "I usually get up at seven because she go yesterday and he don't has no informations",
-   "app": "Well written!\n\nA model answer: \u201cOn weekdays, I usually get up at seven. I work from nine to five. After work, I usually ",
-   "fail": true
+   "app": "Almost! Look at the better sentence\n\nFix your message above, then check again.",
+   "fail": false
   }
  ]
 }

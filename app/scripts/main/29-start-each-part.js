@@ -2,9 +2,8 @@
 function u2Speed(){const n=Math.min(U2.P.length,Math.max(4,((u2P()||{}).l||1)*2)),ps=U2.P.slice(0,n).sort(()=>Math.random()-.5).slice(0,6);const q=ps.map(P=>{const others=U2.P.filter(x=>x!==P).sort(()=>Math.random()-.5).slice(0,2).map(x=>x.m);return {t:'spd',q:'“'+core(P.p)+'” means…',o:[P.m].concat(others)}});u2Open('u2sp',q,{L:U2.lessons[0]})}
 function u2QuietBtn(q){const on=()=>S.quietUntil>Date.now();const b=document.createElement('button');b.className='linkbtn';b.id='u2Quiet';b.textContent=on()?'🤫 Quiet mode: I said it in my head':'Can’t talk right now? Use quiet mode';b.onclick=()=>{if(!on()){S.quietUntil=Date.now()+36e5;save();b.textContent='🤫 Quiet mode: I said it in my head';return}q.res=.5;LS.done++;b.remove();const M=document.getElementById('u2Mic');M&&M.remove();foot('ok','Done quietly','Say it out loud later for full points.');u2Go()};const T=document.getElementById('u2MicT');T&&T.after(b)}
 function u2TestOut(){const q=[];U2.lessons.forEach(L=>{const c=L.q.filter(x=>['best','fix'].includes(x.t));c.sort(()=>Math.random()-.5).slice(0,2).forEach(x=>q.push(Object.assign({},x)))});u2Open('u2x',q.slice(0,10),{L:U2.lessons[0]})}
-const U2EXTRA=['fix','build','rev','revl','roleread'];
-function u2Lesson(i){const L=U2.lessons[i],q=L.q.filter(x=>!U2EXTRA.includes(x.t)).map(x=>Object.assign({},x));LS=null;u2Open('u2l',q,{L,li:i})}
-function u2Extra(i){const L=U2.lessons[i],q=L.q.filter(x=>U2EXTRA.includes(x.t)).map(x=>Object.assign({},x));if(!q.length)return;LS=null;u2Open('u2e',q,{L,li:i})}
+function u2Lesson(i){const P=u2Plan(i);LS=null;u2Open('u2l',P.q,{L:U2.lessons[i],li:i,T:P.T})}
+function u2Extra(i){const q=u2Plan(i).rest.map(x=>Object.assign({},x));if(!q.length)return;LS=null;u2Open('u2e',q,{L:U2.lessons[i],li:i})}
 function u2Story(){const q=[];U2.story.forEach((P,n)=>{q.push({t:'pass',n});P.q.forEach(x=>q.push({t:'sq',q:x.q,o:x.o}));q.push({t:'read',text:P.read})});u2Open('u2s',q)}
 function u2Review(){const p=u2P(),pool=U2.lessons.slice(0,Math.max(1,p.l)).flatMap((L,li)=>L.q.filter(x=>['notice','best','fix','rev','revl'].includes(x.t)).map(x=>Object.assign({},x,{src:x.src?null:'Lesson '+(li+1),L})));
  const q=shuffle(pool).slice(0,6).map(x=>Object.assign(x,{src:x.src||'Lesson'}));u2Open('u2r',q,{L:U2.lessons[0]})}

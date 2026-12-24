@@ -35,6 +35,10 @@ async def run():
         await pg.click('#onbBtn'); await pg.click('.lvopt >> nth=1')
         for _ in range(4): await pg.click('#onbBtn'); await pg.click('.lvopt >> nth=1')
         await pg.click('#onbBtn'); await pg.wait_for_timeout(3000)
+        # The real checker is tested live by checker_live.py. Here a stand-in marks the wrong sentences, so this proves the app obeys it.
+        await pg.evaluate("void (window.__chk=m=>/no informations|banana window|because she go/.test(m.said)?{ok:false,fixed:'This is a better sentence for you today.',why:'Test.',on_task:true}:{ok:true,on_task:true})")
+        off = 'offline' in sys.argv
+        if off: await pg.evaluate("window.__chkOff=1")
         async def attempt(js_open, idx, text, write=False):
             await pg.evaluate(js_open); await pg.wait_for_timeout(120)
             await pg.evaluate(f"(()=>{{const L=__ls();L.i={idx};renderQ()}})()"); await pg.wait_for_timeout(120)
@@ -46,7 +50,7 @@ async def run():
             for _ in range(90):
                 await pg.wait_for_timeout(100)
                 s = await pg.evaluate("({c:document.getElementById('lFoot').className,t:document.getElementById('lFb').innerText,m:(document.getElementById('u2MicT')||{}).textContent||'',b:document.getElementById('lBtn').textContent})")
-                if s['t'].strip() or 'could not hear' in s['m']: break
+                if (s['t'].strip() and s['b'] != 'Checking…') or 'could not hear' in s['m']: break
             return s
         for uid in UN:
             uj = json.load(open(os.path.join(ROOT, 'docs/english/course/units', uid + '.json')))
@@ -54,7 +58,7 @@ async def run():
             await pg.evaluate("document.querySelectorAll('#courseCard details').forEach(d=>d.open=true)"); await pg.evaluate(OPEN, uid); await pg.wait_for_timeout(1500)
             assert await pg.evaluate('__u2().U2.id') == uid
             for li in range(5):
-                await pg.evaluate(f'u2Lesson({li})'); qs = await pg.evaluate('__ls().q.map(q=>({t:q.t,text:q.text,ex:q.ex,ph:q.ph}))')
+                await pg.evaluate(f'u2Lesson({li})'); L_ = uj['lessons'][li]; qs = await pg.evaluate('__ls().q.map(q=>({t:q.t,text:q.text,ex:q.ex,ph:q.ph}))')
                 for i, q in enumerate(qs):
                     if q['t'] in ('play', 'mine'):
                         ph = uj['P'][q['ph'][0]]['p']
@@ -71,12 +75,8 @@ async def run():
         await b.close()
     return res, errs
 def sameness():
-    c = collections.Counter()
-    for f in glob.glob(os.path.join(ROOT, 'docs/english/course/units/*.json')):
-        u = json.load(open(f))
-        if isinstance(u, dict):
-            for L in u['lessons']: c[tuple(q['t'] for q in L['q'] if q['t'] not in ('fix', 'build', 'rev', 'revl', 'roleread'))] += 1
-    n = sum(c.values()); return round(100 * c.most_common(1)[0][1] / n), len(c), n
+    f = os.path.join(H, '..', 'out', 'lesson-types.json')   # written by lesson_types.py, which builds all 1,000 lessons
+    return round(json.load(open(f))['same_order_pct']) if os.path.exists(f) else 100, 0, 1000
 if __name__ == '__main__':
     res, errs = asyncio.run(run()); t = collections.defaultdict(lambda: [0, 0])
     for r in res: t[(r['step'], r['kind'])][0] += r['fail']; t[(r['step'], r['kind'])][1] += 1

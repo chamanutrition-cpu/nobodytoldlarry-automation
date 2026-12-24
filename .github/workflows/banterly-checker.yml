@@ -1,0 +1,24 @@
+name: banterly-checker
+on:
+  push:
+    paths: ["tools/banterly/checker-request.json"]
+  workflow_dispatch: {}
+permissions: {contents: write}
+concurrency: {group: banterly-checker, cancel-in-progress: false}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: python tools/banterly/tests/checker_live.py
+      - name: Save result
+        if: always()
+        run: |
+          git config user.name banterly-bot && git config user.email banterly-bot@users.noreply.github.com
+          git add tools/banterly/out/checker-live.json
+          git commit -m "banterly: live checker result" || echo "nothing to save"
+          for i in 1 2 3 4 5; do git pull --rebase --autostash -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done

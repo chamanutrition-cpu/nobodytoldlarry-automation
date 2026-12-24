@@ -12,19 +12,7 @@ async def img(route):
 SR = r'''class FSR{start(){const s=this;this._t=setTimeout(()=>{const t=typeof window.__sayFn==='function'?window.__sayFn():(window.__say||'');if(t)s.onresult&&s.onresult({results:[{0:{transcript:t},isFinal:true,length:1}]})},250)}stop(){clearTimeout(this._t);setTimeout(()=>this.onend&&this.onend(),20)}abort(){clearTimeout(this._t);this.onend&&this.onend()}}window.webkitSpeechRecognition=FSR;window.SpeechRecognition=FSR;
 window.speechSynthesis&&(window.speechSynthesis.speak=u=>{setTimeout(()=>u.onend&&u.onend(),50)});
 HTMLMediaElement.prototype.play=function(){const a=this;setTimeout(()=>{a.onended&&a.onended()},60);return Promise.resolve()};'''
-STEP = r"""(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const seen=[];const btn=()=>document.getElementById('lBtn');
- const waitBtn=async(txt)=>{for(let k=0;k<120;k++){const b=btn();if(!b.disabled&&(!txt||b.textContent.startsWith(txt)))return true;await W(100)}return false};
- for(let n=0;n<80;n++){const L=__ls();if(!L||L.fin)return seen;const q=L.q[L.i];seen.push(q.t);window.__sayFn=null;
-  if(['gist','notice','best','fix','rev','revl','sq','cq'].includes(q.t)){await W(150);const o=[...document.querySelectorAll('#lBody .opt')].find(x=>x.dataset.v===q.o[0]);o.click();btn().click();await waitBtn('Continue');btn().click()}
-  else if(q.t==='build'){for(const w of q.text.split(/\s+/)){const b=[...document.querySelectorAll('#lBank .wt:not(.used)')].find(x=>x.textContent===w);b&&b.click()}btn().click();await waitBtn('Continue');btn().click()}
-  else if(q.t==='say'||q.t==='read'){window.__say=q.text;document.getElementById('u2Mic').click();if(!await waitBtn('Continue'))return seen.concat(['STUCK say',document.getElementById('lFb').textContent]);btn().click()}
-  else if(q.t==='play'||q.t==='mine'){window.__say=q.ex;document.getElementById('u2Mic').click();if(!await waitBtn('Continue'))return seen.concat(['STUCK play',document.getElementById('lFb').textContent]);btn().click()}
-  else if(q.t==='roleread'){window.__sayFn=()=>{const e=document.querySelector('#u2Sc .sl.on span');return e?e.textContent:''};document.getElementById('u2RR').click();if(!await waitBtn('Continue'))return seen.concat(['STUCK rr']);btn().click()}
-  else if(q.t==='pass'){await W(100);btn().click()}
-  else if(q.t==='clip'){document.getElementById('u2Play').click();if(!await waitBtn('Continue'))return seen.concat(['STUCK clip']);btn().click()}
-  else if(q.t==='write'){const t=document.getElementById('u2W');t.value=q.ex;t.dispatchEvent(new Event('input'));btn().click();await waitBtn('Continue');btn().click()}
-  else return seen.concat(['UNKNOWN '+q.t]);
-  await W(120)}return seen})()"""
+STEP = open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','step.js')).read()
 async def run():
     async with async_playwright() as p:
         b = await p.chromium.launch(args=['--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream','--autoplay-policy=no-user-gesture-required'])
@@ -49,8 +37,8 @@ async def run():
         # lesson 1, screenshots of some steps
         await page.click('#goLesson'); await page.wait_for_timeout(700); await page.screenshot(path='z_l1_gist.png')
         await page.evaluate("(()=>{const L=__ls();L.i=1;__rq()})()"); await page.wait_for_timeout(300); await page.screenshot(path='z_l1_notice.png')
-        await page.evaluate("(()=>{const L=__ls();L.i=6;__rq()})()"); await page.wait_for_timeout(300); await page.screenshot(path='z_l1_roleread.png')
-        await page.evaluate("(()=>{const L=__ls();L.i=7;__rq()})()"); await page.wait_for_timeout(300); await page.screenshot(path='z_l1_play.png')
+        await page.evaluate("(()=>{const L=__ls();L.i=L.q.length-2;__rq()})()"); await page.wait_for_timeout(300); await page.screenshot(path='z_l1_roleread.png')
+        await page.evaluate("(()=>{const L=__ls();L.i=L.q.length-1;__rq()})()"); await page.wait_for_timeout(300); await page.screenshot(path='z_l1_play.png')
         await page.evaluate("(()=>{const L=__ls();L.i=0;__rq()})()"); await page.wait_for_timeout(300)
         for li in range(5):
             if li>0: await page.click('#goLesson'); await page.wait_for_timeout(500)
