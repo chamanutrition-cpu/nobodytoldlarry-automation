@@ -19,7 +19,7 @@ async def run():
     srv = subprocess.Popen([sys.executable, '-m', 'http.server', '8766'], cwd=os.path.join(ROOT, 'docs'), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1.5); out = []
     try:
         async with async_playwright() as p:
-            b = await p.chromium.launch(); pg = await b.new_page(); await pg.goto(SITE); await pg.wait_for_timeout(2500); globals()['VER'] = await pg.evaluate("document.querySelector('meta[name=app-version]').content")
+            b = await p.chromium.launch(); pg = await b.new_page(); await pg.goto(SITE); await pg.wait_for_timeout(2500); globals()['DOOR'] = await pg.locator('#tpM').is_visible(); globals()['VER'] = await pg.evaluate("document.querySelector('meta[name=app-version]').content")
             for want, L in ((False, W), (True, R)):
                 for t, s in L:
                     t0 = time.time(); r = await pg.evaluate("([q,s])=>__bc({q,ph:[3],ex:''},s)", [t, s]); out.append(dict(said=s, want_ok=want, got=r, sec=round(time.time() - t0, 1))); print('OK ' if r and r['ok'] == want else 'BAD', s, '=>', r, out[-1]['sec'])
@@ -28,5 +28,5 @@ async def run():
     return out
 o = asyncio.run(run()); w = [x for x in o if not x['want_ok']]; r = [x for x in o if x['want_ok']]; none = sum(x['got'] is None for x in o)
 caught = sum(bool(x['got']) and not x['got']['ok'] for x in w) / len(w); wrong = sum(bool(x['got']) and not x['got']['ok'] for x in r) / len(r); sec = sorted(x['sec'] for x in o)
-S = dict(caught_pct=round(100 * caught), correct_marked_wrong_pct=round(100 * wrong), no_answer=none, median_sec=sec[len(sec)//2], slowest_sec=sec[-1]); S['version'] = VER; print(S)
+S = dict(caught_pct=round(100 * caught), correct_marked_wrong_pct=round(100 * wrong), no_answer=none, median_sec=sec[len(sec)//2], slowest_sec=sec[-1]); S['version'] = VER; S['celpip_link_opens'] = DOOR; print(S)
 json.dump(dict(summary=S, results=o), open(os.path.join(H, '..', 'out', 'checker-live.json'), 'w'), indent=1); sys.exit(0 if caught >= .95 and wrong <= .05 and none <= 1 else 1)
