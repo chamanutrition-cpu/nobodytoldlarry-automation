@@ -29,14 +29,14 @@ async function startCall(who,opt={}){window.blog&&blog('call','start '+(opt.titl
  const c=COACH[who],C=window.ElevenLabsClient&&window.ElevenLabsClient.Conversation;call={who,opt,t0:0,notes:null,heard:'',done:false,warm:opt.warm||warmFor(opt.title||'')};$('#u2Ph')&&$('#u2Ph').remove();if(opt.u2){call.u2set=new Set();const d=document.createElement('div');d.id='u2Ph';$('#callLog').before(d);u2PhBar(call)}$('#helpP').classList.add('hide');
  avatar($('#callAv'),who);$('#callName').textContent=c.n+(opt.reading?' · Reading':opt.title?' · '+opt.title:'');$('#callLog').innerHTML='';
  callEl.className=opt.reading?'dock':'full';document.body.classList.toggle('calling',!opt.reading);document.body.classList.toggle('docked',!!opt.reading);setEnd('End');
- if(!opt.reading)bubble('hint','<span class="hint">Talk normally. Your words appear in blue — exactly what '+c.n+' heard. Stuck? Tap 💡. Say <b>"wrap up"</b> to finish and save your fixes.</span>');
+ if(!opt.reading)bubble('hint','<span class="hint">Talk normally. Your words appear in blue — exactly what '+c.n+' heard. Stuck? Tap 💡. '+(opt.first?'This talk ends by itself after 2 minutes.':'Say <b>"wrap up"</b> to finish and save your fixes.')+'</span>');
  if(!C){callStatus('Voice could not load. Check your internet and try again.');setEnd('Close');call.done=true;return}
  callStatus('Connecting… allow the microphone if asked');
  aSess('play-and-record');try{gumHold=await navigator.mediaDevices.getUserMedia({audio:true})}
  catch(e){callStatus('The microphone is blocked. Allow it for Banterly in your phone settings, then try again.');setEnd('Close');call.done=true;return}
- const ctx=opt.u2?u2Ctx(opt.u2):opt.reading?`READING ROOM. The learner can see this text on their screen in the app and will now read it out loud. Do not read it to them unless they ask. Title: ${opt.reading.title}. Text: ${opt.reading.text}`:opt.title?`APP: The learner tapped "${opt.title}" in the app (the same as saying "${opt.say}"). Start it right away.`:'';
+ const ctx=opt.u2?u2Ctx(opt.u2):opt.reading?`READING ROOM. The learner can see this text on their screen in the app and will now read it out loud. Do not read it to them unless they ask. Title: ${opt.reading.title}. Text: ${opt.reading.text}`:opt.title&&!opt.first?`APP: The learner tapped "${opt.title}" in the app (the same as saying "${opt.say}"). Start it right away.`:'';
  const me=call;me.pending=opt.reading?"I'm ready. I'll read the text on my screen out loud now.":opt.say||'';const sendPending=()=>{if(!me.pending||me.done||!conv)return;const s=me.pending;me.pending='';me.sent=s;try{conv.sendUserMessage(s)}catch(e){}};
- try{conv=await C.startSession({agentId:c.id,connectionType:'webrtc',
+ try{conv=await C.startSession({agentId:opt.first?HELLO_AGENT:c.id,connectionType:'webrtc',...(opt.first?{dynamicVariables:{comma_name:S.name?', '+S.name:'',level:S.lvk||'B1'}}:{}),
   clientTools:{save_session_notes:p=>{if(me.applied)return 'Already saved.';me.notes=p;me.closing=true;try{conv&&conv.setMicMuted(true)}catch(e){};me.applied=applyNotes(p,me.who,dkey());save();
    if(call===me){callStatus('Notes saved ✓ · '+c.n+' is finishing up');summary(me.applied)}
    me.capT=setTimeout(()=>autoEnd(me),90000);return 'Saved in the app. Now give your short spoken recap and goodbye, then end the call.'}},
@@ -44,7 +44,7 @@ async function startCall(who,opt={}){window.blog&&blog('call','start '+(opt.titl
   onModeChange:({mode})=>{if(call!==me)return;if(mode==='speaking'){clearTimeout(me.pendT);if(!me.kicked){me.kicked=1;setTimeout(spkKick,150)}me.spoke=true;if(me.closing){me.saidBye=true;clearTimeout(me.idleT)}}else{if(me.spoke&&me.pending){clearTimeout(me.pendT);me.pendT=setTimeout(sendPending,1800)}if(me.closing){clearTimeout(me.idleT);me.idleT=setTimeout(()=>autoEnd(me),me.saidBye?6000:15000)}}$('#callAv').classList.toggle('playing',mode==='speaking');$('#callAv').classList.toggle('listen',mode!=='speaking'&&!me.closing);callStatus(me.closing?(mode==='speaking'?c.n+' is wrapping up…':'Notes saved ✓'):mode==='speaking'?c.n+' is talking…':'Your turn — go ahead')},
   onDisconnect:()=>finishCall(me),
   onError:(msg)=>{if(call!==me)return;const s=String(msg||'');callStatus(/not available|quota|credit|limit/i.test(s)?c.n+" can't answer right now: your Banty is busy right now. Please try again a little later.":'Connection problem'+(s?': '+s.slice(0,120):'')+'. Tap End and try again.')}});
-  me.t0=Date.now();setTimeout(()=>{try{gumHold&&gumHold.getTracks().forEach(t=>t.stop())}catch(e){}gumHold=null;spkKick()},400);setTimeout(()=>{if(!me.spoke)sendPending()},12000);if(S.name)try{conv.sendContextualUpdate('APP: The learner\'s first name is '+S.name+'.')}catch(e){}if(futOf())try{conv.sendContextualUpdate('APP: The learner\'s goal: to '+futOf().g+'. When it fits, choose scenes, topics and examples that help with this goal.')}catch(e){}if(ctx)try{conv.sendContextualUpdate(ctx)}catch(e){}
+  me.t0=Date.now();if(opt.first)helloClock(me);setTimeout(()=>{try{gumHold&&gumHold.getTracks().forEach(t=>t.stop())}catch(e){}gumHold=null;spkKick()},400);setTimeout(()=>{if(!me.spoke)sendPending()},12000);if(S.name)try{conv.sendContextualUpdate('APP: The learner\'s first name is '+S.name+'.')}catch(e){}if(futOf())try{conv.sendContextualUpdate('APP: The learner\'s goal: to '+futOf().g+'. When it fits, choose scenes, topics and examples that help with this goal.')}catch(e){}if(S.need&&!opt.first)try{conv.sendContextualUpdate('APP: The learner said they need English most for: '+S.need+'. When it fits, use situations like this.')}catch(e){}if(ctx)try{conv.sendContextualUpdate(ctx)}catch(e){}
   try{wake=await navigator.wakeLock?.request('screen')}catch(e){}
   if(me.done){try{conv.endSession()}catch(e){}}
  }catch(e){try{gumHold&&gumHold.getTracks().forEach(t=>t.stop())}catch(_){}gumHold=null;spkReset();conv=null;callStatus('Could not connect. Check your internet and try again.');setEnd('Close');me.done=true}}
@@ -53,11 +53,11 @@ function finishCall(me){window.blog&&blog('call','end');me=me||call;if(!me||me.d
  addSpeak((me.words||0)/2.2);if(me.opt.u2){const c=U2.calls.find(x=>x.k===me.opt.u2),okc=mins>=3&&me.u2set.size>=c.need;me.u2res={ok:okc,n:me.u2set.size,need:c.need,mins,used:[...me.u2set]};u2Time(mins*60);if(okc)u2Done('call_'+c.k);if(!(mins>=1))toast('Unit call not counted yet: talk for at least 3 minutes.',5000)}if(mins>=0.5&&typeof addXP==='function')addXP(Math.min(60,Math.round((me.words||0)/10))+(me.applied||me.notes?5:0),false);
  if(mins>=0.5){S.sessions.push({id:'s'+Date.now(),agent:me.who,date,dur:Math.round(mins*10)/10,mode:String(val(me.notes,'mode')||me.opt.title||''),topic:String(val(me.notes,'topic')||(me.opt.reading?me.opt.reading.title:'')),fluency:+val(me.notes,'fluency_score')||null,level:String(val(me.notes,'level_estimate')).trim()});S.lastOpen=Date.now();mark('talk')}
  if(me.opt.title&&/talk challenge/i.test(me.opt.title)&&(mins>=3||me.notes))uDone('talk');if(me.opt.reading&&mins>=1){uDone('read');mark('readrec')}
- clearTimeout(me.capT);clearTimeout(me.idleT);let r=me.applied||null;if(!r&&me.notes)r=me.applied=applyNotes(me.notes,me.who,date);if(r&&r.ph.length)setTimeout(()=>prefetchVoices(r.ph.map(phraseText)),2500)
+ if(me.opt.first)helloFinish(me,mins);clearTimeout(me.capT);clearTimeout(me.idleT);let r=me.applied||null;if(!r&&me.notes)r=me.applied=applyNotes(me.notes,me.who,date);if(r&&r.ph.length)setTimeout(()=>prefetchVoices(r.ph.map(phraseText)),2500)
  if(me.opt.reading&&me.heard.trim()&&cur)readResult(me.heard);
  save();if(call!==me)return;
  $('#callAv').classList.remove('playing');callStatus(mins>=0.5?'Ended · '+Math.max(1,Math.round(mins))+' min':'Ended');setEnd('Close');
- if(!me.opt.reading&&(r||mins>=1)){showDone(me,r,mins);return}
+ if(!me.opt.reading&&(r||mins>=1||(me.opt.first&&mins>=.3))){showDone(me,r,mins);return}
  if(r)summary(r);else if(mins>=2)bubble('sum','Next time say <b>"wrap up"</b> before you end, so your fixes are saved.')}
 function readResult(txt){const {ok}=lcs(cur.text,txt);let last=-1;ok.forEach((v,i)=>{if(v)last=i});if(last<0)return;const miss=[];let k=0,hits=0;
  $$('#rText .w').forEach(sp=>{const w=norm(sp.textContent)[0];if(!w)return;if(k<=last){if(ok[k])hits++;else miss.push(w)}k++});
@@ -71,10 +71,11 @@ function showDone(me,r,mins){const c=COACH[me.who],m=Math.max(1,Math.round(mins)
  ${r&&r.fx.length?`<h3 style="margin-top:18px">Say it like this</h3>`+r.fx.map(fixCard).join(''):''}
  ${r&&r.ph.length?`<div class="card"><h3>New phrases</h3>`+r.ph.map(p=>`<div class="ph-row"><button class="hear sm" data-say="${esc(p.p+(p.ex?'. '+p.ex:''))}" aria-label="Hear it">🔊</button><div style="flex:1"><b>${esc(p.p)}</b><div class="small muted">${esc(p.m||'')}</div></div></div>`).join('')+`</div>`:''}
  ${r?'':`<div class="card">💡 Next time say <b>"wrap up"</b> before you end. ${esc(c.n)} will save your fixes and new phrases here.</div>`}`;
+ if(me.opt.first)helloDone(me,r,mins);$('#dPrac').textContent=me.opt.first?'Start lesson 1':'Practise new phrases';$('#dClose').textContent=me.opt.first?'Later':'Done';
  if(me.u2res)$('#doneBody').insertAdjacentHTML('afterbegin',u2ResHtml(me));nervWire('dNerv',n=>{const b=me.opt.nb||null;S.nerves=S.nerves||[];const k=me.t0||Date.now(),x=S.nerves.find(v=>v.id===k);if(x)x.a=n;else S.nerves.push({id:k,d:dkey(),b,a:n});save();$('#dNerveMsg').textContent=b&&n<b?'Calmer by '+(b-n)+' 😌 Speaking is how nerves go down.':b&&n>b?'That\'s okay. Hard talks get easier each time you repeat them.':(nervTrend()||'Saved. Watch this number go down over the weeks.')});
- $('#dPrac').classList.toggle('hide',!(r&&r.added));callEl.className='hide';document.body.classList.remove('calling','docked');$('#done').classList.remove('hide');$('#done').scrollTop=0}
+ $('#dPrac').classList.toggle('hide',!me.opt.first&&!(r&&r.added));callEl.className='hide';document.body.classList.remove('calling','docked');$('#done').classList.remove('hide');$('#done').scrollTop=0}
 $('#dClose').onclick=()=>{closeCall()};
-$('#dPrac').onclick=()=>{closeCall();wTab='rev';if(location.hash==='#words')renderWords();else location.hash='#words'};
+$('#dPrac').onclick=()=>{const f=call&&call.opt.first;closeCall();if(f){location.hash='#home';$('#goLesson').click();return}wTab='rev';if(location.hash==='#words')renderWords();else location.hash='#words'};
 function autoEnd(me){if(me.done||call!==me||!conv)return;const c=conv;try{c.endSession()}catch(e){}finishCall(me)}
 function closeCall(){if(call&&!call.done){try{conv&&conv.endSession()}catch(e){}try{finishCall(call)}catch(e){}}try{gumHold&&gumHold.getTracks().forEach(t=>t.stop())}catch(e){}gumHold=null;callEl.className='hide';$('#done').classList.add('hide');document.body.classList.remove('calling','docked');call=null;renderHome()}
 $('#callSpk').onclick=()=>{spkKick();callStatus('Speaker on 🔊 — if it is still quiet, turn up the volume buttons');};
