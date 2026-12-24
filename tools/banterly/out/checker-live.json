@@ -3,8 +3,8 @@
   "caught_pct": 100,
   "correct_marked_wrong_pct": 0,
   "no_answer": 0,
-  "median_sec": 0.5,
-  "slowest_sec": 1.0,
+  "median_sec": 0.9,
+  "slowest_sec": 2.4,
   "version": "v49"
  },
  "results": [
@@ -14,10 +14,10 @@
    "got": {
     "ok": false,
     "fixed": "I am swamped because my boss gives me a lot of work.",
-    "why": "After \"boss\", say \"gives\"; \"work\" is uncountable, so say \"a lot of work\".",
+    "why": "Use \"gives\" after \"boss\", and \"work\" has no plural form.",
     "on_task": true
    },
-   "sec": 1.0
+   "sec": 2.4
   },
   {
    "said": "i'm swamped this week and i no have time",
@@ -28,51 +28,18 @@
     "why": "For negatives, say \"don't have\", not \"no have\".",
     "on_task": true
    },
-   "sec": 0.5
+   "sec": 0.9
   },
   {
    "said": "i have swamped with orders since monday",
    "want_ok": false,
    "got": {
     "ok": false,
-    "fixed": "I've been swamped with orders since Monday.",
-    "why": "Use \"been swamped\" with \"since\", not \"have swamped\".",
+    "fixed": "I have been swamped with orders since Monday.",
+    "why": "Use \"have been swamped\", because \"swamped\" needs \"been\" after \"have\".",
     "on_task": true
    },
-   "sec": 0.5
-  },
-  {
-   "said": "i will to go to the park with my friends tomorrow",
-   "want_ok": false,
-   "got": {
-    "ok": false,
-    "fixed": "I will go to the park with my friends tomorrow.",
-    "why": "After \"will\", use the verb alone, not \"to go\".",
-    "on_task": true
-   },
-   "sec": 0.5
-  },
-  {
-   "said": "tomorrow i going to visit my sister",
-   "want_ok": false,
-   "got": {
-    "ok": false,
-    "fixed": "Tomorrow I am going to visit my sister.",
-    "why": "After \"am\" or \"'m\", the verb needs a form like \"am going\", so add \"am\".",
-    "on_task": true
-   },
-   "sec": 0.8
-  },
-  {
-   "said": "we are going at the beach in saturday",
-   "want_ok": false,
-   "got": {
-    "ok": false,
-    "fixed": "We are going to the beach on Saturday.",
-    "why": "Say \"to the beach\" and \"on Saturday\", not \"at the beach\" and \"in Saturday\".",
-    "on_task": true
-   },
-   "sec": 0.6
+   "sec": 1.2
   },
   {
    "said": "i'm swamped this week because we have a big order",
@@ -83,14 +50,14 @@
     "why": "",
     "on_task": true
    },
-   "sec": 0.6
+   "sec": 0.5
   },
   {
    "said": "honestly i'm swamped but friday works for me",
    "want_ok": true,
    "got": {
     "ok": true,
-    "fixed": "Honestly I'm swamped but Friday works for me.",
+    "fixed": "Honestly, I'm swamped, but Friday works for me.",
     "why": "",
     "on_task": true
    },
@@ -101,44 +68,11 @@
    "want_ok": true,
    "got": {
     "ok": true,
-    "fixed": "It's been a busy week and I worked late on Tuesday.",
+    "fixed": "It's been a busy week, and I worked late on Tuesday.",
     "why": "",
     "on_task": true
    },
-   "sec": 0.5
-  },
-  {
-   "said": "i'm going to visit my sister tomorrow",
-   "want_ok": true,
-   "got": {
-    "ok": true,
-    "fixed": "I'm going to visit my sister tomorrow.",
-    "why": "",
-    "on_task": true
-   },
-   "sec": 0.5
-  },
-  {
-   "said": "we're going to the beach on saturday if the weather is nice",
-   "want_ok": true,
-   "got": {
-    "ok": true,
-    "fixed": "We're going to the beach on Saturday if the weather is nice.",
-    "why": "",
-    "on_task": true
-   },
-   "sec": 0.5
-  },
-  {
-   "said": "maybe i'll stay home and cook something",
-   "want_ok": true,
-   "got": {
-    "ok": true,
-    "fixed": "Maybe I'll stay home and cook something.",
-    "why": "",
-    "on_task": true
-   },
-   "sec": 0.5
+   "sec": 0.7
   }
  ]
 }
