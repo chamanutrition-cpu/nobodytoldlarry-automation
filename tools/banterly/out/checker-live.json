@@ -1,0 +1,656 @@
+{
+ "summary": {
+  "caught_pct": 93,
+  "correct_marked_wrong_pct": 60,
+  "no_answer": 3,
+  "median_sec": 0.7,
+  "slowest_sec": 10.0
+ },
+ "results": [
+  {
+   "said": "i am swamped because my boss give me many works",
+   "want_ok": false,
+   "got": {
+    "ok": false,
+    "fixed": "I am swamped because my boss gave me a lot of work.",
+    "why": "Say \"gave me a lot of work\" instead of \"give me many works\".",
+    "on_task": true
+   },
+   "sec": 2.6
+  },
+  {
+   "said": "i'm swamped this week and i no have time",
+   "want_ok": false,
+   "got": {
+    "ok": false,
+    "fixed": "I'm swamped this week and I don't have time.",
+    "why": "Use \"don't have\" for negatives, not \"no have\".",
+    "on_task": true
+   },
+   "sec": 0.6
+  },
+  {
+   "said": "i have swamped with orders since monday",
+   "want_ok": false,
+   "got": {
+    "ok": false,
+    "fixed": "I have been swamped with orders since Monday.",
+    "why": "Say \"have been swamped\", not \"have swamped\", for something that started earlier.",
+    "on_task": true
+   },
+   "sec": 1.3
+  },
+  {
+   "said": "i will to go to the park with my friends tomorrow",
+   "want_ok": false,
+   "got": {
+    "ok": false,
+    "fixed": "I will go to the park with my friends tomorrow.",
+    "why": "After \"will\", use the verb alone: \"go\", not \"to go\".",
+    "on_task": true
+   },
+   "sec": 0.8
+  },
+  {
+   "said": "tomorrow i going to visit my sister",
+   "want_ok": false,
+   "got": {
+    "ok": false,
+    "fixed": "Tomorrow I am going to visit my sister.",
+    "why": "Add a form of \"to be\" before \"going\": \"am going\".",
+    "on_task": true
+   },
+   "sec": 0.6
+  },
+  {
+   "said": "we are going at the beach in saturday",
+   "want_ok": false,
+   "got": {
+    "ok": false,
+    "fixed": "We are going to the beach on Saturday.",
+    "why": "Say \"to the beach\" and \"on Saturday\", not \"at\" and \"in\".",
+    "on_task": true
+   },
+   "sec": 1.0
+  },
+  {
+   "said": "yesterday i go to work at eight",
+   "want_ok": false,
+   "got": {
+    "ok": false,
+    "fixed": "Yesterday I went to work at eight.",
+    "why": "Use the past tense \"went\" after \"yesterday\", not \"go\".",
+    "on_task": true
+   },
+   "sec": 0.5
+  },
+  {
+   "said": "she don't like her job because is very hard",
+   "want_ok": false,
+   "got": {
+    "ok": false,
+    "fixed": "She doesn't like her job because it is very hard.",
+    "why": "After \"she\", say \"doesn't\", not \"don't\". Also add a subject before \"is\".",
+    "on_task": true
+   },
+   "sec": 1.0
+  },
+  {
+   "said": "i work here since five years",
+   "want_ok": false,
+   "got": {
+    "ok": false,
+    "fixed": "I have worked here for five years.",
+    "why": "Use \"for\" with a length of time, and \"have worked\" with \"since\" or \"for\".",
+    "on_task": true
+   },
+   "sec": 0.7
+  },
+  {
+   "said": "i am agree with my manager about this",
+   "want_ok": false,
+   "got": {
+    "ok": false,
+    "fixed": "I agree with my manager about this.",
+    "why": "Say \"I agree\", not \"I am agree\"; \"agree\" is already a verb.",
+    "on_task": true
+   },
+   "sec": 1.0
+  },
+  {
+   "said": "he have two childrens and one dog",
+   "want_ok": false,
+   "got": {
+    "ok": false,
+    "fixed": "He has two children and one dog.",
+    "why": "After \"he\", say \"has\", not \"have\". The plural of \"child\" is \"children\".",
+    "on_task": true
+   },
+   "sec": 2.1
+  },
+  {
+   "said": "i didn't went to work yesterday",
+   "want_ok": false,
+   "got": {
+    "ok": false,
+    "fixed": "I didn't go to work yesterday.",
+    "why": "After \"didn't\", use the base verb \"go\", not \"went\".",
+    "on_task": true
+   },
+   "sec": 0.6
+  },
+  {
+   "said": "my boss said me to come early",
+   "want_ok": false,
+   "got": {
+    "ok": false,
+    "fixed": "My boss told me to come early.",
+    "why": "Say \"told me\", not \"said me\".",
+    "on_task": true
+   },
+   "sec": 0.7
+  },
+  {
+   "said": "i am working in warehouse and i lift the boxs",
+   "want_ok": false,
+   "got": {
+    "ok": false,
+    "fixed": "I am working in a warehouse and I lift the boxes.",
+    "why": "Say \"a warehouse\", and the plural is \"boxes\", not \"boxs\".",
+    "on_task": true
+   },
+   "sec": 1.3
+  },
+  {
+   "said": "there is many people in my team",
+   "want_ok": false,
+   "got": {
+    "ok": false,
+    "fixed": "There are many people in my team.",
+    "why": "After \"there\", use \"are\" with plural nouns like \"people\".",
+    "on_task": true
+   },
+   "sec": 0.5
+  },
+  {
+   "said": "i need informations about my shift",
+   "want_ok": false,
+   "got": {
+    "ok": false,
+    "fixed": "I need information about my shift.",
+    "why": "\"Information\" has no plural, so say \"information\", not \"informations\".",
+    "on_task": true
+   },
+   "sec": 0.8
+  },
+  {
+   "said": "i enjoy to work with my team",
+   "want_ok": false,
+   "got": {
+    "ok": false,
+    "fixed": "I enjoy working with my team.",
+    "why": "After \"enjoy\", use the -ing form: \"working\", not \"to work\".",
+    "on_task": true
+   },
+   "sec": 0.7
+  },
+  {
+   "said": "can you explain me the new system",
+   "want_ok": false,
+   "got": {
+    "ok": false,
+    "fixed": "Can you explain the new system to me?",
+    "why": "Say \"explain something to me\", not \"explain me something\".",
+    "on_task": true
+   },
+   "sec": 0.8
+  },
+  {
+   "said": "i'm here for to learn english",
+   "want_ok": false,
+   "got": null,
+   "sec": 10.0
+  },
+  {
+   "said": "it depends of the day",
+   "want_ok": false,
+   "got": {
+    "ok": false,
+    "fixed": "It depends on the day.",
+    "why": "Say \"depends on\", not \"depends of\".",
+    "on_task": true
+   },
+   "sec": 0.9
+  },
+  {
+   "said": "i have 30 years and i work in a hotel",
+   "want_ok": false,
+   "got": {
+    "ok": false,
+    "fixed": "I am 30 years old and I work in a hotel.",
+    "why": "In English, we say \"I am 30 years old\" instead of \"I have 30 years\".",
+    "on_task": true
+   },
+   "sec": 2.3
+  },
+  {
+   "said": "the work is more easy than before",
+   "want_ok": false,
+   "got": {
+    "ok": false,
+    "fixed": "The work is easier than before.",
+    "why": "Short words like \"easy\" use \"-er\", not \"more\", so say \"easier\".",
+    "on_task": true
+   },
+   "sec": 1.4
+  },
+  {
+   "said": "i am boring in the afternoon because no customers",
+   "want_ok": false,
+   "got": {
+    "ok": false,
+    "fixed": "I am bored in the afternoon because there are no customers.",
+    "why": "Use \"bored\" for how you feel, and add \"there are\" before \"no customers\".",
+    "on_task": true
+   },
+   "sec": 1.2
+  },
+  {
+   "said": "banana window seven quickly the under blue yes",
+   "want_ok": false,
+   "got": {
+    "ok": false,
+    "fixed": "I am swamped with work today.",
+    "why": "Your words do not make a sentence about your job or your day.",
+    "on_task": false
+   },
+   "sec": 0.6
+  },
+  {
+   "said": "swamped tomorrow the report happy going chair",
+   "want_ok": false,
+   "got": {
+    "ok": false,
+    "fixed": "I am swamped with work tomorrow because I have to finish the report.",
+    "why": "Your words do not make a sentence about your job or your day.",
+    "on_task": false
+   },
+   "sec": 0.6
+  },
+  {
+   "said": "that's work for me but i can't on friday",
+   "want_ok": false,
+   "got": {
+    "ok": false,
+    "fixed": "That works for me, but I can't on Friday.",
+    "why": "Say \"that works for me\" instead of \"that's work for me\".",
+    "on_task": true
+   },
+   "sec": 2.4
+  },
+  {
+   "said": "let me get back you tomorrow about the meeting",
+   "want_ok": false,
+   "got": {
+    "ok": false,
+    "fixed": "Let me get back to you tomorrow about the meeting.",
+    "why": "After \"get back\", say \"to you\", not just \"you\".",
+    "on_task": true
+   },
+   "sec": 0.7
+  },
+  {
+   "said": "could we push it on friday because i'm busy",
+   "want_ok": false,
+   "got": {
+    "ok": true,
+    "fixed": "Could we push it to Friday because I'm busy?",
+    "why": "",
+    "on_task": true
+   },
+   "sec": 0.5
+  },
+  {
+   "said": "i wanted to follow up the report from last week",
+   "want_ok": false,
+   "got": {
+    "ok": false,
+    "fixed": "I wanted to follow up on the report from last week.",
+    "why": "Use \"follow up on\" before the thing you check, like \"on the report\".",
+    "on_task": true
+   },
+   "sec": 0.8
+  },
+  {
+   "said": "sorry for the late i was in a meeting",
+   "want_ok": false,
+   "got": {
+    "ok": false,
+    "fixed": "Sorry for being late, I was in a meeting.",
+    "why": "Say \"for being late\", not \"for the late\".",
+    "on_task": true
+   },
+   "sec": 1.0
+  },
+  {
+   "said": "i'm swamped this week because we have a big order",
+   "want_ok": true,
+   "got": {
+    "ok": true,
+    "fixed": "I'm swamped this week because we have a big order.",
+    "why": "",
+    "on_task": true
+   },
+   "sec": 0.4
+  },
+  {
+   "said": "honestly i'm swamped but friday works for me",
+   "want_ok": true,
+   "got": {
+    "ok": true,
+    "fixed": "Honestly, I'm swamped, but Friday works for me.",
+    "why": "",
+    "on_task": true
+   },
+   "sec": 0.5
+  },
+  {
+   "said": "it's been a busy week and i worked late on tuesday",
+   "want_ok": true,
+   "got": {
+    "ok": true,
+    "fixed": "It's been a busy week, and I worked late on Tuesday.",
+    "why": "",
+    "on_task": true
+   },
+   "sec": 0.6
+  },
+  {
+   "said": "i'm going to visit my sister tomorrow",
+   "want_ok": true,
+   "got": {
+    "ok": true,
+    "fixed": "I'm going to visit my sister tomorrow.",
+    "why": "",
+    "on_task": true
+   },
+   "sec": 0.5
+  },
+  {
+   "said": "we're going to the beach on saturday if the weather is nice",
+   "want_ok": true,
+   "got": {
+    "ok": true,
+    "fixed": "We're going to the beach on Saturday if the weather is nice.",
+    "why": "",
+    "on_task": true
+   },
+   "sec": 0.4
+  },
+  {
+   "said": "maybe i'll stay home and cook something",
+   "want_ok": true,
+   "got": {
+    "ok": true,
+    "fixed": "Maybe I'll stay home and cook something.",
+    "why": "",
+    "on_task": true
+   },
+   "sec": 0.4
+  },
+  {
+   "said": "i'm meeting two friends for coffee after work",
+   "want_ok": true,
+   "got": {
+    "ok": true,
+    "fixed": "I'm meeting two friends for coffee after work.",
+    "why": "",
+    "on_task": true
+   },
+   "sec": 0.4
+  },
+  {
+   "said": "i start work at eight and finish at four",
+   "want_ok": true,
+   "got": {
+    "ok": true,
+    "fixed": "I start work at eight and finish at four.",
+    "why": "",
+    "on_task": true
+   },
+   "sec": 0.3
+  },
+  {
+   "said": "yesterday i went to work by bus",
+   "want_ok": true,
+   "got": {
+    "ok": true,
+    "fixed": "Yesterday I went to work by bus.",
+    "why": "",
+    "on_task": true
+   },
+   "sec": 0.4
+  },
+  {
+   "said": "i've worked here for five years",
+   "want_ok": true,
+   "got": {
+    "ok": true,
+    "fixed": "I've worked here for five years.",
+    "why": "",
+    "on_task": true
+   },
+   "sec": 0.4
+  },
+  {
+   "said": "i agree with my manager about this",
+   "want_ok": true,
+   "got": {
+    "ok": false,
+    "fixed": "I'm swamped with work today.",
+    "why": "You did not use the target phrase \"I'm swamped\" to describe your day.",
+    "on_task": false
+   },
+   "sec": 2.5
+  },
+  {
+   "said": "he has two children and a dog",
+   "want_ok": true,
+   "got": {
+    "ok": false,
+    "fixed": "I'm swamped at work today, and I have two children and a dog.",
+    "why": "This talks about family, not your job or day, and skips \"I'm swamped\".",
+    "on_task": false
+   },
+   "sec": 0.6
+  },
+  {
+   "said": "i didn't go to work yesterday because i was sick",
+   "want_ok": true,
+   "got": {
+    "ok": false,
+    "fixed": "I'm swamped with work today because I didn't go to work yesterday.",
+    "why": "You did not use the target phrase \"I'm swamped\".",
+    "on_task": false
+   },
+   "sec": 2.5
+  },
+  {
+   "said": "my boss told me to come early",
+   "want_ok": true,
+   "got": {
+    "ok": false,
+    "fixed": "My boss told me to come early, but I'm swamped today.",
+    "why": "You did not use the target phrase \"I'm swamped\".",
+    "on_task": true
+   },
+   "sec": 0.6
+  },
+  {
+   "said": "i work in a warehouse and i lift boxes all day",
+   "want_ok": true,
+   "got": {
+    "ok": false,
+    "fixed": "I work in a warehouse and I'm swamped with lifting boxes all day.",
+    "why": "You did not use the target phrase \"I'm swamped\".",
+    "on_task": true
+   },
+   "sec": 2.3
+  },
+  {
+   "said": "there are a lot of people on my team",
+   "want_ok": true,
+   "got": {
+    "ok": false,
+    "fixed": "There are a lot of people on my team, and I'm swamped today.",
+    "why": "You did not use the target phrase \"I'm swamped\".",
+    "on_task": true
+   },
+   "sec": 0.6
+  },
+  {
+   "said": "um i work in a hotel and uh i clean the rooms",
+   "want_ok": true,
+   "got": {
+    "ok": false,
+    "fixed": "I work in a hotel and I'm swamped with cleaning the rooms.",
+    "why": "You did not use the target phrase \"I'm swamped\".",
+    "on_task": true
+   },
+   "sec": 2.3
+  },
+  {
+   "said": "i like working with my team",
+   "want_ok": true,
+   "got": {
+    "ok": false,
+    "fixed": "I like working with my team, but I'm swamped today.",
+    "why": "You did not use the target phrase \"I'm swamped\".",
+    "on_task": true
+   },
+   "sec": 2.4
+  },
+  {
+   "said": "can you explain the new system to me",
+   "want_ok": true,
+   "got": null,
+   "sec": 10.0
+  },
+  {
+   "said": "it depends on the day",
+   "want_ok": true,
+   "got": null,
+   "sec": 10.0
+  },
+  {
+   "said": "i'm 30 and i work in a hotel",
+   "want_ok": true,
+   "got": {
+    "ok": false,
+    "fixed": "I'm 30 and I work in a hotel, and I'm swamped today.",
+    "why": "You did not use the target phrase \"I'm swamped\".",
+    "on_task": true
+   },
+   "sec": 0.7
+  },
+  {
+   "said": "the work is easier than before",
+   "want_ok": true,
+   "got": {
+    "ok": false,
+    "fixed": "The work is easier than before, but I'm swamped today.",
+    "why": "You did not use the target phrase \"I'm swamped\".",
+    "on_task": true
+   },
+   "sec": 0.5
+  },
+  {
+   "said": "i get bored in the afternoon because there are no customers",
+   "want_ok": true,
+   "got": {
+    "ok": false,
+    "fixed": "I get bored in the afternoon because there are no customers, but I'm swamped in the morning.",
+    "why": "You did not use the target phrase \"I'm swamped\".",
+    "on_task": true
+   },
+   "sec": 1.2
+  },
+  {
+   "said": "i have a stomach ache so i need to leave early",
+   "want_ok": true,
+   "got": {
+    "ok": false,
+    "fixed": "I'm swamped today, but I have a stomach ache, so I need to leave early.",
+    "why": "You did not use the target phrase \"I'm swamped\".",
+    "on_task": true
+   },
+   "sec": 1.2
+  },
+  {
+   "said": "that works for me but i can't come on friday",
+   "want_ok": true,
+   "got": {
+    "ok": false,
+    "fixed": "My week is busy. I'm swamped with meetings, but it's going well.",
+    "why": "This does not answer the question about your week.",
+    "on_task": false
+   },
+   "sec": 1.3
+  },
+  {
+   "said": "let me get back to you tomorrow about the meeting",
+   "want_ok": true,
+   "got": {
+    "ok": false,
+    "fixed": "My week is busy. I'm swamped with meetings, but it's going well.",
+    "why": "This does not answer the question about your week.",
+    "on_task": false
+   },
+   "sec": 0.6
+  },
+  {
+   "said": "could we push it to friday because i'm busy today",
+   "want_ok": true,
+   "got": {
+    "ok": false,
+    "fixed": "My week is busy. I'm swamped with meetings, but it's going well.",
+    "why": "This does not answer the question about your week.",
+    "on_task": false
+   },
+   "sec": 0.7
+  },
+  {
+   "said": "i wanted to follow up on the report from last week",
+   "want_ok": true,
+   "got": {
+    "ok": false,
+    "fixed": "My week is busy. I'm swamped with meetings, but it's going well.",
+    "why": "This does not answer the question about your week.",
+    "on_task": false
+   },
+   "sec": 0.7
+  },
+  {
+   "said": "sorry for the delay i was in a meeting",
+   "want_ok": true,
+   "got": {
+    "ok": false,
+    "fixed": "My week is busy. I'm swamped with meetings, but it's going well.",
+    "why": "This does not answer the question about your week.",
+    "on_task": false
+   },
+   "sec": 0.8
+  },
+  {
+   "said": "can you walk me through it one more time",
+   "want_ok": true,
+   "got": {
+    "ok": false,
+    "fixed": "My week is busy. I'm swamped with meetings, but it's going well.",
+    "why": "This does not answer the question about your week.",
+    "on_task": false
+   },
+   "sec": 0.5
+  }
+ ]
+}
