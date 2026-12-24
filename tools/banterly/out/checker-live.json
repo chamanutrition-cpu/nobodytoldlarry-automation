@@ -3,8 +3,8 @@
   "caught_pct": 100,
   "correct_marked_wrong_pct": 0,
   "no_answer": 0,
-  "median_sec": 3.4,
-  "slowest_sec": 3.4,
+  "median_sec": 1.0,
+  "slowest_sec": 1.0,
   "version": "v52",
   "celpip_link_opens": true
  },
@@ -15,10 +15,10 @@
    "got": {
     "ok": false,
     "fixed": "I am swamped because my boss gives me a lot of work.",
-    "why": "After \"boss\", say \"gives\". \"Work\" has no plural, so say \"a lot of work\".",
+    "why": "After \"my boss\", say \"gives\"; \"work\" is uncountable, so say \"a lot of work\" not \"many works\".",
     "on_task": true
    },
-   "sec": 3.4
+   "sec": 1.0
   },
   {
    "said": "i'm swamped this week because we have a big order",
