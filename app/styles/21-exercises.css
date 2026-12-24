@@ -29,3 +29,4 @@ body:has(#lFoot.note) .bp-teach,body:has(#lFoot.bad) .bp-teach,body:has(#lFoot.o
 .hbody{padding:16px}.hbody>b{display:block;font-size:20px;line-height:1.25;color:var(--ink)}.hbody p{margin:4px 0 14px;font-size:16px;color:#4A4568}.hbody .linkbtn{display:block;margin:8px auto 0;min-height:44px}
 .hqs{list-style:none;counter-reset:q;margin:16px 0 0;padding:0;display:grid;gap:10px}.hqs li{counter-increment:q;background:var(--viosoft,#EFECFF);border-radius:16px;padding:12px 14px}.hqs b{display:block;font-size:17px;color:var(--ink)}.hqs b::before{content:counter(q) ". "}.hqs span{font-size:15px;color:#4A4568}
 .hwords{text-align:center}.hwords b{display:block;font-size:28px;color:var(--ink)}
+.dhero>svg.banty{display:block;margin:0 auto}
