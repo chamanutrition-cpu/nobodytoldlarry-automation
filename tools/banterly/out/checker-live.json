@@ -3,9 +3,9 @@
   "caught_pct": 100,
   "correct_marked_wrong_pct": 0,
   "no_answer": 0,
-  "median_sec": 0.6,
-  "slowest_sec": 1.0,
-  "version": "v49"
+  "median_sec": 0.8,
+  "slowest_sec": 2.3,
+  "version": "v50"
  },
  "results": [
   {
@@ -14,10 +14,10 @@
    "got": {
     "ok": false,
     "fixed": "I am swamped because my boss gives me a lot of work.",
-    "why": "After \"boss\", say \"gives\"; also \"work\" is uncountable, so say \"a lot of work\".",
+    "why": "After \"boss\", say \"gives\", not \"give\". Also, say \"a lot of work\", not \"many works\".",
     "on_task": true
    },
-   "sec": 1.0
+   "sec": 2.3
   },
   {
    "said": "i'm swamped this week and i no have time",
@@ -25,10 +25,10 @@
    "got": {
     "ok": false,
     "fixed": "I'm swamped this week and I don't have time.",
-    "why": "Use \"don't have\" for negatives, not \"no have\".",
+    "why": "Say \"don't have\", not \"no have\", for a negative sentence.",
     "on_task": true
    },
-   "sec": 0.6
+   "sec": 0.8
   },
   {
    "said": "i'm swamped this week because we have a big order",
@@ -39,7 +39,7 @@
     "why": "",
     "on_task": true
    },
-   "sec": 0.6
+   "sec": 0.5
   },
   {
    "said": "honestly i'm swamped but friday works for me",
