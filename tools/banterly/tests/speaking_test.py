@@ -15,7 +15,8 @@ async def run():
         # clock that can be sped up for the full test
         await pg.add_init_script("(()=>{const D=Date.now.bind(Date),t0=D();window.__x=1;let off=0,last=D();Date.now=()=>{const n=D();off+=(n-last)*(window.__x-1);last=n;return n+off}})()")
         await pg.goto('http://localhost:8765/english/?go=celpip');await pg.wait_for_timeout(1300)
-        ok('the link opens the practice, no sign-up first',await pg.is_visible('#tpM') and not await pg.is_visible('#onb'));await shot()
+        ok('the link opens the practice, no sign-up first',await pg.is_visible('#tpM') and not await pg.is_visible('#onb'));await pg.wait_for_timeout(500)
+        ok('every task has a picture',await pg.evaluate("(async()=>{const a=[...document.querySelectorAll('.tpth')];a.forEach(x=>{const i=x.querySelector('img');if(i)i.loading='eager'});await new Promise(r=>setTimeout(r,900));return a.length===8&&a.every(x=>x.querySelector('svg')||x.querySelector('img').naturalWidth>0)})()"));await shot()
         await pg.evaluate("void (window.__chk=m=>{window.__last=m;return {parts:m.parts.map((x,i)=>i!==2),strength:'You gave three clear ideas.',fixes:/should to/.test(m.said)?[{said:'you should to arrive early',better:'you should arrive early',why:'After \"should\", use the verb alone.'},{said:'many question',better:'many questions',why:'Many things: add s.'},{said:'words they never said',better:'invented',why:'x'}]:[],stronger:'If I were you, I would arrive early on the first day, because the traffic is bad.',tip:'Add an example from your own first job.'}})")
         await pg.click('.tpr[data-i="0"]');await pg.wait_for_timeout(400);await shot()
         await pg.click('#lBtn');await pg.wait_for_timeout(300);ok('prepare clock runs','0:' in await pg.inner_text('#tpP'));await shot()
