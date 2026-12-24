@@ -18,7 +18,7 @@ async def run():
         await pg.evaluate("""(()=>{const o=__o;['I wake up at six and I go to work','I need English at work with customers','On the phone, people speaks fast'].forEach(m=>o.onMessage({message:m,role:'user',source:'user'}));__call().t0=Date.now()-110000;
           o.clientTools.save_session_notes({mode:'First hello',topic:'Talking to customers at work',corrections:'said: people speaks fast => better: People speak fast. | type: grammar',new_phrases:'Could you say that more slowly, please? || You ask someone to speak slowly || Could you say that more slowly, please? I am new here.',fluency_score:5});o.onDisconnect()})()""")
         await pg.wait_for_timeout(900);
-                await pg.click('#dPrac');await pg.wait_for_timeout(900);print('lesson open',await pg.evaluate("!!__ls()&&__ls().kind"),'card gone',await pg.locator('#helloCard').count()==0)
+        await pg.click('#dPrac');await pg.wait_for_timeout(900);print('lesson open',await pg.evaluate("!!__ls()&&__ls().kind"),'card gone',await pg.locator('#helloCard').count()==0)
         s=await pg.evaluate("(()=>{const s=JSON.parse(localStorage.ec_state);return [s.hello,s.need,s.helloN,s.mistakes.length]})()");print(s,'errs',errs)
         ok=s[0] and s[1]=='Talking to customers at work' and s[2]==1 and s[3]==1 and not errs and await pg.evaluate("__ls()&&__ls().kind")=='u2l'
         print('first_hello:','PASS' if ok else 'FAIL');await b.close()
