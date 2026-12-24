@@ -57,3 +57,5 @@ body:has(#lFoot.note) .bp-teach,body:has(#lFoot.bad) .bp-teach,body:has(#lFoot.o
 #helloTalk .hpic{display:none}
 .tpr{padding:8px 14px 8px 8px}.tpth{position:relative;flex:none;width:104px;height:66px}.tpth img,.tpth>svg{width:104px;height:66px;object-fit:cover;border-radius:13px;display:block}.tpth .tpn{position:absolute;left:-4px;top:-4px;width:28px;height:28px;font-size:14px;font-style:normal;border:2px solid #fff;box-sizing:content-box}
 .tpban{border-radius:18px;overflow:hidden;margin:0 0 12px}.tpban img{display:block;width:100%;aspect-ratio:16/8;object-fit:cover}
+.tpc{padding:0 12px 12px;overflow:hidden}.tpc img{display:block;width:calc(100% + 24px);max-width:none;margin:0 -12px 10px;aspect-ratio:16/10;object-fit:cover}
+.tpr,.tprow{justify-content:flex-start!important}.tpt{flex:1;min-width:0}

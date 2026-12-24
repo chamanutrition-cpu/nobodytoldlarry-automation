@@ -16,7 +16,7 @@ async def run():
         await pg.add_init_script("(()=>{const D=Date.now.bind(Date),t0=D();window.__x=1;let off=0,last=D();Date.now=()=>{const n=D();off+=(n-last)*(window.__x-1);last=n;return n+off}})()")
         await pg.goto('http://localhost:8765/english/?go=celpip');await pg.wait_for_timeout(1300)
         ok('the link opens the practice, no sign-up first',await pg.is_visible('#tpM') and not await pg.is_visible('#onb'));await pg.wait_for_timeout(500)
-        ok('every task has a picture',await pg.evaluate("(async()=>{const a=[...document.querySelectorAll('.tpth')];a.forEach(x=>{const i=x.querySelector('img');if(i)i.loading='eager'});await new Promise(r=>setTimeout(r,900));return a.length===8&&a.every(x=>x.querySelector('svg')||x.querySelector('img').naturalWidth>0)})()"));await shot()
+        ok('every task has a picture',await pg.evaluate("(async()=>{const a=[...document.querySelectorAll('.tpth')];a.forEach(x=>{const i=x.querySelector('img');if(i)i.loading='eager'});await new Promise(r=>setTimeout(r,900));return a.length===8&&a.every(x=>x.querySelector('img').naturalWidth>0)})()"));await shot()
         await pg.evaluate("void (window.__chk=m=>{window.__last=m;return {parts:m.parts.map((x,i)=>i!==2),strength:'You gave three clear ideas.',fixes:/should to/.test(m.said)?[{said:'you should to arrive early',better:'you should arrive early',why:'After \"should\", use the verb alone.'},{said:'many question',better:'many questions',why:'Many things: add s.'},{said:'words they never said',better:'invented',why:'x'}]:[],stronger:'If I were you, I would arrive early on the first day, because the traffic is bad.',tip:'Add an example from your own first job.'}})")
         await pg.click('.tpr[data-i="0"]');await pg.wait_for_timeout(400);await shot()
         await pg.click('#lBtn');await pg.wait_for_timeout(300);ok('prepare clock runs','0:' in await pg.inner_text('#tpP'));await shot()
@@ -31,8 +31,8 @@ async def run():
         for i,k in ((2,'pic'),(4,'opt'),(7,'svg')):
             await pg.click(f'.tpr[data-i="{i}"]');await pg.wait_for_timeout(500)
             if k=='opt':
-                await pg.click('#lBtn');await pg.wait_for_timeout(200);await shot();await pg.click('.tpc[data-k="1"]');await pg.click('#lBtn');await pg.wait_for_timeout(200);ok('persuade step shows the choice','Your choice' in await pg.inner_text('#lBody') and 'Persuade' in await pg.inner_text('#lBody'))
-            else: ok(k+' is visible',await pg.locator('.tpimg').is_visible())
+                await pg.click('#lBtn');await pg.wait_for_timeout(200);await shot();ok('both choices have a picture',await pg.evaluate("[...document.querySelectorAll('.tpc img')].filter(i=>i.naturalWidth>0).length")==2);await pg.click('.tpc[data-k="1"]');await pg.click('#lBtn');await pg.wait_for_timeout(200);ok('persuade step shows the choice','Your choice' in await pg.inner_text('#lBody') and 'Persuade' in await pg.inner_text('#lBody'))
+            else: ok(k+' is visible',await pg.evaluate("document.querySelector('.tpimg').naturalWidth>0"))
             await shot();await pg.click('#lX');await pg.wait_for_timeout(300)
         # typing + checker offline
         await pg.evaluate("window.__chkOff=1");await pg.click('.tpr[data-i="6"]');await pg.click('#lBtn');await pg.click('#lBtn');await pg.wait_for_timeout(200);await pg.click('#tpType');await pg.fill('#tpA','I agree because workers are tired and they need time with family every week');await pg.click('#lBtn');await pg.wait_for_timeout(700)
