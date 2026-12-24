@@ -22,6 +22,7 @@ run('iphone_rules.py', lambda t: [('all iPhone rules pass', 'iphone rules: all p
 run('warmup.py', lambda t: [('daily warm-up review runs before the lesson', 'banner True' in t and 'lesson open True' in t and 'errors []' in t)])
 run('first_hello.py', lambda t: [('first 2-minute talk works and opens lesson 1', 'first_hello: PASS' in t)])
 run('my_mistakes.py', lambda t: [('own mistakes come back and are checked', 'my_mistakes: PASS' in t)])
+run('speaking_test.py', lambda t: [('speaking test practice works', 'speaking_test: PASS' in t)])
 run('quests.py', lambda t: [('daily quest chest can be opened', 'opened 1 errors []' in t)])
 os.environ['UNITS']='a2-01'
 run('lesson_types.py', lambda t: [('all 1,000 lessons build and draw', 'same order:' in t)] + [(l, False) for l in t.splitlines() if l.startswith('FAIL ')])
