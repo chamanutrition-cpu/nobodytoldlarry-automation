@@ -42,7 +42,7 @@ function planItems(){const d=(S.days&&S.days[dkey()])||{},ns=nextStep(),out=[];
  const drills=[['shadow','🦜','Shadowing','shadow'],['qr','⚡','Quick Reply','quick'],['read','📖','Read aloud & compare','readrec']],p=uProg();
  const dr=drills.find(x=>!p[x[0]])||drills[new Date().getDate()%3];out.push({k:dr[0],i:dr[1],t:dr[2],done:!!d[dr[3]]});
  if(!p.talk&&S.path.l>=5)out.push({k:'talk',i:'🎙',t:'Talk challenge with Banty',done:!!d.talk});
- else if(due().length)out.push({k:'words',i:'📚',t:`Review ${Math.min(due().length,10)} phrases`,done:!!d.review});
+ else if(dueAll())out.push({k:'words',i:'📚',t:`Review ${Math.min(dueAll(),10)} cards`,done:!!d.review});
  else out.push({k:'talk2',i:'🎙',t:'5-minute chat with Banty',done:!!d.talk});
  return out}
 function renderPlan(){const el=$('#planCard');if(!el)return;const it=planItems(),n=it.filter(x=>x.done).length,k=dkey();

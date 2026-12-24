@@ -63,7 +63,7 @@ document.addEventListener('click',function(e){var el=e.target.closest&&e.target.
  say(el,LINES[Math.floor(Math.random()*LINES.length)])});
 
 /* hello once a day */
-function hello(){var S={};try{S=JSON.parse(localStorage.ec_state||'{}')}catch(e){}if(!S.onb)return;
+function hello(){if(location.hash&&location.hash!=='#home')return;var S={};try{S=JSON.parse(localStorage.ec_state||'{}')}catch(e){}if(!S.onb)return;
  var d=new Date().toDateString();try{if(localStorage.bl_hi===d)return;localStorage.bl_hi=d}catch(e){return}
  if(document.getElementById('call')&&!document.getElementById('call').classList.contains('hide'))return;
  var w=document.createElement('div');w.id='bhello';w.setAttribute('role','status');var l=live('lb-hi');l._say=performance.now()+1700;
@@ -71,7 +71,7 @@ function hello(){var S={};try{S=JSON.parse(localStorage.ec_state||'{}')}catch(e)
  b.textContent=(h<12?'Good morning':h<18?'Hi':'Good evening')+(S.name?', '+S.name:'')+'! Ready for today?';
  w.appendChild(b);w.appendChild(l);document.body.appendChild(w);
  w.addEventListener('click',function(){w.classList.add('out')});
- setTimeout(function(){w.classList.add('out')},3600);setTimeout(function(){w.remove()},4300)}
+ addEventListener('hashchange',function(){w.remove()},{once:true});setTimeout(function(){w.classList.add('out')},3600);setTimeout(function(){w.remove()},4300)}
 setTimeout(hello,1400);
 
 var q=0;new MutationObserver(function(){if(q)return;q=requestAnimationFrame(function(){q=0;lesson();react()})}).observe(document.body,{childList:true,subtree:true});

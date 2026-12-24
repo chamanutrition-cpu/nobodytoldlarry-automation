@@ -20,7 +20,7 @@ function helloFinish(me,mins){(me.clock||[]).forEach(clearTimeout);if(mins>=.6&&
 function helloDone(me,r,mins){const fx=(r&&r.fx||[]).slice(0,3),ok=!!S.hello,ph=r&&r.ph[0];
  $('#doneBody').innerHTML=`<div class="dhero pop">${bantySvg(110,ok?'party':'happy')}<h2>${ok?'You did it!':'Good start!'}</h2><p class="muted">${ok?'You had a real conversation in English.':'That was short. You can try again any time.'}</p></div>
  ${me.words?`<div class="card hwords"><b>${me.words} words</b><span>That is how much English you just said.</span></div>`:''}
- ${fx.length?`<h3 style="margin-top:18px">Say it like this next time</h3>${fx.map(fixCard).join('')}`:ok&&r?'<div class="card">Banty heard no clear mistakes in this talk.</div>':''}
+ ${fx.length?`<h3 style="margin-top:18px">Say it like this next time</h3>${fx.map(m=>fixCard(m)).join('')}`:ok&&r?'<div class="card">Banty heard no clear mistakes in this talk.</div>':''}
  ${ph?`<div class="card"><h3>A phrase for you</h3><div class="ph-row"><button class="hear sm" data-say="${esc(ph.p)}" aria-label="Hear it">🔊</button><div style="flex:1"><b>${esc(ph.p)}</b><div class="small muted">${esc(ph.m||'')}</div></div></div></div>`:''}
  ${S.need?`<div class="card"><b>Banty will remember where you need English most:</b><br>${esc(S.need.charAt(0).toUpperCase()+S.need.slice(1))}</div>`:''}
  <div class="card" id="dNerve"><b>How nervous do you feel now?</b>${me.opt.nb?`<span class="small muted"> · before the talk: ${me.opt.nb}/5</span>`:''}${nervHtml('dNerv')}<p class="small muted" id="dNerveMsg" style="margin:4px 0 0"></p></div>`}
