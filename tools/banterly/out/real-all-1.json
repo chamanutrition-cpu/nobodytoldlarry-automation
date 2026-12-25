@@ -1441,11 +1441,160 @@
      []
     ],
     "changed": true
+   },
+   "c1-39": {
+    "left": {},
+    "log": [
+     [
+      "L3"
+     ],
+     []
+    ],
+    "changed": true
+   },
+   "c2-13": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c1-35": {
+    "left": {},
+    "log": [
+     [
+      "L2"
+     ],
+     []
+    ],
+    "changed": true
+   },
+   "c2-18": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c2-16": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c2-19": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c2-14": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c2-23": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c2-24": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c2-25": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c2-26": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c2-21": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c2-22": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c2-27": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c2-28": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c2-29": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c2-33": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c2-06": {
+    "left": {},
+    "log": [
+     [
+      "L4"
+     ],
+     []
+    ],
+    "changed": true
+   },
+   "c2-30": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c2-35": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
    }
   }
  },
  "errors": [],
- "usd": 34.3188875,
+ "usd": 35.684753500000014,
  "el_chars": 0,
- "updated": 1798242129.4177074
+ "updated": 1798242171.6476758
 }
