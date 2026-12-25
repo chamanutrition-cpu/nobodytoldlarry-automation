@@ -356,6 +356,18 @@ def _old(path):
     try: return json.load(open(path))
     except Exception: return {}
 
+_NLOCK = __import__('threading').Lock(); _NLAST = [0]
+def next_story_n():
+    # Never reuse a number: two stories with one number overwrite each other's recording (A1 did this to A2).
+    with _NLOCK:
+        used = [int(m.group(1)) for f in os.listdir(APPAUDIO) for m in [re.match(r'p(\d+)\.json$', f)] if m]
+        for f in os.listdir(UNITS):
+            if f.endswith('.json') and f != 'index.json':
+                try: used += [x['n'] for x in json.load(open(os.path.join(UNITS, f))).get('story', []) if isinstance(x.get('n'), int)]
+                except Exception: pass
+        _NLAST[0] = max([2439, _NLAST[0]] + used) + 1
+        return _NLAST[0]
+
 def audio_unit(uid, F, Mv, keep=True, story_changed=None):
     u = json.load(open(os.path.join(UNITS, uid + '.json')))
     OLD = {}
@@ -391,7 +403,7 @@ def audio_unit(uid, F, Mv, keep=True, story_changed=None):
     SP = {}
     changed = False
     for pi, p in enumerate(u['story']):
-        if not isinstance(p.get('n'), int) or p['n'] < 2000: p['n'] = 2000 + unit_index(uid) * 2 + pi; changed = True
+        if not isinstance(p.get('n'), int) or p['n'] < 2000: p['n'] = next_story_n(); changed = True
         n = p['n']; SP[n] = {}
         import hashlib
         h = hashlib.md5(p['text'].encode()).hexdigest()[:10]; old = _old(os.path.join(APPAUDIO, f'p{n}.json')) if keep else {}

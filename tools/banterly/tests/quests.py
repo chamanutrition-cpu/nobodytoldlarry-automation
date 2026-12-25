@@ -12,7 +12,7 @@ async def m():
       if o: await o[min(2,len(o)-1)].click()
       await pg.click('#onbBtn');await pg.wait_for_timeout(250)
     await pg.wait_for_timeout(500)
-    await pg.evaluate("""(()=>{const k=new Date().toISOString().slice(0,10);const S=JSON.parse(localStorage.ec_state);S.days=S.days||{};S.days[k]={lesson:1};S.warmDay=k;localStorage.ec_state=JSON.stringify(S)})()""")
+    await pg.evaluate("""(()=>{const z=new Date(),k=new Date(z-z.getTimezoneOffset()*6e4).toISOString().slice(0,10);const S=JSON.parse(localStorage.ec_state);S.days=S.days||{};S.days[k]={lesson:1};S.warmDay=k;localStorage.ec_state=JSON.stringify(S)})()""")
     await pg.reload();await pg.wait_for_timeout(1200)
     
     n=await pg.evaluate("document.querySelectorAll('.qclaim').length");print('claimable',n)
