@@ -1,1 +1,1 @@
-{"run": "remix-all-1", "steps": ["remix"], "max_usd": 86}
+{"run": "remix-all-2", "steps": ["remix", "reopen"], "max_usd": 19}

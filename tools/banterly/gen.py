@@ -412,7 +412,7 @@ def audio_unit(uid, F, Mv, keep=True, story_changed=None):
         if not isinstance(p.get('n'), int) or p['n'] < 2000: p['n'] = next_story_n(); changed = True
         n = p['n']; SP[n] = {}
         import hashlib
-        h = hashlib.md5(p['text'].encode()).hexdigest()[:10]; old = _old(os.path.join(APPAUDIO, f'p{n}.json')) if keep else {}
+        h = hashlib.md5(p['text'].encode()).hexdigest()[:10]; changed = changed or p.get('h') != h; p['h'] = h; old = _old(os.path.join(APPAUDIO, f'p{n}.json')) if keep else {}
         if old and (old.get('_h') == h or (not old.get('_h') and story_changed is not None and pi not in story_changed)):
             SP[n] = dict(old); SP[n]['_h'] = h; continue
         SP[n]['_h'] = h
@@ -440,6 +440,9 @@ def step_remix():
     ids = [i for i in ids if REQ.get('redo') or not os.path.exists(os.path.join(REMIX, i + '.json'))]
     def save(uid, u): json.dump(u, open(os.path.join(REMIX, uid + '.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     LOG['steps']['remix'] = remix.run_all(sys.modules[__name__], ids, A, save, float(REQ.get('max_usd', 5))); save_log()
+def step_reopen():
+    import remix
+    LOG['steps']['reopen'] = remix.reopen(sys.modules[__name__], REMIX); save_log()
 def step_remix_apply():
     """Moves checked text into the app together with its recordings, unit by unit."""
     F, Mv = voices(); ids = REQ.get('ids') or sorted(f[:-5] for f in os.listdir(REMIX) if f.endswith('.json')); res = {}; M = load_map(); t0 = time.time()
@@ -534,7 +537,7 @@ def step_phrases():
 if __name__ == '__main__':
     for st in REQ.get('steps', []):
         print('==== step', st, flush=True)
-        try: {'check': step_check, 'map': step_map, 'units': step_units, 'audio': step_audio, 'index': write_index, 'fix': step_fix, 'phrases': step_phrases, 'remix': step_remix, 'remix_apply': step_remix_apply}[st]()
+        try: {'check': step_check, 'map': step_map, 'units': step_units, 'audio': step_audio, 'index': write_index, 'fix': step_fix, 'phrases': step_phrases, 'remix': step_remix, 'reopen': step_reopen, 'remix_apply': step_remix_apply}[st]()
         except Exception as e: err(f'step {st}: {e}')
     LOG['finished'] = time.time(); LOG['usd'] = round(LOG['usd'], 3); save_log()
     print('DONE usd', LOG['usd'], 'el_chars', LOG['el_chars'], flush=True)

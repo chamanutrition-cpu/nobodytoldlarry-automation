@@ -54,7 +54,7 @@ Return ONE JSON object only: {"d","lessons","story","listen","retell"}.
 - x: three small games about THIS scene: "next": {"q": a question asked after the learner has heard ONLY lines 1 and 2 (mention nothing from later lines), "o": [what really happens or is said in line 3 or 4 of the scene, wrong, wrong]},
   "lie": {"o": [one FALSE statement about the scene, a true one, a true one], "exp": short reason}, "where": {"audio": one or two sentences said by a new person in a new place, full of clues, never naming the place or job, "q": "Where is this person?" or "Who is speaking?" or "What just happened?", "o": [right, wrong, wrong]}.
 - story: exactly 2 stories with NOTHING in common: different people, place, time, mood. Follow the FORM, NAMES and ENDING given for each. Fields: title (makes you curious), text, hard (3-5 words from the text), q (3 questions, 3 options, correct first, at least one about why or feelings).
-  Use at least 4 of the 10 phrases in each story, where they fit. Vary the way you open: with a sound, a question, an object, speech, a fact, an action.
+  Use at least 4 of the 10 phrases in each story, where they fit. Open with speech, a question, an object, a fact, an action or a strange detail. Never open with a sound effect (Beep, Click, Tap...).
 - listen: exactly 3 items with letters K and L (or only one of them), each a different kind: announcement, ad, podcast clip, voicemail, phone call, weather report, game commentary, tour, prank, instructions. Fields t, lines, q (exactly 3). New places again.
 - retell: {"t": "Retell: <title of story 1>", "brief"}: instructions for the voice coach, written like the current unit's retell call: the facts of story 1 in order for the coach only, ask the learner to tell it, one short follow-up at a time, do not tell the story yourself, and the level advice.
 
@@ -79,7 +79,7 @@ def check(u, A, validate):
     e = validate(u)
     if e: return e
     txt = json.dumps([u['lessons'], u['story'], u['listen']])
-    if len(WEEK.findall(txt)) > 2: e.append(f'{len(WEEK.findall(txt))} weekday names, use at most one')
+    if len(WEEK.findall(txt)) > (12 if WEEK.search(json.dumps(u['P'])) or 'monday' in json.dumps(u['P']) or 'day' in u['t'].lower() or 'week' in u['t'].lower() else 2): e.append(f'{len(WEEK.findall(txt))} weekday names, use at most one')
     rx = [re.compile('(' + p['k'] + r')\b', re.I) for p in u['P']]; fix = lambda t: t.replace('\u2019', "'").replace('\u2018', "'")
     for i, L in enumerate(u['lessons']):
         for p in L['ph']:
@@ -153,7 +153,7 @@ def run_all(G, ids, ALLA, save, max_usd):
         return ok
     P = {u: prompt(u, ALLA[u], G) for u in ids}; cur = {u: p[0] for u, p in P.items()}
     if not room('write', len(ids), .22): return {}
-    for u, t in batch(G, {u: (p[1], p[2], 32000) for u, p in P.items()}, 'write').items():
+    for u, t in batch(G, {u: (p[1], p[2], 60000) for u, p in P.items()}, 'write').items():
         try: new[u] = G.parse_json(t)
         except Exception as x: G.err(f'{u}: not JSON {x!r}'[:200])
     def look(u):
@@ -179,3 +179,34 @@ def run_all(G, ids, ALLA, save, max_usd):
             except Exception: new[u] = json.loads(old); n[u] = -1
             save(u, merged(cur[u], new[u], ALLA[u]))
     return {u: (f'ok, {n[u]} edits' if u in n else 'FAILED ' + str(bad.get(u, ['no answer'])[:3])) for u in ids}
+
+SOUND = re.compile(r"^\W*(?:[A-Za-z]+(?:-[a-z]+)?[,.!…\s]*){1,4}[.!…]")
+def sound(t):
+    f = re.split(r'(?<=[.!?…])\s', t.strip())[0]; w = re.findall(r"[A-Za-z']+", f)
+    return 0 < len(w) <= 4 and (len(set(x.lower() for x in w)) == 1 and len(w[0]) > 2 and w[0].lower() not in ('dear', 'day', 'hello', 'listen', 'wait', 'stop', 'nobody', 'everyone', 'ladies', 'welcome', 'help', 'silence', 'imagine', 'nothing', 'yes'))
+KINDS = ['someone speaking', 'a surprising object', 'a question', 'a strange fact about the main person', 'an action in the middle of the story', 'a rule, a sign or a note', 'the weather or light in one short picture', 'a number']
+def reopen(G, folder, keep_every=6):
+    """Too many stories opened with a sound effect. Gives most of them another kind of first line."""
+    J = []; n = 0
+    for f in sorted(os.listdir(folder)):
+        if not f.endswith('.json'): continue
+        u = json.load(open(os.path.join(folder, f)))
+        for i, s in enumerate(u['story']):
+            if sound(s['text']):
+                n += 1
+                if n % keep_every: J.append({'id': f"{u['id']}#{i}", 'level': u['lv'], 'form': s['form'], 'open_with': KINDS[n % len(KINDS)], 'text': s['text'], 'questions': [q['q'] for q in s['q']]})
+    print('sound openings', n, 'to change', len(J), flush=True); done = 0
+    for k in range(0, len(J), 15):
+        part = J[k:k + 15]
+        try: ans = G.parse_json(G.ask([{'type': 'text', 'text': 'Each story opens with a sound effect; too many stories do that. Rewrite ONLY the beginning (the sound and the one or two sentences that explain it) so it opens the way open_with says, in the same voice, level and form. The rest must still make sense and the questions must still have their answers. If a question asks about that first sound, keep the sound but place it later. Return ONLY JSON: [{"id": "...", "old": "exact start of the text you replace, copied character by character", "new": "the new beginning"}]'}], json.dumps(part, ensure_ascii=False), 12000, f'reopen {k}'))
+        except Exception as e: G.err(f'reopen {k}: {e!r}'[:200]); continue
+        for a in ans:
+            try:
+                uid, i = a['id'].split('#'); f = os.path.join(folder, uid + '.json'); u = json.load(open(f)); s = u['story'][int(i)]
+                if not s['text'].startswith(a['old']) or len(a['old']) > 400: continue
+                t = a['new'].rstrip() + (a['old'][len(a['old'].rstrip()):] or '') + s['text'][len(a['old']):]
+                rx = [re.compile('(' + p['k'] + r')\b', re.I) for p in u['P']]
+                if sum(bool(r.search(t)) for r in rx) < 3 or sound(t) or re.match(r'\W*On\b', t): continue
+                s['text'] = s['read'] = t; json.dump(u, open(f, 'w'), ensure_ascii=False, separators=(',', ':')); done += 1
+            except Exception: pass
+    return f'{done} of {len(J)} changed'
