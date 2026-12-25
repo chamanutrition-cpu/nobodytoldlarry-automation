@@ -1,0 +1,33 @@
+{
+ "run": "lumbli-lines",
+ "request": {
+  "run": "lumbli-lines",
+  "steps": [
+   "audio"
+  ],
+  "missing": true,
+  "ids": [
+   "a1-01",
+   "a1-07",
+   "a1-20",
+   "a2-08",
+   "a2-10"
+  ],
+  "max_usd": 1
+ },
+ "started": 1798218254.4464624,
+ "steps": {
+  "audio": {
+   "a1-01": 1,
+   "a1-07": 1,
+   "a1-20": 3,
+   "a2-08": 1,
+   "a2-10": 1
+  }
+ },
+ "errors": [],
+ "usd": 0.0,
+ "el_chars": 396,
+ "updated": 1798218256.0966034,
+ "finished": 1798218256.0965965
+}
