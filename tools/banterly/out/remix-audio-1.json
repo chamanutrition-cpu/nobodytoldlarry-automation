@@ -1,0 +1,25 @@
+{
+ "run": "remix-audio-1",
+ "request": {
+  "run": "remix-audio-1",
+  "steps": [
+   "blind",
+   "remix_apply",
+   "phrases"
+  ],
+  "max_usd": 12,
+  "tts_model": "eleven_v4_turbo",
+  "tts_parallel": 10,
+  "max_minutes": 270
+ },
+ "started": 1798166023.750518,
+ "steps": {
+  "batches": {
+   "blind": "msgbatch_01N5tPFxGP5ZYbkPqMbL8YW2"
+  }
+ },
+ "errors": [],
+ "usd": 0.0,
+ "el_chars": 0,
+ "updated": 1798166026.1825979
+}
