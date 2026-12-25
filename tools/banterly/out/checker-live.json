@@ -3,9 +3,9 @@
   "caught_pct": 100,
   "correct_marked_wrong_pct": 0,
   "no_answer": 0,
-  "median_sec": 2.5,
-  "slowest_sec": 2.5,
-  "version": "v59",
+  "median_sec": 2.3,
+  "slowest_sec": 2.3,
+  "version": "v60",
   "celpip_link_opens": true
  },
  "results": [
@@ -15,10 +15,10 @@
    "got": {
     "ok": false,
     "fixed": "I am swamped because my boss gives me a lot of work.",
-    "why": "After \"boss\", say \"gives\", not \"give\". Say \"a lot of work\", not \"many works\".",
+    "why": "After \"boss\", say \"gives\", not \"give\". Also, say \"a lot of work\" for \"many works\".",
     "on_task": true
    },
-   "sec": 2.5
+   "sec": 2.3
   },
   {
    "said": "i'm swamped this week because we have a big order",
@@ -29,7 +29,7 @@
     "why": "",
     "on_task": true
    },
-   "sec": 0.4
+   "sec": 0.5
   }
  ]
 }
