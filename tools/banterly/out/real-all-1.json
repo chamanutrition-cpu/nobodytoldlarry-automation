@@ -359,11 +359,178 @@
      []
     ],
     "changed": true
+   },
+   "a1-15": {
+    "left": {},
+    "log": [
+     [
+      "L2"
+     ],
+     []
+    ],
+    "changed": true
+   },
+   "a2-12": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "a2-04": {
+    "left": {},
+    "log": [
+     [
+      "L2"
+     ],
+     []
+    ],
+    "changed": true
+   },
+   "a1-11": {
+    "left": {},
+    "log": [
+     [
+      "L1"
+     ],
+     [
+      "L1"
+     ],
+     []
+    ],
+    "changed": true
+   },
+   "a2-13": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "a2-16": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "a2-05": {
+    "left": {},
+    "log": [
+     [
+      "L3"
+     ],
+     []
+    ],
+    "changed": true
+   },
+   "a2-09": {
+    "left": {},
+    "log": [
+     [
+      "L5"
+     ],
+     []
+    ],
+    "changed": true
+   },
+   "a2-11": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b1-03": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "a2-19": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "a2-06": {
+    "left": {},
+    "log": [
+     [
+      "L5"
+     ],
+     []
+    ],
+    "changed": true
+   },
+   "b1-02": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "a2-10": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "a2-18": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "a2-15": {
+    "left": {},
+    "log": [
+     [
+      "L2"
+     ],
+     []
+    ],
+    "changed": true
+   },
+   "a2-14": {
+    "left": {},
+    "log": [
+     [
+      "L2"
+     ],
+     []
+    ],
+    "changed": true
+   },
+   "b1-01": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b1-07": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b1-10": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
    }
   }
  },
  "errors": [],
- "usd": 21.3687989,
+ "usd": 23.681620900000006,
  "el_chars": 0,
- "updated": 1798241764.2671943
+ "updated": 1798241831.8974347
 }
