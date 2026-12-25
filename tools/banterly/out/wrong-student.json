@@ -11,8 +11,8 @@
    "lesson": 1,
    "step": "say",
    "kind": "swapped",
-   "said": "I usually get up seven, but not on Sundays.",
-   "target": "I usually get up at seven, but not on Sundays.",
+   "said": "I usually get up seven, even in summer.",
+   "target": "I usually get up at seven, even in summer.",
    "app": "Close! I did not hear: \u201cat\u201d\n\nSay it again with every word, or continue.",
    "fail": false
   },
@@ -21,8 +21,8 @@
    "lesson": 1,
    "step": "say",
    "kind": "swapped",
-   "said": "I go bed early on work nights.",
-   "target": "I go to bed early on work nights.",
+   "said": "I go bed early because I drive all day.",
+   "target": "I go to bed early because I drive all day.",
    "app": "Close! I did not hear: \u201cto\u201d\n\nSay it again with every word, or continue.",
    "fail": false
   },
@@ -31,7 +31,7 @@
    "lesson": 1,
    "step": "mine",
    "kind": "wrong",
-   "said": "I usually get up at seven because she go yesterday and he don't has no informations",
+   "said": "I go to bed early because she go yesterday and he don't has no informations",
    "app": "Almost! Look at the better sentence\n\nThen say it out loud.",
    "fail": false
   },
@@ -40,7 +40,7 @@
    "lesson": 1,
    "step": "mine",
    "kind": "nonsense",
-   "said": "I usually get up at seven banana window seven quickly the under blue yes",
+   "said": "I go to bed early banana window seven quickly the under blue yes",
    "app": "Almost! Look at the better sentence\n\nThen say it out loud.",
    "fail": false
   },
@@ -58,8 +58,8 @@
    "lesson": 2,
    "step": "say",
    "kind": "swapped",
-   "said": "I always have breakfast home with a cup of tea.",
-   "target": "I always have breakfast at home with a cup of tea.",
+   "said": "I always have breakfast home before the bus.",
+   "target": "I always have breakfast at home before the bus.",
    "app": "Close! I did not hear: \u201cat\u201d\n\nSay it again with every word, or continue.",
    "fail": false
   },
@@ -95,9 +95,9 @@
    "lesson": 3,
    "step": "say",
    "kind": "swapped",
-   "said": "How often do you swimming?",
-   "target": "How often do you go swimming?",
-   "app": "Close! I did not hear: \u201cgo\u201d\n\nSay it again with every word, or continue.",
+   "said": "How often do you ride bike?",
+   "target": "How often do you ride your bike?",
+   "app": "Close! I did not hear: \u201cyour\u201d\n\nSay it again with every word, or continue.",
    "fail": false
   },
   {
@@ -132,9 +132,9 @@
    "lesson": 4,
    "step": "say",
    "kind": "swapped",
-   "said": "On weekdays, I eat lunch the hospital.",
-   "target": "On weekdays, I eat lunch at the hospital.",
-   "app": "Close! I did not hear: \u201cat\u201d\n\nSay it again with every word, or continue.",
+   "said": "On weekdays, I build rooms out snow.",
+   "target": "On weekdays, I build rooms out of snow.",
+   "app": "Close! I did not hear: \u201cof\u201d\n\nSay it again with every word, or continue.",
    "fail": false
   },
   {
@@ -142,7 +142,7 @@
    "lesson": 4,
    "step": "mine",
    "kind": "wrong",
-   "said": "On weekdays, I because she go yesterday and he don't has no informations",
+   "said": "Once or twice a week because she go yesterday and he don't has no informations",
    "app": "Almost! Look at the better sentence\n\nThen say it out loud.",
    "fail": false
   },
@@ -151,7 +151,7 @@
    "lesson": 4,
    "step": "mine",
    "kind": "nonsense",
-   "said": "On weekdays, I banana window seven quickly the under blue yes",
+   "said": "Once or twice a week banana window seven quickly the under blue yes",
    "app": "Almost! Look at the better sentence\n\nThen say it out loud.",
    "fail": false
   },
@@ -196,9 +196,9 @@
    "lesson": 5,
    "step": "say",
    "kind": "swapped",
-   "said": "After work, I usually go the park.",
-   "target": "After work, I usually go to the park.",
-   "app": "Close! I did not hear: \u201cto\u201d\n\nSay it again with every word, or continue.",
+   "said": "After work, I usually sit the garden.",
+   "target": "After work, I usually sit in the garden.",
+   "app": "Close! I did not hear: \u201cin\u201d\n\nSay it again with every word, or continue.",
    "fail": false
   },
   {
