@@ -681,11 +681,177 @@
      []
     ],
     "changed": true
+   },
+   "b1-29": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b1-08": {
+    "left": {
+     "L5": "Taught phrase says 'diary' but the line says 'calendar'; confusing mismatch."
+    },
+    "log": [
+     [
+      "L5"
+     ],
+     [
+      "L5"
+     ],
+     [
+      "L5"
+     ]
+    ],
+    "changed": true
+   },
+   "b1-34": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b1-19": {
+    "left": {},
+    "log": [
+     [
+      "L3"
+     ],
+     []
+    ],
+    "changed": true
+   },
+   "b1-36": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b1-33": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b1-39": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b1-30": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b1-40": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b1-13": {
+    "left": {},
+    "log": [
+     [
+      "L1",
+      "L2"
+     ],
+     []
+    ],
+    "changed": true
+   },
+   "b1-37": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b1-38": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b2-02": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b1-18": {
+    "left": {},
+    "log": [
+     [
+      "L2"
+     ],
+     []
+    ],
+    "changed": true
+   },
+   "b1-32": {
+    "left": {},
+    "log": [
+     [
+      "L5"
+     ],
+     []
+    ],
+    "changed": true
+   },
+   "b2-03": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b2-05": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b2-06": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b2-07": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b2-01": {
+    "left": {},
+    "log": [
+     [
+      "L2"
+     ],
+     []
+    ],
+    "changed": true
    }
   }
  },
  "errors": [],
- "usd": 25.343256100000005,
+ "usd": 27.4814801,
  "el_chars": 0,
- "updated": 1798241886.1925488
+ "updated": 1798241942.8144176
 }
