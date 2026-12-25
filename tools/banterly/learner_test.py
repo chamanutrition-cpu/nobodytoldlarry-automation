@@ -67,7 +67,8 @@ def data_check(uid):
     except FileNotFoundError: P.append('audio packs not made yet')
     for pi, st in enumerate(u['story']):
         f = os.path.join(APP, 'audio', f"p{st.get('n')}.json")
-        if not os.path.exists(f): P.append(f'story {pi+1} audio pack p{st.get("n")} missing')
+        if not os.path.exists(f): P.append(f'story {pi+1} audio pack p{st.get("n")} missing'); continue
+        if json.load(open(f)).get('_h') != __import__('hashlib').md5(st['text'].encode()).hexdigest()[:10]: P.append(f'story {pi+1}: the recording belongs to another text')
 
 # ---------------- 2. play-through ----------------
 STEP = open(os.path.join(T, 'step.js')).read(); SR = open(os.path.join(T, 'fake_sr.js')).read(); MOCK = open(os.path.join(T, 'mock_el.js')).read()
@@ -228,6 +229,16 @@ def img_block(p):
     return {'type': 'image', 'source': {'type': 'base64', 'media_type': 'image/jpeg', 'data': base64.b64encode(b.getvalue()).decode()}}
 
 JOURNEYS = []
+def whole_course():
+    """One reader sees a short line about EVERY unit together, so sameness across the course cannot hide."""
+    import anthropic, glob
+    rows = []
+    for f in sorted(glob.glob(os.path.join(CD, 'units', '*-*.json'))):
+        u = json.load(open(f)); rows.append(f"{u['id']} | " + '; '.join(f"{L['t']} ({L['day']})" for L in u['lessons']) + ' | ' + ' || '.join(f"{x['title']}: {x['text'][:110]} ... {x['text'][-90:]}" for x in u['story']))
+    m = anthropic.Anthropic(api_key=os.environ['ANTHROPIC_API_KEY'], timeout=900).messages.create(model=MODEL, max_tokens=6000, system='You check a whole English course for repetition. Be strict and concrete.', messages=[{'role': 'user', 'content': 'List what repeats across units: plots, places, people, endings, jokes, openings. For each: the unit ids and what to change. Then a score 0-10 for variety. Plain markdown, under 500 words.\n\n' + '\n'.join(rows)}])
+    pi, po = PRICE.get(MODEL, (2.0, 10.0)); LOG['usd'] += (m.usage.input_tokens * pi + m.usage.output_tokens * po) / 1e6
+    LOG['whole_course'] = ''.join(b.text for b in m.content if getattr(b, 'type', '') == 'text')
+
 def journeys():
     import glob
     sd = os.path.join(OUT, 'shots', RUN)
@@ -266,6 +277,7 @@ def report():
                   '**Boring:** ' + '; '.join(j.get('boring_parts', [])), '', f"**Would I pay?** {j.get('would_pay')}", '',
                   f"**I would quit because:** {j.get('would_quit_because')}", '', f"**Compared to other apps:** {j.get('compared_to')}", '',
                   f"**One change that would make me stay:** {j.get('one_change')}"]
+    if LOG.get('whole_course'): L += ['', '## The whole course together: what repeats', '', LOG['whole_course']]
     if LOG['errors']: L += ['', '## Tester errors', ''] + [f'- {e}' for e in LOG['errors']]
     open(os.path.join(OUT, f'learner-test-{RUN}.md'), 'w').write('\n'.join(L))
     json.dump({'log': LOG, 'units': R, 'journeys': JOURNEYS}, open(os.path.join(OUT, f'learner-test-{RUN}.json'), 'w'), indent=1, ensure_ascii=False)
@@ -280,4 +292,7 @@ if __name__ == '__main__':
         if REQ.get('play', True): asyncio.run(play_all())
         if fut: fut.result()
     if os.environ.get('ANTHROPIC_API_KEY') and REQ.get('journey', True): journeys()
+    if os.environ.get('ANTHROPIC_API_KEY') and REQ.get('whole_course', True):
+        try: whole_course()
+        except Exception as e: LOG['errors'].append(f'whole course: {e!r}'[:300])
     report()
