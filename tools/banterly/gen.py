@@ -446,6 +446,16 @@ def step_reopen():
 def step_blind():
     import remix
     LOG['steps']['blind'] = remix.blind(sys.modules[__name__], REMIX, float(REQ.get('max_usd', 5))); save_log()
+    n = 0  # the same answer choices go into the units the app uses; choices are never spoken, so no new recordings
+    for f in sorted(os.listdir(REMIX)):
+        if not f.endswith('.json'): continue
+        a = json.load(open(os.path.join(REMIX, f))); g = os.path.join(UNITS, f); b = json.load(open(g))
+        if a['story'][0]['text'] != b['story'][0]['text']: continue
+        for path, _, _ in remix.questions(a):
+            x, y = remix.at(a, path), remix.at(b, path)
+            if x != y: y[:] = x; n += 1
+        json.dump(b, open(g, 'w'), ensure_ascii=False, separators=(',', ':'))
+    LOG['steps']['blind_to_app'] = n; save_log()
 def step_remix_apply():
     """Moves checked text into the app together with its recordings, unit by unit."""
     F, Mv = voices(); ids = REQ.get('ids') or sorted(f[:-5] for f in os.listdir(REMIX) if f.endswith('.json')); res = {}; M = load_map(); t0 = time.time()
@@ -462,6 +472,7 @@ def step_remix_apply():
                     if x['id'] == uid: x['d'] = json.load(open(f))['d']
         except Exception as e: open(f, 'w').write(old); res[uid] = 'error'; err(f'apply {uid}: {e}')
         print('apply', uid, res[uid], 'chars', LOG['el_chars'], flush=True); LOG['steps']['remix_apply'] = res; save_log()
+        if len(res) % 25 == 0: json.dump(M, open(MAP_F, 'w'), indent=1); checkpoint(f'{len(res)} rewritten units recorded')
     json.dump(M, open(MAP_F, 'w'), indent=1)
 
 def step_audio():

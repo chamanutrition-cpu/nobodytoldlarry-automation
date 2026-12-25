@@ -1,1 +1,1 @@
-{"run": "remix-audio-1", "steps": ["blind", "remix_apply", "phrases"], "max_usd": 12, "tts_model": "eleven_v4_turbo", "tts_parallel": 10, "max_minutes": 270}
+{"run": "remix-audio-2", "steps": ["remix_apply", "phrases"], "tts_model": "eleven_v4_turbo", "tts_parallel": 10, "max_minutes": 240, "checkpoint": true}
