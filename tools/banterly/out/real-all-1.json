@@ -1145,11 +1145,157 @@
      []
     ],
     "changed": true
+   },
+   "c1-07": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c1-13": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c1-11": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c1-14": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c1-06": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c1-15": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c1-18": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c1-17": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c1-16": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b2-33": {
+    "left": {},
+    "log": [
+     [
+      "L1"
+     ],
+     []
+    ],
+    "changed": true
+   },
+   "c1-20": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c1-24": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c1-25": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c1-23": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c1-26": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c1-21": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b2-36": {
+    "left": {},
+    "log": [
+     [
+      "L5"
+     ],
+     []
+    ],
+    "changed": true
+   },
+   "c1-27": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c1-29": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c1-30": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
    }
   }
  },
  "errors": [],
- "usd": 30.867548099999997,
+ "usd": 32.615386099999995,
  "el_chars": 0,
- "updated": 1798242030.9934757
+ "updated": 1798242076.6941137
 }
