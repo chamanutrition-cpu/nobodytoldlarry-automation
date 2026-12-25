@@ -437,19 +437,9 @@ def all_ids(): return [x['id'] for lv in ORDER for ch in load_map()['levels'].ge
 def step_remix():
     import remix; os.makedirs(REMIX, exist_ok=True)
     ALL = all_ids(); A = remix.assign(ALL); ids = REQ.get('ids') or ALL; res = {}; t0 = time.time()
-    def one(uid):
-        f = os.path.join(REMIX, uid + '.json')
-        if os.path.exists(f) and not REQ.get('redo'): return 'exists'
-        if LOG['usd'] > float(REQ.get('max_usd', 5)): return 'stopped: cost limit'
-        if (time.time() - t0) / 60 > float(REQ.get('max_minutes', 280)): return 'stopped: time'
-        u, n = remix.write(uid, A[uid], sys.modules[__name__]); json.dump(u, open(f, 'w'), ensure_ascii=False, separators=(',', ':')); return f'ok, {n} edits'
-    with cf.ThreadPoolExecutor(int(REQ.get('parallel', 6))) as ex:
-        futs = {ex.submit(one, i): i for i in ids}
-        for k, fu in enumerate(cf.as_completed(futs)):
-            i = futs[fu]
-            try: res[i] = fu.result()
-            except Exception as e: res[i] = 'error'; err(f'remix {i}: {e}')
-            print('remix', i, res[i], f'usd={LOG["usd"]:.2f}', flush=True); LOG['steps']['remix'] = res; save_log()
+    ids = [i for i in ids if REQ.get('redo') or not os.path.exists(os.path.join(REMIX, i + '.json'))]
+    def save(uid, u): json.dump(u, open(os.path.join(REMIX, uid + '.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+    LOG['steps']['remix'] = remix.run_all(sys.modules[__name__], ids, A, save, float(REQ.get('max_usd', 5))); save_log()
 def step_remix_apply():
     """Moves checked text into the app together with its recordings, unit by unit."""
     F, Mv = voices(); ids = REQ.get('ids') or sorted(f[:-5] for f in os.listdir(REMIX) if f.endswith('.json')); res = {}; M = load_map(); t0 = time.time()

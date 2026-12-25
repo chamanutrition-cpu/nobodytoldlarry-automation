@@ -51,7 +51,7 @@ Return ONE JSON object only: {"d","lessons","story","listen","retell"}.
   Options "o": exactly 3 different ones, the CORRECT one FIRST, wrong ones believable (never silly, never obvious). gist asks why, what someone wants or feels, or what will happen, not only where or who.
   Write notice questions in different ways (When would you say it? Who would say it? Which reply fits? What does it NOT mean?), not always "means". rev and revl review earlier lessons of the unit in a new situation (in lesson 1: useful English for this level).
   play.sit: a role-play in a lively situation outside home and office. mine.q: a question about the learner's own opinion, memory or imagination, easy to answer, nothing private. Do not start questions with "Think of". Each ex must use the phrase in its ph.
-- x: three small games about THIS scene: "next": {"q": a question asked after hearing only the first two lines (what happens or is said next?), "o": [right, wrong, wrong]},
+- x: three small games about THIS scene: "next": {"q": a question asked after the learner has heard ONLY lines 1 and 2 (mention nothing from later lines), "o": [what really happens or is said in line 3 or 4 of the scene, wrong, wrong]},
   "lie": {"o": [one FALSE statement about the scene, a true one, a true one], "exp": short reason}, "where": {"audio": one or two sentences said by a new person in a new place, full of clues, never naming the place or job, "q": "Where is this person?" or "Who is speaking?" or "What just happened?", "o": [right, wrong, wrong]}.
 - story: exactly 2 stories with NOTHING in common: different people, place, time, mood. Follow the FORM, NAMES and ENDING given for each. Fields: title (makes you curious), text, hard (3-5 words from the text), q (3 questions, 3 options, correct first, at least one about why or feelings).
   Use at least 4 of the 10 phrases in each story, where they fit. Vary the way you open: with a sound, a question, an object, speech, a fact, an action.
@@ -72,7 +72,7 @@ def merged(cur, new, A):
     for i, s in enumerate(new['story']):
         s = dict(s); s['level'] = lv; s['read'] = s['text']; s['n'] = cur['story'][i]['n']; s['v'] = A['voice'][i]; s['form'] = A['forms'][i].split(':')[0].split(' (')[0]; st.append(s)
     u['story'] = st
-    u['calls'][1].update(t=new['retell']['t'], brief=new['retell']['brief'])
+    u['calls'][1].update(say=f"I'd like to tell you a story. It's called {new['story'][0]['title']}.", t=new['retell']['t'], brief=new['retell']['brief'])
     return u
 
 def check(u, A, validate):
@@ -116,8 +116,7 @@ def patch(new, items):
         except Exception: pass
     return n
 
-def write(uid, A, G):
-    """G = the gen module (ask, parse_json, validate...)."""
+def prompt(uid, A, G):
     cur = json.load(open(os.path.join(G.UNITS, uid + '.json'))); keep = {k: cur[k] for k in ('id', 't', 'lv', 'goal', 'P', 'lessons')}; keep['retell call'] = cur['calls'][1]
     lo, hi = LEN[cur['lv']]
     L = '\n'.join(f'  Lesson {i+1}: place = {A["places"][i]}; people = {a} {A["cast"][a]} ({A["castg"][a]}), {b} {A["cast"][b]} ({A["castg"][b]}); phrases {cur["lessons"][i]["ph"]}' for i, (a, b) in enumerate(['AB', 'CD', 'EF', 'GH', 'IJ']))
@@ -125,21 +124,58 @@ def write(uid, A, G):
     user = (f'LEVEL {cur["lv"]}: {G.LEVELS[cur["lv"]]["desc"].split("Topics:")[0]}\nStory length: {lo+8}-{hi-5} words each.\n\nUSE THESE:\n{L}\n  Listening people: K {A["cast"]["K"]} ({A["castg"]["K"]}), L {A["cast"]["L"]} ({A["castg"]["L"]})\n{S}\n\n'
             f'CURRENT UNIT (for the format, the phrases and the level; do not reuse its people, places, plots or sentences):\n{json.dumps(keep, ensure_ascii=False)}')
     sysb = [{'type': 'text', 'text': RULES, 'cache_control': {'type': 'ephemeral'}}]
-    new = G.parse_json(G.ask(sysb, user, 30000, uid + ' remix'))
-    for k in range(3):
-        try: e = check(merged(cur, new, A), A, G.validate)
-        except Exception as x: e = [f'structure problem: {x!r}']
-        if not e or k == 2: break
-        print('  repair', uid, e[:4], flush=True)
-        try:
-            fixes = G.parse_json(G.ask([{'type': 'text', 'text': RULES}], 'Correct these problems. Return ONLY a JSON list [{"path":"lessons.0.q.5.o.1","value":new value}], paths from the root of your answer; give a whole lesson or story as the value if that is easier.\n- ' + '\n- '.join(e[:30]) + '\nPHRASES: ' + json.dumps(cur['P'], ensure_ascii=False) + '\nANSWER:\n' + json.dumps(new, ensure_ascii=False), 16000, uid + ' repair'))
-            patch(new, fixes)
-        except Exception as x: print('  repair failed', uid, repr(x)[:200], flush=True)
-    if e: raise ValueError(f'{uid}: {e[:8]}')
-    good = json.dumps(new)
-    try:
-        n = patch(new, G.parse_json(G.ask([{'type': 'text', 'text': EDIT}], f'Level {cur["lv"]}. Phrases: {json.dumps(cur["P"], ensure_ascii=False)}\nUNIT:\n' + json.dumps(new, ensure_ascii=False), 12000, uid + ' edit')))
-        e = check(merged(cur, new, A), A, G.validate)
-        if e: print('  edit broke it, keeping the first version', uid, e[:3], flush=True); new = json.loads(good); n = 0
-    except Exception as x: print('  edit failed', uid, repr(x)[:200], flush=True); new = json.loads(good); n = 0
-    return merged(cur, new, A), n
+    return cur, sysb, user
+
+def batch(G, reqs, tag):
+    """Half price. reqs: {uid: (system, user, max_tokens)} -> {uid: text}. The batch id is printed, so paid results can always be fetched again."""
+    import time
+    if not reqs: return {}
+    c = G.client(); known = (G.REQ.get('batch_ids') or {}).get(tag)
+    bid = known or c.messages.batches.create(requests=[{'custom_id': u, 'params': {'model': G.MODEL, 'max_tokens': m, 'system': s, 'messages': [{'role': 'user', 'content': q}]}} for u, (s, q, m) in reqs.items()]).id
+    print('BATCH', tag, bid, len(reqs), flush=True); G.LOG['steps'].setdefault('batches', {})[tag] = bid; G.save_log()
+    while True:
+        b = c.messages.batches.retrieve(bid)
+        if b.processing_status == 'ended': break
+        print('  waiting', tag, b.request_counts.succeeded, 'of', len(reqs), flush=True); time.sleep(60)
+    out = {}
+    for r in c.messages.batches.results(bid):
+        if r.result.type != 'succeeded': G.err(f'{tag} {r.custom_id}: {r.result.type}'); continue
+        m = r.result.message; G.LOG['usd'] += G.cost(m.usage, batch=True)
+        if m.stop_reason == 'max_tokens': G.err(f'{tag} {r.custom_id}: cut off'); continue
+        out[r.custom_id] = ''.join(x.text for x in m.content if getattr(x, 'type', '') == 'text')
+    print('BATCH', tag, 'done', len(out), f'usd={G.LOG["usd"]:.2f}', flush=True); G.save_log(); return out
+
+def run_all(G, ids, ALLA, save, max_usd):
+    cur, new, bad = {}, {}, {}
+    def room(tag, n, each):
+        ok = G.LOG['usd'] + n * each <= max_usd
+        if not ok: G.err(f'{tag}: stopped, it could pass the cost limit of {max_usd}')
+        return ok
+    P = {u: prompt(u, ALLA[u], G) for u in ids}; cur = {u: p[0] for u, p in P.items()}
+    if not room('write', len(ids), .22): return {}
+    for u, t in batch(G, {u: (p[1], p[2], 32000) for u, p in P.items()}, 'write').items():
+        try: new[u] = G.parse_json(t)
+        except Exception as x: G.err(f'{u}: not JSON {x!r}'[:200])
+    def look(u):
+        try: return check(merged(cur[u], new[u], ALLA[u]), ALLA[u], G.validate)
+        except Exception as x: return [f'structure problem: {x!r}']
+    first = {}
+    for k in (1, 2, 3):
+        bad = {u: e for u, e in ((u, look(u)) for u in new) if e}
+        if k == 1: first = dict(bad)
+        print('round', k, 'units with problems', len(bad), collections.Counter(re.sub(r'\d+|".*?"|/.*?/', '#', x)[:60] for e in bad.values() for x in e).most_common(8), flush=True)
+        if not bad or not room('repair', len(bad), .08): break
+        for u, t in batch(G, {u: ([{'type': 'text', 'text': RULES}], 'Correct these problems. Return ONLY a JSON list [{"path":"lessons.0.q.5.o.1","value":new value}], paths from the root of the answer; give a whole lesson or story as the value if that is easier.\n- ' + '\n- '.join(e[:30]) + '\nPHRASES: ' + json.dumps(cur[u]['P'], ensure_ascii=False) + '\nANSWER:\n' + json.dumps(new[u], ensure_ascii=False), 16000) for u, e in bad.items()}, f'repair{k}').items():
+            try: patch(new[u], G.parse_json(t))
+            except Exception as x: print('  repair not readable', u, repr(x)[:120])
+    good = [u for u in new if not look(u)]; n = {u: 0 for u in good}
+    for u in good: save(u, merged(cur[u], new[u], ALLA[u]))
+    if room('edit', len(good), .07):
+        for u, t in batch(G, {u: ([{'type': 'text', 'text': EDIT}], f'Level {cur[u]["lv"]}. Phrases: {json.dumps(cur[u]["P"], ensure_ascii=False)}\nUNIT:\n' + json.dumps(new[u], ensure_ascii=False), 12000) for u in good}, 'edit').items():
+            old = json.dumps(new[u])
+            try:
+                n[u] = patch(new[u], G.parse_json(t))
+                if look(u): new[u] = json.loads(old); n[u] = -1
+            except Exception: new[u] = json.loads(old); n[u] = -1
+            save(u, merged(cur[u], new[u], ALLA[u]))
+    return {u: (f'ok, {n[u]} edits' if u in n else 'FAILED ' + str(bad.get(u, ['no answer'])[:3])) for u in ids}
