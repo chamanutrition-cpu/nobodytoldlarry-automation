@@ -1,1 +1,1 @@
-{"run": "remix-blind-1", "steps": ["blind"], "max_usd": 8, "batch_ids": {"blind": "msgbatch_01N5tPFxGP5ZYbkPqMbL8YW2"}}
+{"run": "remix-blind-2", "steps": ["blind"], "max_usd": 8, "live": true, "batch_ids": {"blind": "msgbatch_01N5tPFxGP5ZYbkPqMbL8YW2"}}

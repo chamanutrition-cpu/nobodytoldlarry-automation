@@ -136,19 +136,37 @@ def batch(G, reqs, tag):
     import time
     if not reqs: return {}
     c = G.client(); known = (G.REQ.get('batch_ids') or {}).get(tag)
+    def live(rs):
+        import concurrent.futures as cf
+        out = {}; cap = float(G.REQ.get('max_usd', 5))
+        def one(u):
+            if G.LOG['usd'] > cap: raise RuntimeError('cost limit')
+            s, q, m = rs[u]; return u, G.ask(s, q, m, f'{tag} {u}')
+        with cf.ThreadPoolExecutor(8) as ex:
+            for fu in cf.as_completed([ex.submit(one, u) for u in rs]):
+                try: u, t = fu.result(); out[u] = t
+                except Exception as e: G.err(f'{tag}: {e!r}'[:200])
+        print('LIVE', tag, len(out), f'usd={G.LOG["usd"]:.2f}', flush=True); G.save_log(); return out
+    if G.REQ.get('live') and not known: return live(reqs)
     bid = known or c.messages.batches.create(requests=[{'custom_id': u, 'params': {'model': G.MODEL, 'max_tokens': m, 'system': s, 'messages': [{'role': 'user', 'content': q}]}} for u, (s, q, m) in reqs.items()]).id
     print('BATCH', tag, bid, len(reqs), flush=True); G.LOG['steps'].setdefault('batches', {})[tag] = bid; G.save_log()
+    if G.REQ.get('live'):
+        try: c.messages.batches.cancel(bid)
+        except Exception as e: print('  cancel', repr(e)[:150], flush=True)
     while True:
         b = c.messages.batches.retrieve(bid)
         if b.processing_status == 'ended': break
         print('  waiting', tag, b.request_counts.succeeded, 'of', len(reqs), flush=True); time.sleep(60)
     out = {}
     for r in c.messages.batches.results(bid):
+        if r.result.type != 'succeeded' and G.REQ.get('live'): continue
         if r.result.type != 'succeeded': G.err(f'{tag} {r.custom_id}: {r.result.type}'); continue
         m = r.result.message; G.LOG['usd'] += G.cost(m.usage, batch=True)
         if m.stop_reason == 'max_tokens': G.err(f'{tag} {r.custom_id}: cut off'); continue
         out[r.custom_id] = ''.join(x.text for x in m.content if getattr(x, 'type', '') == 'text')
-    print('BATCH', tag, 'done', len(out), f'usd={G.LOG["usd"]:.2f}', flush=True); G.save_log(); return out
+    print('BATCH', tag, 'done', len(out), f'usd={G.LOG["usd"]:.2f}', flush=True); G.save_log()
+    if G.REQ.get('live'): out.update(live({u: r for u, r in reqs.items() if u not in out}))
+    return out
 
 def run_all(G, ids, ALLA, save, max_usd):
     cur, new, bad = {}, {}, {}
