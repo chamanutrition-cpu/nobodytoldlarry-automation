@@ -1,0 +1,51 @@
+{
+ "run": "remix-all-2",
+ "request": {
+  "run": "remix-all-2",
+  "steps": [
+   "remix",
+   "reopen"
+  ],
+  "max_usd": 19
+ },
+ "started": 1798164736.1613355,
+ "steps": {
+  "batches": {
+   "write": "msgbatch_018RetNtnGVBXJvyY4Q249Mz",
+   "repair1": "msgbatch_01JnvwXb7MRa2WrdjJ3RHGCo",
+   "edit": "msgbatch_01Nfwyd2QzHbj4U1sSXFzemS"
+  },
+  "remix": {
+   "a1-06": "ok, 1 edits",
+   "a1-10": "ok, 6 edits",
+   "a2-15": "ok, 3 edits",
+   "b1-26": "ok, 9 edits",
+   "b2-01": "ok, 2 edits",
+   "b2-19": "ok, 3 edits",
+   "b2-25": "ok, 9 edits",
+   "b2-33": "ok, 2 edits",
+   "c1-13": "ok, 3 edits",
+   "c1-14": "ok, 3 edits",
+   "c1-15": "ok, 3 edits",
+   "c1-24": "ok, 4 edits",
+   "c1-27": "ok, 3 edits",
+   "c1-35": "ok, 4 edits",
+   "c1-39": "ok, 4 edits",
+   "c2-14": "ok, 3 edits",
+   "c2-16": "ok, 2 edits",
+   "c2-17": "ok, 2 edits",
+   "c2-20": "ok, 2 edits",
+   "c2-23": "ok, 3 edits",
+   "c2-25": "ok, 1 edits",
+   "c2-29": "ok, 1 edits",
+   "c2-32": "ok, 4 edits",
+   "c2-38": "ok, 3 edits"
+  },
+  "reopen": "116 of 119 changed"
+ },
+ "errors": [],
+ "usd": 9.518,
+ "el_chars": 0,
+ "updated": 1798165888.975234,
+ "finished": 1798165888.975227
+}
