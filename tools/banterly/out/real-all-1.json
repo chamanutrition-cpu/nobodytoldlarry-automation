@@ -1291,11 +1291,161 @@
      []
     ],
     "changed": true
+   },
+   "c1-31": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c1-32": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c1-28": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c1-12": {
+    "left": {},
+    "log": [
+     [
+      "L1",
+      "L2"
+     ],
+     []
+    ],
+    "changed": true
+   },
+   "c1-34": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c1-36": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c1-38": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c1-37": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c2-03": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c1-22": {
+    "left": {},
+    "log": [
+     [
+      "L4"
+     ],
+     []
+    ],
+    "changed": true
+   },
+   "c2-05": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c1-19": {
+    "left": {},
+    "log": [
+     [
+      "L3"
+     ],
+     []
+    ],
+    "changed": true
+   },
+   "c1-40": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c2-02": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c2-08": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c2-07": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c2-09": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c2-12": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c2-04": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c2-11": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
    }
   }
  },
  "errors": [],
- "usd": 32.615386099999995,
+ "usd": 34.3188875,
  "el_chars": 0,
- "updated": 1798242076.6941137
+ "updated": 1798242129.4177074
 }
