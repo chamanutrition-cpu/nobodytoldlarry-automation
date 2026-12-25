@@ -847,11 +847,157 @@
      []
     ],
     "changed": true
+   },
+   "b2-12": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b2-11": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b2-13": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b2-14": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b2-09": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b2-08": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b2-10": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b2-20": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b2-16": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b2-19": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b2-17": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b2-04": {
+    "left": {},
+    "log": [
+     [
+      "S1"
+     ],
+     []
+    ],
+    "changed": true
+   },
+   "b2-21": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b1-35": {
+    "left": {},
+    "log": [
+     [
+      "L2"
+     ],
+     []
+    ],
+    "changed": true
+   },
+   "b2-24": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b2-27": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b2-23": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b2-25": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b2-29": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b2-30": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
    }
   }
  },
  "errors": [],
- "usd": 27.4814801,
+ "usd": 29.2010555,
  "el_chars": 0,
- "updated": 1798241942.8144176
+ "updated": 1798241989.043449
 }
