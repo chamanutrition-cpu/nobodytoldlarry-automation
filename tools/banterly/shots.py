@@ -25,7 +25,7 @@ async def main():
             await pg.wait_for_timeout(700)
             if os.environ.get('VIS'):
                 await pg.evaluate("(()=>{document.documentElement.style.scrollBehavior='auto';window.scrollTo(0,0);document.querySelectorAll('*').forEach(e=>{if(e.scrollTop)e.scrollTop=0})})()"); await pg.wait_for_timeout(150)
-            await pg.screenshot(path=os.path.join(OUTD, name + '.png'), full_page=full); print('shot', name, flush=True)
+            await pg.evaluate("document.querySelectorAll('.sl.on').forEach(x=>x.classList.remove('on'))"); await pg.screenshot(path=os.path.join(OUTD, name + '.png'), full_page=full); print('shot', name, flush=True)
         async def safe(coro, label):
             try: await coro
             except Exception as e: errs.append(f'{label}: {str(e)[:200]}')
