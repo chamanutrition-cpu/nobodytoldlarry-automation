@@ -15,6 +15,11 @@ FORMS = [
  'a rescue in nature: weather, sea, snow or forest', 'a story about how a dish, tool or everyday object was made', 'a radio host telling listeners a story', 'a big decision with two good choices',
  'a race against the clock in one hour', 'a story about a secret or a surprise', 'a tour guide speaking to visitors', 'two neighbors who do not get along', 'a story across many years of one place (a house, a bridge, a tree)',
  'a game, puzzle or competition that goes wrong', 'a detective conversation: someone is not telling the whole truth', 'a kitchen disaster', 'a group chat turned into a story', 'someone learning a difficult skill and failing first', 'a lost thing that travels from person to person']
+LABEL = ['Mystery', 'Voice message', 'True nature story', 'Funny story', 'Travel diary', 'Local news', 'Night story', 'Letter to myself', 'Told by an animal or a thing', 'Sports moment', 'Told backwards', 'Review', 'Science fiction', 'Folk tale', 'Interview', 'Rescue', 'How it was made', 'Radio story', 'Big decision', 'Race against time', 'Secret', 'Guided tour', 'Neighbors', 'Across the years', 'The game goes wrong', 'Who is lying?', 'Kitchen disaster', 'Group chat', 'Learning the hard way', 'The lost thing']
+def label(form):
+    for f, l in zip(FORMS, LABEL):
+        if f.startswith(form): return l
+    return ''
 ENDS = ['an open question the reader must decide', 'a surprise that changes the meaning of the beginning', 'a small failure that nobody can fix', 'a joke', 'a quiet image, no lesson', 'someone changes their mind', 'the problem gets solved in a way nobody planned',
  'the last line is something a character says', 'a new problem starts', 'the main person was wrong', 'a choice with a real cost', 'a fact that explains everything', 'a goodbye', 'someone wins but it does not feel like winning', 'someone finally tells the truth']
 PLACES = '''a bakery at three in the morning|a space station|a football stadium before a match|a night train|a mountain hut in snow|a radio studio|a fishing boat|an aquarium|a recording studio|a film set|a fire station|a farm at harvest time|a hair salon|a chess tournament|a museum after closing time|a desert campsite|a car repair garage|a flower market|a ski lift that has stopped|a bowling alley|a lighthouse|a theater backstage|a zoo kitchen|a hot-air balloon|a ferry in bad weather|a pottery class|a beehive farm|a city rooftop garden|a comedy club|an ice rink|an airport control tower|a chocolate factory|a second-hand bookstore|a wedding kitchen|a laundromat|a climbing wall|a marathon route|a jungle research camp|a toy repair shop|a cooking contest on TV|a cruise ship|a swimming race|a moving van|a dance rehearsal|an escape room|a road trip with no map|a language exchange night|a tattoo studio|a dentist's waiting room|a parking lot at midnight|a school science fair|a ghost tour|a horse stable|an art gallery opening|a snowstorm bus stop|a tailor's workshop|a video game studio|a food truck festival|a library basement|a river kayak trip|a drone race|a wind farm|a vet clinic|a karaoke bar|a street parade|a treehouse|a weather station|a photo booth|a perfume shop|a skate park|a tea house|a newspaper office|a harbor market|a volcano tour|a puppet theater|a cheese cave|a bicycle workshop|a hospital reception|an elevator that is stuck|a barber's chair|an online game chat|a birdwatching hut|a pizza kitchen on a busy night|a crowded beach|a clock tower|a city marathon water stand|a car wash|a costume shop|a subway platform|a garden with a strange plant|a music festival tent|a quiz show|a boxing gym|a cable car|an antique auction|a robot lab|a dog-walking park|a surf school|a farmers' fair|a coffee plantation|a night market|a sleep laboratory|a circus tent|a shipyard|a mirror maze|an underwater hotel|a ranger's office in a national park|a call with a friend in another time zone|a community theater audition|a lost-and-found office|a snow hotel|a train dining car|a balcony concert|a crossword club|a photo safari|a rainy campsite|an ambulance station|a barge on a canal|a kite festival|a wood workshop|a stadium lost-child desk|a soap-making class|a family video call|a job at a haunted house attraction|a planetarium|a mushroom walk in the forest|a repair cafe|an ice cream truck|a border-crossing bus|a model-train club|a gym locker room|a rooftop cinema|a gas station on an empty road'''.split('|')
@@ -70,7 +75,7 @@ def merged(cur, new, A):
     for L, o in zip(u['lessons'], cur['lessons']): L['ph'] = o['ph']
     st = []
     for i, s in enumerate(new['story']):
-        s = dict(s); s['level'] = lv; s['read'] = s['text']; s['n'] = cur['story'][i]['n']; s['v'] = A['voice'][i]; s['form'] = A['forms'][i].split(':')[0].split(' (')[0]; st.append(s)
+        s = dict(s); s['level'] = lv; s['read'] = s['text']; s['n'] = cur['story'][i]['n']; s['v'] = A['voice'][i]; s['form'] = A['forms'][i].split(':')[0].split(' (')[0]; s['kind'] = label(s['form']); st.append(s)
     u['story'] = st
     u['calls'][1].update(say=f"I'd like to tell you a story. It's called {new['story'][0]['title']}.", t=new['retell']['t'], brief=new['retell']['brief'])
     return u
@@ -210,3 +215,52 @@ def reopen(G, folder, keep_every=6):
                 s['text'] = s['read'] = t; json.dump(u, open(f, 'w'), ensure_ascii=False, separators=(',', ':')); done += 1
             except Exception: pass
     return f'{done} of {len(J)} changed'
+
+def questions(u):
+    """Every question with options, with what the learner can see or hear. -> [(path to o, context, question)]"""
+    sc = lambda ls: ' / '.join(f"{u['cast'][w]}: {t}" for w, t in ls); Q = []
+    for li, L in enumerate(u['lessons']):
+        for qi, q in enumerate(L['q']):
+            if 'o' not in q: continue
+            t = q['t']; ctx = 'SCENE ' + sc(L['scene']) if t in ('gist', 'notice') else 'HEARD ' + q.get('audio', '') if t == 'revl' else ''
+            ask = f'Which is the correct sentence that fixes: "{q.get("bad")}"' if t == 'fix' else ('Best thing to say or write: ' if t == 'best' else 'Complete: ' if t == 'rev' else '') + q.get('q', '')
+            Q.append((f'lessons.{li}.q.{qi}.o', ctx, ask))
+        x = L['x']; Q += [(f'lessons.{li}.x.next.o', 'SCENE ' + sc(L['scene']), 'What really happens after line 2? ' + x['next']['q']), (f'lessons.{li}.x.lie.o', 'SCENE ' + sc(L['scene']), 'Which statement is FALSE?'), (f'lessons.{li}.x.where.o', 'HEARD ' + x['where']['audio'], x['where']['q'])]
+    for si, s in enumerate(u['story']): Q += [(f'story.{si}.q.{k}.o', 'STORY ' + s['text'], q['q']) for k, q in enumerate(s['q'])]
+    for i, s in enumerate(u['listen']): Q += [(f'listen.{i}.q.{k}.o', 'HEARD ' + sc(s['lines']), q['q']) for k, q in enumerate(s['q'])]
+    return Q
+def at(u, path):
+    for k in path.split('.'): u = u[int(k) if k.isdigit() else k]
+    return u
+def blind(G, folder, max_usd):
+    """A second AI answers every question without the key. Where it disagrees or sees two right answers, an editor repairs the question."""
+    R = random.Random(5); req = {}; key = {}; U = {}; keep = G.MODEL
+    for f in sorted(os.listdir(folder)):
+        if not f.endswith('.json'): continue
+        u = json.load(open(os.path.join(folder, f))); U[u['id']] = u; rows = []; last = None; key[u['id']] = []
+        for n, (p, ctx, ask) in enumerate(questions(u)):
+            o = at(u, p); mix = o[:]; R.shuffle(mix); key[u['id']].append((p, 'ABC'[mix.index(o[0])], ctx, ask))
+            rows.append((f'\n{ctx}\n' if ctx and ctx != last else '') + f'{n}. {ask}  A) {mix[0]}  B) {mix[1]}  C) {mix[2]}'); last = ctx or last
+        req[u['id']] = ([{'type': 'text', 'text': 'Answer each question from an English course. Use the text shown above it. Return ONLY a JSON object {"number":"letter"}. If two options are both clearly right give both letters ("AB"); if none is right give "X".'}], '\n'.join(rows), 6000)
+    G.MODEL = 'claude-sonnet-5-5'
+    try: ans = batch(G, req, 'blind')
+    finally: G.MODEL = keep
+    bad = {}; total = 0
+    for uid, t in ans.items():
+        try: a = G.parse_json(t)
+        except Exception: G.err(f'blind {uid}: not readable'); continue
+        for n, (p, k, ctx, ask) in enumerate(key[uid]):
+            total += 1
+            if str(a.get(str(n), '')).strip().upper() != k: bad.setdefault(uid, []).append({'path': p, 'context': ctx, 'question': ask, 'options_first_is_the_key': at(U[uid], p), 'blind_answer': a.get(str(n))})
+    nb = sum(map(len, bad.values())); print('blind questions', total, 'disagreements', nb, flush=True); fixed = kept = 0
+    if G.LOG['usd'] + .03 * len(bad) > max_usd: G.err('blind: no room to repair'); return {'questions': total, 'disagree': nb}
+    sysm = 'You are a strict editor of an English course. A second reader did not choose the keyed answer (or saw two right answers). For each item decide. If the key is the only right answer, leave it out. Otherwise return new options: exactly 3, the ONLY right one FIRST, the wrong ones believable but clearly wrong for this question and text, same level and length. In "Which statement is FALSE?" items the first option is the only false one. Return ONLY a JSON list [{"path":"...","o":["","",""]}].'
+    for uid, t in batch(G, {u: ([{'type': 'text', 'text': sysm}], f'Level {U[u]["lv"]}\n' + json.dumps(b, ensure_ascii=False), 6000) for u, b in bad.items()}, 'blindfix').items():
+        try:
+            u = U[uid]; old = json.dumps(u, ensure_ascii=False); ch = 0
+            for it in G.parse_json(t):
+                if it['path'] in {b['path'] for b in bad[uid]} and len(it['o']) == 3 == len(set(it['o'])): at(u, it['path'])[:] = it['o']; ch += 1
+            if G.validate(u): u = json.loads(old); G.err(f'blindfix {uid}: broke the unit, kept'); ch = 0
+            fixed += ch; json.dump(u, open(os.path.join(folder, uid + '.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+        except Exception as e: G.err(f'blindfix {uid}: {e!r}'[:200])
+    return {'questions': total, 'disagree': nb, 'fixed': fixed, 'examples': [b for v in list(bad.values())[:12] for b in v[:1]]}

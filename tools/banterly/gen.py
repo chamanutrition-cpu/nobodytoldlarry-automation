@@ -443,6 +443,9 @@ def step_remix():
 def step_reopen():
     import remix
     LOG['steps']['reopen'] = remix.reopen(sys.modules[__name__], REMIX); save_log()
+def step_blind():
+    import remix
+    LOG['steps']['blind'] = remix.blind(sys.modules[__name__], REMIX, float(REQ.get('max_usd', 5))); save_log()
 def step_remix_apply():
     """Moves checked text into the app together with its recordings, unit by unit."""
     F, Mv = voices(); ids = REQ.get('ids') or sorted(f[:-5] for f in os.listdir(REMIX) if f.endswith('.json')); res = {}; M = load_map(); t0 = time.time()
@@ -451,7 +454,9 @@ def step_remix_apply():
         src = os.path.join(REMIX, uid + '.json'); f = os.path.join(UNITS, uid + '.json'); old = open(f).read()
         if json.load(open(src))['story'][0]['text'] == json.loads(old)['story'][0]['text'] and not REQ.get('redo'): res[uid] = 'done before'; continue
         try:
-            open(f, 'w').write(open(src).read()); res[uid] = f'{audio_unit(uid, F, Mv, keep=True, story_changed={0, 1})} clips'
+            import remix; nu = json.load(open(src))
+            for st in nu['story']: st['kind'] = remix.label(st.get('form', '')); st.pop('h', None)
+            json.dump(nu, open(f, 'w'), ensure_ascii=False, separators=(',', ':')); res[uid] = f'{audio_unit(uid, F, Mv, keep=True, story_changed={0, 1})} clips'
             for ch in M['levels'][uid[:2].upper()]['chapters']:
                 for x in ch['units']:
                     if x['id'] == uid: x['d'] = json.load(open(f))['d']
@@ -537,7 +542,7 @@ def step_phrases():
 if __name__ == '__main__':
     for st in REQ.get('steps', []):
         print('==== step', st, flush=True)
-        try: {'check': step_check, 'map': step_map, 'units': step_units, 'audio': step_audio, 'index': write_index, 'fix': step_fix, 'phrases': step_phrases, 'remix': step_remix, 'reopen': step_reopen, 'remix_apply': step_remix_apply}[st]()
+        try: {'check': step_check, 'map': step_map, 'units': step_units, 'audio': step_audio, 'index': write_index, 'fix': step_fix, 'phrases': step_phrases, 'remix': step_remix, 'reopen': step_reopen, 'blind': step_blind, 'remix_apply': step_remix_apply}[st]()
         except Exception as e: err(f'step {st}: {e}')
     LOG['finished'] = time.time(); LOG['usd'] = round(LOG['usd'], 3); save_log()
     print('DONE usd', LOG['usd'], 'el_chars', LOG['el_chars'], flush=True)
