@@ -1,1 +1,1 @@
-{"run": "real-life-1", "steps": ["audio"], "missing": true, "ids": ["a1-01"], "max_usd": 1}
+{"run": "judge-1", "steps": ["judge"], "max_usd": 8}
