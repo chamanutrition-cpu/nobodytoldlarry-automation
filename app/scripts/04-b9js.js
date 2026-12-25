@@ -36,7 +36,7 @@ const home=document.getElementById('v-home');if(home)new MutationObserver(()=>re
 
 (function(){function peek(){const g=document.getElementById('goalCard'),b=document.querySelector('#brandB svg');if(g&&b&&!g.querySelector('.bpeek')){const d=document.createElement('div');d.className='bpeek';d.setAttribute('aria-hidden','true');d.appendChild(b.cloneNode(true));g.appendChild(d)}}setTimeout(peek,400);setTimeout(peek,2000)})();
 
-/* Banty poses everywhere (img/banty/<pose>.webp) */
+/* Lumbli poses everywhere (img/banty/<pose>.webp) */
 (function(){const P=n=>'img/banty/'+n+'.webp';
 function img(n,cls){const i=new Image();i.src=P(n);i.alt='';i.className='bpose '+(cls||'');i.setAttribute('aria-hidden','true');i.decoding='async';return i}
 window.bantyPose=img;

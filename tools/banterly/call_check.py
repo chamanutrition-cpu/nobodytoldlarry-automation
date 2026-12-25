@@ -1,5 +1,5 @@
-"""Banterly call checker. Reads real Banty calls from ElevenLabs and flags problems.
-Rule checks (free): hello cut off, Banty talking too long, slow replies, very short calls, learner confusion, tool errors.
+"""Lumbli call checker. Reads real Lumbli calls from ElevenLabs and flags problems.
+Rule checks (free): hello cut off, Lumbli talking too long, slow replies, very short calls, learner confusion, tool errors.
 AI check (Claude Sonnet, small cost): coaching quality per call (level fit, corrections, tone).
 Writes tools/banterly/out/calls-<date>.md/.json and opens a GitHub issue when something needs fixing.
 Env: ELEVENLABS_API_KEY, ANTHROPIC_API_KEY (optional), GH_TOKEN (optional). Reads tools/banterly/call-check.json."""
@@ -31,10 +31,10 @@ def check(conv):
     user = [m for m in tr if m.get('role') == 'user']
     if agent and agent[0].get('interrupted') and (agent[0].get('time_in_call_secs') or 0) < 8:
         nxt = next((m for m in tr if m.get('role') == 'user'), None)
-        issues.append(('high', 'hello cut off', f"Banty's first sentence was interrupted (next user turn at {nxt and nxt.get('time_in_call_secs')}s: {nxt and (nxt.get('message') or '')[:60]!r})"))
+        issues.append(('high', 'hello cut off', f"Lumbli's first sentence was interrupted (next user turn at {nxt and nxt.get('time_in_call_secs')}s: {nxt and (nxt.get('message') or '')[:60]!r})"))
     long_turns = [m for m in agent if words(m.get('message')) > 70]
     if long_turns:
-        issues.append(('medium', 'Banty talks too long', f"{len(long_turns)} turn(s) over 70 words, longest {max(words(m['message']) for m in long_turns)} words"))
+        issues.append(('medium', 'Lumbli talks too long', f"{len(long_turns)} turn(s) over 70 words, longest {max(words(m['message']) for m in long_turns)} words"))
     slow = []
     for m in agent:
         mt = ((m.get('conversation_turn_metrics') or {}).get('metrics') or {})
@@ -63,9 +63,9 @@ def ai_review(calls):
     for c in calls[:8]:
         lines = [f"{m.get('time_in_call_secs')}s {m.get('role')}: {(m.get('message') or '')[:400]}" for m in c['tr'][:60]]
         txt.append(f"### call {c['id']} ({c['dur']}s)\n" + '\n'.join(lines))
-    q = ("You review calls between Banty (an AI English speaking coach in the Banterly app) and English learners. "
-         "For each call say in simple English: did Banty match the learner's level, keep turns short, let the learner talk most, "
-         "correct gently and usefully, stay safe and kind? List concrete problems with the exact moment, and one fix for Banty's prompt "
+    q = ("You review calls between Lumbli (an AI English speaking coach in the Lumbli app) and English learners. "
+         "For each call say in simple English: did Lumbli match the learner's level, keep turns short, let the learner talk most, "
+         "correct gently and usefully, stay safe and kind? List concrete problems with the exact moment, and one fix for Lumbli's prompt "
          "or the app for each. End with 'Top 3 fixes'. Be honest and short.\n\n" + '\n\n'.join(txt))
     m = cl.messages.create(model='claude-sonnet-5-5', max_tokens=4000, messages=[{'role': 'user', 'content': q}])
     return ''.join(b.text for b in m.content if getattr(b, 'type', '') == 'text')
@@ -83,7 +83,7 @@ def main():
             print('skip', c.get('conversation_id'), e)
     review = ai_review(calls)
     high = [(c, i) for c in calls for i in c['issues'] if i[0] == 'high']
-    md = [f'# Banty calls check — {DAY}', '', f'Calls in the last {HOURS:.0f} hours: **{len(calls)}**', '']
+    md = [f'# Lumbli calls check — {DAY}', '', f'Calls in the last {HOURS:.0f} hours: **{len(calls)}**', '']
     for c in calls:
         md.append(f"## {c['title'] or 'Call'} — {c['dur']}s (`{c['id']}`)")
         md += [f"- **{s}** · {k}: {d}" for s, k, d in c['issues']] or ['- no rule problems']
@@ -94,7 +94,7 @@ def main():
     json.dump([{k: v for k, v in c.items() if k != 'tr'} for c in calls], open(os.path.join(OUT, f'calls-{DAY}.json'), 'w'), indent=1)
     print('\n'.join(md))
     if calls and (high or (review and CFG.get('issue_on_review', False))) and os.environ.get('GH_TOKEN'):
-        subprocess.run(['gh', 'issue', 'create', '--title', f'Banty calls check {DAY}: {len(high)} problem(s)', '--body', '\n'.join(md)[:60000]], cwd=ROOT)
+        subprocess.run(['gh', 'issue', 'create', '--title', f'Lumbli calls check {DAY}: {len(high)} problem(s)', '--body', '\n'.join(md)[:60000]], cwd=ROOT)
 
 if __name__ == '__main__':
     main()

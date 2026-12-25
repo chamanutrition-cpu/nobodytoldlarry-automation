@@ -1,4 +1,4 @@
-"""Banterly report fixer. Runs in GitHub Actions when an issue titled "[App report] ..." is opened
+"""Lumbli report fixer. Runs in GitHub Actions when an issue titled "[App report] ..." is opened
 (from the app's Report a problem button). It reads the report, finds the cause in the app,
 makes the smallest safe fix, runs the app tests, pushes a branch and asks Osama to approve.
 It never merges. Env: ANTHROPIC_API_KEY, GH_TOKEN, ISSUE_NUMBER, GITHUB_REPOSITORY."""

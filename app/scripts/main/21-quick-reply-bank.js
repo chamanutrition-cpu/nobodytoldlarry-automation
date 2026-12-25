@@ -47,7 +47,7 @@ const QB=[
 ["Do you have any questions for us?",["Yes. What does success look like in this role?","Yes, what are the next steps in the process?"],"work"],
 ["Could you send me that by end of day?",["Sure, I'll send it before five.","I'll try my best, but it might be tomorrow morning."],"work"],
 ["What do you like most about your coworkers?",["They're really helpful when things get busy.","We laugh a lot, even on stressful days."],"work"],
-["Hey, I don't think we've met. I'm Banty.",["Nice to meet you, Banty. I'm new here.","Hi Banty! I'm a friend of Lisa's."],"social"],
+["Hey, I don't think we've met. I'm Lumbli.",["Nice to meet you, Lumbli. I'm new here.","Hi Lumbli! I'm a friend of Lisa's."],"social"],
 ["How do you know the host?",["We work together, actually.","We met at the gym a few years ago."],"social"],
 ["What do you like to do on weekends?",["I like going for long walks and trying new cafés.","Honestly, I mostly relax and see friends."],"social"],
 ["Have you been living here long?",["Just about a year. I'm still exploring.","Yeah, around five years now. I love it."],"social"],

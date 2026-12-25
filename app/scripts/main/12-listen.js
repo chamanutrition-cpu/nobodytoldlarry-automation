@@ -11,7 +11,7 @@ $('#dCheck').onclick=()=>{if($('#dCheck').dataset.mode==='next'){dI++;if(dI>=5){
  $('#dScore').textContent=dGood+' perfect';$('#dCheck').textContent=dI<4?'Next sentence →':'Finish set';$('#dCheck').dataset.mode='next'};
 let pI=0,pGood=0,pCur=null;
 function newPairs(){pI=0;pGood=0;nextPair()}
-function nextPair(){if(pI>=10){$('#pAns').innerHTML='';$('#pFb').innerHTML=`<div class="fb ok pop"><b style="font:800 22px Bricolage Grotesque,system-ui,sans-serif">${pGood}/10 right</b><p class="small">Now say the hard pairs to Banty: "Accent drills".</p><button class="main wide" id="pAgain">Play again</button></div>`;$('#pProg').style.width='100%';$('#pAgain').onclick=newPairs;return}
+function nextPair(){if(pI>=10){$('#pAns').innerHTML='';$('#pFb').innerHTML=`<div class="fb ok pop"><b style="font:800 22px Bricolage Grotesque,system-ui,sans-serif">${pGood}/10 right</b><p class="small">Now say the hard pairs to Lumbli: "Accent drills".</p><button class="main wide" id="pAgain">Play again</button></div>`;$('#pProg').style.width='100%';$('#pAgain').onclick=newPairs;return}
  const pr=PAIRS[Math.floor(Math.random()*PAIRS.length)];pCur={pr,ans:Math.random()<.5?0:1};
  $('#pRound').textContent=`Word ${pI+1} of 10`;$('#pScore').textContent=pGood+' right';$('#pProg').style.width=(pI*10)+'%';$('#pFb').innerHTML='';
  $('#pAns').innerHTML=pr.map((w,i)=>`<button data-i="${i}">${esc(w)}</button>`).join('');

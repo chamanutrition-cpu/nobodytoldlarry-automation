@@ -1,4 +1,4 @@
-"""Banterly learner tester. Runs in GitHub Actions (or locally without the AI part).
+"""Lumbli learner tester. Runs in GitHub Actions (or locally without the AI part).
 For every written unit:
   1. data check   - phrase patterns, answer options, repeated questions, audio files present (no AI)
   2. play-through - a fake learner opens the unit in a phone-size browser and does all 5 lessons, the story,
@@ -198,11 +198,11 @@ def journey_one(lv, who, imgs):
         content += [{'type': 'text', 'text': 'Screenshot: ' + os.path.basename(f)[:-4]}, img_block(f)]
     content.append({'type': 'text', 'text': f"""You are: {who} Your level: {lv}.
 The screenshots show the app from the first launch: onboarding, home path, a lesson, speaking step, lesson complete,
-the Talk tab (live voice calls with Banty, the AI coach), Review and Me. Below are full units from your level
-(each unit = 5 short lessons of 8 steps, about 5 minutes each, with an optional 4-step 'extra practice' and a 30-second speed round after each lesson; a story; practice sets; 3 Banty calls; a checkpoint). Other features: a 3-minute test to skip a unit and go straight to the Banty calls, quiet mode for speaking steps when you cannot talk out loud, stars and streaks, a 'Today's call' card, and Talk modes including Job Interview, Small Talk, Phone Call and Humour Lab.
+the Talk tab (live voice calls with Lumbli, the AI coach), Review and Me. Below are full units from your level
+(each unit = 5 short lessons of 8 steps, about 5 minutes each, with an optional 4-step 'extra practice' and a 30-second speed round after each lesson; a story; practice sets; 3 Lumbli calls; a checkpoint). Other features: a 3-minute test to skip a unit and go straight to the Lumbli calls, quiet mode for speaking steps when you cannot talk out loud, stars and streaks, a 'Today's call' card, and Talk modes including Job Interview, Small Talk, Phone Call and Humour Lab.
 Steps a test learner went through per part: {json.dumps(stats)}
 {units}
-Imagine using Banterly every day for a month as this person. Write your honest experience. Return ONLY JSON:
+Imagine using Lumbli every day for a month as this person. Write your honest experience. Return ONLY JSON:
 {{"persona": "short label", "level": "{lv}",
  "day1": "first impression, 2-4 sentences", "week1": "2-4 sentences", "month1": "2-4 sentences",
  "helped_most": ["..."], "annoyed_me": ["..."], "boring_parts": ["..."],
@@ -262,7 +262,7 @@ def report():
         if pl.get('missing_audio'): high.append(f"- **{uid}** {len(pl['missing_audio'])} sentences had no audio, e.g. \"{pl['missing_audio'][0][:60]}\"")
         for x in h: high.append(f"- **{uid}** {x.get('type')} — {x.get('where')}: {x.get('problem')} → fix: {x.get('fix')}")
     n_ok = sum(1 for r in rows if '✅' in r)
-    L = [f'# Banterly learner test — {RUN}', '', f'**{n_ok} of {len(IDS)} units have no serious problems.** AI cost ${LOG["usd"]:.2f}.', '',
+    L = [f'# Lumbli learner test — {RUN}', '', f'**{n_ok} of {len(IDS)} units have no serious problems.** AI cost ${LOG["usd"]:.2f}.', '',
          '| Unit | OK | Checkpoint passed | Stuck | Page errors | Data problems | AI score | High/all AI issues |', '|---|---|---|---|---|---|---|---|'] + rows
     L += ['', '## Problems to fix', ''] + (high or ['None.'])
     if JOURNEYS:

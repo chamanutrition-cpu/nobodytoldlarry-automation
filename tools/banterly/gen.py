@@ -1,4 +1,4 @@
-"""Banterly course builder. Runs in GitHub Actions.
+"""Lumbli course builder. Runs in GitHub Actions.
 Reads tools/banterly/request.json and runs the steps it lists:
   check  - test both API keys (no secrets are printed)
   map    - plan the units of each level (Claude)
@@ -85,8 +85,8 @@ def step_map():
         L = LEVELS[lv]; per = L['units'] // L['chapters']
         prev = [f"{x['id']} {x['t']}: {', '.join(x['phrases'])}" for pl in ORDER if pl in M['levels']
                 for ch in M['levels'][pl]['chapters'] for x in ch['units']]
-        sys_t = ('You are the head of curriculum for Banterly, a speaking-first English app for adult learners '
-                 '(their teacher and coach is a friendly cartoon called Banty). You plan CEFR-aligned courses '
+        sys_t = ('You are the head of curriculum for Lumbli, a speaking-first English app for adult learners '
+                 '(their teacher and coach is a friendly cartoon called Lumbli). You plan CEFR-aligned courses '
                  'like Cambridge English, with one clear real-life speaking skill per lesson. Keep topics general and '
                  'useful for adults from any country: no real people, no brands, no politics or religion. Answer with JSON only.')
         keep = ('\nThe first unit of B1 already exists and must stay as unit b1-01: title "Work & Business", '
@@ -114,7 +114,7 @@ def step_map():
 
 # ---------------- units ----------------
 QSEQ = ['gist', 'notice', 'notice', 'say', 'say', 'best', 'fix|build', 'rev', 'revl', 'roleread', 'play', 'mine']
-RULES = """You write one unit of Banterly, a speaking-first English course. The coach is Banty, a friendly cartoon coach who talks with the learner by voice.
+RULES = """You write one unit of Lumbli, a speaking-first English course. The coach is Lumbli, a friendly cartoon coach who talks with the learner by voice.
 Return ONE JSON object with exactly the same structure and field names as the EXAMPLE UNIT below, and nothing else.
 
 Field rules:
@@ -483,7 +483,7 @@ def step_audio():
     ids = [i for i in ids if i != 'index']
     res = {}
     for i in ids:
-        if os.path.exists(os.path.join(AUDIO, i + 'a.json')) and not REQ.get('redo_audio'): res[i] = 'exists'; continue
+        if os.path.exists(os.path.join(AUDIO, i + 'a.json')) and not REQ.get('redo_audio') and not REQ.get('missing'): res[i] = 'exists'; continue
         try: res[i] = audio_unit(i, F, Mv, keep=not REQ.get('redo_audio'))
         except Exception as e: res[i] = 'error'; err(f'audio {i}: {e}')
         print('audio', i, res[i], 'chars so far', LOG['el_chars'], flush=True); LOG['steps']['audio'] = res; save_log()

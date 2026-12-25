@@ -1,4 +1,4 @@
-"""Builds the Banterly app: app/index.template.html + app/styles + app/scripts -> docs/english/index.html.
+"""Builds the Lumbli app: app/index.template.html + app/styles + app/scripts -> docs/english/index.html.
 Run: python3 tools/banterly/build.py   (add --check to only compare with the current file)."""
 import re, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

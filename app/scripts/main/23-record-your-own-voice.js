@@ -3,7 +3,7 @@ const VREC={ok:!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&w
 let vr=null;
 async function recVoice({max=15,auto=true,onTick}={}){if(!VREC.ok)return null;stopAll();aSess('play-and-record');
  let ac=null;try{ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.resume)ac.resume().catch(()=>{})}catch(e){ac=null}
- let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){try{ac&&ac.close()}catch(_){}toast('Allow the microphone so Banterly can record your voice.',4000);return null}
+ let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){try{ac&&ac.close()}catch(_){}toast('Allow the microphone so Lumbli can record your voice.',4000);return null}
  const type=['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg'].find(t=>{try{return MediaRecorder.isTypeSupported(t)}catch(e){return false}})||'';
  let mr;try{mr=new MediaRecorder(stream,type?{mimeType:type}:undefined)}catch(e){stream.getTracks().forEach(t=>t.stop());return null}
  const chunks=[];mr.ondataavailable=e=>{if(e.data&&e.data.size){chunks.push(e.data);bytes+=e.data.size}};

@@ -1,4 +1,4 @@
-"""Banterly auditor. Runs in GitHub Actions after shots.py.
+"""Lumbli auditor. Runs in GitHub Actions after shots.py.
 A second, independent Claude agent that checks the whole app and says whether it can compete
 with Duolingo, Busuu, Memrise, Babbel, Speak, Praktika and ELSA.
 Reads tools/banterly/audit-request.json. Writes tools/banterly/out/audit-<run>.md and .json"""
@@ -35,12 +35,12 @@ You are reviewing BANTERLY, a new English speaking-practice app, before it goes 
 Be honest and specific. Do not praise to be nice. Every issue must name WHERE it is (screen, function, unit id, line)
 and a CONCRETE fix a developer can do. Judge against what top competitors actually ship.
 
-About Banterly:
+About Lumbli:
 - Learners: adults stuck at A2-B1 who can read English but freeze when speaking. Course covers A2 to C2 (A1 later).
 - Course shape: level > chapters > units. Each unit = 5 short lessons (8 core steps, about 5 min, plus an optional 4-step extra practice and a speed round) + a story + practice tasks + a checkpoint. Learners can test out of a unit and go to the calls; quiet mode lets them do speaking steps silently.
   Every lesson mixes listening (gist), noticing, saying phrases aloud (speech recognition), choosing the best reply,
   fixing/building sentences, review, a role-play read, a live role-play, and a 'make it mine' step.
-- Mascot and AI voice coach: Banty (coral). Talk tab = live voice calls with Banty (ElevenLabs agent), modes like
+- Mascot and AI voice coach: Lumbli (coral). Talk tab = live voice calls with Lumbli (ElevenLabs agent), modes like
   small talk, job interview, humour, dating conversations.
 - Design rules from the redesign plan: one clear next step on every screen, short lessons (5-8 min), speaking in
   every lesson, instant friendly feedback, a visible path with lesson numbers, 'You can now...' can-do statement
@@ -131,7 +131,7 @@ def part_design():
     errs = open(os.path.join(SHOTS, 'errors.txt')).read() if os.path.exists(os.path.join(SHOTS, 'errors.txt')) else ''
     content.append({'type': 'text', 'text': f"""These are iPhone-size (390x844) screenshots of a brand-new learner's first session:
 onboarding, home path, a lesson (question, wrong and right feedback, speaking step), lesson complete, Talk tab,
-a live call with Banty (call audio is mocked in the test), Review, Me, and the All levels card.
+a live call with Lumbli (call audio is mocked in the test), Review, Me, and the All levels card.
 Page errors during the run: {errs or 'none'}.
 Judge the visual design and UX against Duolingo, Busuu, Memrise and Speak screen by screen: clarity of the next
 step, hierarchy, consistency, typography, spacing, colour use, delight and feeling of progress, empty states,
@@ -170,7 +170,7 @@ Areas to score: cefr_fit, progression, accuracy, variety, speaking_focus, course
 def part_market():
     q = f"""Research what the leading apps ship TODAY (Duolingo, Busuu, Memrise, Babbel, Speak, Praktika, ELSA Speak,
 Cambly): their speaking/AI features, lesson format, motivation systems, pricing in Canada/US, free tier, and what
-reviewers complain about. Then say where Banterly can win (a sharp position) and what features it is missing that
+reviewers complain about. Then say where Lumbli can win (a sharp position) and what features it is missing that
 users now expect. Areas to score: feature_parity, differentiation, pricing_position.
 {ISSUE_FMT} Add a field "competitors": [{{"name": "...", "price": "...", "speaking": "...", "weak_spot": "..."}}]."""
     tools = [{'type': 'web_search_20250305', 'name': 'web_search', 'max_uses': 10}]
@@ -183,7 +183,7 @@ users now expect. Areas to score: feature_parity, differentiation, pricing_posit
 # ---------- 5. final ----------
 def part_final():
     parts = {k: v for k, v in LOG['parts'].items() if v}
-    q = f"""Four auditors reviewed Banterly (code, design from screenshots, course content, market).
+    q = f"""Four auditors reviewed Lumbli (code, design from screenshots, course content, market).
 Their findings as JSON:\n{json.dumps(parts, ensure_ascii=False)[:180000]}
 Code issues with "verified": false had evidence that was NOT found in the source: treat them as doubtful and
 leave them out unless another auditor confirms them.
@@ -203,11 +203,11 @@ Return ONLY JSON:
     return ask_json(ROLE, q, 24000, 'final')
 
 def md(f):
-    L = [f"# Banterly audit — {RUN}", '', f"**Overall: {f.get('overall')}/10**", '', f.get('verdict', ''), '',
-         '## Scorecard', '', '| Area | Banterly | Duolingo | Busuu | Speak | Note |', '|---|---|---|---|---|---|']
+    L = [f"# Lumbli audit — {RUN}", '', f"**Overall: {f.get('overall')}/10**", '', f.get('verdict', ''), '',
+         '## Scorecard', '', '| Area | Lumbli | Duolingo | Busuu | Speak | Note |', '|---|---|---|---|---|---|']
     for s in f.get('scorecard', []):
         L.append(f"| {s.get('area')} | {s.get('banterly')} | {s.get('duolingo')} | {s.get('busuu')} | {s.get('speak')} | {s.get('note','')} |")
-    L += ['', '## Where Banterly can win', '', f.get('win_position', ''), '', '## Fix now', '']
+    L += ['', '## Where Lumbli can win', '', f.get('win_position', ''), '', '## Fix now', '']
     for i in f.get('fix_now', []):
         L.append(f"- **{i.get('id')} [{i.get('priority')}, {i.get('effort')}] {i.get('title')}** — {i.get('where','')}. Fix: {i.get('fix')}")
     L += ['', '## Fix later', '']

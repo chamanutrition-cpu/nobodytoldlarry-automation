@@ -1,5 +1,5 @@
 /* Gentle movement (Airlearn idea #2): drifting clouds, floating phrases,
-   Banty breathing, and a "getting ready" peek after onboarding. All of it is
+   Lumbli breathing, and a "getting ready" peek after onboarding. All of it is
    decoration (aria-hidden) and switches off with reduced motion. */
 (function(){
 var CLOUD='<svg viewBox="0 0 120 52" aria-hidden="true"><path d="M22 48a17 17 0 0 1 3-33 23 23 0 0 1 43-7 17 17 0 0 1 29 11 14 14 0 0 1 2 29z"/></svg>';
@@ -10,10 +10,10 @@ function chips(list){var w=el('div','mchips');list.forEach(function(t,i){var c=e
 /* 1. sky band with drifting clouds behind the top of every screen */
 function sky(){if(document.getElementById('skyfx'))return;var s=el('div','');s.id='skyfx';s.appendChild(clouds(3));document.body.insertBefore(s,document.body.firstChild)}
 
-/* 2. Talk hero: phrases float around Banty */
+/* 2. Talk hero: phrases float around Lumbli */
 function talkHero(){var h=document.getElementById('talkHeroB');if(!h||h.querySelector('.mchips'))return;h.appendChild(chips(['Hi!','Sure!','No worries']))}
 
-/* 3. Welcome screen: big Banty in the sky with greetings around him */
+/* 3. Welcome screen: big Lumbli in the sky with greetings around him */
 function welcome(){var I=document.getElementById('onbIn');if(!I||!I.querySelector('#onbName')||I.querySelector('.obhero'))return;
  var h=el('div','obhero');h.appendChild(clouds(3));
  h.appendChild(chips(['Hi!',"How's it going?",'Nice to meet you','Hey there']));
@@ -21,7 +21,7 @@ function welcome(){var I=document.getElementById('onbIn');if(!I||!I.querySelecto
  var wd=I.querySelector('.wd');if(wd)wd.style.display='none';
  I.insertBefore(h,I.firstChild)}
 
-/* 4. after onboarding: Banty peeks over a cloud while the plan gets ready */
+/* 4. after onboarding: Lumbli peeks over a cloud while the plan gets ready */
 window.readyPeek=function(done){var r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(r){done&&done();return}
  var o=el('div','');o.id='readyfx';o.removeAttribute('aria-hidden');o.setAttribute('role','status');

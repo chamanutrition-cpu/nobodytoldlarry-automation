@@ -5,13 +5,15 @@ $('#toastX').onclick=()=>$('#toast').classList.add('hide');
 const AUD=new Audio();AUD.preload='auto';let unlocked=false;
 function unlock(){if(unlocked)return;unlocked=true;try{AUD.src=SILENT;const p=AUD.play();p&&p.catch(()=>{})}catch(e){}}
 document.addEventListener('pointerdown',unlock,{capture:true});document.addEventListener('touchstart',unlock,{capture:true,passive:true});
+/* lumbli.com plays the recordings from the big storage site (1 GB of voice does not fit twice) */
+const ABASE=/(^|\.)lumbli\.com$/.test(location.hostname)?'https://chamanutrition-cpu.github.io/nobodytoldlarry-automation/english/':'';
 const PACKS={};
-function pack(n){return PACKS[n]||(PACKS[n]=fetch('audio/'+n+'.json').then(r=>r.ok?r.json():{}).catch(()=>({})))}
+function pack(n){return PACKS[n]||(PACKS[n]=fetch(ABASE+'audio/'+n+'.json').then(r=>r.ok?r.json():{}).catch(()=>({})))}
 let playTok=0;
 function playData(b64,rate=1){const tok=++playTok;return new Promise(res=>{try{AUD.pause();AUD.src='data:audio/mpeg;base64,'+b64;AUD.playbackRate=rate;AUD.preservesPitch=true;AUD.webkitPreservesPitch=true;
  AUD.onended=()=>res(tok===playTok);AUD.onerror=()=>res(false);const p=AUD.play();p&&p.catch(()=>res(false))}catch(e){res(false)}})}
 function stopAll(){playTok++;try{AUD.pause()}catch(e){};try{tts&&tts.stop()}catch(e){};try{speechSynthesis.cancel()}catch(e){}}
-let AIDX=null,AIDXS=null;function aidx(){return AIDX||(AIDX=fetch('audio/index.json').then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>(AIDXS=j,j)))}
+let AIDX=null,AIDXS=null;function aidx(){return AIDX||(AIDX=fetch(ABASE+'audio/index.json').then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>(AIDXS=j,j)))}
 setTimeout(aidx,1200);
 /* sync check: true/false when the index is loaded, null when not loaded yet */
 function hasClip(t){if(!AIDXS)return null;if(AIDXS[anorm(t)])return true;const parts=String(t).match(/[^.!?]+[.!?]+["')]*|[^.!?]+$/g)||[];return parts.length>1&&parts.every(s=>AIDXS[anorm(s)])}

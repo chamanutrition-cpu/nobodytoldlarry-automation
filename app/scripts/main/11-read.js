@@ -10,7 +10,7 @@ function openReader(p){cur=p;sIdx=0;$('#rCmp').innerHTML='';$('#rRec').classList
  $('#rSay').textContent=typeof p.n==='number'?`"Reading, passage ${p.n}"`:'"Reading coach"';$('#copyBox').classList.toggle('hide',typeof p.n==='number');
  $('#rHard').innerHTML=(p.hard||[]).map(h=>`<button class="chip" data-w="${esc(h)}">🔊 ${esc(h)}</button>`).join('')||'<p class="muted small">None listed.</p>';
  $('#tOut').textContent='';$('#dOut').textContent='';resetTimer();setPlayIcon(false);window.scrollTo(0,0)}
-$('#rCopy').onclick=async()=>{try{await navigator.clipboard.writeText(cur.text);toast('Copied. Paste it in the message box on Banty\'s page.')}catch(e){toast('Copy did not work. Press and hold the text to copy it.')}};
+$('#rCopy').onclick=async()=>{try{await navigator.clipboard.writeText(cur.text);toast('Copied. Paste it in the message box on Lumbli\'s page.')}catch(e){toast('Copy did not work. Press and hold the text to copy it.')}};
 function readerCmp(i){const ss=sentences(cur.text);i=Math.max(0,Math.min(ss.length-1,i));sIdx=i;hl(i);const t=ss[i].trim();
  $('#rCmp').innerHTML=`<div class="card" style="margin-top:12px"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><b>Record &amp; compare</b><span class="small muted">Sentence ${i+1} of ${ss.length}</span></div><p style="font-size:18px;line-height:1.5;margin:8px 0">${esc(t)}</p><div class="row" style="gap:8px;margin-bottom:8px"><button class="ghost sm" id="rcP" ${i?'':'disabled'}>‹ Previous</button><button class="ghost sm" id="rcN" ${i<ss.length-1?'':'disabled'}>Next ›</button><button class="ghost sm" id="rcX" style="margin-left:auto">Close</button></div>${cmpHtml('cmpR','Native vs you')}</div>`;
  cmpWire('cmpR',()=>typeof cur.n==='number'?play('p'+cur.n,'p'+cur.n+'s'+i,t,1):fallbackSay(t,1),()=>{uDone('read');mark('readrec')});
@@ -39,7 +39,7 @@ $('#tBtn').onclick=()=>{if(!t0){stopReading();t0=Date.now();$('#tBtn').textConte
  const wpm=Math.round(norm(cur.text).length/(secs/60)),prev=S.reads.filter(r=>r.n===cur.n).map(r=>r.wpm);S.reads.push({n:cur.n,wpm,date:dkey()});mark('read');
  $('#tOut').innerHTML=`<b style="font:800 22px Bricolage Grotesque,system-ui,sans-serif">${wpm} words per minute</b><br>`+(prev.length?(wpm>Math.max(...prev)?'🎉 New best for this text!':`Your best here is ${Math.max(...prev)}. Read it once more.`):'Now read it again and beat it.')};
 let dOn=false,heard='';
-$('#dBtn').onclick=()=>{if(!dict)return;if(dOn){dict.stop().catch(()=>{});return}heard='';stopReading();dict.start().catch(e=>$('#dOut').textContent=e&&e.code==='not_granted'?'The microphone is off for this page. Use "Read to Banty".':'Could not start the microphone.')};
+$('#dBtn').onclick=()=>{if(!dict)return;if(dOn){dict.stop().catch(()=>{});return}heard='';stopReading();dict.start().catch(e=>$('#dOut').textContent=e&&e.code==='not_granted'?'The microphone is off for this page. Use "Read to Lumbli".':'Could not start the microphone.')};
 function lcs(target,got){const a=norm(target),b=norm(got),n=a.length,m=b.length,L=Array.from({length:n+1},()=>new Uint16Array(m+1));
  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
  const ok=new Array(n).fill(false);let i=0,j=0;while(i<n&&j<m){if(a[i]===b[j]){ok[i]=true;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}return{words:a,ok}}

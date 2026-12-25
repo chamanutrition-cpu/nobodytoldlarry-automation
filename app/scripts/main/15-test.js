@@ -14,6 +14,6 @@ $('#testSubmit').onclick=()=>{const g=TEST.reduce((a,q,i)=>a+(ans[i]===q[2]?1:0)
  const lvl=score>=90?'C1':score>=78?'B2+':score>=65?'B2':score>=52?'B1+':score>=38?'B1':'A2';
  S.tests.push({date:dkey(),score,level:lvl,g,l,wpm:tRead||null});if(tRead)S.reads.push({n:4,wpm:tRead,date:dkey()});save();
  const weak=[];if(g/TEST.length<.75)weak.push('grammar (tenses and articles)');if(!skipL&&l/LTEST.length<.75)weak.push('understanding fast speech');if(tRead&&tRead<180)weak.push('reading speed');
- $('#testOut').innerHTML=`<div class="fcard pop" style="margin-top:14px"><div class="ph" style="font-size:48px">${lvl}</div><p>Score ${score}% · grammar ${g}/${TEST.length} · listening ${skipL?'skipped':l+'/'+LTEST.length}${tRead?' · reading '+tRead+' wpm':''}</p>${weak.length?`<p><b>Focus on:</b> ${esc(weak.join(', '))}.</p>`:''}</div><button class="main wide" id="toInterview">Next: speaking test with Banty</button>`;
+ $('#testOut').innerHTML=`<div class="fcard pop" style="margin-top:14px"><div class="ph" style="font-size:48px">${lvl}</div><p>Score ${score}% · grammar ${g}/${TEST.length} · listening ${skipL?'skipped':l+'/'+LTEST.length}${tRead?' · reading '+tRead+' wpm':''}</p>${weak.length?`<p><b>Focus on:</b> ${esc(weak.join(', '))}.</p>`:''}</div><button class="main wide" id="toInterview">Next: speaking test with Lumbli</button>`;
  $('#toInterview').onclick=()=>openSheet('sam','Speaking Test','Placement interview');renderHeader()};
 

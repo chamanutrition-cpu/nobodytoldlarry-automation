@@ -1,4 +1,4 @@
-"""Downloads Banty pose pictures listed in tools/banterly/banty.json ({"name": "url"}),
+"""Downloads Lumbli pose pictures listed in tools/banterly/banty.json ({"name": "url"}),
 removes the plain white background (flood fill from the edges), crops, and saves
 docs/english/img/banty/<name>.webp (transparent, 512 px high)."""
 import json, os, io, urllib.request

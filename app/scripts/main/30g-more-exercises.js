@@ -20,7 +20,7 @@ function u2RenderY(q,B){const now=f=>setTimeout(()=>{if(LS&&LS.q[LS.i]===q)f()},
   const fin=async h=>{M.classList.remove('rec');if(!h){q.miss=(q.miss||0)+1;T.textContent='I could not hear you. Tap the mic and try again.';if(q.miss>1)setBtn('I said it ✓',false,()=>end(.5,'ok','Marked as done','Not scored: the app did not hear you.'));return}
    addSpeak(wcount(h)/2.2);if(q.fix){return u2Exact(q.fix,h).s>=.85?(sfx.ok(),end(.75,'ok','Now it is right!',`“${esc(q.fix)}”`)):(foot('note','Close!','Say it once more, or continue.'),setBtn('Continue',false,()=>end(.5,'note','Good work','It is saved in your fixes for review.')))}
    q.att=(q.att||0)+1;if(wcount(h)<q.min&&q.att<2){T.textContent='Tap the mic and try again.';foot('bad','Make it a bit longer',quick?'Say a full reply.':'Say one or two full sentences.');return}
-   M.disabled=true;T.textContent='Banty is checking…';setBtn('Checking…',true,()=>{});const r=await banCheck(q,h);if(!LS||LS.q[LS.i]!==q||!M.isConnected)return;M.disabled=false;
+   M.disabled=true;T.textContent='Lumbli is checking…';setBtn('Checking…',true,()=>{});const r=await banCheck(q,h);if(!LS||LS.q[LS.i]!==q||!M.isConnected)return;M.disabled=false;
    if(!r)return end(.5,'note','You said it','I could not check the grammar right now. '+model);
    if(r.ok&&r.on_task){sfx.ok();return end(1,'ok','Correct!',model)}
    if(r.ok){sfx.bad();if(q.off)return end(.5,'note','Good English, but not the answer',model);q.off=1;T.textContent='Tap the mic and answer again.';foot('note','Good English, but not the answer','Listen or read again, then answer.');setBtn('Continue',false,()=>end(.5,'note','Good English',model));return}

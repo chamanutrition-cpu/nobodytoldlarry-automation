@@ -44,7 +44,7 @@ def assign(uids):
     return out
 
 LEN = {'A1': (45, 85), 'A2': (75, 125), 'B1': (125, 190), 'B2': (150, 230), 'C1': (180, 270), 'C2': (180, 270)}
-RULES = """You rewrite one unit of Banterly, a speaking-first English course for adults. Learners complained that every unit feels the same.
+RULES = """You rewrite one unit of Lumbli, a speaking-first English course for adults. Learners complained that every unit feels the same.
 Keep WHAT is taught (the 10 key phrases P, the two phrases of each lesson, the CEFR level). Replace the WORLD: people, places, events, jokes, questions.
 Return ONE JSON object only: {"d","lessons","story","listen","retell"}.
 

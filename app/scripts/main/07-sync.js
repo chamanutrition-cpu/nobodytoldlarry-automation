@@ -13,7 +13,7 @@ async function syncNow(quiet){if(syncing)return;if(!mcp){if(!quiet)setNote('Sync
    const dur=Math.round((c.call_duration_secs||0)/6)/10,date=dkey(new Date(started||Date.now()));S.syncedIds.push(cid);if(dur<0.5)continue;
    S.sessions.push({id:cid,agent,date,dur,mode:String(val(dc,'mode')),topic:String(val(dc,'topic')||c.call_summary_title||''),fluency:+val(dc,'fluency_score')||null,level:String(val(dc,'level_estimate')).trim()});sess++;
    S.days[date]=S.days[date]||{};S.days[date].talk=(S.days[date].talk||0)+1;
-   String(val(dc,'new_phrases')).split('\n').forEach(l=>{const [p,m,e]=l.split('||').map(x=>(x||'').trim());const pp=p.replace(/[.]$/,'');if(pp&&pp.length<90&&!S.phrases.some(x=>x.p.toLowerCase()===pp.toLowerCase())){S.phrases.push({id:Math.random().toString(36).slice(2),p:pp,m,ex:e,box:0,due:dkey(),src:'Banty'});added++}});
+   String(val(dc,'new_phrases')).split('\n').forEach(l=>{const [p,m,e]=l.split('||').map(x=>(x||'').trim());const pp=p.replace(/[.]$/,'');if(pp&&pp.length<90&&!S.phrases.some(x=>x.p.toLowerCase()===pp.toLowerCase())){S.phrases.push({id:Math.random().toString(36).slice(2),p:pp,m,ex:e,box:0,due:dkey(),src:'Lumbli'});added++}});
    String(val(dc,'corrections')).split('\n').forEach(l=>{const mt=l.match(/said:\s*(.+?)\s*=>\s*better:\s*(.+?)\s*(?:\|\s*type:\s*(.+))?$/i);if(mt)S.mistakes.push({said:mt[1],better:mt[2],type:(mt[3]||'other').trim().toLowerCase(),date})});
    String(val(dc,'mispronounced_words')).split(/,(?![^()]*\))/).forEach(w=>{const mt=w.trim().match(/^([A-Za-z'’-]+)\s*(?:\(([^)]*)\))?/);if(mt)addWord(mt[1],mt[2]||'')});}}
   S.syncedIds=S.syncedIds.slice(-500);S.mistakes=S.mistakes.slice(-300);S.syncOK=Date.now();save();

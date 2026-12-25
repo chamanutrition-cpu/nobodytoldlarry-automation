@@ -99,7 +99,7 @@ const MODES={sam:[
 ['🏦','Real-Life Scenes','Bank, doctor, mechanic — with a twist','Real-life scene at the bank'],
 ['📞','Phone Call','Booking, complaining, customer service','Phone call practice'],
 ['🧠','Deep Talk','Your topics, 3 levels deep','Deep talk about technology and the future'],
-['⚖️','Debate','Banty takes the other side','Debate: AI will take most jobs'],
+['⚖️','Debate','Lumbli takes the other side','Debate: AI will take most jobs'],
 ['👂','Listening Drill','Real-speed sentences to repeat','Listening drill'],
 ['🗣️','Accent Drills','p/b, v/f, th, word stress','Accent drills'],
 ['🛠️','Fix My Mistakes','3-minute mini-lesson','Fix my mistakes: articles'],
@@ -114,6 +114,6 @@ chloe:[
 ['📱','Texting','Natural texts after you swap numbers','Dating practice: texting'],
 ['🎉','Party Hello','Join a group conversation','Small talk at a house party'],
 ['💈','Barbershop Chat','Chat while you wait','Small talk at the barbershop']]};
-const COACH={sam:{img:IMG.sam,n:'Banty',d:'Your English coach. Work, small talk, social life, listening, reading and pronunciation.',c:'var(--blue)',id:SAM_ID},chloe:{img:IMG.chloe,n:'Banty',d:'Social coach. Small talk, humour, dating and flirting.',c:'var(--chloe)',id:CHLOE_ID}};
+const COACH={sam:{img:IMG.sam,n:'Lumbli',d:'Your English coach. Work, small talk, social life, listening, reading and pronunciation.',c:'var(--blue)',id:SAM_ID},chloe:{img:IMG.chloe,n:'Lumbli',d:'Social coach. Small talk, humour, dating and flirting.',c:'var(--chloe)',id:CHLOE_ID}};
 const IDEAS=['Daily chat — say "surprise me"','Deep talk about the future of society','A real-life scene at the mechanic','A phone call about a late delivery','Debate: money buys happiness','Listening drill','Fluency 4-3-2: your best trip'];
 

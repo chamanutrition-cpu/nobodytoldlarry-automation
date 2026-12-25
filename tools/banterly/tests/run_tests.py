@@ -1,4 +1,4 @@
-"""Runs the Banterly app tests. Exit code 0 = all pass. Used by the agents before any change can be proposed."""
+"""Runs the Lumbli app tests. Exit code 0 = all pass. Used by the agents before any change can be proposed."""
 import subprocess, sys, os, time, tempfile, re
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 bc = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'banterly', 'build.py'), '--check'], capture_output=True, text=True)
@@ -16,6 +16,7 @@ def run(name, checks):
         if not ok: fails.append(f'{name}: {desc}')
 run('story_audio.py', lambda t: [('every story plays its own recording', 'story_audio: PASS' in t)])
 run('mic_popup.py', lambda t: [('microphone pop-up: once, never during a clock', 'mic_popup: PASS' in t)])
+run('new_home.py', lambda t: [('lumbli.com: recordings play and progress moves over', 'new_home: PASS' in t)])
 run('variety.py', lambda t: [('the course does not repeat itself', 'variety: PASS' in t)])
 run('new_exercises.py', lambda t: [('new exercises work and catch wrong answers', 'new_exercises: PASS' in t)])
 run('full_run.py', lambda t: [('a new student finishes unit 1 (passed 1)', bool(re.search(r'^passed 1 ', t, re.M))), ('no page errors', 'errors []' in t)])

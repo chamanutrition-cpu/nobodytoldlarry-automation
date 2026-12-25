@@ -1,4 +1,4 @@
-/* Gentle movement: sky band, drifting clouds, floating phrases, breathing Banty, ready peek */
+/* Gentle movement: sky band, drifting clouds, floating phrases, breathing Lumbli, ready peek */
 #skyfx{position:absolute;top:0;left:0;right:0;height:300px;z-index:0;pointer-events:none;overflow:hidden;
  background:linear-gradient(180deg,var(--accsoft,#EFECFF) 0%,color-mix(in srgb,var(--accsoft,#EFECFF) 45%,#fff) 55%,rgba(255,255,255,0) 100%)}
 header.top{z-index:2}main.col{position:relative;z-index:1}
@@ -18,7 +18,7 @@ header.top{z-index:2}main.col{position:relative;z-index:1}
 .mchip1{animation-delay:-1.4s;animation-duration:4.8s}.mchip2{animation-delay:-2.6s;animation-duration:5.2s}.mchip3{animation-delay:-.7s;animation-duration:4.5s}
 @keyframes mfloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
 
-/* Talk hero: room for phrases around Banty */
+/* Talk hero: room for phrases around Lumbli */
 #talkHeroB{position:relative;width:132px;height:126px;display:flex;align-items:flex-end;justify-content:center}
 #talkHeroB .bp-hero{height:112px}
 #talkHeroB .mchip{font-size:11px;padding:6px 8px;color:var(--accbg,#C8431D)!important;border-color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.12)}
@@ -38,13 +38,13 @@ header.top{z-index:2}main.col{position:relative;z-index:1}
 .obhero .mchip2{top:150px;left:10px}
 .obhero .mchip3{top:176px;right:10px}
 
-/* Banty breathes */
+/* Lumbli breathes */
 .bp-hero,.bp-banner,.bpeek .bpose{animation:mbreathe 3.6s ease-in-out infinite;transform-origin:50% 100%}
 .obhero .bp-ob{animation:mbreathe2 3.6s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes mbreathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.015,1.035)}}
 @keyframes mbreathe2{0%,100%{transform:translateX(-50%) scale(1,1)}50%{transform:translateX(-50%) scale(1.015,1.035)}}
 
-/* After onboarding: Banty peeks over a cloud */
+/* After onboarding: Lumbli peeks over a cloud */
 #readyfx{position:fixed;inset:0;z-index:90;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;transition:opacity .5s ease}
 #readyfx.out{opacity:0}
 #readyfx p{margin:18px 0 0;font-weight:800;font-size:18px;color:var(--ink,#1C1833)}
@@ -91,7 +91,7 @@ header.top{z-index:2}main.col{position:relative;z-index:1}
 .sgt{flex:1;font-weight:800;font-size:14px;color:#8A3A0E}
 .sgbar{flex:none;width:72px;height:8px;border-radius:99px;background:#FFD9C2;overflow:hidden}.sgbar i{display:block;height:100%;background:#FF8A3D;border-radius:99px}
 
-/* Big Banty scenes */
+/* Big Lumbli scenes */
 .scnband{border-radius:28px;overflow:hidden;margin:2px 0 16px;box-shadow:0 5px 0 #D8D0FF;background:#E9E4FF;aspect-ratio:16/8.4}
 .scnband .scn,.scnw .scn{display:block;width:100%;height:100%;object-fit:cover;object-position:62% 62%}
 .has-scn #goalCard .bpeek{display:none}
@@ -102,7 +102,7 @@ header.top{z-index:2}main.col{position:relative;z-index:1}
 .scnw .mchip{font-size:12px;padding:6px 10px;color:var(--accbg,#C8431D)!important;border-color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.12)}
 .scnw .mchip0{top:16px;left:14px}.scnw .mchip1{top:56px;left:30%}.scnw .mchip2{top:100px;left:12px}
 
-/* Lesson: new phrase hangs on a pin, teacher Banty points at it */
+/* Lesson: new phrase hangs on a pin, teacher Lumbli points at it */
 .lph.hang{position:relative;margin-top:44px!important;border:3px solid #2A2552!important;border-radius:22px!important;box-shadow:0 5px 0 #2A2552!important;overflow:visible!important}
 .hpin{position:absolute;left:50%;top:-44px;width:140px;height:44px;transform:translateX(-50%);pointer-events:none;
  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 44'><path d='M70 9 12 44M70 9l58 35' stroke='%23A7A3BF' stroke-width='3' fill='none'/><circle cx='70' cy='10' r='9' fill='%232A2552'/></svg>") center/contain no-repeat}
@@ -116,7 +116,7 @@ header.top{z-index:2}main.col{position:relative;z-index:1}
 .lph.hang{padding-top:34px!important}
 .lph.hang .hlab{position:absolute;top:12px;left:18px;margin:0}
 
-/* Live Banty (4 stacked frames) */
+/* Live Lumbli (4 stacked frames) */
 .lb{position:relative;display:inline-block;flex:none;aspect-ratio:351/420}
 .lbf{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;user-select:none}
 .lb[data-f="0"] .lbf0,.lb[data-f="1"] .lbf1,.lb[data-f="2"] .lbf2,.lb[data-f="3"] .lbf3{opacity:1}

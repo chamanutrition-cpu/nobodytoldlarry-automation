@@ -1,8 +1,8 @@
-/* Banty comes alive: a front-facing Banty made of 4 frames (mouth closed / half / open, and blink).
-   - Call screen: big Banty, mouth follows his real voice level, rings follow your voice.
-   - Lessons: the small Banty blinks and moves his mouth while a phrase is playing.
-   - Reactions: hop on a right answer, shake on a wrong one, tap Banty for a bounce and a line.
-   - Once a day on opening the app, Banty pops up and says hi. */
+/* Lumbli comes alive: a front-facing Lumbli made of 4 frames (mouth closed / half / open, and blink).
+   - Call screen: big Lumbli, mouth follows his real voice level, rings follow your voice.
+   - Lessons: the small Lumbli blinks and moves his mouth while a phrase is playing.
+   - Reactions: hop on a right answer, shake on a wrong one, tap Lumbli for a bounce and a line.
+   - Once a day on opening the app, Lumbli pops up and says hi. */
 (function(){
 var F=['talk0','talk1','talk2','blink'],RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 F.forEach(function(n){var i=new Image();i.src='img/banty/'+n+'.webp'});
@@ -25,7 +25,7 @@ function stage(){var c=document.getElementById('call');if(!c)return null;var s=d
   var log=document.getElementById('callLog');c.insertBefore(s,log);c.classList.add('has-stage')}
  return s}
 
-/* lessons: swap the small header Banty for the live one */
+/* lessons: swap the small header Lumbli for the live one */
 function lesson(){document.querySelectorAll('.bty').forEach(function(b){if(b.querySelector('.lb'))return;var first=b.firstElementChild;if(!first||first.tagName==='P')return;
  var l=live('lb-sm');first.replaceWith(l)})}
 

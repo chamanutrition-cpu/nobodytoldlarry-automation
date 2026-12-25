@@ -1,5 +1,5 @@
-/* Airlearn ideas #1 and #5: big Banty scenes at the top of each tab,
-   and a "new phrase" card hanging on a pin with teacher Banty pointing at it. */
+/* Airlearn ideas #1 and #5: big Lumbli scenes at the top of each tab,
+   and a "new phrase" card hanging on a pin with teacher Lumbli pointing at it. */
 (function(){
 function scene(name,alt){var i=new Image();i.src='img/scenes/'+name+'.webp';i.alt='';i.setAttribute('aria-hidden','true');i.className='scn';i.width=960;i.height=540;i.decoding='async';return i}
 
@@ -15,7 +15,7 @@ function tabs(){
   var c=document.querySelector('#talkHeroB .mchips');if(w&&c)w.appendChild(c)}
 }
 
-/* lesson: "say it" phrase on a hanging card, teacher Banty pointing */
+/* lesson: "say it" phrase on a hanging card, teacher Lumbli pointing */
 function lesson(){var body=document.getElementById('lBody');if(!body)return;var card=body.querySelector('.lph');
  var t=null;try{var L=window.__ls&&__ls();t=L&&!L.fin&&L.q[L.i]?L.q[L.i].t:null}catch(e){}
  var teach=body.querySelector('.bp-teach');

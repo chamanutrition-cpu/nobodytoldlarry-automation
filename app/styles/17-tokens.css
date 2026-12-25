@@ -1,5 +1,5 @@
-/* Banterly design tokens (Look A). Change colours, depth and motion here.
-   --ink text and dark surfaces · --vio progress and selection · --bty Banty coral · --ok right · --bad wrong
+/* Lumbli design tokens (Look A). Change colours, depth and motion here.
+   --ink text and dark surfaces · --vio progress and selection · --bty Lumbli coral · --ok right · --bad wrong
    --glass cards · --depth1 card shadow · --depth2 hero shadow · --bgA page background · --spring/--out motion */
 :root{
   --paper:#F6F6FA;

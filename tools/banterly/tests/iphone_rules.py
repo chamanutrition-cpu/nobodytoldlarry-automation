@@ -12,14 +12,14 @@ const _ss={speaking:false,pending:false,cancel(){},resume(){},getVoices(){return
 Object.defineProperty(window,'speechSynthesis',{value:_ss,configurable:true});
 window.SpeechSynthesisUtterance=function(t){this.text=t};
 """
-# A call where Banty's audio flickers speaking -> listening -> speaking before the hello really ends (like on iPhone).
+# A call where Lumbli's audio flickers speaking -> listening -> speaking before the hello really ends (like on iPhone).
 FLICKER = r"""window.ElevenLabsClient={Conversation:{startSession:async(o)=>{window.__o=o;window.__ctx=[];window.__sent=[];
  const conv={endSession:async()=>{o.onDisconnect&&o.onDisconnect()},sendContextualUpdate:t=>window.__ctx.push(t),setMicMuted:()=>{},sendUserMessage:t=>window.__sent.push([Date.now()-window.__t0,t])};
  window.__t0=Date.now();
  setTimeout(()=>{o.onConnect&&o.onConnect({});o.onModeChange({mode:'speaking'})},50);
  setTimeout(()=>o.onModeChange({mode:'listening'}),400);
  setTimeout(()=>o.onModeChange({mode:'speaking'}),900);
- setTimeout(()=>{o.onMessage({message:"Hey, it's Banty! Good to hear from you. Ready?",role:'agent',source:'ai'});o.onModeChange({mode:'listening'})},3000);
+ setTimeout(()=>{o.onMessage({message:"Hey, it's Lumbli! Good to hear from you. Ready?",role:'agent',source:'ai'});o.onModeChange({mode:'listening'})},3000);
  return conv}}};"""
 
 async def main():
@@ -65,11 +65,11 @@ async def main():
         st = await page.evaluate("(()=>{__sfx.ok();return {s:navigator.audioSession.type,ac:!!__ac()}})()")
         ok('right-answer sound uses playback session', st['s'] == 'playback' and st['ac'], json.dumps(st))
 
-        # 4. Banty's hello is not cut off by the app's topic message
+        # 4. Lumbli's hello is not cut off by the app's topic message
         await page.evaluate("startCall('sam',{title:'Daily Chat',say:'Daily chat'})")
         await page.wait_for_timeout(2600)
         early = await page.evaluate('window.__sent||[]')
-        ok('no topic message while Banty says hello', len(early) == 0, json.dumps(early))
+        ok('no topic message while Lumbli says hello', len(early) == 0, json.dumps(early))
         await page.wait_for_timeout(3500)
         later = await page.evaluate('window.__sent||[]')
         ok('topic message sent after the hello', len(later) == 1 and later[0][0] >= 3000, json.dumps(later))

@@ -1,4 +1,4 @@
-"""Takes phone screenshots of Banterly's main screens for the auditor (runs in GitHub Actions)."""
+"""Takes phone screenshots of Lumbli's main screens for the auditor (runs in GitHub Actions)."""
 import asyncio, os, sys, subprocess, time
 from playwright.async_api import async_playwright
 T = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(T))

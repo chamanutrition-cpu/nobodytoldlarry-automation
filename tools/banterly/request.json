@@ -1,1 +1,1 @@
-{"run": "remix-blind-2", "steps": ["blind"], "max_usd": 8, "live": true, "batch_ids": {"blind": "msgbatch_01N5tPFxGP5ZYbkPqMbL8YW2"}}
+{"run": "lumbli-lines", "steps": ["audio"], "missing": true, "ids": ["a1-01", "a1-07", "a1-20", "a2-08", "a2-10"], "max_usd": 1}

@@ -1,4 +1,4 @@
-"""Banterly weekly agent team. Runs in GitHub Actions (banterly-team.yml).
+"""Lumbli weekly agent team. Runs in GitHub Actions (banterly-team.yml).
 Agents, in order:
   1. research  - searches the web: competitor news, what learners praise and hate in other English apps, ad and content trends.
   2. advisor   - reads research + the latest audit + the latest learner test + the launch plan facts and picks this week's
@@ -71,7 +71,7 @@ def prev_team(limit=12000):
 
 ABOUT = """BANTERLY is a new English speaking-practice app for adults who can read English but freeze when speaking.
 Course A1 to C2: levels > chapters > units; each unit has 5 short lessons (about 5 minutes, 8 steps), a story,
-practice, a checkpoint and live voice calls with Banty, the coral mascot and AI voice coach (small talk, job interview,
+practice, a checkpoint and live voice calls with Lumbli, the coral mascot and AI voice coach (small talk, job interview,
 humour, dating conversation, Life in North America). North American English. Installable web app today; iPhone and
 Android store versions, accounts and a subscription are planned before launch (planned public launch: autumn 2027,
 soft launch summer 2027). Planned price: about CA$17.99/month or CA$94.99/year with a 7-day free trial and a free tier.
@@ -80,7 +80,7 @@ The founder works alone and on a small budget, with AI agents doing most of the 
 
 RULES = """Rules for every agent (never break them):
 - Keep the app general. Never use the founder's personal information. Never invent facts, numbers, reviews or quotes.
-- No fake accounts, fake reviews, fake learners or sock-puppet posts. Every post, forum answer or ad says it is from Banterly.
+- No fake accounts, fake reviews, fake learners or sock-puppet posts. Every post, forum answer or ad says it is from Lumbli.
 - Follow each platform's rules (Reddit, Quora, TikTok, Instagram, YouTube, App Store, Google Play).
 - No money is spent and nothing is posted or published without the founder's approval.
 - Never touch API keys, passwords or payment details.
@@ -99,7 +99,7 @@ You are the research agent. Search the web for fresh, real information (prefer t
 4. Where adult English learners ask questions online (subreddits, forums, communities) and what they ask most.
 5. One or two new ideas from outside language apps that could help learners keep a daily habit.
 For each finding give the source link. Mark anything you are not sure about.
-Return markdown with sections 1-5 and a final section 'Top 5 takeaways for Banterly'."""
+Return markdown with sections 1-5 and a final section 'Top 5 takeaways for Lumbli'."""
     r = ask('You are a careful market researcher. Cite sources with links. ' + RULES, q, 16000, 'research', tools)
     save('research.md', r); return r
 
@@ -171,7 +171,7 @@ def coder(adv):
             q = f"""You are the coder for BANTERLY. The app source is split into files (marked === FILE: path ===); they are joined in order into one web page. Make this ONE change:
 {json.dumps(ch, indent=1)}
 {feedback}
-Rules: keep the current design (Look A: Plus Jakarta Sans, violet-to-peach background, glass cards, Banty coral).
+Rules: keep the current design (Look A: Plus Jakarta Sans, violet-to-peach background, glass cards, Lumbli coral).
 Do not break existing features, saved progress (localStorage 'ec_state') or tests. Simple English in all app text.
 Keep the change as small as possible. Each "old" text must appear exactly once in all files together.
 Return ONLY JSON: {{"edits": [{{"old": "exact text copied from a file, unique, 1-30 lines", "new": "replacement"}}],
@@ -206,8 +206,8 @@ def open_pr(res):
     git('push', '-f', 'origin', br)
     body = (f"**What changed:** {res['summary']}\n\n**Why:** {res['change'].get('why','')}\n\n"
             f"**Try it:** {res['how_to_check']}\n\nAll app tests passed. Merge = approve. Close = reject.\n\n"
-            f"_Made by the Banterly coder agent (weekly run {RUN})._")
-    p = subprocess.run(['gh', 'pr', 'create', '--base', 'main', '--head', br, '--title', f"Banterly: {res['change'].get('title','weekly change')}", '--body', body],
+            f"_Made by the Lumbli coder agent (weekly run {RUN})._")
+    p = subprocess.run(['gh', 'pr', 'create', '--base', 'main', '--head', br, '--title', f"Lumbli: {res['change'].get('title','weekly change')}", '--body', body],
                        cwd=ROOT, capture_output=True, text=True)
     res['pr'] = (p.stdout or p.stderr).strip()
     git('checkout', 'main', check=False)
@@ -227,12 +227,12 @@ Growth actions from the advisor: {json.dumps(adv.get('growth_actions', []))}
 Research notes: {res[:15000]}
 
 Write this week's content pack in markdown (drafts for approval):
-1. 5 short vertical video scripts (20-40 seconds): hook in the first 2 seconds, Banty and a learner situation,
+1. 5 short vertical video scripts (20-40 seconds): hook in the first 2 seconds, Lumbli and a learner situation,
    one useful English phrase, a soft call to action. Add a one-line visual description for each scene, ready for
    image/video generation (warm hand-drawn storybook style, coral/cream/teal).
 2. 3 Instagram/TikTok captions with hashtags.
 3. 3 helpful forum answers for real, common questions adult English learners ask (say the question, then the answer;
-   the answer must be useful on its own and say 'I work on Banterly' if the app is mentioned at all).
+   the answer must be useful on its own and say 'I work on Lumbli' if the app is mentioned at all).
 4. 2 ad ideas (one TikTok, one Meta) with hook, body, call to action - for later, when the app is live.
 5. App store text idea: a 30-character subtitle and 3 screenshot captions.
 Keep everything honest: no fake results, no 'fluent in 7 days', no fake testimonials."""
@@ -241,7 +241,7 @@ Keep everything honest: no fake results, no 'fluent in 7 days', no fake testimon
 
 # ---------------- 5. report ----------------
 def report(adv, code, mk):
-    lines = [f'# Banterly weekly team report — {RUN}', '',
+    lines = [f'# Lumbli weekly team report — {RUN}', '',
              f"**Cost of this run:** ${LOG['usd']:.2f} (limit ${BUDGET:.0f})", '']
     op = findings()
     if op:
@@ -262,7 +262,7 @@ def report(adv, code, mk):
     if LOG['errors']: lines += ['', '## Problems'] + [f'- {e}' for e in LOG['errors']]
     txt = '\n'.join(lines); save('report.md', txt)
     if os.environ.get('GH_TOKEN') and REQ.get('issue', True):
-        subprocess.run(['gh', 'issue', 'create', '--title', f'Banterly weekly report {RUN}', '--body', txt], cwd=ROOT)
+        subprocess.run(['gh', 'issue', 'create', '--title', f'Lumbli weekly report {RUN}', '--body', txt], cwd=ROOT)
     return txt
 
 def step(name, fn, *a):

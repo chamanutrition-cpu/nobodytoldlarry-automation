@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Banterly</title>
+<title>Lumbli</title>
 <meta name="robots" content="noindex">
-<meta name="app-version" content="v60">
+<meta name="app-version" content="v61">
 <meta name="theme-color" content="#F6F6FA">
 <script>document.documentElement.dataset.theme="light";
 /* Tabs. In an iPhone Home Screen app a change of #address makes iOS forget the microphone permission and ask again
@@ -19,7 +19,7 @@ if(v)document.addEventListener('click',function(e){var a=e.target.closest&&e.tar
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Banterly">
+<meta name="apple-mobile-web-app-title" content="Lumbli">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="https://d8j0ntlcm91z4.cloudfront.net/user_3FohKdcf9NhijWIRCTsjqT5Oa7X/hf_20261207_012207_fee727fe-001f-43e4-a51a-a13ec55bd940.png">
 <link rel="icon" href="https://d8j0ntlcm91z4.cloudfront.net/user_3FohKdcf9NhijWIRCTsjqT5Oa7X/hf_20261207_012207_fee727fe-001f-43e4-a51a-a13ec55bd940.png">
@@ -502,8 +502,8 @@ nav.tabs a[aria-current=page]{background:#FFF0EA;}
 #callAv{width:58px!important;height:58px!important;border-radius:50%!important;}
 .clog .b,.clog .msg,.clog>div{border-radius:20px!important;}
 @media (prefers-reduced-motion:reduce){.view:not(.hide){animation:none;}}
-/* Banterly design tokens (Look A). Change colours, depth and motion here.
-   --ink text and dark surfaces · --vio progress and selection · --bty Banty coral · --ok right · --bad wrong
+/* Lumbli design tokens (Look A). Change colours, depth and motion here.
+   --ink text and dark surfaces · --vio progress and selection · --bty Lumbli coral · --ok right · --bad wrong
    --glass cards · --depth1 card shadow · --depth2 hero shadow · --bgA page background · --spring/--out motion */
 :root{
   --paper:#F6F6FA;
@@ -780,7 +780,7 @@ nav.tabs a{border-radius:22px!important;padding-top:8px!important;padding-bottom
 nav.tabs a[aria-current=page]{background:linear-gradient(180deg,rgba(91,75,232,.12),rgba(255,138,107,.10))!important}
 nav.tabs a[aria-current=page]::after{display:none}
 body{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
-/* Today card: tinted glass, gradient ring, Banty peeking */
+/* Today card: tinted glass, gradient ring, Lumbli peeking */
 #goalCard{background:linear-gradient(150deg,rgba(255,255,255,.92) 0%,rgba(243,239,255,.85) 60%,rgba(255,238,231,.85) 100%)!important;position:relative;overflow:visible!important;margin-top:28px!important}
 #gRing{stroke:url(#gg)!important;filter:drop-shadow(0 4px 8px rgba(91,75,232,.35))}
 .bpeek{position:absolute;right:16px;top:-30px;width:58px;height:58px;filter:drop-shadow(0 10px 14px rgba(255,94,58,.35));animation:bpeek 4s ease-in-out infinite;pointer-events:none}
@@ -823,7 +823,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 .bhero::after{content:"";position:absolute;right:-36px;bottom:-36px;width:130px;height:130px;border-radius:50%;border:16px solid rgba(255,255,255,.16);pointer-events:none}
 .bhero{position:relative;overflow:hidden}
 #goalCard{overflow:visible!important}
-/* lesson: Banty prompt bubble */
+/* lesson: Lumbli prompt bubble */
 .bty+*,.lbody .bty~div:first-of-type{border-radius:18px 18px 18px 6px}
 html{overflow-x:clip}#goalCard::after{right:-20px;bottom:-30px}
 
@@ -910,7 +910,7 @@ nav.tabs{background:#fff!important;backdrop-filter:none!important;border:2px sol
 .prow:not(.cur):not(.done) .pi{background:#F1F0F6!important;color:#9C99AE!important;box-shadow:0 4px 0 #DCD9E6!important}
 .prow.done .pi{background:#16B27E!important;box-shadow:0 4px 0 #0B7B57!important}
 .prow.cur .pi{background:var(--acc)!important;box-shadow:0 5px 0 var(--accink),0 0 0 7px var(--accsoft)!important}
-/* banners: solid tab colour with Banty */
+/* banners: solid tab colour with Lumbli */
 .view:not(#v-home) .unit,.bhero,#v-progress>.card:first-of-type{background:var(--acc)!important;box-shadow:0 5px 0 var(--accink)!important;border:0!important;min-height:132px}
 .view:not(#v-home) .unit::after,.bhero::after{border-color:rgba(255,255,255,.16)!important}
 .view:not(#v-home) .unit>div:first-child,#v-progress>.card:first-of-type>h2{max-width:64%}
@@ -964,7 +964,7 @@ nav.tabs a[aria-current=page] svg.tic{transform:translateY(-2px) scale(1.12)}
 @keyframes qopen{0%{transform:scale(1) rotate(0)}40%{transform:scale(1.25) rotate(-8deg)}100%{transform:scale(.6) rotate(8deg);opacity:0}}
 #goalCard .tdr .tdc{flex:none}
 .tdr.qrow.ok span,.tdr.qrow.ok b{text-decoration:none!important}
-/* level cards: Banty says a real phrase from the level */
+/* level cards: Lumbli says a real phrase from the level */
 .lvcard{position:relative;border-radius:22px;background:#EAF4FF;border:2px solid #D3E5FA;box-shadow:0 4px 0 #D3E5FA;padding:14px 14px 12px;margin:2px 0 14px;overflow:hidden}
 .lvsay{position:relative;background:#fff;border-radius:18px;padding:12px 14px;max-width:72%;box-shadow:0 2px 0 #D3E5FA;min-height:56px}
 .lvsay::after{content:"";position:absolute;right:-9px;bottom:14px;border:10px solid transparent;border-left-color:#fff;border-right:0}
@@ -983,7 +983,7 @@ body:has(#lesson:not(.hide)) #snowfx,body.calling #snowfx{display:none}
 .snowcap{position:absolute;left:-4px;right:-4px;top:-10px;height:30px;z-index:3;pointer-events:none;filter:drop-shadow(0 3px 0 rgba(200,215,255,.7))}
 .snowcap svg{width:100%;height:100%;display:block}
 .winter #v-home .unit .uhero{margin-top:8px}
-/* Gentle movement: sky band, drifting clouds, floating phrases, breathing Banty, ready peek */
+/* Gentle movement: sky band, drifting clouds, floating phrases, breathing Lumbli, ready peek */
 #skyfx{position:absolute;top:0;left:0;right:0;height:300px;z-index:0;pointer-events:none;overflow:hidden;
  background:linear-gradient(180deg,var(--accsoft,#EFECFF) 0%,color-mix(in srgb,var(--accsoft,#EFECFF) 45%,#fff) 55%,rgba(255,255,255,0) 100%)}
 header.top{z-index:2}main.col{position:relative;z-index:1}
@@ -1003,7 +1003,7 @@ header.top{z-index:2}main.col{position:relative;z-index:1}
 .mchip1{animation-delay:-1.4s;animation-duration:4.8s}.mchip2{animation-delay:-2.6s;animation-duration:5.2s}.mchip3{animation-delay:-.7s;animation-duration:4.5s}
 @keyframes mfloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
 
-/* Talk hero: room for phrases around Banty */
+/* Talk hero: room for phrases around Lumbli */
 #talkHeroB{position:relative;width:132px;height:126px;display:flex;align-items:flex-end;justify-content:center}
 #talkHeroB .bp-hero{height:112px}
 #talkHeroB .mchip{font-size:11px;padding:6px 8px;color:var(--accbg,#C8431D)!important;border-color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.12)}
@@ -1023,13 +1023,13 @@ header.top{z-index:2}main.col{position:relative;z-index:1}
 .obhero .mchip2{top:150px;left:10px}
 .obhero .mchip3{top:176px;right:10px}
 
-/* Banty breathes */
+/* Lumbli breathes */
 .bp-hero,.bp-banner,.bpeek .bpose{animation:mbreathe 3.6s ease-in-out infinite;transform-origin:50% 100%}
 .obhero .bp-ob{animation:mbreathe2 3.6s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes mbreathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.015,1.035)}}
 @keyframes mbreathe2{0%,100%{transform:translateX(-50%) scale(1,1)}50%{transform:translateX(-50%) scale(1.015,1.035)}}
 
-/* After onboarding: Banty peeks over a cloud */
+/* After onboarding: Lumbli peeks over a cloud */
 #readyfx{position:fixed;inset:0;z-index:90;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;transition:opacity .5s ease}
 #readyfx.out{opacity:0}
 #readyfx p{margin:18px 0 0;font-weight:800;font-size:18px;color:var(--ink,#1C1833)}
@@ -1076,7 +1076,7 @@ header.top{z-index:2}main.col{position:relative;z-index:1}
 .sgt{flex:1;font-weight:800;font-size:14px;color:#8A3A0E}
 .sgbar{flex:none;width:72px;height:8px;border-radius:99px;background:#FFD9C2;overflow:hidden}.sgbar i{display:block;height:100%;background:#FF8A3D;border-radius:99px}
 
-/* Big Banty scenes */
+/* Big Lumbli scenes */
 .scnband{border-radius:28px;overflow:hidden;margin:2px 0 16px;box-shadow:0 5px 0 #D8D0FF;background:#E9E4FF;aspect-ratio:16/8.4}
 .scnband .scn,.scnw .scn{display:block;width:100%;height:100%;object-fit:cover;object-position:62% 62%}
 .has-scn #goalCard .bpeek{display:none}
@@ -1087,7 +1087,7 @@ header.top{z-index:2}main.col{position:relative;z-index:1}
 .scnw .mchip{font-size:12px;padding:6px 10px;color:var(--accbg,#C8431D)!important;border-color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.12)}
 .scnw .mchip0{top:16px;left:14px}.scnw .mchip1{top:56px;left:30%}.scnw .mchip2{top:100px;left:12px}
 
-/* Lesson: new phrase hangs on a pin, teacher Banty points at it */
+/* Lesson: new phrase hangs on a pin, teacher Lumbli points at it */
 .lph.hang{position:relative;margin-top:44px!important;border:3px solid #2A2552!important;border-radius:22px!important;box-shadow:0 5px 0 #2A2552!important;overflow:visible!important}
 .hpin{position:absolute;left:50%;top:-44px;width:140px;height:44px;transform:translateX(-50%);pointer-events:none;
  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 44'><path d='M70 9 12 44M70 9l58 35' stroke='%23A7A3BF' stroke-width='3' fill='none'/><circle cx='70' cy='10' r='9' fill='%232A2552'/></svg>") center/contain no-repeat}
@@ -1101,7 +1101,7 @@ header.top{z-index:2}main.col{position:relative;z-index:1}
 .lph.hang{padding-top:34px!important}
 .lph.hang .hlab{position:absolute;top:12px;left:18px;margin:0}
 
-/* Live Banty (4 stacked frames) */
+/* Live Lumbli (4 stacked frames) */
 .lb{position:relative;display:inline-block;flex:none;aspect-ratio:351/420}
 .lbf{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;user-select:none}
 .lb[data-f="0"] .lbf0,.lb[data-f="1"] .lbf1,.lb[data-f="2"] .lbf2,.lb[data-f="3"] .lbf3{opacity:1}
@@ -1217,7 +1217,7 @@ body:has(#lFoot.note) .bp-teach,body:has(#lFoot.bad) .bp-teach,body:has(#lFoot.o
 <body>
 
 <header class="top"><div class="col row">
- <div><div class="brand"><span id="brandB" style="display:inline-flex"></span>Banterly<span id="dateLine" style="font-weight:500;opacity:.85;overflow:hidden;text-overflow:ellipsis"></span></div><h1 id="hello">Hi there</h1></div>
+ <div><div class="brand"><span id="brandB" style="display:inline-flex"></span>Lumbli<span id="dateLine" style="font-weight:500;opacity:.85;overflow:hidden;text-overflow:ellipsis"></span></div><h1 id="hello">Hi there</h1></div>
  <div class="row" style="gap:6px;flex-wrap:nowrap"><span class="badge" title="Day streak">🔥 <span id="stStreak">0</span></span><span class="badge" title="Your level"><span id="stLevel">?</span></span><button class="thbtn" id="thBtn" aria-label="Switch between dark and light look">☀️</button></div>
 </div></header>
 <nav class="tabs" aria-label="Sections">
@@ -1231,6 +1231,7 @@ body:has(#lFoot.note) .bp-teach,body:has(#lFoot.bad) .bp-teach,body:has(#lFoot.o
 
 <!-- HOME -->
 <section id="v-home" class="view">
+<div class="card hide" id="moveCard" style="order:-99;margin-top:16px"></div>
 <div class="card" id="goalCard" style="margin-top:16px"><div class="goal">
  <svg class="ring" viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6B5CFF"/><stop offset="1" stop-color="#B08BFF"/></linearGradient></defs><circle cx="48" cy="48" r="40" fill="none" stroke="var(--sky)" stroke-width="11"/><circle id="gRing" cx="48" cy="48" r="40" fill="none" stroke="url(#gg)" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 252" transform="rotate(-90 48 48)" style="transition:stroke-dasharray .6s"/><text id="gTxt" x="48" y="55" text-anchor="middle" font-family="Bricolage Grotesque,system-ui,sans-serif" font-weight="800" font-size="20" fill="currentColor">0%</text></svg>
  <div><h2 id="gTitle">Daily goal</h2><div class="small muted" id="gSub">0 / 30 XP today</div><div class="streak" id="gChips"></div></div>
@@ -1244,7 +1245,7 @@ body:has(#lFoot.note) .bp-teach,body:has(#lFoot.bad) .bp-teach,body:has(#lFoot.o
 <button class="qrcard" id="goQuick"><span class="qi">⚡</span><span><b>Quick Reply</b><span>Hear a question, answer in 5 seconds. 2 minutes.</span></span></button>
 <p class="h3sec">Practice more</p>
 <div class="tiles">
- <a class="tile" href="#talk"><div class="tico" id="tileTalkB" style="background:#FFF1EC"></div><b>Talk</b><span>Real conversations with Banty</span></a>
+ <a class="tile" href="#talk"><div class="tico" id="tileTalkB" style="background:#FFF1EC"></div><b>Talk</b><span>Real conversations with Lumbli</span></a>
  <a class="tile" href="#words" id="tileRev"><div class="wd" data-wd="words"></div><b>Review</b><span>Phrases waiting</span></a>
  <a class="tile" href="#read"><div class="wd" data-wd="read"></div><b>Read</b><span>Read aloud, get feedback</span></a>
  <a class="tile" href="#listen"><div class="wd" data-wd="listen"></div><b>Listen</b><span>Train your ear</span></a>
@@ -1254,7 +1255,7 @@ body:has(#lFoot.note) .bp-teach,body:has(#lFoot.bad) .bp-teach,body:has(#lFoot.o
 <div class="card" id="futCard" style="margin-top:16px"></div>
 <div class="card hide" id="installCard">
  <div class="sync"><div style="font-size:30px">📲</div>
- <div style="flex:1"><h3 style="margin:0">Put Banterly on your phone</h3><p class="small muted" style="margin:2px 0 0" id="installTxt"></p></div></div>
+ <div style="flex:1"><h3 style="margin:0">Put Lumbli on your phone</h3><p class="small muted" style="margin:2px 0 0" id="installTxt"></p></div></div>
  <div class="row" style="margin-top:10px"><button class="main hide" id="installBtn" style="flex:1">Install</button><button class="ghost" id="installLater" style="flex:1">Later</button></div>
 </div>
 <div class="card" id="missionCard" style="margin-top:16px"></div>
@@ -1272,12 +1273,12 @@ body:has(#lFoot.note) .bp-teach,body:has(#lFoot.bad) .bp-teach,body:has(#lFoot.o
 
 <!-- TALK -->
 <section id="v-talk" class="view hide">
-<div class="bhero"><div id="talkHeroB"></div><div><b>Talk with Banty</b><span>Real conversations. Banty fixes your mistakes and saves new phrases for you.</span></div></div>
-<div class="coachsel"><button id="cSam" class="on"><span class="sq" data-sq="sam"></span><b>Banty</b><span>English coach</span></button><button id="cChloe"><span class="sq" data-sq="chloe"></span><b>Chloe</b><span>Social coach</span></button></div>
-<div class="card" style="margin-top:14px"><div class="coachhead"><div class="av" id="coachAv">S</div><div><h2 style="margin:0" id="coachName">Banty</h2><p class="small muted" style="margin:2px 0 0" id="coachDesc"></p></div></div></div>
+<div class="bhero"><div id="talkHeroB"></div><div><b>Talk with Lumbli</b><span>Real conversations. Lumbli fixes your mistakes and saves new phrases for you.</span></div></div>
+<div class="coachsel"><button id="cSam" class="on"><span class="sq" data-sq="sam"></span><b>Lumbli</b><span>English coach</span></button><button id="cChloe"><span class="sq" data-sq="chloe"></span><b>Chloe</b><span>Social coach</span></button></div>
+<div class="card" style="margin-top:14px"><div class="coachhead"><div class="av" id="coachAv">S</div><div><h2 style="margin:0" id="coachName">Lumbli</h2><p class="small muted" style="margin:2px 0 0" id="coachDesc"></p></div></div></div>
 <p class="small muted" style="margin:6px 2px">Tap what you want to practise.</p>
 <div class="modes" id="modes"></div>
-<div class="card small muted">Tip: tell Banty "strict mode" to fix every mistake, or "light mode" to just keep talking.</div>
+<div class="card small muted">Tip: tell Lumbli "strict mode" to fix every mistake, or "light mode" to just keep talking.</div>
 <div class="sheet hide" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="in">
  <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2 id="shT" style="margin:0"></h2><button class="ghost" id="shX" aria-label="Close" style="min-height:42px;padding:8px 12px">✕</button></div>
  <ol class="how">
@@ -1296,7 +1297,7 @@ body:has(#lFoot.note) .bp-teach,body:has(#lFoot.bad) .bp-teach,body:has(#lFoot.o
 <section id="v-read" class="view hide">
 <div id="readList">
  <div class="unit" style="background:linear-gradient(135deg,#7C3AED,#A855F7 60%,#C084FC)"><div><div class="lv">Reading</div><h2>Read &amp; speak</h2><p>Read aloud and get instant feedback</p></div><div class="wd" style="background-image:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3FohKdcf9NhijWIRCTsjqT5Oa7X/3f0591e6-9eaf-4c5f-a824-6933391b3105.webp);background-position:0% 75.0%"></div></div>
- <div class="card"><h2>Reading</h2><p class="small muted" style="margin:0">Pick a text. You can listen to it, tap any word to hear it, time yourself, then read it to Banty.</p></div>
+ <div class="card"><h2>Reading</h2><p class="small muted" style="margin:0">Pick a text. You can listen to it, tap any word to hear it, time yourself, then read it to Lumbli.</p></div>
  <div class="plist" id="plist"></div>
  <div class="card hide" id="genBox"><h3>Make a new text on any topic</h3><div class="row"><input id="genTopic" placeholder="e.g. cooking, football, space"><button id="btnGen" class="wide">Make it</button></div><p class="small muted" id="genNote"></p></div>
 </div>
@@ -1318,7 +1319,7 @@ body:has(#lFoot.note) .bp-teach,body:has(#lFoot.bad) .bp-teach,body:has(#lFoot.o
   <div id="rCmp"></div>
  </div>
  <div class="card">
-  <div class="seg" id="rTabs"><button class="on" data-t="time">⏱ Time it</button><button data-t="sam">🎙 Read with Banty</button><button data-t="hard">★ Hard words</button></div>
+  <div class="seg" id="rTabs"><button class="on" data-t="time">⏱ Time it</button><button data-t="sam">🎙 Read with Lumbli</button><button data-t="hard">★ Hard words</button></div>
   <div data-p="time" style="margin-top:14px">
    <p class="small">Read the text at your normal speed, out loud or silently. Do it 3 times — you get faster each time.</p>
    <div class="row"><button class="main" id="tBtn" style="flex:1">Start timer</button><span class="timerbig" id="tShow">0:00</span></div>
@@ -1326,11 +1327,11 @@ body:has(#lFoot.note) .bp-teach,body:has(#lFoot.bad) .bp-teach,body:has(#lFoot.o
   </div>
   <div data-p="sam" class="hide" style="margin-top:14px">
    <ol class="how" style="margin-top:4px">
-    <li><div>Tap <b>Read with Banty</b>. The text stays right here on your screen.</div></li>
-    <li><div>Read it out loud. Words turn <span style="background:var(--greensoft);padding:0 4px;border-radius:4px">green</span> as Banty hears them, <span style="background:var(--redsoft);color:var(--red);padding:0 4px;border-radius:4px">red</span> if he missed them.</div></li>
-    <li><div>Banty then helps you fix the hard words. Want to hear it first? Say <b>"Read it to me first"</b>.</div></li>
+    <li><div>Tap <b>Read with Lumbli</b>. The text stays right here on your screen.</div></li>
+    <li><div>Read it out loud. Words turn <span style="background:var(--greensoft);padding:0 4px;border-radius:4px">green</span> as Lumbli hears them, <span style="background:var(--redsoft);color:var(--red);padding:0 4px;border-radius:4px">red</span> if he missed them.</div></li>
+    <li><div>Lumbli then helps you fix the hard words. Want to hear it first? Say <b>"Read it to me first"</b>.</div></li>
    </ol>
-   <button class="main wide" id="rSam">🎙 Read with Banty</button>
+   <button class="main wide" id="rSam">🎙 Read with Lumbli</button>
    <p id="dOut" class="small" style="margin-top:10px"></p>
    <div class="hide"><div id="rSay"></div><div id="copyBox"></div><button id="rCopy"></button><div id="dictBox"></div><button id="dBtn"></button></div>
   </div>
@@ -1360,7 +1361,7 @@ body:has(#lFoot.note) .bp-teach,body:has(#lFoot.bad) .bp-teach,body:has(#lFoot.o
  <div class="ans" id="pAns"></div>
  <div id="pFb"></div>
 </div>
-<div class="card small muted">For more listening with a real voice, open Banty and say <b>"Listening drill"</b>.</div>
+<div class="card small muted">For more listening with a real voice, open Lumbli and say <b>"Listening drill"</b>.</div>
 </section>
 
 <!-- WORDS -->
@@ -1384,9 +1385,9 @@ body:has(#lFoot.note) .bp-teach,body:has(#lFoot.bad) .bp-teach,body:has(#lFoot.o
   <div class="card" style="margin:0;background:var(--sky);box-shadow:none"><b style="font:800 28px Bricolage Grotesque,system-ui,sans-serif" id="pSes">0</b><div class="small muted">talk sessions</div></div>
   <div class="card" style="margin:0;background:var(--sky);box-shadow:none"><b style="font:800 28px Bricolage Grotesque,system-ui,sans-serif" id="pStr">0</b><div class="small muted">day streak</div></div>
  </div></div>
-<div class="card"><h3>Speaking score</h3><p class="small muted">Banty's 1–10 rating after each talk.</p><div class="bars" id="fluBars"></div></div>
+<div class="card"><h3>Speaking score</h3><p class="small muted">Lumbli's 1–10 rating after each talk.</p><div class="bars" id="fluBars"></div></div>
 <div class="card"><h3>Reading speed (words per minute)</h3><p class="small muted">Native adults read about 200–250. Aim for +10% a month.</p><div class="bars" id="wpmBars"></div></div>
-<div class="card"><h3>Level history</h3><div id="lvlTable"></div><div class="row" style="margin-top:10px"><a class="btn main" href="#test" style="flex:1">Level test</a><button style="flex:1" id="pInterview">Speaking test with Banty</button></div><p class="small muted">Do both once a month. Banty's test is recorded so you can hear yourself improve. Every month or two, also book 30 minutes with a real tutor.</p></div>
+<div class="card"><h3>Level history</h3><div id="lvlTable"></div><div class="row" style="margin-top:10px"><a class="btn main" href="#test" style="flex:1">Level test</a><button style="flex:1" id="pInterview">Speaking test with Lumbli</button></div><p class="small muted">Do both once a month. Lumbli's test is recorded so you can hear yourself improve. Every month or two, also book 30 minutes with a real tutor.</p></div>
 <div class="card"><h3>Weekly missions</h3><div id="missionList"></div></div>
 <div class="card" id="backupCard"><h3>💾 Back up your progress</h3><p class="small muted">Your progress is saved on this phone. Save a backup file now and then, so you never lose it if you change phones.</p>
  <label class="small" style="display:flex;gap:8px;align-items:center;margin:6px 0 10px"><input type="checkbox" id="bkVoice" style="width:20px;height:20px"> Include my voice diary recordings (bigger file)</label>
@@ -1396,17 +1397,17 @@ body:has(#lFoot.note) .bp-teach,body:has(#lFoot.bad) .bp-teach,body:has(#lFoot.o
 
 <!-- TEST -->
 <section id="v-test" class="view hide">
-<div class="card"><h2 style="margin-top:8px">Level test</h2><p class="small muted">About 10 minutes: 16 grammar and word questions, 4 listening questions and a timed reading. Then do the speaking test with Banty.</p><div id="testBody"></div><button class="main wide" id="testSubmit" style="margin-top:14px">See my level</button><div id="testOut"></div></div>
+<div class="card"><h2 style="margin-top:8px">Level test</h2><p class="small muted">About 10 minutes: 16 grammar and word questions, 4 listening questions and a timed reading. Then do the speaking test with Lumbli.</p><div id="testBody"></div><button class="main wide" id="testSubmit" style="margin-top:14px">See my level</button><div id="testOut"></div></div>
 </section>
 </main>
 
 <div id="call" class="hide" role="dialog" aria-modal="false" aria-label="Talking with your coach">
- <div class="chead"><div class="av" id="callAv">S</div><div style="flex:1;min-width:0"><b id="callName" style="font-family:Bricolage Grotesque,system-ui,sans-serif;font-size:18px">Banty</b> <span class="ctime" id="callTime"></span><div class="small muted" id="callStatus">Connecting…</div></div>
+ <div class="chead"><div class="av" id="callAv">S</div><div style="flex:1;min-width:0"><b id="callName" style="font-family:Bricolage Grotesque,system-ui,sans-serif;font-size:18px">Lumbli</b> <span class="ctime" id="callTime"></span><div class="small muted" id="callStatus">Connecting…</div></div>
  <button class="ghost" id="callSpk" aria-label="Use the loud speaker">🔊</button><button class="ghost" id="callMute" aria-label="Mute my microphone">🎤</button><button class="main" id="callEnd">End</button></div>
  <div class="clog" id="callLog" aria-live="polite"></div>
  <button id="callHelp" class="helpfab" aria-label="Help me answer">💡 Help me answer</button>
  <div class="helpp hide" id="helpP" role="dialog" aria-label="Help me answer"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><b style="font:800 19px Bricolage Grotesque,system-ui,sans-serif">Stuck? Try one of these</b><button class="ghost" id="helpX" aria-label="Close" style="min-height:40px;padding:6px 12px">✕</button></div>
- <button class="main wide" id="helpAsk" style="margin:10px 0 12px"><span>💡 Ask <span id="helpWho">Banty</span> for 2 example answers</span></button>
+ <button class="main wide" id="helpAsk" style="margin:10px 0 12px"><span>💡 Ask <span id="helpWho">Lumbli</span> for 2 example answers</span></button>
  <p class="small muted" style="margin:6px 0">Phrases for this practice</p><div class="warms" id="helpWarm"></div>
  <p class="small muted" style="margin:14px 0 6px">Rescue phrases</p><div class="warms" id="helpRes"></div></div>
 </div>
@@ -1518,7 +1519,7 @@ const MODES={sam:[
 ['🏦','Real-Life Scenes','Bank, doctor, mechanic — with a twist','Real-life scene at the bank'],
 ['📞','Phone Call','Booking, complaining, customer service','Phone call practice'],
 ['🧠','Deep Talk','Your topics, 3 levels deep','Deep talk about technology and the future'],
-['⚖️','Debate','Banty takes the other side','Debate: AI will take most jobs'],
+['⚖️','Debate','Lumbli takes the other side','Debate: AI will take most jobs'],
 ['👂','Listening Drill','Real-speed sentences to repeat','Listening drill'],
 ['🗣️','Accent Drills','p/b, v/f, th, word stress','Accent drills'],
 ['🛠️','Fix My Mistakes','3-minute mini-lesson','Fix my mistakes: articles'],
@@ -1533,7 +1534,7 @@ chloe:[
 ['📱','Texting','Natural texts after you swap numbers','Dating practice: texting'],
 ['🎉','Party Hello','Join a group conversation','Small talk at a house party'],
 ['💈','Barbershop Chat','Chat while you wait','Small talk at the barbershop']]};
-const COACH={sam:{img:IMG.sam,n:'Banty',d:'Your English coach. Work, small talk, social life, listening, reading and pronunciation.',c:'var(--blue)',id:SAM_ID},chloe:{img:IMG.chloe,n:'Banty',d:'Social coach. Small talk, humour, dating and flirting.',c:'var(--chloe)',id:CHLOE_ID}};
+const COACH={sam:{img:IMG.sam,n:'Lumbli',d:'Your English coach. Work, small talk, social life, listening, reading and pronunciation.',c:'var(--blue)',id:SAM_ID},chloe:{img:IMG.chloe,n:'Lumbli',d:'Social coach. Small talk, humour, dating and flirting.',c:'var(--chloe)',id:CHLOE_ID}};
 const IDEAS=['Daily chat — say "surprise me"','Deep talk about the future of society','A real-life scene at the mechanic','A phone call about a late delivery','Debate: money buys happiness','Listening drill','Fluency 4-3-2: your best trip'];
 
 /* ---------- state ---------- */
@@ -1561,13 +1562,15 @@ $('#toastX').onclick=()=>$('#toast').classList.add('hide');
 const AUD=new Audio();AUD.preload='auto';let unlocked=false;
 function unlock(){if(unlocked)return;unlocked=true;try{AUD.src=SILENT;const p=AUD.play();p&&p.catch(()=>{})}catch(e){}}
 document.addEventListener('pointerdown',unlock,{capture:true});document.addEventListener('touchstart',unlock,{capture:true,passive:true});
+/* lumbli.com plays the recordings from the big storage site (1 GB of voice does not fit twice) */
+const ABASE=/(^|\.)lumbli\.com$/.test(location.hostname)?'https://chamanutrition-cpu.github.io/nobodytoldlarry-automation/english/':'';
 const PACKS={};
-function pack(n){return PACKS[n]||(PACKS[n]=fetch('audio/'+n+'.json').then(r=>r.ok?r.json():{}).catch(()=>({})))}
+function pack(n){return PACKS[n]||(PACKS[n]=fetch(ABASE+'audio/'+n+'.json').then(r=>r.ok?r.json():{}).catch(()=>({})))}
 let playTok=0;
 function playData(b64,rate=1){const tok=++playTok;return new Promise(res=>{try{AUD.pause();AUD.src='data:audio/mpeg;base64,'+b64;AUD.playbackRate=rate;AUD.preservesPitch=true;AUD.webkitPreservesPitch=true;
  AUD.onended=()=>res(tok===playTok);AUD.onerror=()=>res(false);const p=AUD.play();p&&p.catch(()=>res(false))}catch(e){res(false)}})}
 function stopAll(){playTok++;try{AUD.pause()}catch(e){};try{tts&&tts.stop()}catch(e){};try{speechSynthesis.cancel()}catch(e){}}
-let AIDX=null,AIDXS=null;function aidx(){return AIDX||(AIDX=fetch('audio/index.json').then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>(AIDXS=j,j)))}
+let AIDX=null,AIDXS=null;function aidx(){return AIDX||(AIDX=fetch(ABASE+'audio/index.json').then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>(AIDXS=j,j)))}
 setTimeout(aidx,1200);
 /* sync check: true/false when the index is loaded, null when not loaded yet */
 function hasClip(t){if(!AIDXS)return null;if(AIDXS[anorm(t)])return true;const parts=String(t).match(/[^.!?]+[.!?]+["')]*|[^.!?]+$/g)||[];return parts.length>1&&parts.every(s=>AIDXS[anorm(s)])}
@@ -1597,7 +1600,7 @@ function realDay(d){return !!d&&['lesson','checkpoint','talk','review','quick','
 function streak(){let k=dkey(),n=0;if(!realDay(S.days[k]))k=addDays(k,-1);while(realDay(S.days[k])){n++;k=addDays(k,-1)}return n}
 function level(){const t=S.tests.at(-1),s=[...S.sessions].reverse().find(x=>x.level);return (s&&(!t||s.date>t.date))?s.level:(t?t.level:'?')}
 function renderHeader(){$('#stStreak').textContent=streak();$('#stLevel').textContent=level()!=='?'?level():(S.lvk?String(S.lvk).replace('+',''):'Level ?');
- const h=new Date().getHours(),v=tabNow().slice(1),T={talk:'Talk with Banty',read:'Read',listen:'Listen',words:'Review',progress:'Me',test:'Level test'};$('#hello').textContent=T[v]||(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+(S.name?', '+S.name:'');
+ const h=new Date().getHours(),v=tabNow().slice(1),T={talk:'Talk with Lumbli',read:'Read',listen:'Listen',words:'Review',progress:'Me',test:'Level test'};$('#hello').textContent=T[v]||(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+(S.name?', '+S.name:'');
  $('#dateLine').textContent=T[v]?'':' · '+new Date().toLocaleDateString('en-CA',{weekday:'long',month:'long',day:'numeric'})}
 const VIEWS=['home','talk','read','listen','words','progress','test'];
 function route(){const v=VIEWS.includes(tabNow().slice(1))?tabNow().slice(1):'home';stopAll();if(call&&call.done)closeCall();
@@ -1641,7 +1644,7 @@ async function syncNow(quiet){if(syncing)return;if(!mcp){if(!quiet)setNote('Sync
    const dur=Math.round((c.call_duration_secs||0)/6)/10,date=dkey(new Date(started||Date.now()));S.syncedIds.push(cid);if(dur<0.5)continue;
    S.sessions.push({id:cid,agent,date,dur,mode:String(val(dc,'mode')),topic:String(val(dc,'topic')||c.call_summary_title||''),fluency:+val(dc,'fluency_score')||null,level:String(val(dc,'level_estimate')).trim()});sess++;
    S.days[date]=S.days[date]||{};S.days[date].talk=(S.days[date].talk||0)+1;
-   String(val(dc,'new_phrases')).split('\n').forEach(l=>{const [p,m,e]=l.split('||').map(x=>(x||'').trim());const pp=p.replace(/[.]$/,'');if(pp&&pp.length<90&&!S.phrases.some(x=>x.p.toLowerCase()===pp.toLowerCase())){S.phrases.push({id:Math.random().toString(36).slice(2),p:pp,m,ex:e,box:0,due:dkey(),src:'Banty'});added++}});
+   String(val(dc,'new_phrases')).split('\n').forEach(l=>{const [p,m,e]=l.split('||').map(x=>(x||'').trim());const pp=p.replace(/[.]$/,'');if(pp&&pp.length<90&&!S.phrases.some(x=>x.p.toLowerCase()===pp.toLowerCase())){S.phrases.push({id:Math.random().toString(36).slice(2),p:pp,m,ex:e,box:0,due:dkey(),src:'Lumbli'});added++}});
    String(val(dc,'corrections')).split('\n').forEach(l=>{const mt=l.match(/said:\s*(.+?)\s*=>\s*better:\s*(.+?)\s*(?:\|\s*type:\s*(.+))?$/i);if(mt)S.mistakes.push({said:mt[1],better:mt[2],type:(mt[3]||'other').trim().toLowerCase(),date})});
    String(val(dc,'mispronounced_words')).split(/,(?![^()]*\))/).forEach(w=>{const mt=w.trim().match(/^([A-Za-z'’-]+)\s*(?:\(([^)]*)\))?/);if(mt)addWord(mt[1],mt[2]||'')});}}
   S.syncedIds=S.syncedIds.slice(-500);S.mistakes=S.mistakes.slice(-300);S.syncOK=Date.now();save();
@@ -1697,8 +1700,8 @@ return `<svg class="banty${z>=56?' bmove':''}" width="${z}" height="${h}" viewBo
 +(oops?'<path d="M186 238 Q198 228 210 238 Q222 248 234 238" fill="none" stroke="#1B1B1F" stroke-width="9" stroke-linecap="round"/><path d="M336 96 Q350 120 342 132 Q330 140 324 128 Q322 116 336 96 Z" fill="#6FB6FF"/>':`<path d="${mo}" fill="#1B1B1F"/><path d="${tg}" fill="#F47C80"/>`)+'</svg>'}
 function avatar(el,who){el.setAttribute('style','');el.innerHTML=bantySvg(58,'talk')}
 function applyNotes(dc,agent,date){let added=0,fixes=0;const ph=[],fx=[];
- String(val(dc,'new_phrases')).split('\n').forEach(l=>{const [p,m,e]=l.split('||').map(x=>(x||'').trim());const pp=p.replace(/[.]$/,'');if(pp&&pp.length<90&&!S.phrases.some(x=>x.p.toLowerCase()===pp.toLowerCase())){const o={id:Math.random().toString(36).slice(2),p:pp,m,ex:e,box:0,due:dkey(),src:'Banty'};S.phrases.push(o);ph.push(o);added++}});
- String(val(dc,'corrections')).split('\n').forEach(l=>{const mt=l.match(/said:\s*(.+?)\s*=>\s*better:\s*(.+?)\s*(?:\|\s*type:\s*(.+))?$/i);if(mt){const o={said:mt[1],better:mt[2],type:(mt[3]||'other').trim().toLowerCase(),date,src:'Banty'};S.mistakes.push(o);fx.push(o);fixes++}});
+ String(val(dc,'new_phrases')).split('\n').forEach(l=>{const [p,m,e]=l.split('||').map(x=>(x||'').trim());const pp=p.replace(/[.]$/,'');if(pp&&pp.length<90&&!S.phrases.some(x=>x.p.toLowerCase()===pp.toLowerCase())){const o={id:Math.random().toString(36).slice(2),p:pp,m,ex:e,box:0,due:dkey(),src:'Lumbli'};S.phrases.push(o);ph.push(o);added++}});
+ String(val(dc,'corrections')).split('\n').forEach(l=>{const mt=l.match(/said:\s*(.+?)\s*=>\s*better:\s*(.+?)\s*(?:\|\s*type:\s*(.+))?$/i);if(mt){const o={said:mt[1],better:mt[2],type:(mt[3]||'other').trim().toLowerCase(),date,src:'Lumbli'};S.mistakes.push(o);fx.push(o);fixes++}});
  String(val(dc,'mispronounced_words')).split(/,(?![^()]*\))/).forEach(w=>{const mt=w.trim().match(/^([A-Za-z'’-]+)\s*(?:\(([^)]*)\))?/);if(mt)addWord(mt[1],mt[2]||'')});
  S.mistakes=S.mistakes.slice(-300);return {added,fixes,ph,fx}}
 function summary(r){bubble('sum',`✅ Saved <b>${r.fixes}</b> fix${r.fixes===1?'':'es'} and <b>${r.added}</b> new phrase${r.added===1?'':'s'}. You'll see them when the call ends, and in <a href="#words" data-close>Words</a>.`)}
@@ -1713,7 +1716,7 @@ async function startCall(who,opt={}){window.blog&&blog('call','start '+(opt.titl
  if(!C){callStatus('Voice could not load. Check your internet and try again.');setEnd('Close');call.done=true;return}
  callStatus('Connecting… allow the microphone if asked');
  aSess('play-and-record');try{gumHold=await navigator.mediaDevices.getUserMedia({audio:true})}
- catch(e){callStatus('The microphone is blocked. Allow it for Banterly in your phone settings, then try again.');setEnd('Close');call.done=true;return}
+ catch(e){callStatus('The microphone is blocked. Allow it for Lumbli in your phone settings, then try again.');setEnd('Close');call.done=true;return}
  const ctx=opt.u2?u2Ctx(opt.u2):opt.reading?`READING ROOM. The learner can see this text on their screen in the app and will now read it out loud. Do not read it to them unless they ask. Title: ${opt.reading.title}. Text: ${opt.reading.text}`:opt.title&&!opt.first?`APP: The learner tapped "${opt.title}" in the app (the same as saying "${opt.say}"). Start it right away.`:'';
  const me=call;me.pending=opt.reading?"I'm ready. I'll read the text on my screen out loud now.":opt.say||'';const sendPending=()=>{if(!me.pending||me.done||!conv)return;const s=me.pending;me.pending='';me.sent=s;try{conv.sendUserMessage(s)}catch(e){}};
  try{conv=await C.startSession({agentId:opt.first?HELLO_AGENT:c.id,connectionType:'webrtc',...(opt.first?{dynamicVariables:{comma_name:S.name?', '+S.name:'',level:S.lvk||'B1'}}:{}),
@@ -1723,7 +1726,7 @@ async function startCall(who,opt={}){window.blog&&blog('call','start '+(opt.titl
   onMessage:m=>{if(call!==me||!m.message)return;const mine=(m.role||m.source)==='user';if(mine&&me.sent&&m.message.trim()===me.sent.trim())return;bubble(mine?'me':'ai',(mine?'<span class="heard">🎧 '+c.n+' heard</span>':'')+esc(m.message));if(mine)me.words=(me.words||0)+wcount(m.message);if(mine&&me.opt.u2){u2Used(m.message).forEach(i=>me.u2set.add(i));u2PhBar(me)}if(mine&&me.opt.reading){me.heard+=' '+m.message;liveMark(me.heard)}},
   onModeChange:({mode})=>{if(call!==me)return;if(mode==='speaking'){clearTimeout(me.pendT);if(!me.kicked){me.kicked=1;setTimeout(spkKick,150)}me.spoke=true;if(me.closing){me.saidBye=true;clearTimeout(me.idleT)}}else{if(me.spoke&&me.pending){clearTimeout(me.pendT);me.pendT=setTimeout(sendPending,1800)}if(me.closing){clearTimeout(me.idleT);me.idleT=setTimeout(()=>autoEnd(me),me.saidBye?6000:15000)}}$('#callAv').classList.toggle('playing',mode==='speaking');$('#callAv').classList.toggle('listen',mode!=='speaking'&&!me.closing);callStatus(me.closing?(mode==='speaking'?c.n+' is wrapping up…':'Notes saved ✓'):mode==='speaking'?c.n+' is talking…':'Your turn — go ahead')},
   onDisconnect:()=>finishCall(me),
-  onError:(msg)=>{if(call!==me)return;const s=String(msg||'');callStatus(/not available|quota|credit|limit/i.test(s)?c.n+" can't answer right now: your Banty is busy right now. Please try again a little later.":'Connection problem'+(s?': '+s.slice(0,120):'')+'. Tap End and try again.')}});
+  onError:(msg)=>{if(call!==me)return;const s=String(msg||'');callStatus(/not available|quota|credit|limit/i.test(s)?c.n+" can't answer right now: your Lumbli is busy right now. Please try again a little later.":'Connection problem'+(s?': '+s.slice(0,120):'')+'. Tap End and try again.')}});
   me.t0=Date.now();if(opt.first)helloClock(me);setTimeout(()=>{try{gumHold&&gumHold.getTracks().forEach(t=>t.stop())}catch(e){}gumHold=null;spkKick()},400);setTimeout(()=>{if(!me.spoke)sendPending()},12000);if(S.name)try{conv.sendContextualUpdate('APP: The learner\'s first name is '+S.name+'.')}catch(e){}if(futOf()&&!opt.first&&!S.need)try{conv.sendContextualUpdate('APP: The learner\'s goal: to '+futOf().g+'. When it fits, choose scenes, topics and examples that help with this goal.')}catch(e){}{const mt=!opt.first&&!opt.reading&&!opt.u2&&!/test|fix my/i.test(opt.title||'')?mxForCall():'';if(mt)try{conv.sendContextualUpdate(mt)}catch(e){}}if(S.need&&!opt.first)try{conv.sendContextualUpdate('APP: The learner said they need English most for: '+S.need+'. When it fits, use situations like this.')}catch(e){}if(ctx)try{conv.sendContextualUpdate(ctx)}catch(e){}
   try{wake=await navigator.wakeLock?.request('screen')}catch(e){}
   if(me.done){try{conv.endSession()}catch(e){}}
@@ -1772,7 +1775,7 @@ const standalone=matchMedia('(display-mode: standalone)').matches||navigator.sta
 let deferredInstall=null;
 function installCard(){if(standalone||(S.installLater&&Date.now()-S.installLater<7*864e5))return $('#installCard').classList.add('hide');
  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
- $('#installTxt').innerHTML=deferredInstall?'Tap Install. Banterly gets its own icon on your home screen.':ios?'In <b>Safari</b>, tap the Share button <b>⬆︎</b>, then <b>Add to Home Screen</b>.':'In <b>Chrome</b>, tap <b>⋮</b>, then <b>Install app</b> or <b>Add to Home screen</b>.';
+ $('#installTxt').innerHTML=deferredInstall?'Tap Install. Lumbli gets its own icon on your home screen.':ios?'In <b>Safari</b>, tap the Share button <b>⬆︎</b>, then <b>Add to Home Screen</b>.':'In <b>Chrome</b>, tap <b>⋮</b>, then <b>Install app</b> or <b>Add to Home screen</b>.';
  $('#installBtn').classList.toggle('hide',!deferredInstall);$('#installCard').classList.remove('hide')}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;installCard()});
 $('#installBtn').onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;installCard()};
@@ -1791,7 +1794,7 @@ function openReader(p){cur=p;sIdx=0;$('#rCmp').innerHTML='';$('#rRec').classList
  $('#rSay').textContent=typeof p.n==='number'?`"Reading, passage ${p.n}"`:'"Reading coach"';$('#copyBox').classList.toggle('hide',typeof p.n==='number');
  $('#rHard').innerHTML=(p.hard||[]).map(h=>`<button class="chip" data-w="${esc(h)}">🔊 ${esc(h)}</button>`).join('')||'<p class="muted small">None listed.</p>';
  $('#tOut').textContent='';$('#dOut').textContent='';resetTimer();setPlayIcon(false);window.scrollTo(0,0)}
-$('#rCopy').onclick=async()=>{try{await navigator.clipboard.writeText(cur.text);toast('Copied. Paste it in the message box on Banty\'s page.')}catch(e){toast('Copy did not work. Press and hold the text to copy it.')}};
+$('#rCopy').onclick=async()=>{try{await navigator.clipboard.writeText(cur.text);toast('Copied. Paste it in the message box on Lumbli\'s page.')}catch(e){toast('Copy did not work. Press and hold the text to copy it.')}};
 function readerCmp(i){const ss=sentences(cur.text);i=Math.max(0,Math.min(ss.length-1,i));sIdx=i;hl(i);const t=ss[i].trim();
  $('#rCmp').innerHTML=`<div class="card" style="margin-top:12px"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><b>Record &amp; compare</b><span class="small muted">Sentence ${i+1} of ${ss.length}</span></div><p style="font-size:18px;line-height:1.5;margin:8px 0">${esc(t)}</p><div class="row" style="gap:8px;margin-bottom:8px"><button class="ghost sm" id="rcP" ${i?'':'disabled'}>‹ Previous</button><button class="ghost sm" id="rcN" ${i<ss.length-1?'':'disabled'}>Next ›</button><button class="ghost sm" id="rcX" style="margin-left:auto">Close</button></div>${cmpHtml('cmpR','Native vs you')}</div>`;
  cmpWire('cmpR',()=>typeof cur.n==='number'?play('p'+cur.n,'p'+cur.n+'s'+i,t,1):fallbackSay(t,1),()=>{uDone('read');mark('readrec')});
@@ -1820,7 +1823,7 @@ $('#tBtn').onclick=()=>{if(!t0){stopReading();t0=Date.now();$('#tBtn').textConte
  const wpm=Math.round(norm(cur.text).length/(secs/60)),prev=S.reads.filter(r=>r.n===cur.n).map(r=>r.wpm);S.reads.push({n:cur.n,wpm,date:dkey()});mark('read');
  $('#tOut').innerHTML=`<b style="font:800 22px Bricolage Grotesque,system-ui,sans-serif">${wpm} words per minute</b><br>`+(prev.length?(wpm>Math.max(...prev)?'🎉 New best for this text!':`Your best here is ${Math.max(...prev)}. Read it once more.`):'Now read it again and beat it.')};
 let dOn=false,heard='';
-$('#dBtn').onclick=()=>{if(!dict)return;if(dOn){dict.stop().catch(()=>{});return}heard='';stopReading();dict.start().catch(e=>$('#dOut').textContent=e&&e.code==='not_granted'?'The microphone is off for this page. Use "Read to Banty".':'Could not start the microphone.')};
+$('#dBtn').onclick=()=>{if(!dict)return;if(dOn){dict.stop().catch(()=>{});return}heard='';stopReading();dict.start().catch(e=>$('#dOut').textContent=e&&e.code==='not_granted'?'The microphone is off for this page. Use "Read to Lumbli".':'Could not start the microphone.')};
 function lcs(target,got){const a=norm(target),b=norm(got),n=a.length,m=b.length,L=Array.from({length:n+1},()=>new Uint16Array(m+1));
  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
  const ok=new Array(n).fill(false);let i=0,j=0;while(i<n&&j<m){if(a[i]===b[j]){ok[i]=true;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}return{words:a,ok}}
@@ -1846,7 +1849,7 @@ $('#dCheck').onclick=()=>{if($('#dCheck').dataset.mode==='next'){dI++;if(dI>=5){
  $('#dScore').textContent=dGood+' perfect';$('#dCheck').textContent=dI<4?'Next sentence →':'Finish set';$('#dCheck').dataset.mode='next'};
 let pI=0,pGood=0,pCur=null;
 function newPairs(){pI=0;pGood=0;nextPair()}
-function nextPair(){if(pI>=10){$('#pAns').innerHTML='';$('#pFb').innerHTML=`<div class="fb ok pop"><b style="font:800 22px Bricolage Grotesque,system-ui,sans-serif">${pGood}/10 right</b><p class="small">Now say the hard pairs to Banty: "Accent drills".</p><button class="main wide" id="pAgain">Play again</button></div>`;$('#pProg').style.width='100%';$('#pAgain').onclick=newPairs;return}
+function nextPair(){if(pI>=10){$('#pAns').innerHTML='';$('#pFb').innerHTML=`<div class="fb ok pop"><b style="font:800 22px Bricolage Grotesque,system-ui,sans-serif">${pGood}/10 right</b><p class="small">Now say the hard pairs to Lumbli: "Accent drills".</p><button class="main wide" id="pAgain">Play again</button></div>`;$('#pProg').style.width='100%';$('#pAgain').onclick=newPairs;return}
  const pr=PAIRS[Math.floor(Math.random()*PAIRS.length)];pCur={pr,ans:Math.random()<.5?0:1};
  $('#pRound').textContent=`Word ${pI+1} of 10`;$('#pScore').textContent=pGood+' right';$('#pProg').style.width=(pI*10)+'%';$('#pFb').innerHTML='';
  $('#pAns').innerHTML=pr.map((w,i)=>`<button data-i="${i}">${esc(w)}</button>`).join('');
@@ -1877,7 +1880,7 @@ function fixCard(m,tag){return `<div class="fix">${tag===true?mxTag(m):''}<span 
 function renderWords(){$$('#wTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===wTab));$$('#v-words [data-w]').forEach(p=>p.classList.toggle('hide',p.dataset.w!==wTab));
  const q=due(),mx=mxNext(),p=mx?null:q[0],k0=dkey(),doneN=S.revToday&&S.revToday.d===k0?S.revToday.n:0,total=doneN+dueAll();if(!mx)MX=null;$('#v-words').classList.toggle('busy',wTab==='rev'&&!!(mx||p));
  const wb=WUP&&(p||mx)?`<div class="warmb"><b>Warm-up · ${WUP.k+1} of ${WUP.n}</b><span>A quick review first, then your lesson.</span></div>`:'';
- $('#flash').innerHTML=wb+(mx?'':!p?`<div class="card center pop" style="padding:30px 18px"><div style="font-size:56px">${S.phrases.length?'🎉':'💬'}</div><h2>${S.phrases.length?(doneN?'Practice done!':'All caught up'):'No phrases yet'}</h2><p class="muted">${S.phrases.length?(doneN?'You practised '+doneN+' card'+(doneN===1?'':'s')+' today. New ones come back tomorrow.':'Nothing to practise right now. Come back tomorrow.'):'Talk to Banty. When you say "wrap up", your new phrases land here.'}</p><a class="btn main wide" href="#talk" style="margin-top:8px">Talk to a coach</a></div>`:
+ $('#flash').innerHTML=wb+(mx?'':!p?`<div class="card center pop" style="padding:30px 18px"><div style="font-size:56px">${S.phrases.length?'🎉':'💬'}</div><h2>${S.phrases.length?(doneN?'Practice done!':'All caught up'):'No phrases yet'}</h2><p class="muted">${S.phrases.length?(doneN?'You practised '+doneN+' card'+(doneN===1?'':'s')+' today. New ones come back tomorrow.':'Nothing to practise right now. Come back tomorrow.'):'Talk to Lumbli. When you say "wrap up", your new phrases land here.'}</p><a class="btn main wide" href="#talk" style="margin-top:8px">Talk to a coach</a></div>`:
   `<div class="card"><div class="pbar"><i style="width:${Math.round(doneN/Math.max(1,total)*100)}%"></i></div><p class="small muted center" style="margin:8px 0 0">${doneN+1} of ${total}</p>
   <div class="fcard pop" id="fCard"><div class="ph">${esc(p.p)}</div><button class="hear" id="fHear" aria-label="Hear it">🔊</button><div id="fBack" class="hide">${p.m?`<p class="mean">${esc(p.m)}</p>`:''}${p.ex?`<p class="ex">"${esc(p.ex)}"</p>`:''}</div></div>
   <p class="small muted center" id="fHint">Say it out loud. Do you know what it means?</p>
@@ -1909,9 +1912,9 @@ $('#addForm').onsubmit=e=>{e.preventDefault();const p=$('#fP').value.trim();if(!
 /* ---------- progress ---------- */
 function bars(el,rows,max,fmt){el.innerHTML=rows.length?rows.map(([l,v])=>`<div class="b"><span class="muted">${esc(l)}</span><span class="bar"><i style="width:${Math.max(3,Math.round(v/max*100))}%"></i></span><b>${fmt(v)}</b></div>`).join(''):'<p class="muted small">Nothing yet.</p>'}
 function renderProgress(){$('#pSes').textContent=S.sessions.length;$('#pStr').textContent=streak();
- bars($('#fluBars'),S.sessions.filter(s=>s.fluency).slice(-10).map(s=>[s.date.slice(5)+' Banty',s.fluency]),10,v=>v+'/10');
+ bars($('#fluBars'),S.sessions.filter(s=>s.fluency).slice(-10).map(s=>[s.date.slice(5)+' Lumbli',s.fluency]),10,v=>v+'/10');
  const rs=S.reads.slice(-10);bars($('#wpmBars'),rs.map(r=>[r.date.slice(5)+' #'+(typeof r.n==='number'?r.n:'★'),r.wpm]),Math.max(250,...rs.map(r=>r.wpm)),v=>v);
- const lv=S.sessions.filter(s=>s.level).map(s=>({date:s.date,level:s.level,src:'Banty speaking test'})).concat(S.tests.map(t=>({date:t.date,level:t.level,src:'Level test '+t.score+'%'}))).sort((a,b)=>a.date<b.date?1:-1);
+ const lv=S.sessions.filter(s=>s.level).map(s=>({date:s.date,level:s.level,src:'Lumbli speaking test'})).concat(S.tests.map(t=>({date:t.date,level:t.level,src:'Level test '+t.score+'%'}))).sort((a,b)=>a.date<b.date?1:-1);
  $('#lvlTable').innerHTML=lv.length?`<table><tr><th>Date</th><th>Level</th><th>From</th></tr>${lv.map(r=>`<tr><td>${esc(r.date)}</td><td><b>${esc(r.level)}</b></td><td class="muted">${esc(r.src)}</td></tr>`).join('')}</table>`:'<p class="muted small">No tests yet.</p>';
  $('#pInterview').onclick=()=>openSheet('sam','Speaking Test','Placement interview');const w=isoWeek();
  $('#missionList').innerHTML=MISSIONS.map((m,i)=>{const now=w%MISSIONS.length===i,dn=Object.values(S.missions).some(x=>x&&x.t===m[0]);return `<div class="mli"><span>${dn?'✅':now?'🎯':'⬜'}</span><div><b>${esc(m[0])}</b>${now?' <span class="pill">this week</span>':''}<div class="small muted">${esc(m[1])}</div></div></div>`}).join('')}
@@ -1932,10 +1935,10 @@ $('#testSubmit').onclick=()=>{const g=TEST.reduce((a,q,i)=>a+(ans[i]===q[2]?1:0)
  const lvl=score>=90?'C1':score>=78?'B2+':score>=65?'B2':score>=52?'B1+':score>=38?'B1':'A2';
  S.tests.push({date:dkey(),score,level:lvl,g,l,wpm:tRead||null});if(tRead)S.reads.push({n:4,wpm:tRead,date:dkey()});save();
  const weak=[];if(g/TEST.length<.75)weak.push('grammar (tenses and articles)');if(!skipL&&l/LTEST.length<.75)weak.push('understanding fast speech');if(tRead&&tRead<180)weak.push('reading speed');
- $('#testOut').innerHTML=`<div class="fcard pop" style="margin-top:14px"><div class="ph" style="font-size:48px">${lvl}</div><p>Score ${score}% · grammar ${g}/${TEST.length} · listening ${skipL?'skipped':l+'/'+LTEST.length}${tRead?' · reading '+tRead+' wpm':''}</p>${weak.length?`<p><b>Focus on:</b> ${esc(weak.join(', '))}.</p>`:''}</div><button class="main wide" id="toInterview">Next: speaking test with Banty</button>`;
+ $('#testOut').innerHTML=`<div class="fcard pop" style="margin-top:14px"><div class="ph" style="font-size:48px">${lvl}</div><p>Score ${score}% · grammar ${g}/${TEST.length} · listening ${skipL?'skipped':l+'/'+LTEST.length}${tRead?' · reading '+tRead+' wpm':''}</p>${weak.length?`<p><b>Focus on:</b> ${esc(weak.join(', '))}.</p>`:''}</div><button class="main wide" id="toInterview">Next: speaking test with Lumbli</button>`;
  $('#toInterview').onclick=()=>openSheet('sam','Speaking Test','Placement interview');renderHeader()};
 
-/* ===== Banterly 2.0: sprites, XP, path, lessons, onboarding ===== */
+/* ===== Lumbli 2.0: sprites, XP, path, lessons, onboarding ===== */
 const ATL_SQ='https://d2ol7oe51mr4n9.cloudfront.net/user_3FohKdcf9NhijWIRCTsjqT5Oa7X/96f2be7d-0c08-4bea-bf29-98cc399fa0a9.webp',
  ATL_WD='https://d2ol7oe51mr4n9.cloudfront.net/user_3FohKdcf9NhijWIRCTsjqT5Oa7X/3f0591e6-9eaf-4c5f-a824-6933391b3105.webp',
  HERO='https://d2ol7oe51mr4n9.cloudfront.net/user_3FohKdcf9NhijWIRCTsjqT5Oa7X/98aec4d8-7d42-4801-902e-028a19da4c27.webp';
@@ -2102,14 +2105,14 @@ function renderHome(){{const gl=document.getElementById('goLesson'),pa=document.
  const un=$('#unitCard');un.style.background=`linear-gradient(135deg,${u.c},${u.c}cc 60%,${u.c}99)`;
  un.innerHTML=`<div><div class="lv">Unit ${S.path.u+1} · ${u.lv}</div><h2>${esc(u.t)}</h2><p>${esc(u.d)}</p><div class="ubar"><i style="width:${Math.min(5,L)/5*100}%"></i></div></div><div class="wd" style="${wd(u.img)}"></div>`;
  const nodes=[0,1,2,3,4].map(i=>{const cls=i<L?'done':i===L?'cur':'lock',off=[0,-48,-70,-48,0][i];return `<button class="node ${cls}" style="--c:${u.c};margin-left:${off*2}px" data-l="${i}" aria-label="Lesson ${i+1}">${i<L?'★':i===L?'▶':'🔒'}${i===L?'<span class="tip">START</span>':''}</button>`});
- nodes.push(`<button class="node talk" style="${sq('sam')};margin-left:96px${L<5?';filter:grayscale(.8);opacity:.7':''}" data-talk="1" aria-label="Talk challenge with Banty"></button>`);
+ nodes.push(`<button class="node talk" style="${sq('sam')};margin-left:96px${L<5?';filter:grayscale(.8);opacity:.7':''}" data-talk="1" aria-label="Talk challenge with Lumbli"></button>`);
  $('#path').innerHTML=nodes.join('');
  $$('#path [data-l]').forEach(b=>b.onclick=()=>{const i=+b.dataset.l;if(i<=L)startLesson(S.path.u,i);else toast('Finish lesson '+(L+1)+' first.',3000)});
- $('#path [data-talk]').onclick=()=>{if(L<5)return toast('Finish the 5 lessons to unlock the talk challenge with Banty.',3500);talkChallenge(u)};
- const go=$('#goLesson');const ns=L>=5?nextStep():null;go.textContent=L<5?'Start lesson '+(L+1):ns?'Next: '+ns[2]:'Talk challenge with Banty 🎙';go.onclick=()=>L<5?startLesson(S.path.u,L):ns?uStart(ns[0]):talkChallenge(u);
+ $('#path [data-talk]').onclick=()=>{if(L<5)return toast('Finish the 5 lessons to unlock the talk challenge with Lumbli.',3500);talkChallenge(u)};
+ const go=$('#goLesson');const ns=L>=5?nextStep():null;go.textContent=L<5?'Start lesson '+(L+1):ns?'Next: '+ns[2]:'Talk challenge with Lumbli 🎙';go.onclick=()=>L<5?startLesson(S.path.u,L):ns?uStart(ns[0]):talkChallenge(u);
  $('#diarySub').textContent=S.days&&Object.keys(S.days).some(k=>S.days[k].diary&&isoWeek(new Date(k+'T12:00'))===isoWeek())?'This week: done ✓':'1 minute a week';$('#tileRev').querySelector('span:last-child').textContent=dueAll()?dueAll()+' cards waiting':'All caught up';
  const w=isoWeek(),mi=MISSIONS[w%MISSIONS.length],key='W'+w,md=S.missions[key];
- $('#missionCard').innerHTML=`<div class="row" style="flex-wrap:nowrap;gap:14px"><div class="sq" style="${sq('m_mission')};width:64px"></div><div style="flex:1"><span class="pill">This week's mission</span><h3 style="margin:6px 0 2px">${esc(mi[0])}</h3><p class="small muted" style="margin:0">${esc(mi[1])}</p></div></div><div class="row" style="margin-top:12px"><button id="mDone" class="${md?'':'main'}" style="flex:1">${md?'Done ✓':'I did it'}</button><button id="mDeb" class="ghost" style="flex:1">Tell Banty</button></div>`;
+ $('#missionCard').innerHTML=`<div class="row" style="flex-wrap:nowrap;gap:14px"><div class="sq" style="${sq('m_mission')};width:64px"></div><div style="flex:1"><span class="pill">This week's mission</span><h3 style="margin:6px 0 2px">${esc(mi[0])}</h3><p class="small muted" style="margin:0">${esc(mi[1])}</p></div></div><div class="row" style="margin-top:12px"><button id="mDone" class="${md?'':'main'}" style="flex:1">${md?'Done ✓':'I did it'}</button><button id="mDeb" class="ghost" style="flex:1">Tell Lumbli</button></div>`;
  $('#mDone').onclick=()=>{if(S.missions[key])delete S.missions[key];else{S.missions[key]={t:mi[0],d:dkey()};addXP(20);confetti()}save();renderHome()};
  $('#mDeb').onclick=()=>openSheet('sam','Mission Debrief','Mission debrief');
  $('#hMin').textContent=fmtMin(speakTotal());$('#hPh').textContent=S.phrases.length;const lr=S.reads.at(-1);$('#hWpm').textContent=lr?lr.wpm:'–';$('#hLvl').textContent=level();if(u2On())u2Home()}
@@ -2195,7 +2198,7 @@ const QB=[
 ["Do you have any questions for us?",["Yes. What does success look like in this role?","Yes, what are the next steps in the process?"],"work"],
 ["Could you send me that by end of day?",["Sure, I'll send it before five.","I'll try my best, but it might be tomorrow morning."],"work"],
 ["What do you like most about your coworkers?",["They're really helpful when things get busy.","We laugh a lot, even on stressful days."],"work"],
-["Hey, I don't think we've met. I'm Banty.",["Nice to meet you, Banty. I'm new here.","Hi Banty! I'm a friend of Lisa's."],"social"],
+["Hey, I don't think we've met. I'm Lumbli.",["Nice to meet you, Lumbli. I'm new here.","Hi Lumbli! I'm a friend of Lisa's."],"social"],
 ["How do you know the host?",["We work together, actually.","We met at the gym a few years ago."],"social"],
 ["What do you like to do on weekends?",["I like going for long walks and trying new cafés.","Honestly, I mostly relax and see friends."],"social"],
 ["Have you been living here long?",["Just about a year. I'm still exploring.","Yeah, around five years now. I love it."],"social"],
@@ -2343,7 +2346,7 @@ const VREC={ok:!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&w
 let vr=null;
 async function recVoice({max=15,auto=true,onTick}={}){if(!VREC.ok)return null;stopAll();aSess('play-and-record');
  let ac=null;try{ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.resume)ac.resume().catch(()=>{})}catch(e){ac=null}
- let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){try{ac&&ac.close()}catch(_){}toast('Allow the microphone so Banterly can record your voice.',4000);return null}
+ let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){try{ac&&ac.close()}catch(_){}toast('Allow the microphone so Lumbli can record your voice.',4000);return null}
  const type=['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg'].find(t=>{try{return MediaRecorder.isTypeSupported(t)}catch(e){return false}})||'';
  let mr;try{mr=new MediaRecorder(stream,type?{mimeType:type}:undefined)}catch(e){stream.getTracks().forEach(t=>t.stop());return null}
  const chunks=[];mr.ondataavailable=e=>{if(e.data&&e.data.size){chunks.push(e.data);bytes+=e.data.size}};
@@ -2438,12 +2441,12 @@ const PROM=[['☕','After my morning coffee','0800'],['🚌','On my way to work 
 const futOf=()=>S.future&&FUT.find(f=>f.k===S.future);
 function renderFut(){const el=$('#futCard');if(!el)return;const f=futOf(),p=S.promise!=null?PROM[S.promise]:null;
  if(!f){el.innerHTML=`<div class="futrow"><span class="fe">🌟</span><div style="flex:1"><b>Picture your future English self</b><span class="small muted" style="display:block">Learners with a clear goal keep going longer. It takes 20 seconds.</span></div></div><button class="main wide" id="futSet" style="margin-top:10px">Set my goal</button>`;$('#futSet').onclick=()=>onboard(2,{only:1});return}
- el.innerHTML=`<div class="futrow"><span class="fe">${f.e}</span><div style="flex:1;min-width:0"><span class="pill">Future you</span><b style="display:block;font:800 19px Bricolage Grotesque,system-ui,sans-serif;margin-top:4px">${esc(f.t)}</b>${p?`<span class="small muted" style="display:block">${p[0]} ${esc(p[1])} → 5 minutes of Banterly</span>`:''}</div><button class="ghost sm" id="futEdit" aria-label="Change goal">✎</button></div>
+ el.innerHTML=`<div class="futrow"><span class="fe">${f.e}</span><div style="flex:1;min-width:0"><span class="pill">Future you</span><b style="display:block;font:800 19px Bricolage Grotesque,system-ui,sans-serif;margin-top:4px">${esc(f.t)}</b>${p?`<span class="small muted" style="display:block">${p[0]} ${esc(p[1])} → 5 minutes of Lumbli</span>`:''}</div><button class="ghost sm" id="futEdit" aria-label="Change goal">✎</button></div>
  <div class="row" style="margin-top:10px;gap:8px;flex-wrap:nowrap"><button class="main" id="futGo" style="flex:1">Practise for it</button>${p?'<button class="ghost" id="futCal" style="flex:1">📅 Daily reminder</button>':''}</div>`;
  $('#futEdit').onclick=()=>onboard(2,{only:1});$('#futGo').onclick=()=>openSheet(f.m[0],f.m[1],f.m[2]);if($('#futCal'))$('#futCal').onclick=()=>calReminder()}
 function calReminder(){const p=PROM[S.promise||0],d=new Date(),ymd=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0'),st=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',url=location.href.split('#')[0];
- const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Banterly//EN','BEGIN:VEVENT','UID:banterly-'+Date.now()+'@banterly.app','DTSTAMP:'+st,'DTSTART:'+ymd+'T'+p[2]+'00','DURATION:PT10M','RRULE:FREQ=DAILY','SUMMARY:Banterly: '+p[1]+' - 5 minutes of English','DESCRIPTION:Your promise: '+p[1]+'. Open Banterly: '+url,'URL:'+url,'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:Time for Banterly','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
- const b=new Blob([ics],{type:'text/calendar'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='banterly-reminder.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Lumbli//EN','BEGIN:VEVENT','UID:lumbli-'+Date.now()+'@lumbli.com','DTSTAMP:'+st,'DTSTART:'+ymd+'T'+p[2]+'00','DURATION:PT10M','RRULE:FREQ=DAILY','SUMMARY:Lumbli: '+p[1]+' - 5 minutes of English','DESCRIPTION:Your promise: '+p[1]+'. Open Lumbli: '+url,'URL:'+url,'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:Time for Lumbli','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ const b=new Blob([ics],{type:'text/calendar'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='lumbli-reminder.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
  toast('Open the file and tap "Add" to put a daily reminder in your calendar.',6000)}
 const NERV=['😌','🙂','😐','😟','😰'];
 function nervHtml(id,sel){return `<div class="nerv" id="${id}">${NERV.map((e,i)=>`<button data-n="${i+1}" class="${sel===i+1?'on':''}" aria-label="${i+1} of 5">${e}<span>${i+1}</span></button>`).join('')}</div>`}
@@ -2452,7 +2455,7 @@ function nervTrend(){const a=(S.nerves||[]).filter(x=>x.a);if(a.length<2)return 
  return l<f?`You feel calmer after talks than when you started (${f.toFixed(1)} → ${l.toFixed(1)} out of 5). 😌`:''}
 
 /* ---------- unit structure: checklist, checkpoint, test out, daily plan ---------- */
-const UREQ=[['rev','🔁','Review the unit phrases'],['shadow','🦜','1 Shadowing round'],['qr','⚡','1 Quick Reply round'],['read','📖','Read a text aloud & compare'],['talk','🎙','Talk challenge with Banty']];
+const UREQ=[['rev','🔁','Review the unit phrases'],['shadow','🦜','1 Shadowing round'],['qr','⚡','1 Quick Reply round'],['read','📖','Read a text aloud & compare'],['talk','🎙','Talk challenge with Lumbli']];
 function uProg(){const id=curUnit().id;S.uprog=S.uprog||{};return S.uprog[id]=S.uprog[id]||{}}
 function uDone(k){const p=uProg();if(!p[k]){p[k]=1;save();try{renderHome()}catch(e){}}}
 function uMissing(){const p=uProg(),out=[];if(S.path.l<5)out.push(['lessons','📚','Finish the 5 lessons']);UREQ.forEach(r=>{if(!p[r[0]])out.push(r)});return out}
@@ -2494,9 +2497,9 @@ function planItems(){const d=(S.days&&S.days[dkey()])||{},ns=nextStep(),out=[];
  else out.push({k:'rev',i:'🔁',t:'Review this unit',done:!!d.review});
  const drills=[['shadow','🦜','Shadowing','shadow'],['qr','⚡','Quick Reply','quick'],['read','📖','Read aloud & compare','readrec']],p=uProg();
  const dr=drills.find(x=>!p[x[0]])||drills[new Date().getDate()%3];out.push({k:dr[0],i:dr[1],t:dr[2],done:!!d[dr[3]]});
- if(!p.talk&&S.path.l>=5)out.push({k:'talk',i:'🎙',t:'Talk challenge with Banty',done:!!d.talk});
+ if(!p.talk&&S.path.l>=5)out.push({k:'talk',i:'🎙',t:'Talk challenge with Lumbli',done:!!d.talk});
  else if(dueAll())out.push({k:'words',i:'📚',t:`Review ${Math.min(dueAll(),10)} cards`,done:!!d.review});
- else out.push({k:'talk2',i:'🎙',t:'5-minute chat with Banty',done:!!d.talk});
+ else out.push({k:'talk2',i:'🎙',t:'5-minute chat with Lumbli',done:!!d.talk});
  return out}
 function renderPlan(){const el=$('#planCard');if(!el)return;const it=planItems(),n=it.filter(x=>x.done).length,k=dkey();
  if(n===3&&!(S.planDone||{})[k]){S.planDone=S.planDone||{};S.planDone[k]=1;addXP(15);confetti();save()}
@@ -2590,7 +2593,7 @@ function u2SelfTest(id,d){const bad=[];(d.P||[]).forEach((p,i)=>{if(!u2Re(p).tes
 async function selfTestAll(){let total=u2SelfTest('b1-01',U2BASE),ids=[];try{ids=await fetch('course/units/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[])}catch(e){}for(const id of ids||[]){if(id==='b1-01')continue;try{const r=await fetch('course/units/'+id+'.json',{cache:'no-cache'});if(!r.ok){console.warn('[selftest] '+id+': could not load');continue}total+=u2SelfTest(id,u2FixData(id,await r.json()))}catch(e){console.warn('[selftest] '+id+': error',e)}}console.log('[selftest] done: '+total+' phrase(s) fail their own pattern')}
 if(SELFTEST)setTimeout(()=>selfTestAll(),2000);
 let U2RE=U2.P.map(u2Re);
-let U2PB=[['call_mission','🎙','Banty call: Friday check-in (mission)',1,8],['call_retell','🎙',"Banty call: retell Maya's week",1,8],['call_free','🎙','Banty call: your own work week',1,8],['tasks','🗣','Speaking tasks',8,64],['shadow','🦜','Shadowing sets',3,18],['qr','⚡','Quick Reply sets',3,18],['listen','🎧','Listening practice',3,30],['review','🔁','Review sets',3,30],['write','✍️','Writing tasks',3,20]];
+let U2PB=[['call_mission','🎙','Lumbli call: Friday check-in (mission)',1,8],['call_retell','🎙',"Lumbli call: retell Maya's week",1,8],['call_free','🎙','Lumbli call: your own work week',1,8],['tasks','🗣','Speaking tasks',8,64],['shadow','🦜','Shadowing sets',3,18],['qr','⚡','Quick Reply sets',3,18],['listen','🎧','Listening practice',3,30],['review','🔁','Review sets',3,30],['write','✍️','Writing tasks',3,20]];
 const U2MIN=285,U2PRAISE=['Great!','Nice!','Perfect!','You got it!','Excellent!'];
 function u2P(){S.u2=S.u2||{l:0,story:0,tasks:{},sec:0};const p=S.u2;p.tasks=p.tasks||{};return p}
 function u2On(){if(S.u2&&S.u2.passed&&window.cAdvance&&!window._cadv){window._cadv=1;cAdvance().then(()=>{if(S.u2&&!S.u2.passed)renderHome()}).finally(()=>setTimeout(()=>window._cadv=0,3000))}return !!(S.u2&&!S.u2.passed)}
@@ -2690,7 +2693,7 @@ function u2Render(q,B){$('#lPbar').style.width=(LS.i/LS.total*100)+'%';let h='';
    if(q.fix){const r=u2Exact(q.fix,heard);addSpeak(wcount(heard)/2.2);if(r.s>=.85){q.res=.75;q.pass=1;LS.done++;sfx.ok();M.remove();T.remove();const w=$('#fixWrong');w&&w.remove();foot('ok','Now it is right!',`“${esc(q.fix)}”`);u2Go()}else{sfx.bad();T.textContent='Tap the mic and say the better sentence.';foot('note','Close! I did not hear: '+r.miss.slice(0,4).map(w=>`<b>“${esc(w)}”</b>`).join(', '),'Try once more, or continue.');skip()}return}
    q.att=(q.att||0)+1;const used=u2Used(heard).filter(i=>q.ph.includes(i)),wc=wcount(heard),exUses=!q.ex||u2Used(q.ex).some(i=>q.ph.includes(i)),ok=(used.length>0||!exUses)&&wc>=min;addSpeak(wc/2.2);
    $('#u2Fb').innerHTML=`<div class="u2fb">${q.ph.map(i=>`<div>${used.includes(i)?'✅':'⬜'} ${esc(U2.P[i].p)}</div>`).join('')}<div>${wc>=min?'✅':'⬜'} ${wc} words${wc<min?` (aim for ${min}+)`:''}</div></div>`;
-   if(ok){M.disabled=true;T.textContent='Banty is checking your sentence…';setBtn('Checking…',true,()=>{});const r=await banCheck(q,heard);if(!LS||LS.q[LS.i]!==q||!M.isConnected)return;M.disabled=false;
+   if(ok){M.disabled=true;T.textContent='Lumbli is checking your sentence…';setBtn('Checking…',true,()=>{});const r=await banCheck(q,heard);if(!LS||LS.q[LS.i]!==q||!M.isConnected)return;M.disabled=false;
     if(r&&r.ok&&r.on_task){q.res=q.peek?.75:1;LS.done++;q.pass=1;sfx.ok();M.remove();T.remove();$$('#lBody > .ghost.wide').forEach(e=>e.remove());foot('ok','Correct!',`Another way to say it: “${esc(q.ex)}”`);u2Go()}
     else if(r&&r.ok){sfx.bad();T.textContent='Tap the mic and answer the question.';foot('note','Good English, but not the answer','Read the question again. For example: “'+esc(q.ex)+'”');q.res=.5;skip()}
     else if(r){LS.errs++;sfx.bad();u2FixCard(q,heard,r);T.textContent='Now tap the mic and say the better sentence.';foot('note','Almost! Look at the better sentence','Then say it out loud.');skip();$('#fixWrong').onclick=()=>{LS.errs--;u2FixUndo(q);foot('');['u2Quiet','u2Ex'].forEach(i=>{const e=document.getElementById(i);e&&e.classList.remove('hide')});T.textContent='Tap the mic and say your sentence again.';setBtn('Check',true,()=>{});if(q.wr)skip();q.wr=1}}
@@ -2745,10 +2748,10 @@ function u2Finish(){const s=Math.round((Date.now()-LS.t0)/1000);LS.fin=1;u2Time(
  if(LS.kind==='u2l'){const L=LS.L,first=p.l===LS.li;if(first)p.l=LS.li+1;L.ph.forEach(i=>{const P=U2.P[i],c=core(P.p),ln=L.scene.find(l=>U2RE[i].test(l[1]));if(!S.phrases.some(x=>x.p.toLowerCase()===c.toLowerCase()))S.phrases.push({id:Math.random().toString(36).slice(2),p:c,m:P.m,ex:ln?ln[1]:'',box:1,due:dkey(),src:'Lesson'})});
   mark('lesson');addXP(15,false);save();
   return finCard('trophy','Lesson complete!',`${esc(U2.t)} · Lesson ${LS.li+1} of 5 · ${esc(L.day)}`,[ST('Total XP','+15',XPg),ST('Accuracy',acc+'%',ACg),ST('Time',tm,TMg)],`<div class="cando"><span>You can now</span><b>${esc(L.end.replace(/^You can now /i,'').replace(/^./,c=>c.toUpperCase()))}</b></div><div class="card" style="text-align:left"><b>New phrases</b>${L.ph.map(i=>{const t=L.q.find(x=>x.t==='say'&&U2RE[i].test(x.text));return `<div class="ph-row"><button class="hear sm" data-u2="${esc(t?t.text:U2.P[i].p)}">🔊</button><div style="flex:1"><b>${esc(U2.P[i].p)}</b><div class="small muted">${esc(U2.P[i].m)}</div></div></div>`}).join('')}</div>${p.l===5&&first?'<p class="small muted center">📖 The unit story is now open.</p>':''}`)}
- if(LS.kind==='u2s'){const first=!p.story;p.story=1;mark('read');addXP(15,false);save();return finCard('trophy','Story done!','Both stories are now in your Read library.',[ST('Total XP','+15',XPg),ST('Accuracy',acc+'%',ACg),ST('Time',tm,TMg)],first?'<div class="card u2can"><b>🏋️ The practice block is open.</b><p class="small muted" style="margin:4px 0 0">Banty calls, speaking tasks, shadowing, listening and writing. About 3 hours, in short pieces.</p></div>':'')}
+ if(LS.kind==='u2s'){const first=!p.story;p.story=1;mark('read');addXP(15,false);save();return finCard('trophy','Story done!','Both stories are now in your Read library.',[ST('Total XP','+15',XPg),ST('Accuracy',acc+'%',ACg),ST('Time',tm,TMg)],first?'<div class="card u2can"><b>🏋️ The practice block is open.</b><p class="small muted" style="margin:4px 0 0">Lumbli calls, speaking tasks, shadowing, listening and writing. About 3 hours, in short pieces.</p></div>':'')}
  if(LS.kind==='u2e'){addXP(10,false);save();return finCard('trophy','Extra practice done!',`Lesson ${LS.li+1} · ${acc}% correct`,[ST('Total XP','+10',XPg),ST('Accuracy',acc+'%',ACg),ST('Time',tm,TMg)],'')}
  if(LS.kind==='u2sp'){const sec=Math.round((Date.now()-LS.t0)/1000),best=S.spBest||0,nb=acc===100&&(!best||sec<best);if(nb)S.spBest=sec;addXP(5,false);save();return finCard('trophy',nb?'New best time!':'Speed round done',`${sec} seconds · ${acc}% correct${best&&!nb?' · your best: '+best+'s':''}`,[ST('Accuracy',acc+'%',ACg),ST('Time',sec+'s',TMg)],'<button class="ghost wide" id="spAgain" style="margin-top:10px">⚡ Try again</button>')}
- if(LS.kind==='u2x'){p.outTry=1;if(acc>=80){p.l=5;p.story=1;p.out=1;U2.P.forEach(P=>{const c=core(P.p);if(!S.phrases.some(x=>x.p.toLowerCase()===c.toLowerCase()))S.phrases.push({id:Math.random().toString(36).slice(2),p:c,m:P.m,ex:'',box:1,due:dkey(),src:'Lesson'})});addXP(20,false);save();return finCard('trophy','You tested out!',`${acc}% correct · ${esc(U2.t)}`,[ST('Total XP','+20',XPg),ST('Accuracy',acc+'%',ACg),ST('Time',tm,TMg)],'<div class="card u2can"><b>🎙 The Banty calls are open.</b><p class="small muted" style="margin:4px 0 0">Do the mission call, then take the checkpoint to finish the unit. Lessons and the story stay open if you want them.</p></div>')}save();return finCard('trophy','Good try!',`${acc}% correct. You need 80% to skip.`,[ST('Accuracy',acc+'%',ACg),ST('Time',tm,TMg)],'<div class="card u2can"><b>Start with Lesson '+(p.l+1)+'.</b><p class="small muted" style="margin:4px 0 0">You already know a lot, so it will go fast.</p></div>')}
+ if(LS.kind==='u2x'){p.outTry=1;if(acc>=80){p.l=5;p.story=1;p.out=1;U2.P.forEach(P=>{const c=core(P.p);if(!S.phrases.some(x=>x.p.toLowerCase()===c.toLowerCase()))S.phrases.push({id:Math.random().toString(36).slice(2),p:c,m:P.m,ex:'',box:1,due:dkey(),src:'Lesson'})});addXP(20,false);save();return finCard('trophy','You tested out!',`${acc}% correct · ${esc(U2.t)}`,[ST('Total XP','+20',XPg),ST('Accuracy',acc+'%',ACg),ST('Time',tm,TMg)],'<div class="card u2can"><b>🎙 The Lumbli calls are open.</b><p class="small muted" style="margin:4px 0 0">Do the mission call, then take the checkpoint to finish the unit. Lessons and the story stay open if you want them.</p></div>')}save();return finCard('trophy','Good try!',`${acc}% correct. You need 80% to skip.`,[ST('Accuracy',acc+'%',ACg),ST('Time',tm,TMg)],'<div class="card u2can"><b>Start with Lesson '+(p.l+1)+'.</b><p class="small muted" style="margin:4px 0 0">You already know a lot, so it will go fast.</p></div>')}
  if(LS.kind==='u2r'){u2Done('review');mark('review');addXP(8,false);save();return finCard('trophy','Review done!','Phrases you review on time stay in your memory.',[ST('Total XP','+8',XPg),ST('Accuracy',acc+'%',ACg)])}
  if(LS.kind==='u2t'){const n=LS.q.filter(q=>q.pass).length;if(n)u2Done('tasks',n);addXP(n*3+4,false);save();return finCard('trophy','Speaking tasks done!',`${n} of ${LS.q.length} tasks passed. Tasks you did not pass come back next time.`,[ST('Total XP','+'+(n*3+4),XPg),ST('Passed',n+'/'+LS.q.length,ACg),ST('Time',tm,TMg)])}
  if(LS.kind==='u2w'){const n=LS.q.filter(q=>q.pass).length;if(n)u2Done('write',n);addXP(n*3+2,false);save();return finCard('trophy','Writing done!',`${n} of ${LS.q.length} messages passed.`,[ST('Total XP','+'+(n*3+2),XPg),ST('Passed',n+'/'+LS.q.length,ACg)])}
@@ -2851,11 +2854,11 @@ window.__u2set=(id,d)=>{U2=u2FixData(id,d);U2.id=id;U2RE=U2.P.map(u2Re);S.cu=id}
 const HELLO_AGENT='agent_0801mamdcwc7f0prx2sv62eq3j41',HELLO_SEC=120,HELLO_MAX=3;
 const HELLOQ=[['What do you usually do on a normal day?','On a normal day, I…'],['Where do you need English the most?','I need English at…'],['What is the hardest moment for you?','It’s hard for me when…']];
 function helloLeft(){return !S.hello&&(S.helloN||0)<HELLO_MAX}
-function helloHtml(small){return `<div class="hpic" role="img" aria-label="Banty with a cup of coffee"></div><div class="hbody"><b>${small?'Your first chat with Banty':'Start here: say hello to Banty'}</b><p>A real talk in English. 2 minutes. Mistakes are welcome.</p><button class="main wide" data-hello="open">🎙 Say hello</button>${small?'':'<button class="linkbtn" data-hello="skip">Not now</button>'}</div>`}
+function helloHtml(small){return `<div class="hpic" role="img" aria-label="Lumbli with a cup of coffee"></div><div class="hbody"><b>${small?'Your first chat with Lumbli':'Start here: say hello to Lumbli'}</b><p>A real talk in English. 2 minutes. Mistakes are welcome.</p><button class="main wide" data-hello="open">🎙 Say hello</button>${small?'':'<button class="linkbtn" data-hello="skip">Not now</button>'}</div>`}
 function helloCard(){const V=$('#v-home');let c=$('#helloCard');if(!helloLeft()||S.helloSkip){c&&c.remove();return}if(!c){c=document.createElement('div');c.id='helloCard';c.className='card hcard';c.innerHTML=helloHtml();V.prepend(c)}}
 function helloTalk(){const a=$('#todayCall');let c=$('#helloTalk');if(!helloLeft()){c&&c.remove();return}if(a&&!c){c=document.createElement('div');c.id='helloTalk';c.className='card hcard';c.innerHTML=helloHtml(1);a.before(c)}}
 function helloOpen(){let s=$('#helloSh'),nb=0;if(s)s.remove();s=document.createElement('div');s.id='helloSh';s.className='sheet';s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');s.setAttribute('aria-labelledby','helloT');
- s.innerHTML=`<div class="in"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2 id="helloT" style="margin:0">Banty will ask 3 easy questions</h2><button class="ghost" data-hello="close" aria-label="Close" style="min-height:44px;padding:8px 12px">✕</button></div><ol class="hqs">${HELLOQ.map(q=>`<li><b>${esc(q[0])}</b><span>You can start with: “${esc(q[1])}”</span></li>`).join('')}</ol><p class="small" style="margin:16px 0 0"><b>How nervous do you feel right now?</b> <span class="muted">(optional)</span></p>${nervHtml('helloNerv')}<p class="small muted center" style="margin:14px 0 0">Your phone will ask to use the microphone. Tap Allow.</p><button class="main wide" id="helloGo" style="margin-top:12px">Start my 2-minute talk</button></div>`;
+ s.innerHTML=`<div class="in"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2 id="helloT" style="margin:0">Lumbli will ask 3 easy questions</h2><button class="ghost" data-hello="close" aria-label="Close" style="min-height:44px;padding:8px 12px">✕</button></div><ol class="hqs">${HELLOQ.map(q=>`<li><b>${esc(q[0])}</b><span>You can start with: “${esc(q[1])}”</span></li>`).join('')}</ol><p class="small" style="margin:16px 0 0"><b>How nervous do you feel right now?</b> <span class="muted">(optional)</span></p>${nervHtml('helloNerv')}<p class="small muted center" style="margin:14px 0 0">Your phone will ask to use the microphone. Tap Allow.</p><button class="main wide" id="helloGo" style="margin-top:12px">Start my 2-minute talk</button></div>`;
  document.body.appendChild(s);s.onclick=e=>{if(e.target===s)s.remove()};nervWire('helloNerv',n=>{nb=n});
  $('#helloGo').onclick=()=>{s.remove();S.helloN=(S.helloN||0)+1;save();startCall('sam',{first:1,title:'First hello',nb})};$('#helloGo').focus()}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-hello]');if(!b)return;const k=b.dataset.hello;if(k==='open')helloOpen();else if(k==='close')$('#helloSh').remove();else{S.helloSkip=1;save();helloCard();toast('You can find it in Talk any time.',3500)}});
@@ -2869,9 +2872,9 @@ function helloFinish(me,mins){(me.clock||[]).forEach(clearTimeout);if(mins>=.6&&
 function helloDone(me,r,mins){const fx=(r&&r.fx||[]).slice(0,3),ok=!!S.hello,ph=r&&r.ph[0];
  $('#doneBody').innerHTML=`<div class="dhero pop">${bantySvg(110,ok?'party':'happy')}<h2>${ok?'You did it!':'Good start!'}</h2><p class="muted">${ok?'You had a real conversation in English.':'That was short. You can try again any time.'}</p></div>
  ${me.words?`<div class="card hwords"><b>${me.words} words</b><span>That is how much English you just said.</span></div>`:''}
- ${fx.length?`<h3 style="margin-top:18px">Say it like this next time</h3>${fx.map(m=>fixCard(m)).join('')}`:ok&&r?'<div class="card">Banty heard no clear mistakes in this talk.</div>':''}
+ ${fx.length?`<h3 style="margin-top:18px">Say it like this next time</h3>${fx.map(m=>fixCard(m)).join('')}`:ok&&r?'<div class="card">Lumbli heard no clear mistakes in this talk.</div>':''}
  ${ph?`<div class="card"><h3>A phrase for you</h3><div class="ph-row"><button class="hear sm" data-say="${esc(ph.p)}" aria-label="Hear it">🔊</button><div style="flex:1"><b>${esc(ph.p)}</b><div class="small muted">${esc(ph.m||'')}</div></div></div></div>`:''}
- ${S.need?`<div class="card"><b>Banty will remember where you need English most:</b><br>${esc(S.need.charAt(0).toUpperCase()+S.need.slice(1))}</div>`:''}
+ ${S.need?`<div class="card"><b>Lumbli will remember where you need English most:</b><br>${esc(S.need.charAt(0).toUpperCase()+S.need.slice(1))}</div>`:''}
  <div class="card" id="dNerve"><b>How nervous do you feel now?</b>${me.opt.nb?`<span class="small muted"> · before the talk: ${me.opt.nb}/5</span>`:''}${nervHtml('dNerv')}<p class="small muted" id="dNerveMsg" style="margin:4px 0 0"></p></div>`}
 /* ---------- my mistakes come back: say the right sentence out loud, a few days apart, until it is yours ---------- */
 const MXDAY=5,MXDONE=4; /* at most 5 a day; 4 good days in a row of practice = fixed */
@@ -2908,7 +2911,7 @@ function mxRender(m,n,total){const q=MX&&MX.m===m?MX:(MX={m,att:0,shown:false}),
  $('#mxDel').onclick=()=>{u2Stop();const k=u2Can(m.better);S.mistakes=S.mistakes.filter(x=>u2Can(x.better||'')!==k);save();toast('Removed.');mxGo()}}
 function mxTag(m){if(!mxOk(m))return '';const b=m.box||0;return `<span class="mxt ${b>=MXDONE?'ok':b?'mid':''}">${b>=MXDONE?'Fixed':b?'Practising · '+b+' of '+MXDONE:'New'}</span>`}
 function mxHead(){const a=mxAll(),f=a.filter(m=>(m.box||0)>=MXDONE).length,d=mDue().length;return a.length?`<div class="card mxs"><b>${f} of ${a.length} fixed</b><div class="pbar"><i style="width:${Math.round(f/a.length*100)}%"></i></div><p class="small muted" style="margin:8px 0 0">Say a sentence right on ${MXDONE} different days and it counts as fixed.</p>${d?`<button class="main wide" id="mxStart" style="margin-top:12px">Practise ${d} now</button>`:''}</div>`:''}
-/* Banty hears about your last mistakes, so the next call gives you a chance to use the right words */
+/* Lumbli hears about your last mistakes, so the next call gives you a chance to use the right words */
 function mxForCall(){const l=mxAll().filter(m=>(m.box||0)<MXDONE).slice(0,3);return l.length?'APP: Mistakes this learner made before (wrong => right): '+l.map(m=>`"${String(m.said).slice(0,90)}" => "${String(m.better).slice(0,90)}"`).join('; ')+'. When it fits, ask a question that lets them use the right form. If they get it right, praise that exact thing in a few words. Do not read this list, and do not start the talk with it.':''}
 addEventListener('hashchange',()=>{if(MX){u2Stop();MX=null}});
 /* ---------- speaking test practice: our own questions in the 8-task CELPIP speaking format. Independent, no score. ---------- */
@@ -2961,7 +2964,7 @@ function tpMenu(){let m=$('#tpM');if(m)m.remove();m=document.createElement('div'
  m.innerHTML=`<div class="tpin"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h1 id="tpH">CELPIP speaking practice</h1><button class="ghost" id="tpX" aria-label="Close" style="min-height:44px;padding:8px 12px">✕</button></div><p class="tpl">8 speaking tasks with the same timing as the test. After each answer, see your mistakes and a stronger version. Then try again.</p>
  <div class="seg" role="group" aria-label="Practice set"><button class="${tpSet?'':'on'}" data-set="0">Set 1</button><button class="${tpSet?'on':''}" data-set="1">Set 2</button></div><button class="main wide" id="tpAll" style="margin:14px 0 6px">Do all 8 tasks · about 15 min</button><p class="small muted center" style="margin:0 0 14px">Or practise one task${n?' · '+n+' of 8 done':''}</p>
  <div class="tpg">${TPT.map((t,i)=>{const d=S.tp&&S.tp[tpSet+'-'+i];return `<button class="tpr" data-i="${i}"><span class="tpth">${tpThumb(tpSet,i,1)}<i class="tpn ${d?'ok':''}">${d?'✓':i+1}</i></span><span class="tpt"><b>${t[0]}</b><small>Prepare ${t[1]}s · Speak ${t[2]}s</small></span></button>`}).join('')}</div>
- <p class="tpd">This is independent practice with our own questions. Banterly is not connected to CELPIP or approved by it. You do not get a score here. The official free practice tests are on celpip.ca.</p></div>`;
+ <p class="tpd">This is independent practice with our own questions. Lumbli is not connected to CELPIP or approved by it. You do not get a score here. The official free practice tests are on celpip.ca.</p></div>`;
  document.body.appendChild(m);document.body.style.overflow='hidden';$('#tpX').onclick=tpShut;$$('#tpM [data-set]').forEach(b=>b.onclick=()=>{tpSet=+b.dataset.set;tpMenu()});$$('#tpM .tpr').forEach(b=>b.onclick=()=>tpOpen([+b.dataset.i]));$('#tpAll').onclick=()=>tpOpen([0,1,2,3,4,5,6,7],1)}
 function tpShut(){const m=$('#tpM');m&&m.remove();document.body.style.overflow='';if(!S.onb)onboard();else{renderHome();helloTalk()}}
 function tpOpen(ids,full){const m=$('#tpM');m&&m.remove();tpStop();LS={kind:'tp',u2r:1,full:!!full,q:ids.map(i=>tpOf(tpSet,i)),i:0,done:0,errs:0,tries:0,t0:Date.now(),total:ids.length};$('#lesson').classList.remove('hide');document.body.style.overflow='hidden';renderQ()}
@@ -2986,7 +2989,7 @@ function tpRender(q,B){tpStop();const on=()=>LS&&LS.q[LS.i]===q,full=LS.full,hea
  function got(said,sec){const first=q.last;q.said=said;q.used=sec;
   if(wcount(said)<5){B.innerHTML=head()+'<div class="card center"><b>I could not hear enough.</b><p class="muted">Speak close to the phone, in a quiet place.</p></div>';foot('');if(full){q.res=null;setBtn('Next task',false,next)}else setBtn('Try again',false,prep);return}
   if(full){q.wait=tpAsk(q,said).then(r=>{q.r=r;tpSave(q,said,r);return r});next();return}
-  B.innerHTML=head()+`<div class="center" style="padding:40px 0">${bantySvg(110,'talk')}<p class="tpl">Banty is checking your answer…</p></div>`;foot('');setBtn('Checking…',true,()=>{});
+  B.innerHTML=head()+`<div class="center" style="padding:40px 0">${bantySvg(110,'talk')}<p class="tpl">Lumbli is checking your answer…</p></div>`;foot('');setBtn('Checking…',true,()=>{});
   tpAsk(q,said).then(r=>{if(!on())return;q.r=r;tpSave(q,said,r);B.innerHTML=head()+tpFb(q,first);q.last={said,r};$('#lBody').scrollTop=0;foot('');setBtn('Try again',false,prep);const x=document.createElement('button');x.className='ghost wide';x.style.marginTop='12px';x.textContent='Back to the tasks';x.onclick=tpBack;B.appendChild(x)})}
  function next(){tpStop();LS.i++;if(LS.i>=LS.q.length)tpEnd();else{$('#lPbar').style.width=(LS.i/LS.total*100)+'%';renderQ()}}
  q.go=()=>q.opt?choose():prep();$('#lPbar').style.width=(LS.i/LS.total*100)+'%';if(full&&LS.i>0)q.go();else intro()}
@@ -3028,7 +3031,7 @@ function u2RenderY(q,B){const now=f=>setTimeout(()=>{if(LS&&LS.q[LS.i]===q)f()},
   const fin=async h=>{M.classList.remove('rec');if(!h){q.miss=(q.miss||0)+1;T.textContent='I could not hear you. Tap the mic and try again.';if(q.miss>1)setBtn('I said it ✓',false,()=>end(.5,'ok','Marked as done','Not scored: the app did not hear you.'));return}
    addSpeak(wcount(h)/2.2);if(q.fix){return u2Exact(q.fix,h).s>=.85?(sfx.ok(),end(.75,'ok','Now it is right!',`“${esc(q.fix)}”`)):(foot('note','Close!','Say it once more, or continue.'),setBtn('Continue',false,()=>end(.5,'note','Good work','It is saved in your fixes for review.')))}
    q.att=(q.att||0)+1;if(wcount(h)<q.min&&q.att<2){T.textContent='Tap the mic and try again.';foot('bad','Make it a bit longer',quick?'Say a full reply.':'Say one or two full sentences.');return}
-   M.disabled=true;T.textContent='Banty is checking…';setBtn('Checking…',true,()=>{});const r=await banCheck(q,h);if(!LS||LS.q[LS.i]!==q||!M.isConnected)return;M.disabled=false;
+   M.disabled=true;T.textContent='Lumbli is checking…';setBtn('Checking…',true,()=>{});const r=await banCheck(q,h);if(!LS||LS.q[LS.i]!==q||!M.isConnected)return;M.disabled=false;
    if(!r)return end(.5,'note','You said it','I could not check the grammar right now. '+model);
    if(r.ok&&r.on_task){sfx.ok();return end(1,'ok','Correct!',model)}
    if(r.ok){sfx.bad();if(q.off)return end(.5,'note','Good English, but not the answer',model);q.off=1;T.textContent='Tap the mic and answer again.';foot('note','Good English, but not the answer','Listen or read again, then answer.');setBtn('Continue',false,()=>end(.5,'note','Good English',model));return}
@@ -3040,9 +3043,9 @@ function u2Up(){const p=u2P();if(p.l<5)return ['lesson','Lesson '+(p.l+1)+' · '
 function u2Home(){const p=u2P(),u=U2,st=u2Steps(),nd=st.filter(Boolean).length,cur=st.indexOf(false);
  const un=$('#unitCard');un.style.background=`linear-gradient(135deg,${u.c},${u.c}cc 60%,${u.c}99)`;
  un.style.background='';
- const LT=U2.lessons,ty=['Lesson 1','Lesson 2','Lesson 3','Lesson 4','Lesson 5','Story','Practice','Checkpoint'],tt=LT.map(x=>x.t).concat([U2.story[0].title,'Banty calls and speaking tasks','Unit checkpoint']);
+ const LT=U2.lessons,ty=['Lesson 1','Lesson 2','Lesson 3','Lesson 4','Lesson 5','Story','Practice','Checkpoint'],tt=LT.map(x=>x.t).concat([U2.story[0].title,'Lumbli calls and speaking tasks','Unit checkpoint']);
  const IC={done:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>',cur:'<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',lock:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'};
- $('#path').innerHTML=`<div class="phead"><div><b>${U2.lv||'B1'} · Chapter ${U2.ch?U2.ch.n:1}</b><span>${esc(U2.ch?U2.ch.t:u.t)} · ${nd} of 8 steps done</span></div><div class="pbarS"><i style="width:${nd/8*100}%"></i></div></div>`+st.map((d,i)=>{const k=d?'done':i===cur?'cur':'lock';return `<button class="prow ${k}" data-n="${i}"><span class="pi">${k==='lock'&&i<5?'<b style="font-size:17px;font-weight:900">'+(i+1)+'</b>':IC[k]}</span><span class="pt"><small>${ty[i]}${d?' · Done':i===cur?' · Up next':''}</small><b>${esc(tt[i])}</b></span></button>`}).join('')+(!p.story&&!p.outTry?`<button class="${/^c/.test(S.cu||'')?'main':'ghost'} wide" id="u2Out" style="margin-top:12px">${/^c/.test(S.cu||'')?'Fluent already? Take the 3-minute test and go straight to the Banty calls':'Already know these phrases? Take a 3-minute test and skip to the Banty calls'}</button>`:'');
+ $('#path').innerHTML=`<div class="phead"><div><b>${U2.lv||'B1'} · Chapter ${U2.ch?U2.ch.n:1}</b><span>${esc(U2.ch?U2.ch.t:u.t)} · ${nd} of 8 steps done</span></div><div class="pbarS"><i style="width:${nd/8*100}%"></i></div></div>`+st.map((d,i)=>{const k=d?'done':i===cur?'cur':'lock';return `<button class="prow ${k}" data-n="${i}"><span class="pi">${k==='lock'&&i<5?'<b style="font-size:17px;font-weight:900">'+(i+1)+'</b>':IC[k]}</span><span class="pt"><small>${ty[i]}${d?' · Done':i===cur?' · Up next':''}</small><b>${esc(tt[i])}</b></span></button>`}).join('')+(!p.story&&!p.outTry?`<button class="${/^c/.test(S.cu||'')?'main':'ghost'} wide" id="u2Out" style="margin-top:12px">${/^c/.test(S.cu||'')?'Fluent already? Take the 3-minute test and go straight to the Lumbli calls':'Already know these phrases? Take a 3-minute test and skip to the Lumbli calls'}</button>`:'');
  if($('#u2Out'))$('#u2Out').onclick=u2TestOut;
  $$('#path [data-n]').forEach(b=>b.onclick=()=>{const i=+b.dataset.n;if(i<5){if(i<=p.l&&i<5)return u2Lesson(i);return toast('Finish Lesson '+(p.l+1)+' first.',3000)}if(i===5)return u2Start('story');if(i===6){if(!p.story)return u2Start('tasks');$('#unitCheck').scrollIntoView({behavior:'smooth',block:'start'});return}return u2Start('check')});
  const nx=u2Up(),go=$('#goLesson');const isL=nx[0]==='lesson'&&p.l<5,nt=isL?LT[p.l].t:nx[1].replace(/^[^A-Za-z]+/,''),ns=isL?'Lesson '+(p.l+1)+' of 5 · '+LTYPE[u2Type(p.l)][1]+' · about 5 min':esc(u.t);
@@ -3063,7 +3066,7 @@ function u2Home(){const p=u2P(),u=U2,st=u2Steps(),nd=st.filter(Boolean).length,c
 /* ===== Course: levels A2-C2, units loaded one by one ===== */
 const U2BASE=U2,AVAIL={'b1-01':1};let CMAP=null,CSEL=null;
 function cList(){const o=[];if(!CMAP)return o;['A1','A2','B1','B2','C1','C2'].forEach(lv=>{const L=CMAP.levels[lv];if(L)L.chapters.forEach(ch=>ch.units.forEach(x=>o.push({id:x.id,t:x.t,d:x.d,lv,chn:ch.n,cht:ch.t})))});return o}
-function cUse(id,d){U2=d?u2FixData(id,d):U2BASE;if(d)U2.pk=['../course/audio/'+id+'a','../course/audio/'+id+'b'];S.us=S.us||{};S.us[id]=S.us[id]||{l:0,story:0,tasks:{},sec:0};S.u2=S.us[id];S.cu=id;setTimeout(()=>{try{if(tabNow()==='#talk')todayCall()}catch(e){}},0);U2RE=U2.P.map(u2Re);U2PB.forEach(r=>{if(r[0].startsWith('call_')){const c=(U2.calls||[]).find(x=>x.k===r[0].slice(5));if(c)r[2]='Banty call: '+c.t+(c.k==='mission'?' (mission)':'')}});save()}
+function cUse(id,d){U2=d?u2FixData(id,d):U2BASE;if(d)U2.pk=['../course/audio/'+id+'a','../course/audio/'+id+'b'];S.us=S.us||{};S.us[id]=S.us[id]||{l:0,story:0,tasks:{},sec:0};S.u2=S.us[id];S.cu=id;setTimeout(()=>{try{if(tabNow()==='#talk')todayCall()}catch(e){}},0);U2RE=U2.P.map(u2Re);U2PB.forEach(r=>{if(r[0].startsWith('call_')){const c=(U2.calls||[]).find(x=>x.k===r[0].slice(5));if(c)r[2]='Lumbli call: '+c.t+(c.k==='mission'?' (mission)':'')}});save()}
 async function cLoad(id){if(id==='b1-01'){try{const r=await fetch('course/units/b1-01.json',{cache:'no-cache'});if(r.ok){cUse(id,await r.json());return true}}catch(e){}cUse(id);return true}try{const r=await fetch('course/units/'+id+'.json',{cache:'no-cache'});if(!r.ok)return false;cUse(id,await r.json());return true}catch(e){return false}}
 async function cAdvance(){if(!S.u2||!S.u2.passed)return;const L=cList(),i=L.findIndex(x=>x.id===S.cu);for(let j=i+1;j<L.length;j++)if(AVAIL[L[j].id]){if(!(S.us[L[j].id]||{}).passed){await cLoad(L[j].id);return}}}
 async function cStart(k){let want={A1:'a1-01',A2:'a2-01',B1:'b1-01','B1+':'b1-01',B2:'b2-01',C1:'c1-01',C2:'c2-01'}[k];if(want&&!AVAIL[want]){const pre=want.slice(0,3);want=Object.keys(AVAIL).filter(i=>i.startsWith(pre)).sort()[0]||null}if(want&&AVAIL[want]&&want!==S.cu){await cLoad(want);renderHome()}}
@@ -3082,7 +3085,7 @@ async function courseInit(){try{if(S.cu&&S.us&&S.us[S.cu]&&S.u2&&S.u2!==S.us[S.c
  await cAdvance();save();if(!tabNow()||tabNow()==='#home')renderHome()}
 document.addEventListener('click',e=>{if(!e.target.closest)return;if(e.target.closest('#spGo,#spAgain'))u2Speed();const x=e.target.closest('#exGo');if(x)u2Extra(+x.dataset.li)});
 setInterval(()=>{const el=document.getElementById('callTime');if(!el)return;if(typeof call!=='undefined'&&call&&call.t0&&!call.done){if(call.opt.first){el.textContent=helloTime(call);return}const t=Math.floor((Date.now()-call.t0)/1000);el.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}else el.textContent=''},1000);
-function todayCall(){const v=document.getElementById('v-talk');if(!v)return;let c=document.getElementById('todayCall');if(!c){c=document.createElement('div');c.id='todayCall';const h=v.querySelector('.bhero');h?h.after(c):v.prepend(c)}const p=u2P()||{},mc=(U2.calls||[]).find(x=>x.k==='mission')||(U2.calls||[])[0],open=true,pic=uPic(S.cu);c.className='card tcall';c.innerHTML=`${pic?`<div class="tpic" style="background-image:url(${pic})"></div>`:''}<div class="tbody"><small>Today's call · Unit ${S.cu?+S.cu.split('-')[1]:1}</small><b>${open?esc(mc?mc.t:'Daily chat with Banty'):futOf()?'Warm-up: '+esc(futOf().m[1])+' (3 min)':'Warm-up: quick daily chat (3 min)'}</b><p>${open?'Use this unit’s phrases in a real conversation.':'🔒 '+esc(mc?mc.t:'The unit mission')+' opens after the unit story.'}</p><button class="main wide" id="tcGo">${open?'📞 Start the call':futOf()?futOf().e+' Start: '+esc(futOf().m[1]):'💬 Quick daily chat'}</button></div>`;helloTalk();tpCard();document.getElementById('tcGo').onclick=()=>{if(open&&mc)return u2Start('call_'+mc.k);const f=futOf();if(f)return openSheet(f.m[0],f.m[1],f.m[2]);const m=document.querySelector('#modes .mode');m&&m.click()}}
+function todayCall(){const v=document.getElementById('v-talk');if(!v)return;let c=document.getElementById('todayCall');if(!c){c=document.createElement('div');c.id='todayCall';const h=v.querySelector('.bhero');h?h.after(c):v.prepend(c)}const p=u2P()||{},mc=(U2.calls||[]).find(x=>x.k==='mission')||(U2.calls||[])[0],open=true,pic=uPic(S.cu);c.className='card tcall';c.innerHTML=`${pic?`<div class="tpic" style="background-image:url(${pic})"></div>`:''}<div class="tbody"><small>Today's call · Unit ${S.cu?+S.cu.split('-')[1]:1}</small><b>${open?esc(mc?mc.t:'Daily chat with Lumbli'):futOf()?'Warm-up: '+esc(futOf().m[1])+' (3 min)':'Warm-up: quick daily chat (3 min)'}</b><p>${open?'Use this unit’s phrases in a real conversation.':'🔒 '+esc(mc?mc.t:'The unit mission')+' opens after the unit story.'}</p><button class="main wide" id="tcGo">${open?'📞 Start the call':futOf()?futOf().e+' Start: '+esc(futOf().m[1]):'💬 Quick daily chat'}</button></div>`;helloTalk();tpCard();document.getElementById('tcGo').onclick=()=>{if(open&&mc)return u2Start('call_'+mc.k);const f=futOf();if(f)return openSheet(f.m[0],f.m[1],f.m[2]);const m=document.querySelector('#modes .mode');m&&m.click()}}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#u2Play')){const b=document.getElementById('u2Show');if(b&&b.disabled){b.disabled=false;b.textContent='Show the text'}}});
 new MutationObserver(()=>{const L={u2Mic:'Start or stop recording',lMic:'Start or stop recording',u2H:'Play the sentence',u2Play:'Play the audio',u2PL:'Listen to the story',callMute:'Mute my microphone',callSpk:'Use the loud speaker'};for(const id in L){const el=document.getElementById(id);if(el&&!el.getAttribute('aria-label'))el.setAttribute('aria-label',L[id])}document.querySelectorAll('.hear:not([aria-label])').forEach(b=>b.setAttribute('aria-label','Hear this'));const fb=document.getElementById('lFb');if(fb&&!fb.getAttribute('role')){fb.setAttribute('role','status');fb.setAttribute('aria-live','polite')}}).observe(document.body,{childList:true,subtree:true});
 try{const _onb=onboard;onboard=function(step=0,pick={}){_onb(step,pick);if(pick.only)return;const I=document.getElementById('onbIn');if(!I||I.querySelector('.onbtop'))return;const h=document.createElement('div');h.className='onbtop';h.innerHTML=`${step>0?'<button class="onbback" aria-label="Back">‹</button>':'<span style="width:44px"></span>'}<div class="onbprog" role="progressbar" aria-label="Setup progress" aria-valuemin="1" aria-valuemax="5" aria-valuenow="${step+1}"><i style="width:${(step+1)*20}%"></i></div>`;I.prepend(h);const bk=h.querySelector('.onbback');if(bk)bk.onclick=()=>onboard(step-1,pick)}}catch(e){}
@@ -3092,7 +3095,7 @@ function questsToday(){const k=dkey(),d=(S.days&&S.days[k])||{},q=dueAll(),goal=
  const warmed=(S.warmDay===k&&(!!d.lesson||!q))||!!d.review||rv>0;
  const pool=[['xp','Earn '+goal+' XP',Math.min(xp,goal),goal,'zap'],['rev5','Review 5 cards',Math.min(rv,5),5,'rep'],['quick','Do a Quick Reply round',d.quick?1:0,1,'zap'],['read','Read a text out loud',(d.read||d.readrec)?1:0,1,'book'],['listen','Train your ear once',d.listen?1:0,1,'head']];
  const di=Math.floor(Date.parse(k+'T12:00')/864e5),bonus=pool[di%pool.length];
- return [['warm',q?'Warm-up review · '+Math.min(5,q)+' phrase'+(Math.min(5,q)===1?'':'s'):'Warm-up review',warmed?1:0,1,'rep'],['lesson','Finish one lesson',d.lesson?1:0,1,'book'],['talk','Talk with Banty',d.talk?1:0,1,'mic'],bonus]}
+ return [['warm',q?'Warm-up review · '+Math.min(5,q)+' phrase'+(Math.min(5,q)===1?'':'s'):'Warm-up review',warmed?1:0,1,'rep'],['lesson','Finish one lesson',d.lesson?1:0,1,'book'],['talk','Talk with Lumbli',d.talk?1:0,1,'mic'],bonus]}
 window.claimQuest=function(id){const k=dkey();S.qc=S.qc&&S.qc.d===k?S.qc:{d:k,c:{}};if(S.qc.c[id])return;S.qc.c[id]=1;addXP(10,true);try{window.__sfx&&__sfx.win();window.haptic&&haptic('ok')}catch(e){}
  const qs=questsToday();if(qs.every(r=>S.qc.c[r[0]])&&!S.qc.all){S.qc.all=1;addXP(20,false);toast('All daily quests done! +20 bonus XP',4000);mark('quests')}save();window.todayList()};
 window.todayList=function(){try{const g=document.getElementById('goalCard');if(!g)return;let el=document.getElementById('todayL');if(!el){el=document.createElement('div');el.id='todayL';g.appendChild(el)}
@@ -3111,19 +3114,19 @@ function u2ResHtml(me){const r=me.u2res,c=U2.calls.find(x=>x.k===me.opt.u2);retu
 /* ---------- onboarding ---------- */
 const LV=[{k:'A1',u:0,c:'#EF4444',t:'I am a beginner',s:'I know only a few words and simple phrases.'},{k:'A2',u:0,c:'#F59E0B',t:'I know the basics',s:'I understand a lot, but speaking is slow and hard.'},{k:'B1',u:1,c:'#10B981',t:'I can talk, but I feel stuck',s:'I make mistakes and use the same simple words.'},{k:'B2',u:4,c:'#3B82F6',t:'I use English every day',s:'I want to sound more natural and confident.'},{k:'C1',u:4,c:'#8B5CF6',t:'I am fluent, but not natural',s:'Humour, nuance and sounding like a local.'}];
 function onboard(step=0,pick={}){const O=$('#onb'),I=$('#onbIn');O.classList.remove('hide');document.body.style.overflow='hidden';
- if(step===0){I.innerHTML=`<div class="wd" style="${wd('onboard')}"></div><h1>Speak English like you live here.</h1><p class="muted" style="font-size:18px">For people who know the basics but feel stuck. Short daily lessons, then real conversations with your AI coach, Banty.</p><div class="row" style="margin-top:18px;flex-wrap:nowrap">${bantySvg(72,'happy')}<p class="small muted" style="margin:0">From "I can get by" to fluent, step by step.</p></div><label class="small muted" for="onbName" style="display:block;margin-top:18px">What should Banty call you? (optional)</label><input id="onbName" maxlength="20" autocomplete="given-name" placeholder="Your first name" style="width:100%;margin-top:6px;font-size:18px;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--panel2);color:var(--ink)">`;$('#onbName').value=S.name||'';$('#onbBtn').textContent=pick.edit?'Continue':'Get started';$('#onbBtn').onclick=()=>{pick.name=$('#onbName').value.replace(/[<>"]/g,'').trim().slice(0,20);onboard(pick.edit?2:1,pick)}}
+ if(step===0){I.innerHTML=`<div class="wd" style="${wd('onboard')}"></div><h1>Speak English like you live here.</h1><p class="muted" style="font-size:18px">For people who know the basics but feel stuck. Short daily lessons, then real conversations with your AI coach, Lumbli.</p><div class="row" style="margin-top:18px;flex-wrap:nowrap">${bantySvg(72,'happy')}<p class="small muted" style="margin:0">From "I can get by" to fluent, step by step.</p></div><label class="small muted" for="onbName" style="display:block;margin-top:18px">What should Lumbli call you? (optional)</label><input id="onbName" maxlength="20" autocomplete="given-name" placeholder="Your first name" style="width:100%;margin-top:6px;font-size:18px;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--panel2);color:var(--ink)">${pick.edit||S.onb?'':'<div id="onbBring" style="margin-top:18px"></div>'}`;bringUI();$('#onbName').value=S.name||'';$('#onbBtn').textContent=pick.edit?'Continue':'Get started';$('#onbBtn').onclick=()=>{pick.name=$('#onbName').value.replace(/[<>"]/g,'').trim().slice(0,20);onboard(pick.edit?2:1,pick)}}
  if(step===1){I.innerHTML=`<h1 style="margin-top:6px">Where are you now?</h1><p class="muted">We start you at the right unit. You can change it later.</p>${LV.map((l,i)=>`<button class="lvopt" data-i="${i}"><span class="lvb" style="background:${l.c}">${l.k}</span><span><b>${l.t}</b><span>${l.s}</span></span></button>`).join('')}`;
   $('#onbBtn').textContent='Continue';$('#onbBtn').disabled=true;$$('.lvopt').forEach(b=>b.onclick=()=>{$$('.lvopt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');pick.lv=LV[+b.dataset.i];$('#onbBtn').disabled=false});$('#onbBtn').onclick=()=>onboard(2,pick)}
- if(step===2){I.innerHTML=`<h1 style="margin-top:6px">Picture yourself 6 months from now</h1><p class="muted">Where are you speaking English with confidence? Banty will train you for it.</p>${FUT.map((f,i)=>`<button class="lvopt" data-i="${i}"><span class="lvb" style="background:#FEF3C7;font-size:26px">${f.e}</span><span><b>${f.t}</b><span>${f.s}</span></span></button>`).join('')}`;
+ if(step===2){I.innerHTML=`<h1 style="margin-top:6px">Picture yourself 6 months from now</h1><p class="muted">Where are you speaking English with confidence? Lumbli will train you for it.</p>${FUT.map((f,i)=>`<button class="lvopt" data-i="${i}"><span class="lvb" style="background:#FEF3C7;font-size:26px">${f.e}</span><span><b>${f.t}</b><span>${f.s}</span></span></button>`).join('')}`;
   $('#onbBtn').textContent='Continue';$('#onbBtn').disabled=true;$$('.lvopt').forEach(b=>b.onclick=()=>{$$('.lvopt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');pick.fut=FUT[+b.dataset.i].k;$('#onbBtn').disabled=false});$('#onbBtn').onclick=()=>onboard(3,pick)}
- if(step===3){I.innerHTML=`<h1 style="margin-top:6px">Make a small promise</h1><p class="muted">Pick a moment you already have every day. Linking practice to it is the easiest way to build a habit.</p><p style="margin:4px 0 10px"><b>If it's…</b></p>${PROM.map((p,i)=>`<button class="lvopt" data-i="${i}"><span class="lvb" style="background:#E0F2FE;font-size:26px">${p[0]}</span><span><b>${p[1]}</b><span>…then I do 5 minutes of Banterly</span></span></button>`).join('')}`;
+ if(step===3){I.innerHTML=`<h1 style="margin-top:6px">Make a small promise</h1><p class="muted">Pick a moment you already have every day. Linking practice to it is the easiest way to build a habit.</p><p style="margin:4px 0 10px"><b>If it's…</b></p>${PROM.map((p,i)=>`<button class="lvopt" data-i="${i}"><span class="lvb" style="background:#E0F2FE;font-size:26px">${p[0]}</span><span><b>${p[1]}</b><span>…then I do 5 minutes of Lumbli</span></span></button>`).join('')}`;
   $('#onbBtn').textContent=pick.only?'Save':'Continue';$('#onbBtn').disabled=true;$$('.lvopt').forEach(b=>b.onclick=()=>{$$('.lvopt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');pick.prom=+b.dataset.i;$('#onbBtn').disabled=false});
   $('#onbBtn').onclick=()=>{if(pick.fut)S.future=pick.fut;if(pick.prom!=null)S.promise=pick.prom;if(pick.only){save();O.classList.add('hide');document.body.style.overflow='';$('#onbBtn').disabled=false;renderHome();sfx.ok();return}onboard(4,pick)}}
  if(step===4){const FL=n=>`<span class="flb" aria-hidden="true"><svg viewBox="0 0 48 56"><path d="M24 2c4 10 16 16 16 31a16 16 0 0 1-32 0c0-7 3-11 6-14 0 5 2 8 5 9-1-12 3-20 5-26z"/></svg><i class="fln">${n}</i></span>`,G=[[30,'30-day goal','The best start for real progress.',1],[14,'14-day goal','Build the habit, learn new phrases.'],[7,'7-day goal','A short try to see how it feels.']];
   I.innerHTML=`<div class="obhero obsm"></div><h1 style="margin-top:6px">Set your streak goal</h1><p class="muted">How many days in a row do you want to practise?</p>${G.map((g,i)=>`<button class="lvopt dgo" data-i="${i}">${g[3]?'<span class="dgtag">Recommended</span>':''}<span><b>${g[1]}</b><span>${g[2]}</span></span>${FL(g[0])}</button>`).join('')}`;
   $('#onbBtn').textContent="Let's commit";$('#onbBtn').disabled=true;$$('.lvopt').forEach(b=>b.onclick=()=>{$$('.lvopt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');pick.days=G[+b.dataset.i][0];$('#onbBtn').disabled=false});$('#onbBtn').onclick=()=>onboard(5,pick)}
  if(step===5){I.innerHTML=`<div class="obhero obsm obbell"></div><h1 style="margin-top:6px">Let's build a daily habit</h1><p class="muted">People who get a daily reminder keep their streak much longer.</p>
-  <button class="lvopt cmo" data-i="0"><span><b>Yes, I'm committed</b><span>Banty reminds you once a day.</span></span><span class="cmi" aria-hidden="true">🔔</span></button>
+  <button class="lvopt cmo" data-i="0"><span><b>Yes, I'm committed</b><span>Lumbli reminds you once a day.</span></span><span class="cmi" aria-hidden="true">🔔</span></button>
   <button class="lvopt cmo" data-i="1"><span><b>Not now</b><span>No reminders. You can turn them on later.</span></span><span class="cmi off" aria-hidden="true">🔕</span></button>`;
   $('#onbBtn').textContent='Start learning';$('#onbBtn').disabled=true;$$('.lvopt').forEach(b=>b.onclick=()=>{$$('.lvopt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');pick.rem=b.dataset.i==='0';$('#onbBtn').disabled=false});
   $('#onbBtn').onclick=()=>{S.goal=S.goal||30;S.streakGoal=pick.days||30;S.commit=pick.rem?1:0;if(pick.fut)S.future=pick.fut;if(pick.prom!=null)S.promise=pick.prom;if(pick.name!==undefined)S.name=pick.name;if(pick.lv&&!S.onb){S.path={u:pick.lv.u,l:0,best:{}};S.lvk=pick.lv.k;if(window.cStart)cStart(pick.lv.k)}S.onb=1;save();O.classList.add('hide');document.body.style.overflow='';$('#onbBtn').disabled=false;renderHome();const fin=()=>{confetti();if(pick.rem&&window.openRemind)setTimeout(openRemind,900)};window.readyPeek?readyPeek(fin):fin()}}}
@@ -3133,19 +3136,29 @@ $('#goQuick').onclick=()=>startQuick();
 function applyTheme(){const t='light';document.documentElement.dataset.theme=t;$('#thBtn').textContent=t==='dark'?'☀️':'🌙';const m=document.querySelector('meta[name=theme-color]');m&&m.setAttribute('content',t==='dark'?'#2E1065':'#6246EA')}
 $('#thBtn').onclick=()=>{S.theme=(S.theme||'dark')==='dark'?'light':'dark';save();applyTheme()};applyTheme();
 const b64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});
-$('#bkSave').onclick=async()=>{const out={app:'banterly',v:1,saved:new Date().toISOString(),state:S,voice:[]};if($('#bkVoice').checked){try{for(const x of await VDB.all())out.voice.push(Object.assign({},x,{blob:await b64(x.blob)}))}catch(e){}}
- const blob=new Blob([JSON.stringify(out)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='banterly-backup-'+dkey()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
+$('#bkSave').onclick=async()=>{const out={app:'lumbli',v:1,saved:new Date().toISOString(),state:S,voice:[]};if($('#bkVoice').checked){try{for(const x of await VDB.all())out.voice.push(Object.assign({},x,{blob:await b64(x.blob)}))}catch(e){}}
+ const blob=new Blob([JSON.stringify(out)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='lumbli-backup-'+dkey()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
  S.lastBackup=dkey();save();$('#bkMsg').textContent='Saved ✓ Keep the file in your Files app, iCloud or Google Drive.'};
 $('#bkLoad').onclick=()=>$('#bkFile').click();
-$('#bkFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.app!=='banterly'||!d.state||!d.state.days)throw 0;
- if(!confirm('Replace the progress on this phone with the backup from '+String(d.saved||'').slice(0,10)+'?'))return;
- localStorage.setItem('ec_state',JSON.stringify(d.state));for(const x of d.voice||[]){try{const r=await fetch(x.blob);x.blob=await r.blob();await VDB.put(x)}catch(_){}}
- $('#bkMsg').textContent='Restored ✓ Reloading…';setTimeout(()=>location.reload(),600)}catch(_){$('#bkMsg').textContent='That file is not a Banterly backup.'}e.target.value=''};
+const bkOk=d=>!!(d&&['lumbli','banterly'].includes(d.app)&&d.state&&d.state.days);
+async function bkPut(d,say){localStorage.setItem('ec_state',JSON.stringify(d.state));for(const x of d.voice||[]){try{const r=await fetch(x.blob);x.blob=await r.blob();await VDB.put(x)}catch(_){}}
+ say('Restored ✓ Reloading…');clearTimeout(saveT);dirty=false;setTimeout(()=>location.reload(),600)}
+$('#bkFile').onchange=async e=>{const f=e.target.files[0],say=t=>{$('#bkMsg').textContent=t;const m=$('#brMsg');if(m)m.textContent=t};if(!f)return;try{const d=JSON.parse(await f.text());if(!bkOk(d))throw 0;
+ if(S.onb&&!confirm('Replace the progress on this phone with the backup from '+String(d.saved||'').slice(0,10)+'?'))return;
+ await bkPut(d,say)}catch(_){say('That file is not a Lumbli backup.')}e.target.value=''};
+/* moving to lumbli.com: copy the progress at the old address, paste it at the new one */
+function moveCard(){const m=$('#moveCard');if(!/\.github\.io$/.test(location.hostname)&&!window.MOVETEST)return;m.classList.remove('hide');const top=()=>{const v=$('#v-home');if(v.firstElementChild!==m)v.prepend(m)};top();new MutationObserver(top).observe($('#v-home'),{childList:true});
+ m.innerHTML=`<h2>Lumbli has a new home: lumbli.com</h2><p class="small muted" style="margin:4px 0 8px">Bring your progress in three steps:</p><ol style="margin:0 0 12px;padding-left:22px;line-height:1.6"><li>Tap <b>Copy my progress</b>.</li><li>Open <b>lumbli.com</b> in ${/iphone|ipad|ipod/i.test(navigator.userAgent)?'Safari':'Chrome'} and add it to your home screen.</li><li>Open the new Lumbli and tap <b>Bring my progress</b>.</li></ol><button class="main wide" id="mvCopy">Copy my progress</button><a class="btn ghost wide" id="mvGo" href="https://lumbli.com/" target="_blank" rel="noopener" style="margin-top:8px">Open lumbli.com</a><p class="small muted" id="mvMsg" role="status" style="margin:8px 0 0">Voice diary recordings do not come with the copy. To keep them, use Back up in the Me tab.</p>`;
+ $('#mvCopy').onclick=async()=>{const t=JSON.stringify({app:'lumbli',v:1,saved:new Date().toISOString(),state:S,voice:[]});try{await navigator.clipboard.writeText(t);$('#mvCopy').textContent='Copied ✓';$('#mvMsg').textContent='Now open lumbli.com. Do not copy anything else before you paste it there.'}catch(e){$('#mvMsg').textContent='Copy did not work here. Use Back up in the Me tab, then Restore on lumbli.com.'}}}
+function bringUI(){const m=$('#onbBring');if(!m)return;const say=t=>{$('#brMsg').textContent=t};
+ m.innerHTML='<button class="ghost wide" id="brGo">I already use Lumbli: bring my progress</button><button class="ghost wide hide" id="brFile" style="margin-top:8px">Choose a backup file</button><p class="small muted" id="brMsg" role="status" style="margin:8px 0 0"></p>';
+ $('#brGo').onclick=async()=>{let d=null;try{d=JSON.parse(await navigator.clipboard.readText())}catch(e){}if(bkOk(d))return bkPut(d,say);$('#brFile').classList.remove('hide');say('No copied progress here yet. In your old app, tap "Copy my progress" on the first screen. Then come back, tap the button again and choose Paste.')};
+ $('#brFile').onclick=()=>$('#bkFile').click()}
 $('#tileShadow').onclick=e=>{e.preventDefault();startShadow()};$('#tileDiary').onclick=e=>{e.preventDefault();openDiary()};
 $('#chgLevel').onclick=()=>onboard(0,{edit:1});
 setTimeout(()=>{if(TPGO)tpMenu();else if(!S.onb)onboard()},300);
 setTimeout(()=>{const ago=k=>k?(Date.now()-new Date(k+'T12:00'))/864e5:999;if(S.onb&&Object.keys(S.days||{}).length>=7&&ago(S.lastBackup)>30&&ago(S.bkNudge)>30){S.bkNudge=dkey();save();toast('💾 Tip: save a backup of your progress (My progress → Back up), so you never lose it.',9000)}},4000);
-renderAll();
+renderAll();moveCard();
 }
 </script>
 <script>try{document.getElementById('brandB').innerHTML=bantySvg(30,'happy');document.getElementById('talkHeroB').innerHTML=bantySvg(110,'talk');document.getElementById('tileTalkB').innerHTML=bantySvg(84,'talk')}catch(e){}</script>
@@ -3301,7 +3314,7 @@ const home=document.getElementById('v-home');if(home)new MutationObserver(()=>re
 
 (function(){function peek(){const g=document.getElementById('goalCard'),b=document.querySelector('#brandB svg');if(g&&b&&!g.querySelector('.bpeek')){const d=document.createElement('div');d.className='bpeek';d.setAttribute('aria-hidden','true');d.appendChild(b.cloneNode(true));g.appendChild(d)}}setTimeout(peek,400);setTimeout(peek,2000)})();
 
-/* Banty poses everywhere (img/banty/<pose>.webp) */
+/* Lumbli poses everywhere (img/banty/<pose>.webp) */
 (function(){const P=n=>'img/banty/'+n+'.webp';
 function img(n,cls){const i=new Image();i.src=P(n);i.alt='';i.className='bpose '+(cls||'');i.setAttribute('aria-hidden','true');i.decoding='async';return i}
 window.bantyPose=img;
@@ -3331,7 +3344,7 @@ let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;p
 })();
 </script>
 <script id="motionjs">/* Gentle movement (Airlearn idea #2): drifting clouds, floating phrases,
-   Banty breathing, and a "getting ready" peek after onboarding. All of it is
+   Lumbli breathing, and a "getting ready" peek after onboarding. All of it is
    decoration (aria-hidden) and switches off with reduced motion. */
 (function(){
 var CLOUD='<svg viewBox="0 0 120 52" aria-hidden="true"><path d="M22 48a17 17 0 0 1 3-33 23 23 0 0 1 43-7 17 17 0 0 1 29 11 14 14 0 0 1 2 29z"/></svg>';
@@ -3342,10 +3355,10 @@ function chips(list){var w=el('div','mchips');list.forEach(function(t,i){var c=e
 /* 1. sky band with drifting clouds behind the top of every screen */
 function sky(){if(document.getElementById('skyfx'))return;var s=el('div','');s.id='skyfx';s.appendChild(clouds(3));document.body.insertBefore(s,document.body.firstChild)}
 
-/* 2. Talk hero: phrases float around Banty */
+/* 2. Talk hero: phrases float around Lumbli */
 function talkHero(){var h=document.getElementById('talkHeroB');if(!h||h.querySelector('.mchips'))return;h.appendChild(chips(['Hi!','Sure!','No worries']))}
 
-/* 3. Welcome screen: big Banty in the sky with greetings around him */
+/* 3. Welcome screen: big Lumbli in the sky with greetings around him */
 function welcome(){var I=document.getElementById('onbIn');if(!I||!I.querySelector('#onbName')||I.querySelector('.obhero'))return;
  var h=el('div','obhero');h.appendChild(clouds(3));
  h.appendChild(chips(['Hi!',"How's it going?",'Nice to meet you','Hey there']));
@@ -3353,7 +3366,7 @@ function welcome(){var I=document.getElementById('onbIn');if(!I||!I.querySelecto
  var wd=I.querySelector('.wd');if(wd)wd.style.display='none';
  I.insertBefore(h,I.firstChild)}
 
-/* 4. after onboarding: Banty peeks over a cloud while the plan gets ready */
+/* 4. after onboarding: Lumbli peeks over a cloud while the plan gets ready */
 window.readyPeek=function(done){var r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(r){done&&done();return}
  var o=el('div','');o.id='readyfx';o.removeAttribute('aria-hidden');o.setAttribute('role','status');
@@ -3375,7 +3388,7 @@ setTimeout(run,200);
 (function(){
 var T=[
  {box:'fluBars',pose:'phone',chips:['7/10','8/10'],title:'Your speaking score',
-  text:'Have one talk with Banty. He gives you a score out of 10 after every call.',lock:'Unlocks after 1 talk',btn:'Talk to Banty',href:'#talk'},
+  text:'Have one talk with Lumbli. He gives you a score out of 10 after every call.',lock:'Unlocks after 1 talk',btn:'Talk to Lumbli',href:'#talk'},
  {box:'wpmBars',pose:'read',chips:['120 wpm','150 wpm'],title:'Your reading speed',
   text:'Read one short text out loud. We count your words per minute and show your progress here.',lock:'Unlocks after 1 reading',btn:'Read a text',href:'#read'}
 ];
@@ -3409,8 +3422,8 @@ var _a=apply;apply=function(){_a();sgoal();qfold()};
 setTimeout(apply,300);
 })();
 </script>
-<script id="scenejs">/* Airlearn ideas #1 and #5: big Banty scenes at the top of each tab,
-   and a "new phrase" card hanging on a pin with teacher Banty pointing at it. */
+<script id="scenejs">/* Airlearn ideas #1 and #5: big Lumbli scenes at the top of each tab,
+   and a "new phrase" card hanging on a pin with teacher Lumbli pointing at it. */
 (function(){
 function scene(name,alt){var i=new Image();i.src='img/scenes/'+name+'.webp';i.alt='';i.setAttribute('aria-hidden','true');i.className='scn';i.width=960;i.height=540;i.decoding='async';return i}
 
@@ -3426,7 +3439,7 @@ function tabs(){
   var c=document.querySelector('#talkHeroB .mchips');if(w&&c)w.appendChild(c)}
 }
 
-/* lesson: "say it" phrase on a hanging card, teacher Banty pointing */
+/* lesson: "say it" phrase on a hanging card, teacher Lumbli pointing */
 function lesson(){var body=document.getElementById('lBody');if(!body)return;var card=body.querySelector('.lph');
  var t=null;try{var L=window.__ls&&__ls();t=L&&!L.fin&&L.q[L.i]?L.q[L.i].t:null}catch(e){}
  var teach=body.querySelector('.bp-teach');
@@ -3442,11 +3455,11 @@ setTimeout(run,250);
 ['learn','review','talk','me'].forEach(function(n,k){setTimeout(function(){var i=new Image();i.src='img/scenes/'+n+'.webp'},2500+k*400)});
 })();
 </script>
-<script id="alivejs">/* Banty comes alive: a front-facing Banty made of 4 frames (mouth closed / half / open, and blink).
-   - Call screen: big Banty, mouth follows his real voice level, rings follow your voice.
-   - Lessons: the small Banty blinks and moves his mouth while a phrase is playing.
-   - Reactions: hop on a right answer, shake on a wrong one, tap Banty for a bounce and a line.
-   - Once a day on opening the app, Banty pops up and says hi. */
+<script id="alivejs">/* Lumbli comes alive: a front-facing Lumbli made of 4 frames (mouth closed / half / open, and blink).
+   - Call screen: big Lumbli, mouth follows his real voice level, rings follow your voice.
+   - Lessons: the small Lumbli blinks and moves his mouth while a phrase is playing.
+   - Reactions: hop on a right answer, shake on a wrong one, tap Lumbli for a bounce and a line.
+   - Once a day on opening the app, Lumbli pops up and says hi. */
 (function(){
 var F=['talk0','talk1','talk2','blink'],RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 F.forEach(function(n){var i=new Image();i.src='img/banty/'+n+'.webp'});
@@ -3469,7 +3482,7 @@ function stage(){var c=document.getElementById('call');if(!c)return null;var s=d
   var log=document.getElementById('callLog');c.insertBefore(s,log);c.classList.add('has-stage')}
  return s}
 
-/* lessons: swap the small header Banty for the live one */
+/* lessons: swap the small header Lumbli for the live one */
 function lesson(){document.querySelectorAll('.bty').forEach(function(b){if(b.querySelector('.lb'))return;var first=b.firstElementChild;if(!first||first.tagName==='P')return;
  var l=live('lb-sm');first.replaceWith(l)})}
 

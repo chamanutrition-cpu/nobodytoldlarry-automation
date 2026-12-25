@@ -3,7 +3,7 @@
 (function(){
 var T=[
  {box:'fluBars',pose:'phone',chips:['7/10','8/10'],title:'Your speaking score',
-  text:'Have one talk with Banty. He gives you a score out of 10 after every call.',lock:'Unlocks after 1 talk',btn:'Talk to Banty',href:'#talk'},
+  text:'Have one talk with Lumbli. He gives you a score out of 10 after every call.',lock:'Unlocks after 1 talk',btn:'Talk to Lumbli',href:'#talk'},
  {box:'wpmBars',pose:'read',chips:['120 wpm','150 wpm'],title:'Your reading speed',
   text:'Read one short text out loud. We count your words per minute and show your progress here.',lock:'Unlocks after 1 reading',btn:'Read a text',href:'#read'}
 ];

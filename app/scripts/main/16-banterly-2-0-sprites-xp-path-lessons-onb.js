@@ -1,4 +1,4 @@
-/* ===== Banterly 2.0: sprites, XP, path, lessons, onboarding ===== */
+/* ===== Lumbli 2.0: sprites, XP, path, lessons, onboarding ===== */
 const ATL_SQ='https://d2ol7oe51mr4n9.cloudfront.net/user_3FohKdcf9NhijWIRCTsjqT5Oa7X/96f2be7d-0c08-4bea-bf29-98cc399fa0a9.webp',
  ATL_WD='https://d2ol7oe51mr4n9.cloudfront.net/user_3FohKdcf9NhijWIRCTsjqT5Oa7X/3f0591e6-9eaf-4c5f-a824-6933391b3105.webp',
  HERO='https://d2ol7oe51mr4n9.cloudfront.net/user_3FohKdcf9NhijWIRCTsjqT5Oa7X/98aec4d8-7d42-4801-902e-028a19da4c27.webp';

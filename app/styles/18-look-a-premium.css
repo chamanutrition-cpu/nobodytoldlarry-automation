@@ -235,7 +235,7 @@ nav.tabs a{border-radius:22px!important;padding-top:8px!important;padding-bottom
 nav.tabs a[aria-current=page]{background:linear-gradient(180deg,rgba(91,75,232,.12),rgba(255,138,107,.10))!important}
 nav.tabs a[aria-current=page]::after{display:none}
 body{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
-/* Today card: tinted glass, gradient ring, Banty peeking */
+/* Today card: tinted glass, gradient ring, Lumbli peeking */
 #goalCard{background:linear-gradient(150deg,rgba(255,255,255,.92) 0%,rgba(243,239,255,.85) 60%,rgba(255,238,231,.85) 100%)!important;position:relative;overflow:visible!important;margin-top:28px!important}
 #gRing{stroke:url(#gg)!important;filter:drop-shadow(0 4px 8px rgba(91,75,232,.35))}
 .bpeek{position:absolute;right:16px;top:-30px;width:58px;height:58px;filter:drop-shadow(0 10px 14px rgba(255,94,58,.35));animation:bpeek 4s ease-in-out infinite;pointer-events:none}
@@ -278,7 +278,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 .bhero::after{content:"";position:absolute;right:-36px;bottom:-36px;width:130px;height:130px;border-radius:50%;border:16px solid rgba(255,255,255,.16);pointer-events:none}
 .bhero{position:relative;overflow:hidden}
 #goalCard{overflow:visible!important}
-/* lesson: Banty prompt bubble */
+/* lesson: Lumbli prompt bubble */
 .bty+*,.lbody .bty~div:first-of-type{border-radius:18px 18px 18px 6px}
 html{overflow-x:clip}#goalCard::after{right:-20px;bottom:-30px}
 
@@ -365,7 +365,7 @@ nav.tabs{background:#fff!important;backdrop-filter:none!important;border:2px sol
 .prow:not(.cur):not(.done) .pi{background:#F1F0F6!important;color:#9C99AE!important;box-shadow:0 4px 0 #DCD9E6!important}
 .prow.done .pi{background:#16B27E!important;box-shadow:0 4px 0 #0B7B57!important}
 .prow.cur .pi{background:var(--acc)!important;box-shadow:0 5px 0 var(--accink),0 0 0 7px var(--accsoft)!important}
-/* banners: solid tab colour with Banty */
+/* banners: solid tab colour with Lumbli */
 .view:not(#v-home) .unit,.bhero,#v-progress>.card:first-of-type{background:var(--acc)!important;box-shadow:0 5px 0 var(--accink)!important;border:0!important;min-height:132px}
 .view:not(#v-home) .unit::after,.bhero::after{border-color:rgba(255,255,255,.16)!important}
 .view:not(#v-home) .unit>div:first-child,#v-progress>.card:first-of-type>h2{max-width:64%}
@@ -419,7 +419,7 @@ nav.tabs a[aria-current=page] svg.tic{transform:translateY(-2px) scale(1.12)}
 @keyframes qopen{0%{transform:scale(1) rotate(0)}40%{transform:scale(1.25) rotate(-8deg)}100%{transform:scale(.6) rotate(8deg);opacity:0}}
 #goalCard .tdr .tdc{flex:none}
 .tdr.qrow.ok span,.tdr.qrow.ok b{text-decoration:none!important}
-/* level cards: Banty says a real phrase from the level */
+/* level cards: Lumbli says a real phrase from the level */
 .lvcard{position:relative;border-radius:22px;background:#EAF4FF;border:2px solid #D3E5FA;box-shadow:0 4px 0 #D3E5FA;padding:14px 14px 12px;margin:2px 0 14px;overflow:hidden}
 .lvsay{position:relative;background:#fff;border-radius:18px;padding:12px 14px;max-width:72%;box-shadow:0 2px 0 #D3E5FA;min-height:56px}
 .lvsay::after{content:"";position:absolute;right:-9px;bottom:14px;border:10px solid transparent;border-left-color:#fff;border-right:0}

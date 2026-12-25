@@ -1,5 +1,5 @@
 /* ---------- unit structure: checklist, checkpoint, test out, daily plan ---------- */
-const UREQ=[['rev','🔁','Review the unit phrases'],['shadow','🦜','1 Shadowing round'],['qr','⚡','1 Quick Reply round'],['read','📖','Read a text aloud & compare'],['talk','🎙','Talk challenge with Banty']];
+const UREQ=[['rev','🔁','Review the unit phrases'],['shadow','🦜','1 Shadowing round'],['qr','⚡','1 Quick Reply round'],['read','📖','Read a text aloud & compare'],['talk','🎙','Talk challenge with Lumbli']];
 function uProg(){const id=curUnit().id;S.uprog=S.uprog||{};return S.uprog[id]=S.uprog[id]||{}}
 function uDone(k){const p=uProg();if(!p[k]){p[k]=1;save();try{renderHome()}catch(e){}}}
 function uMissing(){const p=uProg(),out=[];if(S.path.l<5)out.push(['lessons','📚','Finish the 5 lessons']);UREQ.forEach(r=>{if(!p[r[0]])out.push(r)});return out}
@@ -41,9 +41,9 @@ function planItems(){const d=(S.days&&S.days[dkey()])||{},ns=nextStep(),out=[];
  else out.push({k:'rev',i:'🔁',t:'Review this unit',done:!!d.review});
  const drills=[['shadow','🦜','Shadowing','shadow'],['qr','⚡','Quick Reply','quick'],['read','📖','Read aloud & compare','readrec']],p=uProg();
  const dr=drills.find(x=>!p[x[0]])||drills[new Date().getDate()%3];out.push({k:dr[0],i:dr[1],t:dr[2],done:!!d[dr[3]]});
- if(!p.talk&&S.path.l>=5)out.push({k:'talk',i:'🎙',t:'Talk challenge with Banty',done:!!d.talk});
+ if(!p.talk&&S.path.l>=5)out.push({k:'talk',i:'🎙',t:'Talk challenge with Lumbli',done:!!d.talk});
  else if(dueAll())out.push({k:'words',i:'📚',t:`Review ${Math.min(dueAll(),10)} cards`,done:!!d.review});
- else out.push({k:'talk2',i:'🎙',t:'5-minute chat with Banty',done:!!d.talk});
+ else out.push({k:'talk2',i:'🎙',t:'5-minute chat with Lumbli',done:!!d.talk});
  return out}
 function renderPlan(){const el=$('#planCard');if(!el)return;const it=planItems(),n=it.filter(x=>x.done).length,k=dkey();
  if(n===3&&!(S.planDone||{})[k]){S.planDone=S.planDone||{};S.planDone[k]=1;addXP(15);confetti();save()}

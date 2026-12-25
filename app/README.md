@@ -1,4 +1,4 @@
-# Banterly app source
+# Lumbli app source
 
 Edit files here, never `docs/english/index.html` directly.
 
