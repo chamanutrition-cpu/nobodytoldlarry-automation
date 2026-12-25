@@ -1,0 +1,71 @@
+{
+ "run": "real-pilot-1",
+ "request": {
+  "run": "real-pilot-1",
+  "steps": [
+   "rewrite",
+   "audio"
+  ],
+  "judge": "judge-1",
+  "missing": true,
+  "audio_ids": [
+   "a1-01"
+  ],
+  "ids": [
+   "a1-02",
+   "a1-14",
+   "a2-17",
+   "b1-28",
+   "c1-01"
+  ],
+  "max_usd": 4
+ },
+ "started": 1798241182.3321056,
+ "steps": {
+  "rewrite": {
+   "a1-02": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "a1-14": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "a2-17": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b1-28": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "c1-01": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   }
+  },
+  "audio": {
+   "a1-01": 21
+  }
+ },
+ "errors": [],
+ "usd": 1.442,
+ "el_chars": 460,
+ "updated": 1798241338.3306365,
+ "finished": 1798241338.3306248
+}
