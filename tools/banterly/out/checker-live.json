@@ -3,9 +3,9 @@
   "caught_pct": 100,
   "correct_marked_wrong_pct": 0,
   "no_answer": 0,
-  "median_sec": 2.6,
-  "slowest_sec": 2.6,
-  "version": "v58",
+  "median_sec": 2.5,
+  "slowest_sec": 2.5,
+  "version": "v59",
   "celpip_link_opens": true
  },
  "results": [
@@ -15,10 +15,10 @@
    "got": {
     "ok": false,
     "fixed": "I am swamped because my boss gives me a lot of work.",
-    "why": "After \"boss\", say \"gives\", not \"give\"; \"work\" has no plural here.",
+    "why": "After \"boss\", say \"gives\", not \"give\". Say \"a lot of work\", not \"many works\".",
     "on_task": true
    },
-   "sec": 2.6
+   "sec": 2.5
   },
   {
    "said": "i'm swamped this week because we have a big order",
