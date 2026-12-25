@@ -1,1 +1,1 @@
-{"run": "judge-1", "steps": ["judge"], "max_usd": 8}
+{"run": "real-pilot-1", "steps": ["rewrite", "audio"], "judge": "judge-1", "missing": true, "audio_ids": ["a1-01"], "ids": ["a1-02", "a1-14", "a2-17", "b1-28", "c1-01"], "max_usd": 4}

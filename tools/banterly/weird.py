@@ -31,3 +31,102 @@ def judge(G, ids, cap, model_note=''):
             try: k, v = f.result(); out[k] = v
             except Exception as e: G.err(f'judge: {e!r}'[:200])
     return dict(sorted(out.items()))
+
+# ---------------- Agent 2: rewrites the marked ones as normal life ----------------
+import re, random, copy
+SEEDS = [s.strip() for s in '''neighbors and noise at night|a package delivered to the wrong door|a shared laundry room, someone's wet clothes are still in the machine|the elevator is out and there are groceries to carry|a new roommate and the house rules|asking the landlord about a repair|moving a sofa with a friend|a dog that barks when its owner is at work|borrowing a tool from a neighbor|a parking spot that somebody else took|
+a wrong item on a restaurant bill|the table is not ready yet|a friend who is always late for dinner|choosing what to eat with a picky eater|a food allergy at a dinner party|a birthday cake order with the wrong name|sharing the bill with friends|coffee order mix-up between two customers|cooking a first dinner for the in-laws|leftovers that disappeared from the office fridge|
+returning shoes that are too small|a sale price that does not work at the checkout|trying on a jacket with a sister|a used bike for sale, seller and buyer|a phone with a cracked screen at the repair shop|a gift for someone hard to buy for|the last loaf of bread in the store|a lost receipt|buying a first car with a brother|a garage sale, buyer and seller|
+a missed bus and a stranger who also missed it|the wrong train platform|a delayed flight, two passengers at the gate|a suitcase that did not arrive|asking a stranger for directions|a taxi driver who knows a shortcut|a flat tire on the way to a wedding|a road trip and an empty gas tank|giving a coworker a ride home|a full bus and an older man standing|
+checking in at a hotel, the room is too noisy|a vacation rental with no hot water|a beach day and it starts to rain|taking a photo for tourists|planning a trip with a friend who has less money|a lost passport found in a coat|a camping trip where someone forgot the food|a museum visit with a bored teenager|
+the first day of an evening class|a classmate who missed the lesson|two students preparing for a test|a parent and a teacher at school|a child who does not want to go to school|choosing a course|a library book that is late|a study group where one person does no work|a driving lesson|learning to swim as an adult|
+a coworker's first week|asking to change a shift|calling in sick|a meeting where nobody can hear one person|a mistake in an email that was already sent|asking a boss for a day off|two coworkers, one deadline|a customer who waited too long|a printer that does not work before a meeting|a colleague who is leaving the company|
+a job interview small talk moment|a pay question|feedback from a manager|a coworker takes credit for an idea|training a new employee|a night shift break|a team lunch and what to order|working from home with a noisy family|a small business owner and a first customer|a contractor who is late|
+making a doctor's appointment|the waiting room is slow|picking up medicine|a sore back after gardening|a child with a fever at night|a visit to the dentist|helping a friend after a small operation|trying to sleep better|a worried daughter calls her father about his health|a new gym member|
+a running partner who wants to stop|joining a local soccer team|a yoga class that is too hard|teaching a friend to skate|a board game night|tickets to a concert, one ticket too many|choosing a movie|a book club where someone did not read the book|singing in a choir for the first time|a community garden|
+planning a surprise party|a wedding invitation with no plus-one|meeting a partner's parents|an old school friend on the street|two sisters and their mother's birthday gift|a brother who never calls back|a grandparent learning to use a phone|a baby that will not sleep|sharing chores at home|a teenager who wants to stay out later|
+who feeds the cat during vacation|a lost dog and the person who found it|adopting a pet|a vet visit|a broken heater in winter|a power cut in the building|the Wi-Fi is down|a leak under the kitchen sink|painting a room, choosing the color|locked out of the house|
+opening a bank account|a card that is declined|a strange charge on a bank statement|saving money together as a couple|lending money to a friend|a phone plan that costs too much|a form that is hard to fill in|a long line at a government office|a subscription that is hard to cancel|insurance after a small car accident|
+a noisy cafe and two people who want to work|a stranger's bag left on a seat|someone cuts in line|a found wallet|helping a lost child in a mall|a snowstorm and a closed road|shoveling snow for an older neighbor|a street with construction|a heat wave and no air conditioning|a power tool too early on the weekend|
+a volunteer at a food bank|organizing a neighborhood cleanup|a school fundraiser|a farmers' market stand|a haircut that went too short|choosing glasses|a tailor and a dress for tomorrow|a flower order for a sick friend|a photographer at a family party|a babysitter's first evening|
+apologizing for forgetting a birthday|saying no to an invitation|two friends who disagree about a plan|someone who talks about their ex all the time|a friend who moves to another city|good news that is hard to keep secret|asking for advice about a job offer|a friend starting a small business|a rumor at work|trying to make a new friend as an adult'''.replace('\n', '').split('|') if s.strip()]
+WRITER = """You rewrite parts of a unit of Lumbli, a speaking-first English app for adults. A learner said the stories "feel weird". A checker marked the parts you must replace and says why.
+Return ONE JSON object only, with the marked parts and "d": {"L2": {...lesson...}, "S1": {...story...}, "d": "..."}.
+
+WHAT GOOD MEANS: normal life in North America. Two ordinary people in a place we all know, who want something small and real. The learner must think "this could be me tomorrow". On ONE listen it is clear who they are to each other, where they are and what the problem or news is. Every line answers the line before it, like real people talk: warm, direct, a little humor only if a real person would say it. The interest comes from people (someone is late, unsure, proud, tired, kind, wrong), never from strange places, animals that steal things, falling objects, silly jokes or a trick ending. The last line closes the moment naturally.
+Never: space, film sets, haunted houses, circuses, lighthouses, robots, magic, slapstick, a word in a confusing sense, a hidden fact the learner must guess. No real people or brands, politics, religion, alcohol, violence, stereotypes.
+
+LESSON fields: t (2-5 plain words), day (the place or situation, plain words, max 34 characters, no weekday, e.g. "At the front desk of a hotel"), skill, ph and me (keep), scene (4-6 lines [letter, text], the letters given), q (12), end, x.
+- scene: both phrases of the lesson are really said, naturally, in a form that matches their pattern. The first two lines already show who they are and what is going on.
+- q: exactly 12 in this order: gist, notice (ph[0]), notice (ph[1]), say, say, best, fix (or build), rev, revl, roleread, play, mine. Same fields per type as the old lesson. "o": exactly 3 different options, the CORRECT one FIRST, all of similar length, wrong ones believable but clearly wrong. gist asks why, what someone wants or feels. rev and revl review EARLIER lessons of the unit in a normal situation (keep the old ones if they are fine). play.sit: a role-play in a normal situation, different from the scene. mine.q: about the learner's own life or opinion, easy, nothing private. Each ex uses the phrase in its ph.
+- x: "next": {"q": asked after the learner heard ONLY lines 1 and 2, mentions nothing from later lines, "o": [what is really said or happens in line 3, wrong, wrong]}, "lie": {"o": [one FALSE statement about the scene, true, true], "exp": short reason}, "where": {"audio": one or two sentences by a new person in a common place, full of clues, never naming the place or job, "q": "Where is this person?" or "Who is speaking?", "o": [right, wrong, wrong]} (keep the old "where" if it is normal and clear).
+STORY fields: title, text, hard (3-5 words from the text), q (3 questions, 3 options, correct first), and "retell" only for S1: {"t": "Retell: <title>", "brief": ...} written like the current retell call. If the idea is good, repair it: remove the jump in logic, say clearly who does what, give it an ending that makes sense and means something. If the idea itself is odd, write a new clear story about ordinary people. Use at least 4 of the 10 phrases. Do not start with "On" or a sound effect. Do not end with someone smiling or "happy".
+"d": one line that makes someone want to open the unit, about ALL five lessons as they are now. No character names.
+Natural North American English, strictly at the unit's level (A1-A2: very short, very common words)."""
+def seeds(marks):
+    """Every marked lesson gets four situations to choose from; the same one never comes back within 60 lessons."""
+    R = random.Random(71); q = []; out = {}
+    for uid, ks in marks.items():
+        for k in ks:
+            if k[0] != 'L': continue
+            if len(q) < 4: ys = SEEDS[:]; R.shuffle(ys); q += [y for y in ys if y not in q]
+            out[uid, k] = [q.pop(0) for _ in range(4)]
+    return out
+def put(cur, new):
+    u = copy.deepcopy(cur)
+    for k, v in new.items():
+        if k == 'd': u['d'] = v; continue
+        i = int(k[1]) - 1
+        if k[0] == 'L':
+            v = dict(v); v['ph'] = cur['lessons'][i]['ph']; v['me'] = cur['lessons'][i]['me']; u['lessons'][i] = v
+        else:
+            s = dict(cur['story'][i]); r = v.get('retell'); s.update({x: v[x] for x in ('title', 'text', 'hard', 'q')}); s['read'] = s['text']; s.pop('h', None); u['story'][i] = s
+            if i == 0 and r: u['calls'][1].update(say=f"I'd like to tell you a story. It's called {s['title']}.", t=r['t'], brief=r['brief'])
+    return u
+def problems(u, ks, G):
+    import remix
+    e = [x for x in remix.check(u, None, G.validate) if 'day must be a short' not in x]
+    for k in ks:
+        if k[0] == 'L' and len(u['lessons'][int(k[1]) - 1].get('day', '')) > 36: e.append(k + ': day is too long')
+    nums = {k[1] for k in ks if k[0] == 'L'}; st = {k[1] for k in ks if k[0] == 'S'}
+    def mine(x):
+        m = re.match(r'(lesson|story) (\d)', x); return not m or (m.group(2) in (nums if m.group(1) == 'lesson' else st))
+    return [x for x in e if mine(x)]
+def rewrite(G, marks, cap):
+    """marks: {uid: {"L2": why}}. Writes the new text to tools/banterly/remix/<uid>.json. A fresh reader judges it again; what is still weird is written again."""
+    SD = seeds(marks); done = {}; sysb = [{'type': 'text', 'text': WRITER, 'cache_control': {'type': 'ephemeral'}}]; rsys = [{'type': 'text', 'text': READER, 'cache_control': {'type': 'ephemeral'}}]
+    def one(uid):
+        if G.LOG['usd'] > cap: raise RuntimeError('cost limit')
+        cur = json.load(open(os.path.join(G.UNITS, uid + '.json'))); todo = dict(marks[uid]); base = cur; note = ''; log = []
+        for rnd in range(3):
+            if G.LOG['usd'] > cap: break
+            ask = '\n'.join(f'- {k}: {why}' + (f'\n  Situations you may choose from (take the one where the two phrases fit best): {"; ".join(SD[uid, k])}. Letters: {", ".join(sorted({a + " = " + base["cast"][a] + " (" + base["castg"][a] + ")" for a, _ in cur["lessons"][int(k[1]) - 1]["scene"]}))}' if k[0] == 'L' else '') for k, why in todo.items())
+            parts = {k: (base['lessons'] if k[0] == 'L' else base['story'])[int(k[1]) - 1] for k in todo}
+            others = [f'L{i+1}: {L["t"]} ({L["day"]})' for i, L in enumerate(base['lessons']) if f'L{i+1}' not in todo]
+            t = G.ask(sysb, f'LEVEL {cur["lv"]}: {G.LEVELS[cur["lv"]]["desc"].split("Topics:")[0]}\nUNIT: {cur["t"]}. Goal: {cur["goal"]}\nPHRASES (p = phrase, k = pattern): {json.dumps(cur["P"], ensure_ascii=False)}\nStory length: {remix_len(cur["lv"])} words.\nLessons that stay: {"; ".join(others) or "none"}\n\nREPLACE THESE:\n{ask}\n\nOLD PARTS (for the format only): {json.dumps(parts, ensure_ascii=False)}' + (f'\nCURRENT RETELL CALL: {json.dumps(cur["calls"][1], ensure_ascii=False)}' if 'S1' in todo else '') + note, 32000, f'write{rnd} {uid}')
+            try: new = G.parse_json(t); new = {k: v for k, v in new.items() if k in todo or k == 'd'}; assert set(todo) <= set(new), 'parts missing'; u = put(base, new); e = problems(u, todo, G)
+            except Exception as x: note = f'\n\nYour last answer could not be used: {x!r}'[:300]; log.append('unreadable'); continue
+            for _ in range(2):
+                if not e: break
+                try:
+                    import remix
+                    remix.patch(u, G.parse_json(G.ask([{'type': 'text', 'text': WRITER}], 'Correct these problems. Return ONLY a JSON list [{"path":"lessons.0.q.5.o.1","value":new value}], paths from the root of UNIT.\n- ' + '\n- '.join(e[:20]) + '\nUNIT:\n' + json.dumps({k: u[k] for k in ('P', 'cast', 'lessons', 'story')}, ensure_ascii=False), 12000, f'repair {uid}')))
+                    for s in u['story']: s['read'] = s['text']
+                    e = problems(u, todo, G)
+                except Exception as x: log.append(repr(x)[:80])
+            if e: note = '\n\nYour last answer had these problems:\n- ' + '\n- '.join(e[:12]); log.append(e[:3]); continue
+            base = u; j = G.parse_json(G.ask(rsys, view(u), 6000, f'judge{rnd} {uid}'))
+            todo = {k: j[k]['why'] for k in todo if j[k]['v'] == 'fix'}; log.append(sorted(todo)); note = ''
+            if not todo: break
+        if base is not cur: json.dump(base, open(os.path.join(G.REMIX, uid + '.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+        return uid, {'left': todo, 'log': log, 'changed': base is not cur}
+    n = 0
+    with cf.ThreadPoolExecutor(10) as ex:
+        for f in cf.as_completed([ex.submit(one, u) for u in marks]):
+            try: k, v = f.result(); done[k] = v
+            except Exception as e: G.err(f'rewrite: {e!r}'[:200])
+            n += 1
+            if n % 20 == 0: G.LOG['steps']['rewrite'] = done; print('rewritten', n, f'usd={G.LOG["usd"]:.2f}', flush=True); G.checkpoint(f'{n} units with normal-life stories')
+    return dict(sorted(done.items()))
+def remix_len(lv):
+    import remix; a, b = remix.LEN[lv]; return f'{a + 8}-{b - 5}'

@@ -292,7 +292,7 @@ def checkpoint(msg):
     with _glock:
         save_log()
         sh = lambda c: subprocess.run(c, shell=True, cwd=ROOT, capture_output=True, text=True)
-        sh('git add docs/english/course docs/english/audio tools/banterly/out')
+        sh('git add docs/english/course docs/english/audio tools/banterly/out tools/banterly/remix')
         r = sh(f'git commit -q -m "banterly: {msg}"')
         if 'nothing to commit' in (r.stdout + r.stderr): return
         for _ in range(5):
@@ -443,6 +443,11 @@ def step_remix():
 def step_judge():
     import weird
     LOG['steps']['judge'] = weird.judge(sys.modules[__name__], REQ.get('ids') or all_ids(), float(REQ.get('max_usd', 5))); save_log()
+def step_rewrite():
+    import weird
+    j = json.load(open(os.path.join(OUT, REQ['judge'] + '.json')))['steps']['judge']; ids = REQ.get('ids') or list(j)
+    marks = {u: {k: x['why'] for k, x in j[u].items() if x['v'] == 'fix'} for u in ids if u in j}; marks = {u: m for u, m in marks.items() if m}
+    LOG['steps']['rewrite'] = weird.rewrite(sys.modules[__name__], marks, float(REQ.get('max_usd', 5))); save_log()
 def step_reopen():
     import remix
     LOG['steps']['reopen'] = remix.reopen(sys.modules[__name__], REMIX); save_log()
@@ -468,7 +473,7 @@ def step_remix_apply():
         if json.load(open(src))['story'][0]['text'] == json.loads(old)['story'][0]['text'] and not REQ.get('redo'): res[uid] = 'done before'; continue
         try:
             import remix; nu = json.load(open(src))
-            for st in nu['story']: st['kind'] = remix.label(st.get('form', '')); st.pop('h', None)
+            for st in nu['story']: st['kind'] = remix.label(st.get('form', '')) or st.get('kind', ''); st.pop('h', None)
             json.dump(nu, open(f, 'w'), ensure_ascii=False, separators=(',', ':')); res[uid] = f'{audio_unit(uid, F, Mv, keep=True, story_changed={0, 1})} clips'
             for ch in M['levels'][uid[:2].upper()]['chapters']:
                 for x in ch['units']:
@@ -556,7 +561,7 @@ def step_phrases():
 if __name__ == '__main__':
     for st in REQ.get('steps', []):
         print('==== step', st, flush=True)
-        try: {'check': step_check, 'map': step_map, 'units': step_units, 'audio': step_audio, 'index': write_index, 'fix': step_fix, 'phrases': step_phrases, 'remix': step_remix, 'reopen': step_reopen, 'judge': step_judge, 'blind': step_blind, 'remix_apply': step_remix_apply}[st]()
+        try: {'check': step_check, 'map': step_map, 'units': step_units, 'audio': step_audio, 'index': write_index, 'fix': step_fix, 'phrases': step_phrases, 'remix': step_remix, 'reopen': step_reopen, 'judge': step_judge, 'rewrite': step_rewrite, 'blind': step_blind, 'remix_apply': step_remix_apply}[st]()
         except Exception as e: err(f'step {st}: {e}')
     LOG['finished'] = time.time(); LOG['usd'] = round(LOG['usd'], 3); save_log()
     print('DONE usd', LOG['usd'], 'el_chars', LOG['el_chars'], flush=True)
