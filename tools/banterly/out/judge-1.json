@@ -1,0 +1,6020 @@
+{
+ "run": "judge-1",
+ "request": {
+  "run": "judge-1",
+  "steps": [
+   "judge"
+  ],
+  "max_usd": 8
+ },
+ "started": 1798240709.3204226,
+ "steps": {
+  "judge": {
+   "a1-01": {
+    "L1": {
+     "v": "ok",
+     "why": "New neighbor meets neighbor, bus arrives; clear, real, useful."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Mistaking the teacher for a student is believable, light humor."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Two new coworkers looking for coffee; natural and clear."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Spectator meets player, asks to join; spelling request slightly forced but fine."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Friends at bus stop, birthday phone; simple, believable moment."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Kofi/Coffee mix-up is clear, charming, with a satisfying ending."
+    },
+    "S2": {
+     "v": "fix",
+     "why": "Abrupt jump from first real hello straight to goodbye; ending feels cut."
+    }
+   },
+   "a1-02": {
+    "L1": {
+     "v": "ok",
+     "why": "Strangers in a shared garden chat about origins; the bird joke is natural."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Unclear machine, odd midnight stranger scene; a 'closed' parking machine ending confuses."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Kayak trip, then the paddle falls in the river: random slapstick ending."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Forced joke: an adult can't count chair legs, 'Not again!' is silly."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Two beginners at a rink; a real, clear, lightly funny moment."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear quiz story; the ending shows empathy for Kofi, who needs the bike."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear timeline; the painted fish bring tourist money for a new bridge."
+    }
+   },
+   "a1-03": {
+    "L1": {
+     "v": "fix",
+     "why": "Counting fish in a net on a fishing boat is unusual; fish-jump gag is slapstick."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "An eighty-year-old woman claiming to be eight is a forced joke, not adult behavior."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Quacking ringtone and everybody staring is a forced gag, not a useful moment."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Statue wearing the lost hat is a silly, random punchline."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Wrong number of candles on a birthday cake is a clear, believable mix-up."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear puppy message with a sweet, logical change of mind at the end."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Simple night scare with a clear, sensible explanation: a branch on the window."
+    }
+   },
+   "a1-04": {
+    "L1": {
+     "v": "ok",
+     "why": "Gym photo, then mom walks in. Real, clear and lightly funny."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Balcony concert is vague; unclear who Julian and Xavier are, or where."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Calls every five minutes is forced; the full-bus ending is random."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Slapstick volcano spills on shoes; asking a stranger about children sounds odd."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Desert camp, dog steals sandwich; taught phrase says Rosa, dialogue says Sandy."
+    },
+    "S1": {
+     "v": "fix",
+     "why": "Ends on a yellow window with no meaning; reader asks what the point was."
+    },
+    "S2": {
+     "v": "fix",
+     "why": "Odile asks who her own photographer is; how she contacts Gil is unclear."
+    }
+   },
+   "a1-05": {
+    "L1": {
+     "v": "fix",
+     "why": "Adult eats soap thinking it's cake; slapstick, not a real moment."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Space station setting is unrealistic; floating egg in hair is slapstick."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Common barber misunderstanding, clear and believable, with natural humor."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Zoo kitchen is an unusual place; monkeys stealing a sandwich is random."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Asking vocabulary mid-marathon is odd; drink on head turns runner orange."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear tadpole story; the brother's denial and confession make a satisfying ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Real, interesting job; the hard-hole ending explains the number clearly."
+    }
+   },
+   "a1-06": {
+    "L1": {
+     "v": "fix",
+     "why": "Mirror maze is unusual; slapstick mirror gag; \"It's late!\" doesn't answer the question."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "TV contest is unfamiliar; thirty minutes pass between two lines, confusing."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "\"My player\" is a confusing word use; forced twist; \"at nine o'clock\" never used."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Old sale sign, high price, asking for smaller size: real and clear."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Forced joke while stuck; Saturday-then-five logic needs a second reading."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear time capsule story with a funny, logical ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear juggling practice, times make sense, satisfying small goal."
+    }
+   },
+   "a1-07": {
+    "L1": {
+     "v": "fix",
+     "why": "Asking for coffee at surf class is odd; 'a lot of water' is forced."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Paramedics' lunch interrupted by a call: clear, real, useful moment."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Haunted house worker in a zombie costume is not an everyday adult situation."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Slow ferry, missed TV show, seasick: clear, believable, real humor."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Adult with climbing shoes on the wrong feet is slapstick, not believable."
+    },
+    "S1": {
+     "v": "fix",
+     "why": "Ends on an unanswered question; the box's point is unclear."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Simple guessing game with a clear twist: the routine is Carmen's own."
+    }
+   },
+   "a1-08": {
+    "L1": {
+     "v": "fix",
+     "why": "Nobody lives in a gas station; bed behind snacks is a silly joke."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Home phrases taught via sofa costumes; random, forced joke, not real use."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Taught phrase is about gardens but dialogue asks about shops; 'pink is fast' is forced."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Robot lab is unusual; robot taking a chair is slapstick, not real life."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Clear farm work moment; thirsty worker, barn loft, believable tired humor."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Simple clear fable about kindness and sacrifice; the ending fits."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear ironic story: winning a small-home prize but wanting more space."
+    }
+   },
+   "a1-09": {
+    "L1": {
+     "v": "fix",
+     "why": "Shipyard is an odd place for fruit; bird stealing banana is slapstick."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Volcano cooking soup is silly and unbelievable; not a usable situation."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Early bakery shift, coffee and pie offer; clear, small, believable food moment."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Puppet dragon eating socks; nobody really answers these food questions."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Coworkers too busy to eat, only two apples; clear, real humor."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear little mystery; the apple on his shirt shows he ate the pie."
+    },
+    "S2": {
+     "v": "fix",
+     "why": "Pointless group-rule opening; unexplained phone call and train surprise confuse."
+    }
+   },
+   "a1-10": {
+    "L1": {
+     "v": "fix",
+     "why": "Unclear roles; coworker asks what it is; forced chocolate-ball joke; Saturday line tacked on."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Carrying a giant contest pumpkin is unrealistic; 'Come on Tuesday and Thursday' confuses."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Late wedding cake, clear workplace problem, believable solution with a nearby baker."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Ending is a forced joke; 'he sings now' unclear and unnatural."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Dog stealing cake at a gallery is slapstick animal-steals-food ending."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear, warm story; funny believable ending with hat becoming dog's bed."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear sci-fi setup; robot surprises doubtful owner, ending fits the question."
+    }
+   },
+   "a1-11": {
+    "L1": {
+     "v": "fix",
+     "why": "Ghost tour is unusual; the coffee vanishes randomly; forced ghost joke."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Server is also the comedian, which is confusing; the 'funny show please' joke feels forced."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Odd cable-car blanket sizes; 'Here's your coffee' phrase not used; slapstick ending."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Mushroom walk is uncommon; 'this red one' is unclear on one listen."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Theater audition is not a caf\u00e9 or daily situation; the abrupt exit is odd."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear small mystery; the bus explains it; the sensible solution makes a good ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear problem and creative solution; warm, logical ending."
+    }
+   },
+   "a1-12": {
+    "L1": {
+     "v": "fix",
+     "why": "Repair cafe is uncommon; washing fifty cups for free repairs feels like a forced joke."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Friends at rehearsal, pricey new shoes too small: clear, believable small problem."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Fantasy game shop selling magic flour and dragon eggs; learners can't use this."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Wet tent, no tape, pan under leak: realistic camping problem, clear quickly."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Circus juggler gives a red ball as change: slapstick, unreal situation."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear, funny review story; dog ending makes sense and uses phrases well."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Burned cake, bakery cake, honest confession: clear logic and satisfying ending."
+    }
+   },
+   "a1-13": {
+    "L1": {
+     "v": "fix",
+     "why": "Coaching a phrase over video is unnatural; 'I'm lost' ending feels like a forced joke."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Clear directions at a harbor; tour starting now is a real, small moment."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Safari elephant with a banana near a caf\u00e9: random, silly, not everyday life."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "A runner mid-marathon asking where the finish is, plus a 'by car' trick joke."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "'Not my cat' is confusing; the cat running away at the end is slapstick."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear house choice; the daughter's kind decision gives a sweet, logical ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "A clear, kind act: the driver gives up her bus to return the toy."
+    }
+   },
+   "a1-14": {
+    "L1": {
+     "v": "fix",
+     "why": "Lost, no gas, then a bus seat with a cat; random and unclear who asks."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "A bus that is a tea house is confusing; the situation is not real."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "A cheese cave is not on the bus topic and the shorts joke is forced."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "The random bee ending has nothing to do with the bus."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "\"This is my stop\" makes no sense at a parade; balloon taxi is slapstick."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear joke on the word \"free\"; silly but logical for a story."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear, sweet ending; the flowers and no tickets make sense."
+    }
+   },
+   "a1-15": {
+    "L1": {
+     "v": "fix",
+     "why": "Slapstick: a dog runs off with the kite, a random animal gag."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Underwater hotel is not ordinary life; \"Who cares?\" reply feels odd."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Moving day, lost gloves found in her own jacket: clear, believable, lightly funny."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Hiker gets weather and clothing advice from a ranger; clear, useful moment."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Clothes and weather talk about a game character, not real life; confusing jump."
+    },
+    "S1": {
+     "v": "fix",
+     "why": "Ending is unclear: which door is closed, and why? Story just stops."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Rescue dog narrator; clues and final reveal make a clear, satisfying story."
+    }
+   },
+   "a1-16": {
+    "L1": {
+     "v": "ok",
+     "why": "Normal platform moment, late train; teacher coincidence is a bit convenient but clear."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Random keys in a book, a mystery note and singing; no clear point."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Antique auction is uncommon; 'man says 500 dollars' bidding ending is unclear."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Escape room is common leisure; unlocked-door ending is clear and funny."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Studio setting; 'red light off' ending needs recording knowledge and a reread."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear neighbor noise story with a natural, funny ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear zoo moment; the child learns penguins can't fly. Logical."
+    }
+   },
+   "a1-17": {
+    "L1": {
+     "v": "ok",
+     "why": "Friends on a call, both unwell; the ice cream joke is natural and clear."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Forced comedy: half 'MO' tattoo for a week; real artists reschedule properly."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Forced joke: he claims fever from chili; teaches 'fever' in a false sense."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Rare toy repair shop; phrases spoken to a teddy bear, not real use."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Coach sends a sick boxer home; clear, believable, light humor."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Simple, clear story; the tea setup explains the soggy last piece."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear, logical story with a meaningful, bittersweet ending."
+    }
+   },
+   "a1-18": {
+    "L1": {
+     "v": "fix",
+     "why": "Quiz show is unfamiliar; tissue handoff and cold-themed question feel forced."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Saved seat, friend cancels, realistic and clear; blanket joke sounds natural."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "\"Oh, too late!\" is unclear; the reader must reread to guess what happened."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Tablets mistaken for bike parts and child grabbing candy feel slapstick and confusing."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Random word list and talking to his own nose feel like a forced joke."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear family chat story with a warm, quiet, logical ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear letter; the party moves sensibly and the cake ending is sweet."
+    }
+   },
+   "a1-19": {
+    "L1": {
+     "v": "fix",
+     "why": "Wind farm is an unlikely place; the dead-phone joke feels forced."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Lost customer in a restaurant kitchen looking for the bathroom: clear and real."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Unclear roles, rare setting; waving to cows and a flying hat feel slapstick."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Friends at karaoke, crowd wants more; clear, with natural light humor."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Finding his childhood book in a used store is believable; the ending joke works."
+    },
+    "S1": {
+     "v": "fix",
+     "why": "Neighbor with a big flashlight is scared of the dark; the fridge note goes nowhere."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Light news story about a goose that visits the library daily; clear enough."
+    }
+   },
+   "a1-20": {
+    "L1": {
+     "v": "ok",
+     "why": "Normal bowling party; the cake joke is natural and the phrases fit."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Dog's birthday party and dog stealing cake is slapstick. Taught phrase doesn't match."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Niche club; a tiny figurine 'man' on a train confuses on one listen."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Clear, believable salon chat; a shared birthday is a real small moment."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Barge party; a guest trapped on a moving boat is a forced, unreal joke."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear fable with a logical turn and a simple moral."
+    },
+    "S2": {
+     "v": "fix",
+     "why": "Random birthday question, then a pointless ending with a bird pecking."
+    }
+   },
+   "a2-01": {
+    "L1": {
+     "v": "ok",
+     "why": "Clear, real moment: late customer begs a closing ice cream truck. Natural joke."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Sleep study is believable. Clear roles, a small rule conflict, natural light humor."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Story already printed, yet she interviews him. Roles and the age joke need rereading."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Canadian ice hotels are real trips. Guest and worker roles clear, humor believable."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Fairy-tale bean plant taller than a house. Talking to it feels silly and unrealistic."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear interview with a movie sound artist. Interesting, logical, nice ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Reverse-order neighbor story is clear. The hearing problem explains everything. Warm ending."
+    }
+   },
+   "a2-02": {
+    "L1": {
+     "v": "fix",
+     "why": "'I'm on my way' while stuck in line; forced joke about missing the bus."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Believable remote work from a snowy cabin; natural, clear humor."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Forced otter 'cooking' joke; taught phrase used in a wrong, silly sense."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Clear stadium moment; staying with a rival fan explains the colors."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Slapstick: window open in the car wash; caller oddly hears water."
+    },
+    "S1": {
+     "v": "fix",
+     "why": "Unexplained gaps: she ignores Carmen's call, mystery hangs with no point."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear money dilemma, believable choice, meaningful open ending."
+    }
+   },
+   "a2-03": {
+    "L1": {
+     "v": "fix",
+     "why": "Birdhouse as a home with a squirrel stealing it is silly; phrases unusable."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Tourist at a clock tower asks directions; clear and believable."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Washing machine phrase is asked about a space station, not a real flat."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Lighthouse keepers are far from ordinary life; the lighthouse lamp isn't a home lamp."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Rain at a flower market, friendly seller, practical pet advice. Natural."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear hamster-house twist, hinted earlier, with a fun ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Tense, clear penalty countdown with a logical, satisfying ending."
+    }
+   },
+   "a2-04": {
+    "L1": {
+     "v": "fix",
+     "why": "Jungle research camp is unrelatable; a monkey stealing milk and eggs is random."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Drone race carrying cake is a silly, made-up rule nobody would meet."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Tomato question doesn't answer 'beach is crowded'; where chips come from is unclear."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Horse stable lunch where the horse eats her salad is slapstick animal theft."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Forced 'my dad is lost' joke; popcorn at a lost-child desk is not useful."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear timeline, warm and meaningful ending about the grandfather's death."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Simple mystery with clear clues; the dog ending makes sense and is funny."
+    }
+   },
+   "a2-05": {
+    "L1": {
+     "v": "ok",
+     "why": "Normal laundromat moment; red sock and white shirts joke is clear and real."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Unclear who Sora is; hospital receptionist asking hobbies is odd; car-door punchline forced."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Train 'dining car' is confusing; stranger draws you on napkin, forced nose joke."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Clear lost-and-found chat; small believable moment, phrases used naturally."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Eva speaks twice in a row; random dropped-glove ending feels slapstick."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Warm, clear story; crooked spoon and 'no story' line give a point."
+    },
+    "S2": {
+     "v": "fix",
+     "why": "Old sleepy dog suddenly fastest; worker's info contradicted; twist feels illogical."
+    }
+   },
+   "a2-06": {
+    "L1": {
+     "v": "ok",
+     "why": "Normal shop browsing; clear, warm moment about grandfather's vest with natural humor."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Buying a hoodie inside a live radio studio is odd; the on-air ending is forced."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Treehouse shop with a hat-stealing squirrel is silly and unimaginable as real shopping."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Backstage crown, not a shop; the socks ending is confusing and needs rereading."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Passport photos in a fun booth with an unnoticed cat filter is a forced joke."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear, believable rush with a meaningful, touching twist at the end."
+    },
+    "S2": {
+     "v": "fix",
+     "why": "Random one-hat machine, crammed phrases, pointless basket ending; what was the point?"
+    }
+   },
+   "a2-07": {
+    "L1": {
+     "v": "fix",
+     "why": "Unclear who Anders is; forced joke about fleeing; ending needs rereading."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Forgotten goggles before a race, clear directions, believable friendly teasing."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Tourist asks a local about walking distance; clear, useful, realistic humor."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Buying a return bus ticket on a tour; clear, believable small story."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Farm hayride is common in North America; clear, light, realistic humor."
+    },
+    "S1": {
+     "v": "fix",
+     "why": "Bus question never answered; moon-watching ending feels pointless."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear Moon Caf\u00e9 mix-up, friendly helpers, fitting pun ending."
+    }
+   },
+   "a2-08": {
+    "L1": {
+     "v": "fix",
+     "why": "Puppet theater backstage job is unrelatable; prop head falling off is random slapstick."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Firefighter wearing slippers on duty is unrealistic; lost-boot ending is slapstick."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Unclear who Gabor is; 'your key opens my locker' needs rereading."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Late bus in snow, taxi cost debate: clear, real, useful moment."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Haunted house job is unrelatable; 'slower but cheaper' face paint sounds forced."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear chain of events, numbers add up, meaningful choice at the end."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Fun mystery with logical reveal: neighbor's bird copies the doorbell."
+    }
+   },
+   "a2-09": {
+    "L1": {
+     "v": "fix",
+     "why": "Friend stuck on climbing wall is contrived drama; ending pulls focus from ordering."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Taught phrase asks about salad, but dialogue says bread; pig-race gimmick distracts."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Underwater hotel and shark are not situations ordinary learners will face."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Runner stealing cookies is a slapstick joke; 'Everything was delicious' used unnaturally."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Theater audition with fake dinner and real-money mix-up is silly, not usable."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear, atmospheric mystery; the open ending feels intentional and makes sense."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Funny review with a clear twist: the waiter is six. Ending lands well."
+    }
+   },
+   "a2-10": {
+    "L1": {
+     "v": "fix",
+     "why": "She leaves tomorrow, yet he asks about tomorrow night. Roof star-viewing is odd."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Mushroom foraging is niche. Taught phrases don't appear. Deer joke is forced."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "An actor on a film set is not a learner's real-life situation."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Roles unclear. Why plan a meeting time? The secret back-door meeting is confusing."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Mechanic inviting a customer home at night to see a kitten is odd."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear twist: Grandma's sugar jar really held salt. The point is understandable."
+    },
+    "S2": {
+     "v": "fix",
+     "why": "Ends abruptly with a dead flashlight and covered tracks. No resolution, unclear point."
+    }
+   },
+   "a2-11": {
+    "L1": {
+     "v": "fix",
+     "why": "Catching a boot is a slapstick clich\u00e9; the ending is a forced joke."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Kayak circling a pool, then water inside his kayak: silly, needs rereading."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Unclear setting; random stuck-ride drama and six burgers feel forced."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Believable midnight dead battery, natural small talk, realistic outcome."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Air traffic control is far from learners' lives; loose cat is random."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear, warm story; sandy shoes reveal the truth naturally."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear time jumps; gentle, meaningful ending about family and letting go."
+    }
+   },
+   "a2-12": {
+    "L1": {
+     "v": "ok",
+     "why": "Normal parade, clear friends, believable surprise about home village and uncle."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Visit to beekeeper is clear; bee on nose is believable there."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Common situation, clear strangers, natural light joke about remembering only music."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Robot lab unrelatable; pink-hat dancing robot escaping is slapstick, silly."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Clear skating lesson moment, natural talk about career and family."
+    },
+    "S1": {
+     "v": "fix",
+     "why": "Ends abruptly unresolved; 'no dry sand' logic odd; judge detail pointless."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear radio story with logical arc and satisfying ending."
+    }
+   },
+   "a2-13": {
+    "L1": {
+     "v": "ok",
+     "why": "Lost kite, girl flying it; clear, believable moment with a natural light joke."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Common online game; clear loss, real cause, natural reaction to accidental sale."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Scarf wasn't really taken; stranger's 'almost kept it' line is a forced, odd joke."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Lost hat on cruise, child found it; clear, sweet, useful description phrases."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Birds eating garden tomatoes is a real problem; plastic owl ending is realistic."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear small mystery with a meaningful bittersweet ending about friendship."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear race timeline; surprise win despite lost shoe makes sense."
+    }
+   },
+   "a2-14": {
+    "L1": {
+     "v": "fix",
+     "why": "A bird stealing fish is random slapstick that distracts from the plans phrases."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Circus flying act is far from ordinary life; Dante's question doesn't follow logically."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Distracted longtime server, wrong tea, career doubts: clear and believable small moment."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Power outage before a big order; realistic problem, clear roles, natural replies."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Banana-suit runner stealing the whole tray is a slapstick gag, not real talk."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Unusual job told clearly; plans fit naturally; calm, pleasing image at the end."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear group-chat problem; an accidental add solves it neatly with a light twist."
+    }
+   },
+   "a2-15": {
+    "L1": {
+     "v": "fix",
+     "why": "Hotel phrase said to a friend; the all-night singing parrot is a forced, random gag."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Unclear who is the barber; hotel chat while cutting; slapstick hair-on-floor ending."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Safari is far from ordinary life; 'the rock has ears' ending needs rereading."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Lost, hot car, motel with a no-wifi sign: clear, believable, light humor."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Tired dancer, strict coach, one more run: a clear, real moment with natural humor."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear lost-luggage holiday story with a funny, logical swimsuit ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Snowed-in traveler story is clear; the ending makes sense and lands well."
+    }
+   },
+   "a2-16": {
+    "L1": {
+     "v": "fix",
+     "why": "A bear's birthday cake in a zoo kitchen is unrealistic; a tour winner isn't 'new here'."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Club members chat about an easy puzzle; natural, clear, light real humor."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Computer line is forced; offering help doesn't fix a dead battery; awkward exchange."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "A robot stealing the box is slapstick; the speakers are children; ending unresolved."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Clear beginner moment in a workshop; teacher's safety rule and joke feel real."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Playful animal-escape story; clear events, funny ending fits the farmer's pattern."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Believable neighbor noise conflict; clear dilemma ending with a point."
+    }
+   },
+   "a2-17": {
+    "L1": {
+     "v": "ok",
+     "why": "Clear vet visit; owner feels faint seeing needles. Real, relatable, slightly funny."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Coworkers share small aches and split tasks. Unusual job, but the moment is clear."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Campsite neighbors help with a sore throat. Believable and clear, with natural humor."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Weather station roof is far from learners' lives; 'go to work on the roof' sounds forced."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Train 'car' is confusing; unclear who Margot is or why she knows the doctor."
+    },
+    "S1": {
+     "v": "fix",
+     "why": "Cyrus's plan is unclear, the violin aches oddly, and the sad ending lacks a point."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear story with a satisfying, logical twist: he needs glasses."
+    }
+   },
+   "a2-18": {
+    "L1": {
+     "v": "fix",
+     "why": "TV cooking contest is unrealistic; 'Maybe not' reply and restaurant ending feel odd."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Clear booking moment; the morning kids' show mix-up is natural, real humor."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Band tent asking birth date is odd; nobody forgets their own birthday."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "A space station is far from an ordinary learner's life."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Late arrival at a tournament, clear rule and natural, believable reaction."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear, warm twist: the strict teacher is her seven-year-old grandson."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Logical small mystery with a clear, satisfying goat explanation."
+    }
+   },
+   "a2-19": {
+    "L1": {
+     "v": "ok",
+     "why": "Clear parking rule at a work delivery site; believable reason and natural reaction."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Odd storm residents-only rule; 'arrive early' doesn't fit a last-ferry card problem."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Adult wanting stickers on mirrors is childish; confusing mirror opening line."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Moving ghost chair and spooky joke ending; gimmick, not a real-life moment."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Mice stealing chocolate, a lock against mice, forced chocolate-bar joke."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear, warm story; the rain problem and bus solution make sense."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Simple fable, logical reveal, clear moral."
+    }
+   },
+   "a2-20": {
+    "L1": {
+     "v": "fix",
+     "why": "Calling a stall while standing next to it is a forced, unrealistic joke."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Complaint phrases taught through an art-button joke; learner can't reuse this situation."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Confusing: whose radio, why the new order matters; ending needs rereading."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Nobody complains about a shipped poster to a museum night guard after hours."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Cartoonish rapid speech, odd balcony street concert, pot-and-spoon punchline."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear late-gift story with a quiet, meaningful ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear small mystery, logical bird solution, light, funny ending."
+    }
+   },
+   "b1-01": {
+    "L1": {
+     "v": "ok",
+     "why": "Clear follow-up on a delayed board repair; the fish joke is believable."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Real family tech-help moment; the accidental hang-up ending is clear and funny."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Next class versus 'fourteenth' is confusing; the whole-bottle punchline needs a second read."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Busy friend, deadline conflict, natural replies; clear and believable."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Random giant-chicken twist is a forced joke; the phrases get lost."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear, warm chain of helpers; logical, with a satisfying ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Believable adoption choice; the failed-photo ending is gentle and makes sense."
+    }
+   },
+   "b1-02": {
+    "L1": {
+     "v": "fix",
+     "why": "Cheese cave is rare; unclear who Nikhil is; forced forty-pound wheel joke ending."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Gag ending: door open all along; unclear who pushed it; needs rereading."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Slapstick dog chase; boastful stranger fails; 'him' ending is confusing on one listen."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Snowed-in mountain hut is unusual; answer mismatches question; grim ending feels random."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Rolling mascot head, then an instant job offer to a stranger: random, unbelievable."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear sci-fi interview, logical outcome, meaningful bittersweet ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear rescue story, believable pride, satisfying ending."
+    }
+   },
+   "b1-03": {
+    "L1": {
+     "v": "fix",
+     "why": "Box falls and traps her for no reason; the 1989 band joke feels forced."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Clear, believable favour at karaoke: last bus, friendly duet deal, natural humor."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "'Cover for me' misused as bidding; wrong-lamp purchase is a sitcom mix-up."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Train 'dining car' is confusing; fixing a cake with spoons on a train is contrived."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Real coworker moment: burned pizzas, extra dough, natural favour trade."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear review format, meaningful twist, satisfying ending with a strong point."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear dilemma and generous choice; quiet ending makes sense."
+    }
+   },
+   "b1-04": {
+    "L1": {
+     "v": "fix",
+     "why": "'Sorry to interrupt' interrupts nothing; asking a stranger for a mop is odd."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Coffee plantation is far from daily life; random broken-strap slapstick ending."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Clear coach-swimmer talk before a race; a false start is believable."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Ends on a forced 'going backwards' joke instead of a real moment."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Believable tattoo consult; the left/right arm mix-up is a real, clear moment."
+    },
+    "S1": {
+     "v": "fix",
+     "why": "Harbor visibility doesn't explain the fast clock; the ferry logic is confusing."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear squirrel-feeder story with a logical, funny crow ending."
+    }
+   },
+   "b1-05": {
+    "L1": {
+     "v": "fix",
+     "why": "Niche wind-farm job; storm problem is dropped for a forced drone joke."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Clear tired-worker moment, believable talk, natural and exciting ending."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Forced joke: a twelve-year-old cousin handles cash at a busy festival."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Gag ending undoes the kind offer; the twist needs a second reading."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Ordinary hobby club, tired volunteer, natural humor, clear at once."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Playful idiom misunderstanding, follows its own logic, clear ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear backstage rush, good tension, funny and satisfying ending."
+    }
+   },
+   "b1-06": {
+    "L1": {
+     "v": "fix",
+     "why": "Painter inside a lighthouse is a rare setting; wet-paint stripes is a slapstick gag."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Old classmate selling ice cream, sold-out flavor: normal, clear, believable moment."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Beavers flooding the campsite is a random animal punchline, not a useful situation."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Lost-and-found reunion is clear; finding the old scarf is a believable small coincidence."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Meeting inside a clock tower is unusual; the loud-bells ending is a forced gag."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear neighbor feud with a warm, funny, logical twist ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear radio-story frame; the confession twist pays off the opening nicely."
+    }
+   },
+   "b1-07": {
+    "L1": {
+     "v": "ok",
+     "why": "Clear, believable moment: recognizing an old teacher busking at the subway."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Slapstick ending; setup unclear; listener must reread to understand they're inside car."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Normal garden moment; a sensitive plant surprise is real and clear."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Believable repair visit; a kid hiding coins in a toy is clear."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Believable niece prank; clear salon talk with natural humor."
+    },
+    "S1": {
+     "v": "fix",
+     "why": "Walking setup unused; unclear how blind, grounded Hazel reached Jae's cave."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear, tense match moment; the broken feather keepsake ending works."
+    }
+   },
+   "b1-08": {
+    "L1": {
+     "v": "ok",
+     "why": "Clear invitation at language exchange; Aiko's cooking joke sounds real."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Radio studio, sitcom live-mic gag; matchmaking punchline feels forced."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Normal beach moment; declining because she's a judge is clear and believable."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Penguin captioned 'goat' is a silly gag; last line is a forced joke."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Lines don't match taught phrases; calendar full of lyrics is odd and confusing."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear, light story; dog finds the forgotten prize, ending makes sense."
+    },
+    "S2": {
+     "v": "fix",
+     "why": "Typo 'Wale' joke is unclear at B1; flat ending, reader asks what's the point."
+    }
+   },
+   "b1-09": {
+    "L1": {
+     "v": "fix",
+     "why": "Sleep technician joking 'I'll tell everyone' sounds unprofessional, forced; ending unclear."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Octopus recognizing a visitor is odd; 'get on well' with octopus isn't useful."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Silent pilot she doesn't recognize, sat-on-hat punchline is slapstick and confusing."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Passport 'here at last stop' contradicts leaving it at Tova's; timing illogical."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Clear old friends' call, real nostalgia, natural believable humor."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear, touching letter to future self with a logical ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Simple suspense, clear explanation, nostalgic ending makes sense."
+    }
+   },
+   "b1-10": {
+    "L1": {
+     "v": "fix",
+     "why": "Backstage actor setting is unusual; the upside-down fake mustache is a slapstick joke."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Jungle camp is far from daily life; monkeys stealing food is a silly event."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Normal class, believable apology for a rude comment, natural light humor."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Adults arguing in a treehouse; the foot breaking through the floor is slapstick."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "The sister-buyer coincidence is a forced twist and needs a second reading."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear, warm story; the torn sign is a logical, satisfying ending."
+    },
+    "S2": {
+     "v": "fix",
+     "why": "Ends with questions instead of an outcome, so readers ask what the point was."
+    }
+   },
+   "b1-11": {
+    "L1": {
+     "v": "ok",
+     "why": "Clear, believable moment: cancelled flight, friend's bookstore, natural light joke."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Airport phrases forced into hospital; slapstick teddy-bear trip and viral video."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Coach booked early flight; asking to rebook is clear and realistic."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Snow hotel is rare; train refund question odd; forced manager joke."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Booth photographing Jorge is confusing and random; ending needs rereading."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear twist: Odile is an Arctic tern; point is clear and interesting."
+    },
+    "S2": {
+     "v": "fix",
+     "why": "Why go to the airport? Wrong-suitcase ending is pointless and flat."
+    }
+   },
+   "b1-12": {
+    "L1": {
+     "v": "ok",
+     "why": "Friend hosts on a holiday barge; lost luggage is clear, real joke."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Strangers mix up identical bags in a waiting room; believable, clear."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Lost-child desk role-reversal gag is confusing; boy's whereabouts contradict, needs rereading."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Muddy cyclist at repair shop, no clean clothes; small realistic joke."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Drone race is niche; squirrel blocking the lens is a random animal gag."
+    },
+    "S1": {
+     "v": "fix",
+     "why": "Narrator unnamed until a coincidental identical-name twist; ending feels odd and forced."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear mystery: dry-shoes clue exposes lie; swapped-cello twist builds suspense."
+    }
+   },
+   "b1-13": {
+    "L1": {
+     "v": "fix",
+     "why": "Forced pun: 'sea view' means Moon's Sea of Tranquility; confusing, not real use."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Banana instead of breakfast and yellow-ball joke feel random and slapstick."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Quiz show green room is unfamiliar; their relationship and situation are unclear."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Rain moves films indoors; clear room-change request and believable manager humor."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Taking fabric from the pocket means no pocket; needs a second reading."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear hotel complaint with a believable, kind choice and a quiet ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Coherent, funny parrot story with a clear turn and a satisfying ending."
+    }
+   },
+   "b1-14": {
+    "L1": {
+     "v": "fix",
+     "why": "Wrong-train phrase misused; she took the wrong path, so the logic confuses."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Mirror maze plus a forced mirror-or-door joke; the wrong-stop context is muddled."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Believable festival moment, clear travel question, natural ending about the favorite song."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Clear tea-house scene; the bookshop moving upstairs is a small, realistic surprise."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Clear market and ferry rush; forgetting the way back is realistic humor."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Coherent timeline; falcons revive the station, and the ending fits Rania's story."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear voicemail; the bread and balloons lead to a satisfying, logical ending."
+    }
+   },
+   "b1-15": {
+    "L1": {
+     "v": "ok",
+     "why": "Clear, believable home-haircut mistake with natural barber small talk."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Game jargon and literal 'through the roof' are confusing on one listen."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Niche kite contest; the missing-kite ending is random and needs rereading."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Slapstick fall twist; 'ten minutes on the ice' unclear; taught phrase missing."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Forced gag ending with the volcano bubbling early; the punchline needs rereading."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear chain of events, logical reunion, gentle and meaningful ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Coherent kitchen disaster with a warm, understated ending about the grandfather."
+    }
+   },
+   "b1-16": {
+    "L1": {
+     "v": "fix",
+     "why": "Live TV cooking final is not a situation ordinary learners will ever be in."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Night/day mix-up makes the taught phrase confusing; salt mistake feels like slapstick."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Safari is exotic for learners; the sudden elephant ending is random and unrelated."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Forced joke: a ship doctor would know they are still in port."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Friend acts like a doctor; asking her 'come back if it doesn't improve' is unnatural."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear mystery, logical explanation, a kind act, and a meaningful bittersweet ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear sci-fi story with a logical, quietly sad ending about life on Mars."
+    }
+   },
+   "b1-17": {
+    "L1": {
+     "v": "ok",
+     "why": "Friends lost on a road trip tease each other about fitness. Natural and clear."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Unusual beehive farm setting; the random bee-on-knee moment distracts from the fitness phrases."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Parade stilt walker is not relatable; balloon stuck on hat is slapstick."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Believable camping moment; refusing snacks and a leaky tent are clear, real."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Clear coworker moment about fitness and pizza; the humor sounds real."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Guide's secret elevator twist is funny, clear, and fits her character."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear review with a funny, logical twist about the unstoppable music."
+    }
+   },
+   "b1-18": {
+    "L1": {
+     "v": "ok",
+     "why": "Tired parent, broken costume for son's play, shop offers rental. Clear, believable."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Odd factory setting, pickle chocolate gimmick; 'talk to someone' misused, forced joke."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Robot lab unrelatable; robot wearing scarf and folding sandwich is slapstick."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Juggling a whole marathon is silly; nobody ordinary is in this situation."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Weather station balloon launch is outside ordinary adults' lives; hard to picture."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear choice, brother's hidden kindness pays off in a touching, logical ending."
+    },
+    "S2": {
+     "v": "fix",
+     "why": "Opening about fear of dark and talking to dog is never used."
+    }
+   },
+   "b1-19": {
+    "L1": {
+     "v": "ok",
+     "why": "Clear workshop accident between coworkers; natural talk and believable humor about the chair."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Slapstick strawberry-bed landing; Abdou scolds before helping; forced 'strawberry jam' joke."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Slapstick slide on whipped cream, 'wearing half the cream'; relationship unclear."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Believable sports injury talk; clear advice, natural lines, useful phrases."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Zoo penguin kitchen is remote from learners' lives; slipped-on-fish gag feels silly."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear mystery with logical surprise reveal explaining his evenings and injury."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Rumor escalation is easy to follow; the 'I can't swim' ending lands."
+    }
+   },
+   "b1-20": {
+    "L1": {
+     "v": "ok",
+     "why": "Normal shop, small believable mistake, clear moment, natural light humor."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Tired volunteer, clear situation, believable small slip, satisfying ending."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Common moving-day moment; forgotten mattress is clear and believable."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Camping beside contest roosters is rare; 'unless I relax' doesn't fit moving camper."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Haunted house worker in zombie makeup: unusual job, not relatable."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear, moving story; trading mother's scarf for sleep has meaning."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear, tense plot with a deliberate open dilemma for discussion."
+    }
+   },
+   "b1-21": {
+    "L1": {
+     "v": "ok",
+     "why": "Normal garage visit, clear budget talk; the lost spoon is believable, light humor."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Clear tourist moment; friends react to a funny photo in a real way."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Cable car stopping is random; the last joke needs a second reading."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Buying pirate costumes for auditions, then an astronaut-play twist, is a forced joke."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Ghost tour setting; slapstick cat steals a discount card, which is silly and random."
+    },
+    "S1": {
+     "v": "fix",
+     "why": "Lucky scoreboard sale conveniently fixes the theft; silent ending is unclear, point is muddy."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Believable group chat; clear confession; the funny last line makes sense."
+    }
+   },
+   "b1-22": {
+    "L1": {
+     "v": "fix",
+     "why": "Unusual sleeper-train setting; heating line irrelevant; ending joke about guilty kids is forced."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Cheese cave is an unfamiliar workplace; salt delivery mix-up is confusing on one listen."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Normal vet visit spoiled by a slapstick parrot repeating 'Freeze my card!'"
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Apple picking overcharge and refund question is clear, common and believable."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Small market seller without email; clear, believable moment with natural light humor."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear small-town mystery with a logical explanation and calm ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear, touching radio story about kindness; open ending fits the appeal."
+    }
+   },
+   "b1-23": {
+    "L1": {
+     "v": "fix",
+     "why": "Forced upside-down painting joke; strangers' relationship unclear; taught 'borrow your car' never used naturally."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Sitcom coincidence: stranger in elevator is secretly the new landlord; forced joke."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Friends on rough ferry, small debt, seasickness; clear and believable moment."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Clich\u00e9 slapstick boot catch; silly ending about taking boot home."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Coworker eats labeled sandwich, offers lunch; clear, real workplace moment."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear neighbor feud, hollow win, quiet reconciliation; ending makes sense."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear fable about kindness versus record-keeping; logical, satisfying ending."
+    }
+   },
+   "b1-24": {
+    "L1": {
+     "v": "ok",
+     "why": "Nervous player, prize trip, young opponent: clear, believable tournament moment."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Friends lose car, left lights on: normal, clear, relatable midnight problem."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Guided mushroom walk, bored friend, guide's rule: clear and believable."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Late bus, quiz prize text, missed bus: real and lightly funny."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Air traffic control tower is a workplace ordinary learners never enter."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Suitcase narrator is clear; neighbor pushes Ruben to travel; satisfying ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Letter about a lost time capsule is clear and touching; Margot slightly unexplained."
+    }
+   },
+   "b1-25": {
+    "L1": {
+     "v": "fix",
+     "why": "Circus setting is unrelatable; slapstick falling and backwards seat joke feel silly."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Guide selling boots on a volcano is odd; 'too big' punchline is forced."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Space station is unimaginable for learners; floating chess piece ending is random."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Film-set props and a cut cat make a confusing ending."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Kai answers a price offer with a crossword clue; the joke is forced."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear trade-race story, logical problem, and a fitting light ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Believable, emotional voicemail with a clear dilemma and decision."
+    }
+   },
+   "b1-26": {
+    "L1": {
+     "v": "fix",
+     "why": "Theater 'moved in' is confusing; cat in moving dragon box is a forced joke."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Unclear why Dalia let him carry the sleeping bag; punchline needs rereading."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Backstage at a comedy club is unrelatable; the joke box scene feels forced."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Setting up a museum exhibit bed after hours isn't a real moving situation."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Moving onto a boat at a shipyard is unusual; 'she' for the boat confuses."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear, logical ice hotel interview with a satisfying melting-river ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear wrong-bag mix-up with a funny, logical ending."
+    }
+   },
+   "b1-27": {
+    "L1": {
+     "v": "fix",
+     "why": "Forced twist: his own van radio; \"lately\" contradicts radio just left on."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Unclear ending about Mom's face; needs second reading to understand."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Shared class batch, too much lavender; clear, believable, natural humor."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Clear rehearsal feedback about loud tap shoes; real, natural exchange."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Thanks given before understanding shown; pigeon punchline is a forced joke."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear, warm story; neighbor conflict resolves meaningfully."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear cicada story with a thoughtful, coherent ending."
+    }
+   },
+   "b1-28": {
+    "L1": {
+     "v": "fix",
+     "why": "Odd balcony concert setup; who is where is unclear; leak from balcony ceiling confuses."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Underwater hotel is not a place ordinary learners will ever be."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Dispatcher already at the pump is a forced coincidence; ending needs rereading."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Runners' cups causing damp bakery walls is silly and unbelievable."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Turbine ice smashing a window is too rare for learners to imagine."
+    },
+    "S1": {
+     "v": "fix",
+     "why": "Ends abruptly on the road letter with no reaction or point."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear, logical mystery with a believable explanation and warm ending."
+    }
+   },
+   "b1-29": {
+    "L1": {
+     "v": "fix",
+     "why": "Punchline about sleeping patient saying 'chocolate chip' is confusing; needs second reading."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Clear workplace mistake, believable coworkers, useful phrases used naturally."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Late brother with tickets; clear, realistic, natural reported speech."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Coworkers agree on cleaning rota; believable, mild real humor."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Forced slapstick roar joke; adult acts silly; taught bills phrase never appears."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Reverse timeline is clear; washed starter gives a meaningful, sad ending."
+    },
+    "S2": {
+     "v": "fix",
+     "why": "'Second one...nine' labels confuse; timeline of points and umpire request unclear."
+    }
+   },
+   "b1-30": {
+    "L1": {
+     "v": "fix",
+     "why": "Odd 'strange plant garden'; unclear whose garden or relationship; neighbours gathering for a flower feels forced."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Realistic dog park moment; dogs grab balls; clear friendly invitation."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Unexplained laughing; ladder for tallest singer is a forced joke needing rereading."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Busy food festival, family arriving, grabbing a free table; clear and real."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Unusual lighthouse setting; kids mixing paint into a pink lighthouse is silly."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear lost-umbrella story, logical community search, satisfying ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Believable cave tour monologue; clear flow and a light, natural joke."
+    }
+   },
+   "b1-31": {
+    "L1": {
+     "v": "fix",
+     "why": "Who is Benno? A laptop running a family photo booth is odd; sneeze slapstick."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Clear trip moment: forgotten password, reset email locked out, ask the hut keeper."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Customer gives the vendor tech advice; 'same as restarting' joke feels forced."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Black screen mid-sale, owner without backup, realistic and gently funny."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Ending confusing: whose phone was charging? Needs a second reading."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear, touching story; the ending lands naturally with his tapping fingers."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Believable review with a warm human twist and a clear, witty ending."
+    }
+   },
+   "b1-32": {
+    "L1": {
+     "v": "fix",
+     "why": "A drone race is a niche setting most adults never attend."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Realistic QR sticker scam at a market; clear, useful, natural dialogue."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Hacked ticket app at a stadium is believable; the humor sounds real."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "A horse eating the PIN note is slapstick, and the stable setting feels random."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "\"Dining car\" uses a confusing sense; title promises spilled soup that never happens."
+    },
+    "S1": {
+     "v": "fix",
+     "why": "No reason she texted Kofi; \"she was gone\" ending feels ghostly, unclear."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear sci-fi mystery with a logical, funny reveal that ties the clues."
+    }
+   },
+   "b1-33": {
+    "L1": {
+     "v": "fix",
+     "why": "Slapstick: tossed dough sticks to the ceiling during a busy shift."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Real pottery class; a collapsing bowl is believable, and the joke is natural."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Oiling clock tower gears is not an ordinary adult's everyday situation."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Contrived gag: an adult leaves the window open in a car wash, soaking the phone."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Clear laundromat moment: a distracted reader folds a stranger's similar shirts."
+    },
+    "S1": {
+     "v": "fix",
+     "why": "Unexplained mystery: the door opens, but nobody is inside. The ending feels pointless."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear setup, and the voice-assistant twist is prepared and funny."
+    }
+   },
+   "b1-34": {
+    "L1": {
+     "v": "fix",
+     "why": "Quiz show contestant is a situation most adults never experience; hard to reuse."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Clear workplace tech problem; staff fix a stuck update calmly with useful phrases."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Normal repair shop, clear reset lesson, light believable joke about a guilty dad."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Ends in slapstick: kite drags her toward the ice cream line."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Forced joke: adult wraps his watch inside without noticing; silly ending."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear, warm story; cracked spoon twist neatly reverses grandfather's line."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear tension and logical twist: neighbors swapped card readers by mistake."
+    }
+   },
+   "b1-35": {
+    "L1": {
+     "v": "ok",
+     "why": "Two friends both stood up at karaoke; real, clear, a little funny."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Barber mistaking the dog for the customer is a silly, forced joke."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Hobby club chat misunderstanding and a small confession; believable and clear."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "She missed his message, yet he found her old reply? Confusing; needs rereading."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Language partners plan practice; nerves about calls and voice messages feel real."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "A clear recipe mistake, rising trouble, and a funny early-arrival ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "A clear misunderstanding leads to a real money dilemma with a logical ending."
+    }
+   },
+   "b1-36": {
+    "L1": {
+     "v": "ok",
+     "why": "Unusual job, but choosing between two versions is clear and the joke is natural."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Faraway plantation; unclear who owns the coffee; the tea comeback feels forced."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Jungle camp is remote from learner's life; monkey stealing toothbrush is slapstick."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Clear, believable work mistake; correction dilemma and cake ending are natural."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Real decision before a race; the friend's bragging twist is clear and human."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear fable with logical events and a fitting, witty moral."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Believable voicemail; twist about the young, tired gray dog makes sense."
+    }
+   },
+   "b1-37": {
+    "L1": {
+     "v": "ok",
+     "why": "Friends at an aquarium disagree; the octopus sign gives a believable, clear funny ending."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "\"Although it's quieter\" contrasts nothing; the glove run-over ending is random slapstick."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Friends bowling, lucky socks versus ball, quick test settles it. Natural banter."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Good call-planning talk, then a random bus-singing ending that goes nowhere."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Receptionist judges the soup and wants it; grandma leaving unannounced feels forced."
+    },
+    "S1": {
+     "v": "fix",
+     "why": "Fish knocks the ball away, she never searches again; the ending feels pointless."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear, logical stairs problem with a warm, satisfying neighbor solution."
+    }
+   },
+   "b1-38": {
+    "L1": {
+     "v": "fix",
+     "why": "A broken clock suddenly rings, then a paddle grab. Random, slapstick event."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Lost child at a stadium is real; the self-promoted kid is believable humor."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Ring taped under saddle and girlfriend collecting his bike is contrived and confusing."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "A ranger letting twenty hikers walk for nothing is a forced, unreal joke."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Clear opening-night rumor with a natural, mild punchline about an uncle."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear island rumor story with a logical, human ending about Karl lying."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Coherent mystery; the parrot's voice from the back room clearly exposes Joao."
+    }
+   },
+   "b1-39": {
+    "L1": {
+     "v": "fix",
+     "why": "Canal barge is unusual in North America; hat in water is slapstick; 'barge never listens' odd."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Forced closing joke; sensor 'writing in the dark' line doesn't really make sense."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Normal escape room moment, clear goal, natural friendly teasing."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Believable birdwatching scene, gentle real humor, phrases used naturally."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Clear, realistic repair job for kids; old board cracking makes sense."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear chat story, logical change of mind, warm satisfying ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear, touching story; photo ending shows the goal is being reached."
+    }
+   },
+   "b1-40": {
+    "L1": {
+     "v": "fix",
+     "why": "Ice hotel lobby is far from ordinary life; melting-hotel joke feels forced."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Forty wheels of cheese in one bag is absurd and silly."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Card-on-brother's-keys logic needs rereading; closing line is forced, unnatural."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Balloon ride is a real trip; the plan change and landing are clear."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Slapstick: the kite flies off mid-talk for no reason, ladder joke."
+    },
+    "S1": {
+     "v": "fix",
+     "why": "Raccoons 'slept all night' contradicts the scratching and knocked-over bucket."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear, funny news story with a logical twist ending."
+    }
+   },
+   "b2-01": {
+    "L1": {
+     "v": "fix",
+     "why": "Unclear whether speakers are runners or volunteers; the cups ending needs a second reading."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Unusual setting; a stranger opening hives and humming to bees seems random."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "The spare fuel can ending is confusing and sounds like a forced joke."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Normal barber chat about meeting the dad; a real haircut mistake is believable."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Clear misunderstanding about hearing aids; a beginner skater falling is natural."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear neighbor conflict, believable misunderstanding, satisfying compromise ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Coherent village legend with a clear, meaningful twist at the end."
+    }
+   },
+   "b2-02": {
+    "L1": {
+     "v": "ok",
+     "why": "Clear, believable name mix-up at a class; natural, light humor."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Guide answers a painful confession with lava trivia; reply ignores the emotional line."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "School science fair, clear partners, smelly project; believable mild humor."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Clear harvest-job mistake with crate colors; real consequence, believable reaction."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Clear sibling confession; mom secretly listening is a realistic, funny twist."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Parrot mystery is clear; ending explains the phrases logically and movingly."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear progression, meaningful bittersweet choice; ending makes sense."
+    }
+   },
+   "b2-03": {
+    "L1": {
+     "v": "ok",
+     "why": "Friends at a skate park, a late friend secretly filming falls. Real, clear, funny."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "TV contest is remote; cake in pie dish from mishearing feels silly and forced."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Abrupt jump to smoky tea; the joke ending is unrelated to the main talk."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Cheese cave is niche; 'wheel number twelve' is unclear on one listen."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Man returns with nachos to the back row: random ending nobody can explain."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear, moving letter; the open ending fits the uncertainty."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear small-town mix-up; the retirement ending gives a warm, logical close."
+    }
+   },
+   "b2-04": {
+    "L1": {
+     "v": "ok",
+     "why": "Clear camping couple, believable complaint, natural light joke at the end."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Clear repair cafe moment; filming request and refusal are realistic and useful."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Silly chicken-costume premise, taped fan gag, roles of Anders and Margot unclear."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Final line 'Not a cow' is confusing and needs a second reading."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Circus trapeze and juggling act: learner will never be in this situation."
+    },
+    "S1": {
+     "v": "fix",
+     "why": "Ending 'if only she had breathed' contradicts the good throw; duck detail pointless."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear, logical hiking story with a meaningful bittersweet ending."
+    }
+   },
+   "b2-05": {
+    "L1": {
+     "v": "fix",
+     "why": "Safari is remote; unclear if Callum is guide or friend; hippo lens-cap gag."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Clear gym nomination, believable surprise about age, natural friendly talk."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Random tortoise-in-kitchen story; 'without further ado' forced with stranger; ending unclear."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Normal shop, clear family anniversary, real gentle humor at the end."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Film set learners won't be on; slapstick taco ending; actors leaving mid-shot."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear, warm neighbor story with a satisfying, logical twist."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Coherent quiet moment; radio revival is a gentle mystery, emotionally clear ending."
+    }
+   },
+   "b2-06": {
+    "L1": {
+     "v": "fix",
+     "why": "Weather station work is far from ordinary life; the flying backpack is slapstick."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Unusual shipyard setting; seawater bucket is random; the last line is confusing."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Clear, believable market moment with a useful cultural lesson and natural humor."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Cable car commute is unusual; the talk jumps from the stop to the meeting."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Gym friends and a cold plunge routine: clear, believable, lightly funny."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear story; the baker's kindness explains Nico's change of heart."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Big coincidence, but a clear, playful story with a fitting ironic ending."
+    }
+   },
+   "b2-07": {
+    "L1": {
+     "v": "ok",
+     "why": "Friends arrive on the wrong night for a market; clear, believable, natural humor."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Robot lab is unfamiliar; angry rope-tying robot is a forced joke."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Clear fishing trip; a local tradition and a believable photo compromise."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Forced 'comes alive' joke; bell rings on cue, a staged, random event."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Kayakers stumbling into a pumpkin race; sinking racer is slapstick, a rare situation."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear sci-fi story; the power failure leads logically to a meaningful ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear, funny misunderstanding with a satisfying ending; newcomer fits in after all."
+    }
+   },
+   "b2-08": {
+    "L1": {
+     "v": "ok",
+     "why": "Normal volunteer moment at a race; clear roles and a small, believable surprise."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Real wedding cake mistake; the family custom and the fix are clear and believable."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Space station dinner is unimaginable for learners; floating tortilla is a slapstick joke."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Haunted house worker setting is far from ordinary life; the scream recording is gimmicky."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Unclear relationship and event; a custom perfume at a shop sale is unusual and confusing."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear race against time; the surprise birthday twist explains the pale face well."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Warm, coherent mystery; the left-handed child's spoon ending pays off clearly."
+    }
+   },
+   "b2-09": {
+    "L1": {
+     "v": "ok",
+     "why": "Clear workshop lesson; idiom contrast is natural, mistake and reply are believable."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Clear paramedic moment; real slang confusion and a real superstition, natural ending."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Winter coat to an audition is unbelievable; convenient fisherman ending is a forced joke."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Zoo kitchen is remote; literal bear with sore head is a forced pun."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Puppet theater is niche; moon flying into row three is slapstick and confusing."
+    },
+    "S1": {
+     "v": "fix",
+     "why": "Red button ending is random and unresolved; reader asks what the point was."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear rescue story; language confusion resolves and the ending's choice is meaningful."
+    }
+   },
+   "b2-10": {
+    "L1": {
+     "v": "fix",
+     "why": "Underwater hotel is an exotic setting most ordinary adults will never visit."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Ordinary ferry trip; the sliding phone fits the rough sea and is believable."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Unrealistic: nobody shouts for a neighbor instead of pressing the alarm. The logic is strained."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Clear coworker moment and a believable small twist about the visitor book."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Clear festival chat, natural sharing of traditions, and humor that sounds real."
+    },
+    "S1": {
+     "v": "fix",
+     "why": "She watched Grandma bake for hours but forgets which grandma? Whose birthday is confusing."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Coherent lighthouse tour with a warm, clear and meaningful ending."
+    }
+   },
+   "b2-11": {
+    "L1": {
+     "v": "fix",
+     "why": "Fox stealing a shoe pile is a whimsical animal gag; phrases feel forced."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Real fair contest, clear speakers and event, natural reactions and humor."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Oven called a 'goose'; confusing title and jokes, unclear on one listen."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Clear coworkers, believable popcorn mistake, natural humor, phrases fit well."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Random cat accident and forced mock-news jokes about a game castle."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Whimsical but clear news story, logical details, satisfying funny ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Reverse timeline is clear; generator explains mystery; ending makes sense."
+    }
+   },
+   "b2-12": {
+    "L1": {
+     "v": "fix",
+     "why": "Old dated receipt note and three hundred miles back are confusing; needs rereading."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Clear crossword moment, real friendly teasing, phrases used naturally."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Believable misquote in building newsletter; clear situation and natural reactions."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Sneaker-is-my-own-foot gag is slapstick and confusing on one listen."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Pirate gold map is silly; random seagull stealing fries ending."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear radio story with logical fact-checking and satisfying ironic twist."
+    },
+    "S2": {
+     "v": "fix",
+     "why": "Flip-flop and roof scratching never explained; keys timeline unclear, point fuzzy."
+    }
+   },
+   "b2-13": {
+    "L1": {
+     "v": "fix",
+     "why": "Air traffic control tower with fox on taxiway; learners can't imagine this setting."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Upside-down painting punchline is forced; winking-whale-is-tail joke needs a second reading."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Adult secretly puts a possibly deadly mushroom in friend's basket; slapstick ending."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Crying stranger and playing until midnight feel like forced jokes; viral cellist is unrelatable."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Meeting a viral person on vacation; natural talk and believable teasing humor."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear neighbor mystery with a surprising but logical, warm ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Coherent bittersweet story; viral fame ironically closes the bridge. Clear point."
+    }
+   },
+   "b2-14": {
+    "L1": {
+     "v": "fix",
+     "why": "Forced coincidence: the author is Darius's sister. 'I told her that' confuses on first listen."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Slapstick near-falls from the bunk and a forced train-robbery tunnel joke. Night trains are rare."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Mechanic chats with a customer about a movie, then gives believable bad news about brakes."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Normal hobby class. Clear review talk and a believable small mistake with the wrong bottle."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Clear group decision. The tickets were already bought, and the humor sounds real."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear letter to her future self. A damaged file ruins the film, and the lesson is clear."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear, interesting foley artist profile with logical answers and a quiet ending."
+    }
+   },
+   "b2-15": {
+    "L1": {
+     "v": "fix",
+     "why": "Confusing who the guest is; 'research' joke contradicts nothing, forced Wonka-like setting."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Clear newsletter interview, believable advice, natural replies."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Customer asks about odd flavor; clear, light, believable humor."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Visitor asks aquarium staff a real question; clear, natural humor."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Host asks the guest about the red light; gotcha ending needs studio knowledge."
+    },
+    "S1": {
+     "v": "fix",
+     "why": "Title says eleven seconds but count stops at six; 'show' line odd."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear growth story; hard choice and brother's reaction make sense."
+    }
+   },
+   "b2-16": {
+    "L1": {
+     "v": "fix",
+     "why": "Canal barge life is rare in North America; jogger joke and hole-roof punchline feel forced."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Projectionist ignores a crowd throwing popcorn; unclear who Tala is or why keys."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Clear clinic moment, believable request, light realistic humor about the ankle."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Odd wind farm setting; solo Atlantic sail with zero skills is unbelievable."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Giant sock-smelling mystery flower and fainting judges are silly; relationship unclear."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear build-up, fun twist ending that makes sense: grandma joins his lecture."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear, warm travel scene with a meaningful, touching final question."
+    }
+   },
+   "b2-17": {
+    "L1": {
+     "v": "ok",
+     "why": "Clear workplace moment: host asks manager about salary, sets meeting, natural humor."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Abena's role is unclear; pinned-hem ending needs a second reading."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "'Plan B is walking' pun with the train delay is confusing and forced."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Coach negotiating his contract mid-race, missing his swimmer win, isn't believable."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Random escaping-dog gag ends the talk; forced joke replaces the real resolution."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear, charming fable; the parrot's dilemma is an understandable open ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear negotiation, logical teaspoon point, satisfying sign ending; one line slightly forced."
+    }
+   },
+   "b2-18": {
+    "L1": {
+     "v": "ok",
+     "why": "Clear, believable bus border moment; a nervous cake maker and friendly small talk."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Lights going off on cue is a forced gag; the ending is random."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Ladder falls over for no reason: slapstick, and a treehouse is far from daily life."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Stranded in a snowed-in hut, one-seat rescue, talking stove: unusual and unreal."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Normal class, a found mug, a natural goodbye; clear and believable."
+    },
+    "S1": {
+     "v": "fix",
+     "why": "Staff paired them, yet the building 'closed an hour ago'; ending unresolved."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear small mystery with a moral choice and a satisfying ending."
+    }
+   },
+   "b2-19": {
+    "L1": {
+     "v": "fix",
+     "why": "Opening line confusing; brother and sister family feud jumps around; 'Why not?' fits poorly."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Clear beach moment, believable left-out friend, natural humor, phrases fit well."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Snow hotel ice sculptor is niche; 'your dragon' confusing on first listen."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Clear dispute over false online review; believable lines, phrases used naturally."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Clear bowling league teammate apology; real humor, phrases fit naturally."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Coherent group-chat dispute, clear resolution, touching reason behind it."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear fable; ropes straighten tree, logical ending, moral makes sense."
+    }
+   },
+   "b2-20": {
+    "L1": {
+     "v": "ok",
+     "why": "Friends at a laundromat; red sock turns shirt pink. Real, clear, funny."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Clear workplace mistake: wrong song played, coworker takes blame, quick fix needed."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Hot-air balloon piloting is rare; ends with slapstick landing in pumpkins."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Long-time member asks to volunteer coaching; believable, clear, useful phrases."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Random dog sneaks into photo booth; silly slapstick ending, forced goal-setting talk."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear, touching surprise; restored boat explains secrecy, satisfying quiet ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Fun mystery with logical twist: rival wants spicy salsa to sell ice cream."
+    }
+   },
+   "b2-21": {
+    "L1": {
+     "v": "ok",
+     "why": "Real car wash breakdown, clear roles, quick believable fix; groom detail is light humor."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Jungle research camp is remote; a monkey stealing batteries is a random animal gag."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Jammed printer and busy studio are believable; the typo moment is clear and realistic."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Lost USB stick at lost-and-found is everyday; the finder's note is a gentle, clear twist."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Projector failure during a school show is believable; staff improvise sensibly, clear and warm."
+    },
+    "S1": {
+     "v": "fix",
+     "why": "Two-star logic is muddled: rating the cabin because the canoe loser was unknown?"
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear ice-sculpture contest story with tension and a clumsy, fitting, bittersweet ending."
+    }
+   },
+   "b2-22": {
+    "L1": {
+     "v": "fix",
+     "why": "Odd stopped-lift setting; a dog stealing the glove is random slapstick."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Uncommon setting; a nephew secretly riding a pony is silly; horse/pony confuses."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Clear workplace problem with a believable cause and natural reasoning."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Real hobby club, clear small mistake, natural light humor."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Few adults are quiz contestants; the red light and host's verdict are unclear."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear misunderstanding, logical reveal, warm and fitting ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Logical rescue reasoning, clear events, meaningful ending."
+    }
+   },
+   "b2-23": {
+    "L1": {
+     "v": "ok",
+     "why": "Community workshop, too many bikes, a silly idea that might really work. Clear."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Lighthouse job is unfamiliar, the gull nest is random, 'off the top of my head' is misused."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Who runs a town clock tower? Their roles and the place are unrelatable."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Confusing train 'dining car'. Relation to Benno unclear. Waiter holding phone feels forced."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Normal language exchange, choosing activities, believable and clear humor."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear guide speech, real rare-flower event, funny and logical ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear baking mistake, real dilemma, the open question ending works."
+    }
+   },
+   "b2-24": {
+    "L1": {
+     "v": "fix",
+     "why": "Forced toaster joke; buyers can see the real box, so the catalog mix-up isn't believable."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Clear backstage moment: broken zipper, late entrance, believable talk and gentle humor."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Clear, believable newsroom problem: online poll hacked, staff decide what to print."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Common outing, clear failure, natural teasing between friends, phrases fit well."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Niche hobby but clear problem and advice; natural friendly talk."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear crisis and hard choice; logic holds and the ending has weight."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear dilemma; open but meaningful ending about carrying your mistakes."
+    }
+   },
+   "b2-25": {
+    "L1": {
+     "v": "fix",
+     "why": "'Reads numbers backward' doesn't explain 214 becoming 112; the logic breaks."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Clear closure problem, believable compensation offer, natural dialogue and a useful moment."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Realistic book sale with a warm, believable surprise; phrases used naturally."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Only key held by the mascot in an eagle costume is a forced joke."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Grandmother ordering identical tulips for her own surprise party is a contrived coincidence."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear chain of events; researcher-tracker twist explains everything and has a point."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Logical problem-solving story with a clear scientific explanation at the end."
+    }
+   },
+   "b2-26": {
+    "L1": {
+     "v": "ok",
+     "why": "Busy pizza kitchen, big order, basil problem: clear, real work moment."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Poodle photo is a forced slapstick joke; backup-poodle line is silly."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Sleep studies are real; patient routine and pillow are believable and clear."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Ordinary birdwatching hobby, natural give-and-take, clear ending with returning bird."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Coffee plantation is far from ordinary North American life; measuring-tape ending unclear."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear group-chat dilemma, logical resolution when radar shows late storms."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Coherent timeline, gentle mystery, satisfying twist ending."
+    }
+   },
+   "b2-27": {
+    "L1": {
+     "v": "ok",
+     "why": "Clear long-distance call, real time-zone problem, natural reactions and a believable joke."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Forced twist: the dentist waits among patients; the ending needs a second reading."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Museum staff after closing, a missing sign, a report; clear and believable."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "A long wait in a Canadian blizzard, a rude remark, an apology; clear and useful."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Slapstick ending: she falls and her board floats back alone."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "A funny, logical story: the pumpkin grew too wide for the greenhouse door."
+    },
+    "S2": {
+     "v": "fix",
+     "why": "\"I take it back\" and Zubin's replies are unclear; the logic jumps."
+    }
+   },
+   "b2-28": {
+    "L1": {
+     "v": "fix",
+     "why": "Underwater hotel is far from ordinary life; fish-stalking joke feels forced."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Dead phone on a road trip, friendly argument about directions; clear and believable."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Zoo kitchen isn't a learner's world; monkey-watching ending is a forced joke."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Real festival, natural disagreement, light believable humor; clear at once."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Cookie 'nothing heavy to carry' punchline is forced and needs rereading."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear story; the lesson about looking ahead, not at your feet, lands."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Playful mystery, coherent logic, and the pie ending works as a joke."
+    }
+   },
+   "b2-29": {
+    "L1": {
+     "v": "fix",
+     "why": "Circus magician setting is remote; rabbit eating finale scarves is slapstick."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Normal shop, believable friends teasing; clear, light humor about odd taste."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Everyday moving day; clear admissions of being wrong, realistic joke ending."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Comedian life is remote; tripping gag and unclear last line need rereading."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Random mountain-goat ending adds nothing and leaves the scene hanging."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear, warm news story with logical arc and fitting goodbye ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Reverse chronology is well signaled; meaningful, touching ending about the old kite."
+    }
+   },
+   "b2-30": {
+    "L1": {
+     "v": "ok",
+     "why": "Real barber moment: unrealistic photo, tactful advice, natural humor about baldness."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Plausible fishing trip disagreement about wind; clear, believable, natural ending."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Clear science fair rivalry; mock-debate teasing sounds natural, ending is clear."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Carrying a giant parade fish balloon is unrelatable; flounder joke feels forced."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "TV contest finalist is rare for learners; 'last but not least' is misused."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear, funny, logical voicemail story with a satisfying, warm ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Tense, coherent honesty story; the cost of honesty gives a clear point."
+    }
+   },
+   "b2-31": {
+    "L1": {
+     "v": "ok",
+     "why": "Booking a birthday party at a rink; clear request, natural price talk, real humor."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Haunted house workers; most learners will never be in this workplace."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Bargaining is fine, but the seagull stealing paper is a random slapstick ending."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "A farmer shaking apples onto thirty eight-year-olds isn't believable adult behavior."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Clear boat order and deal; the Grace/Grease spelling joke is believable."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear fable about an unwritten promise; the open question ending fits the point."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear travel story with a logical, funny twist about who really won."
+    }
+   },
+   "b2-32": {
+    "L1": {
+     "v": "fix",
+     "why": "Robot lab is unfamiliar; robot hitting walls and naming it Biscuit feels forced."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Niche foraging rental; mushroom-by-boot ending is a forced, slapstick joke."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Clear gallery haggling; believable humor about a planted buyer."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Normal class, clear condition and decision; pickle tease fits dill soap."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "No real conflict; compromise repeats current schedules; dripping-hand joke forced."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear, touching reveal of Diego's childhood atlas; cat narrator works."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear neighbor deal with a logical, funny loophole ending."
+    }
+   },
+   "b2-33": {
+    "L1": {
+     "v": "fix",
+     "why": "Puppet theater job is unusual; slapstick falling head; 'thirty five-year-olds' confuses listeners."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Absurd 'unless the customer is in a hurry' sign is a forced, unreal joke."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Clear vendor problem at a night market, believable compromise, natural light humor."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Ending jumps to a random kid joke; the fee dispute is left unanswered."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Control tower is outside ordinary life; a pilot pushing to land near geese is unbelievable."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear, interesting job story; the phone-call twist logically leads to the ending."
+    },
+    "S2": {
+     "v": "fix",
+     "why": "Crowd 'cheered at a cloud' is confusing; the reaction makes no sense."
+    }
+   },
+   "b2-34": {
+    "L1": {
+     "v": "ok",
+     "why": "Clear cabin complaint on a cruise. The seagull humor sounds natural."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Torn page is a forced sitcom gag. It is unclear who is accused."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Coworkers planning an open house. Clear, believable, and the alarm fits the setting."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "A clear supplier negotiation. The bee moment is realistic and light."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Open-window punchline is slapstick and undercuts the whole negotiation."
+    },
+    "S1": {
+     "v": "fix",
+     "why": "Random resolution: a sneeze wakes a dog, and raccoons leave forever."
+    },
+    "S2": {
+     "v": "fix",
+     "why": "Lamppost crowd unexplained. The final note ending leaves the point unclear."
+    }
+   },
+   "b2-35": {
+    "L1": {
+     "v": "ok",
+     "why": "Clear vet moment: found cat, offer to adopt, pregnant surprise. Believable humor."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Chocolate-bar salary, cooking in sleeping bag, animal steals chocolate: silly, not real negotiation."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Spooky stair ending is a forced joke; \"She'll never know\" is confusing."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Sleeper bunks are rare here; \"dining car\" uses train \"car\" sense learners may misread."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Clear workshop deal, meaningful family discovery, natural renegotiation."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear story: he sells the recipe and loses the sauce's identity. Meaningful ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Logical rescue story; rescuer bends rules kindly; title and ending connect."
+    }
+   },
+   "b2-36": {
+    "L1": {
+     "v": "ok",
+     "why": "Clear festival moment: staff stall a waiting crowd with a quick sales pitch."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Unusual safari trip, and the walking-rock elephant joke is forced slapstick."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Unclear who Yuna is; surprise dumplings and incoming cousins feel random."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Believable rehearsal argument about adding a show; clear roles, natural humor."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Haggling over a sandwich during a river rescue is a forced, unrealistic joke."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear review story with a touching, logical twist and satisfying ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Tense, clear deadline story with a meaningful, quiet ending."
+    }
+   },
+   "b2-37": {
+    "L1": {
+     "v": "fix",
+     "why": "Is Hakim climbing or talking? Belaying while rehearsing is confusing; backwards-harness gag feels forced."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Garden volunteers rehearsing a tour; stolen tomatoes is believable, and the humor is natural."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "A couple pitching a tent in the rain; clear, real, and the mud joke works."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Ending needs a second reading: the weight includes the cart. Slapstick record mix-up."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Gamers reviewing a match; clear roles, natural teasing, phrases fit well."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "A clear comic kitchen disaster with a satisfying pizza ending, though the oven door opening itself is odd."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "A clear mystery with a warm, logical reveal: Grandpa is telling the family story."
+    }
+   },
+   "b2-38": {
+    "L1": {
+     "v": "fix",
+     "why": "Talking-to-reflection gag is slapstick; backwards numbers on mirror panels are confusing."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Random flour-on-ceiling ending; 'new mixer' unclear, machine or person? Needs rereading."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Factory tour visitor asks off-topic question; believable, clear, light humor."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Nervous actor asks audience size; director deflects naturally. Clear and believable."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Yasmin seems Ruben's coworker, then asks questions like a tourist. Roles unclear."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear flyer mix-up, uses phrases naturally, warm and logical ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Neat mystery; ending explains the cards clearly and satisfyingly."
+    }
+   },
+   "b2-39": {
+    "L1": {
+     "v": "fix",
+     "why": "The chart only shows last year's numbers. 'We've got eighty cups' doesn't follow logically."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Fire department called twice over tea smoke is forced, slapstick humor."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Remote mountain weather station is far from ordinary life. 'Leveled off at zero' is confusing."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Real community repair cafe, clear coworker discussion, believable decision."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Cheese cave is an unfamiliar setting. The threat in the last line needs rereading."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear, atmospheric mystery with consistent clues and an intentional open ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Logical sci-fi story with a clear cause and a witty, satisfying ending."
+    }
+   },
+   "b2-40": {
+    "L1": {
+     "v": "ok",
+     "why": "Clear, believable moment: owner rehearsing a speech in his garage, natural humor."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Coworkers sharing a nickname story; real job, clear and funny anecdote."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Roles unclear; the bride ending is confusing and needs a second reading."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Space station is unrelatable; the floating sandwich is a forced slapstick gag."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Neighbors at a balcony concert; clear, warm and believable speech moment."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Coherent lighthouse story with a satisfying, logical ending."
+    },
+    "S2": {
+     "v": "fix",
+     "why": "Abrupt too-wide-door ending is unresolved and leaves the point unclear."
+    }
+   },
+   "c1-01": {
+    "L1": {
+     "v": "ok",
+     "why": "Friends at a skate park; clear, believable teasing with natural humor."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Silly pirate T. rex gag; unclear if he's wearing it; deflation slapstick."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Volunteers at a marathon stand; clear roles, realistic small mishap, natural humor."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Family toast feedback on a video call; clear, real, gently funny ending."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Film-set dog actor; learner can't imagine this; 'smaller hat' ending is random."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear, warm story; the teacher's hedging pays off in a satisfying twist."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Logical mystery with a clear solution and a meaningful, funny lesson."
+    }
+   },
+   "c1-02": {
+    "L1": {
+     "v": "ok",
+     "why": "Clear, believable kitchen panic about a big last-minute group; phrases fit naturally."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Adult technician sneaking a kite up a turbine is silly, not a usable moment."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Quiz show contestant and museum dinosaur story are unusual, random, hard to reuse."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Hidden cat in pipes is a forced joke; the speaker's evasion isn't believable."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Realistic bookstore haggling; vague pricing is clear, useful, and the humor feels natural."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Coherent, emotional story; the grandmother's initials explain everything at the end."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Warm, clear travel diary with a natural goodbye ending; phrases used well."
+    }
+   },
+   "c1-03": {
+    "L1": {
+     "v": "ok",
+     "why": "Clear editor-writer moment; advertiser pressure softens review believably, natural humor."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Tattoo of a child's drawing is real; tactful artist, clear funny ending."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Coach and boxer clear; footwork drill comparison believable, phrases fit naturally."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Sabine's role unclear, 'the booth' confusing, sticky orange mishap feels forced."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Sleep study is real; technician and patient clear, sleep-talking believable."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear voicemail to rival; honest feelings, meaningful ending about unfair win."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Coherent parrot mystery, logical reveal, warm satisfying ending."
+    }
+   },
+   "c1-04": {
+    "L1": {
+     "v": "ok",
+     "why": "Clear bike-shop moment: real damage, believable cause, natural reaction about the brother-in-law."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Normal escape-room birthday outing; clue moment and joking ending are clear and believable."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Window opening happens off-line; wasp-after-sandwich gag is random animal slapstick."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Believable language-exchange teasing; clear relationship, situation and funny, natural ending."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Slow planetarium show, phone-light prank in audience; clear, realistic, lightly funny."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear, moving story; the cloud ending makes sense and has emotional point."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Logical twist: missing piece was in his sleeve; ending is clear and funny."
+    }
+   },
+   "c1-05": {
+    "L1": {
+     "v": "ok",
+     "why": "Real karaoke mix-up, clear roles, natural teasing, ending clear at once."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Wrong trail sign, believable complaint; marker joke sounds like real friendly talk."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Stable work is unusual; scarf-eating horse is a random animal gag."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Ending is unclear: why does offering a taste unload the bus?"
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Clear tailor-customer problem, natural humor, phrases used in real contexts."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Coherent, funny book-club story with a clear, satisfying turn."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Interesting job, clear interview; the late-arrival twist pays off logically."
+    }
+   },
+   "c1-06": {
+    "L1": {
+     "v": "ok",
+     "why": "Normal dog park, clear neighbors' complaint, believable funny twist about her own dog."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Jungle research camp is remote; phone-alarm-as-bird joke for three weeks is forced."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Stopped ski lift is common; clear situation, natural lines, light realistic humor."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Hand-set town clock tower keeper is unusual; oil can ending is odd."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Unclear who Eleni is; abrupt fast descent and random cows feel forced."
+    },
+    "S1": {
+     "v": "fix",
+     "why": "City owns hedge, so why keep trimming? Four-thirty ending is unclear."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear suspense, logical reveal, meaningful choice to give up the sunrise."
+    }
+   },
+   "c1-07": {
+    "L1": {
+     "v": "ok",
+     "why": "Long food truck line, clear friendly banter, believable ending with 'Last twenty' sign."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Waiting at the wrong hospital reception is a real, clear, relatable mix-up."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Radio studio plus a parrot whistling jingles on air: random animal gag, not relatable."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Packing a camera bag instead of pasta is slapstick; 'dinner is a tripod' is a forced joke."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Attendant searching a customer's roof box and finding a TV remote feels random and forced."
+    },
+    "S1": {
+     "v": "fix",
+     "why": "Countdown seconds during a penalty kick make no sense and confuse the reader."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear, charming open mystery with a purposeful question at the end."
+    }
+   },
+   "c1-08": {
+    "L1": {
+     "v": "fix",
+     "why": "Haunted backwards jingle is a forced joke; Ian asks 'broken how' then describes it."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "'So you blinked' answers nothing said; grandmother and proposal story is confusing and random."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Double-booked salon appointment; clear, believable, with natural humor at the end."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Friends bowling, old gym teacher coaching; clear story, real humor."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Tourists climbing a lighthouse; warm memory and a believable fog joke."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear pollination fable with a logical, funny reversal at the end."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear small mystery; the lie and the confession make sense and are funny."
+    }
+   },
+   "c1-09": {
+    "L1": {
+     "v": "fix",
+     "why": "Odd setup: Malik dramatically narrates Anika's own garden to her; confusing who knows what."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Slapstick coincidence: moose stops train mid-story, tea lands in lap on cue."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Friends realize they're in away seats; clear, believable, naturally funny."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Adults telling scary stories in a treehouse; raccoon steals sandwich, slapstick."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Late call, friend announces move closer; clear, warm, believable moment."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Piano narrator, clear arc, satisfying ending with a point."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Coherent timeline, clear cause and effect, meaningful initials ending."
+    }
+   },
+   "c1-10": {
+    "L1": {
+     "v": "fix",
+     "why": "Coffee plantation is far from ordinary life; 'bees take weekends off' is forced slapstick."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Vase suddenly folds in half as slapstick; 'bowl gets better every time it's told' is confusing."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Drone flying into the tree right on cue is a forced, random punchline."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Normal laundromat, believable joke about a 'bad' machine, clear ending."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Plausible repair visit; childhood mystery solved with a clear, human twist."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear mystery with a logical mechanical explanation and a satisfying ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Coherent rescue story; the growing family legend and hat ending make sense."
+    }
+   },
+   "c1-11": {
+    "L1": {
+     "v": "fix",
+     "why": "Canal tunnel 'legging' is unfamiliar; the cushions ending needs a second reading."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Odd club rule; Lan's elbow comeback doesn't logically win; ending is unclear."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Friends teasing on a subway platform, then a wrong-platform rush. Clear, real."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Canadian ice hotels exist; friendly teasing about layered hats feels natural."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Nervous patient and friendly stranger; believable small talk with gentle humor."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear lighthouse tour story, warm and moving, with a meaningful ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear family story with a touching twist and a satisfying, logical ending."
+    }
+   },
+   "c1-12": {
+    "L1": {
+     "v": "fix",
+     "why": "A stranger painting a lost child's face is odd; the big-screen grandfather joke feels forced."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "A seagull steals the sandwiches: random animal slapstick, plus a fog joke pile-up."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Two strangers miss the peonies; a clear, believable moment with natural phrase use."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "The 'by your shoe, other side of glass' ending needs rereading; tapping-glass talk is childish."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "'Move closer to the edge' on a rooftop is unclear and alarming; the ending needs rereading."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "A clear, tense airport rush with a warm, meaningful ending; the logic holds."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "A comic baking disaster with a clear point: the secret last step is lost forever."
+    }
+   },
+   "c1-13": {
+    "L1": {
+     "v": "fix",
+     "why": "Slapstick: knocks over rope, accidental wave buys stuffed owl. Forced, cartoon-like."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Sponsored competitive swimmer is rare; swimming a whole length unnoticed is implausible."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Coworkers testing a game bug; clear, believable joking about a glitch."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Singer blurting pet-food lyrics in a studio is a forced joke, unusual setting."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Clerk squeezes talking bear, then it sings: slapstick, staff acts unprofessionally."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear, warm story; Biscuit following the car is a satisfying, sensible ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Scarf's journey is easy to follow; recognition and punchline ending make sense."
+    }
+   },
+   "c1-14": {
+    "L1": {
+     "v": "fix",
+     "why": "Guest judge on a TV cooking show is an unrelatable setting; jokes feel forced."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Space station setting; ordinary learners will never record messages from orbit."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Clear coworker moment: writing a retirement toast, with believable advice to check first."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Robot lab is unusual; the sudden eleven-minute twist needs a second reading."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Warm, believable club farewell speech; the humor and phrases feel natural."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear moral dilemma with a meaningful, deliberately open ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Logical rumor build-up with a clear, satisfying sourdough reveal."
+    }
+   },
+   "c1-15": {
+    "L1": {
+     "v": "ok",
+     "why": "Cruise trivia joke leads to a real refund problem; clear, believable, and useful."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Shipyard hull and buyers' lawyer are remote from learners; the ending punchline feels forced."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "The pun depends on a confusing word sense and is illogical. Bunk-laugh ending is forced."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Playful vendor banter with a customer; clear, believable, natural use of the phrases."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Steering a parade dragon head is far from daily life; slapstick hitting and bridge gag."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear story with a satisfying mustache-cup reveal and a real historical point."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Coherent sci-fi with a deliberate, meaningful open ending; it builds logically."
+    }
+   },
+   "c1-16": {
+    "L1": {
+     "v": "ok",
+     "why": "New walk leader asks expert for help; clear, real moment, gentle believable joke."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Custom wedding perfume is rare; 'door always open' misused by shopkeeper; forced jokes."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Reporting to a customer at table four is a whimsical joke, not real."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Slapstick: upside-down paddle, wrong directions, hitting the same bush repeatedly."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Safari is unrelatable; roles unclear; learning-curve line doesn't follow; seat-stealing gag."
+    },
+    "S1": {
+     "v": "fix",
+     "why": "She took the rock herself, yet ending says she was chosen as candidate."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear, warm story about learning pottery; meaningful, quiet ending."
+    }
+   },
+   "c1-17": {
+    "L1": {
+     "v": "ok",
+     "why": "Real repair cafe, clear delegation, natural toaster joke real coworkers would make."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Clear vet-assistant handover; parrots really mimic coughs; light, believable humor."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Relationship unclear; adult pressing cancel on the alarm is slapstick; odd place for handover."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Clear firefighter open-house planning, believable worries, light dog joke works."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Comedian and host talk naturally; clear moment; ending joke lands at once."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear timeline, logical turn, satisfying ironic ending about ownership."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Coherent letter, believable change of heart, warm and meaningful ending."
+    }
+   },
+   "c1-18": {
+    "L1": {
+     "v": "ok",
+     "why": "Clear workplace moment: a coworker breaks bad news about a cancelled shift swap."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Volcano tour is plausible travel; the closure and its reason are clear."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Contrived: three hours circling with no phone; 'digest it' oddly follows 'I stand by it'."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Believable festival scheduling news with natural, light humor."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Clear, realistic campsite evacuation with practical questions and natural humor."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Funny, coherent voicemail about a ruined starter with a clear cause."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear, touching story about Pluto's reclassification with a meaningful ending."
+    }
+   },
+   "c1-19": {
+    "L1": {
+     "v": "ok",
+     "why": "Clear market setting; pier closes early, real pressure, natural reactions."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Believable family surprise cookbook; humor sounds real, situation clear."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "King-as-horse joke is forced; Hans/Henrik names confusing on one listen."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Climbing frozen weather mast in wind is far from ordinary learners' lives."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Stuck bus in Canadian snow, strangers pushing: believable, clear moment."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Canoe narrator works; ending clearly echoes opening about admitting being lost."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear radio story with fair-play twist and a thoughtful, meaningful ending."
+    }
+   },
+   "c1-20": {
+    "L1": {
+     "v": "ok",
+     "why": "Clear class moment: allergy forces a recipe change, and the teasing sounds natural."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Believable workplace news: lost client, night shift ends, with a real coworker reaction."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Goat eating a jam entry is a random slapstick animal moment."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Unclear setting and relationship; the screaming parrot gag is silly and random."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Clear coaching moment: an experienced surfer is asked to try a foam board."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear, warm story with a logical turn and a satisfying plaque ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Suspense resolves logically; the salt explains the porcupine, and the ending fits."
+    }
+   },
+   "c1-21": {
+    "L1": {
+     "v": "fix",
+     "why": "Random lights-out gimmick and forced joke; the scene leans on a random event."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Believable gym favor request; forgotten lock code fits the honest, clear refusal."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Pairs skating is a niche situation; the ending is a slapstick fall."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Owner lost in his own mirror maze; slapstick, confusing final joke."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Livestreamed gorilla birthday is remote; odd carrot and 'frozen thing' jokes confuse."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear neighbor mystery with a logical, satisfying pipe explanation."
+    },
+    "S2": {
+     "v": "fix",
+     "why": "Abrupt bus twist; the final line's point is muddled and unsatisfying."
+    }
+   },
+   "c1-22": {
+    "L1": {
+     "v": "fix",
+     "why": "Online horse costume booking is confusing; 'back half' punchline feels like a forced joke."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Clear park dispute, believable mediator, useful phrases, sensible resolution."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Ending about dad not reading the graph is unclear; needs second reading."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "'Dragon' kite confuses on one listen; seagull joke and instant team feel forced."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Coin flip by mover is odd; stranger stealing lamp is slapstick."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear story; the twist about married parents and the staged feud makes sense."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Believable interview; open ending is a deliberate, thoughtful question."
+    }
+   },
+   "c1-23": {
+    "L1": {
+     "v": "ok",
+     "why": "Volunteers at a race; clear moment, and the email joke works."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Emailing to escape a barrier at midnight is illogical; the ants joke is forced."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Business phrase to his sister sounds unnatural; the ears ending is a forced joke."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Clear work mistake and correction email; unusual workplace but a useful moment."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Owner called a ghost confusingly; the haunted question appears from nowhere."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear, warm news story with a logical conflict and choice."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Coherent small mystery; the slip-up clue and gentle ending make sense."
+    }
+   },
+   "c1-24": {
+    "L1": {
+     "v": "ok",
+     "why": "Clear skipper and crew, believable boundary mistake, the phrases fit naturally."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Real workshop error, clear roles, owner admits she skipped the site visit."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Boris's role unclear on one listen; 'car' and 'cabin' both used for one thing."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Neighborly garden mistake, honest admission, light, believable humor at the end."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Clear climbing partners rebuilding trust after a distracted belay; natural banter."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear group-chat blame story with a thoughtful, meaningful ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Logical mix-up, clever solution, satisfying ending tied to the title."
+    }
+   },
+   "c1-25": {
+    "L1": {
+     "v": "fix",
+     "why": "Circus backstage is unfamiliar; the 'one costume' hint needs a second reading."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Passengers arguing about turning back is odd; the lighthouse ending is unclear."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Sandwich offer mid-game is odd; unclear who Dae is; 'offers one' is vague."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Clear rehearsal conflict with believable advice from a friend."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Film set is unfamiliar; eating soap snow and the dog's line feel silly."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear, tense, logical story with a funny, satisfying ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear rescue story with a logical, warm ending."
+    }
+   },
+   "c1-26": {
+    "L1": {
+     "v": "ok",
+     "why": "Clear, believable moment: mechanic warns a man about his sister's flood-damaged car."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Slapstick banana-suit cheater and forced fruit salad joke; 'banana' confuses on first listen."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Speakers' roles are unclear; faking a meteor shower is silly and the ending is a joke."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Realistic kitchen dilemma about a vegan guest; clear roles and natural replies."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Haunted house worker setting, plus a raccoon slapstick image; hard for learners to use."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear, moving story; the grandfather admits his hearing loss and accepts help."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clues are fair and the sourdough twist is funny and makes sense."
+    }
+   },
+   "c1-27": {
+    "L1": {
+     "v": "fix",
+     "why": "Unclear roles; puppet 'dragon' as a person and the stolen eye confuse on one listen."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Underwater hotel is unrealistic; swap-on-purpose ending needs a second reading."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Factory workers tempted by discarded chocolate; clear, believable, light real humor."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Working pump at abandoned station is odd; 'notes' ending is ambiguous, needs rereading."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Gallery opening, found drawing, clear twist; believable banter between friends."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear, warm chain of honest strangers; logic and ending work."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Touching, coherent review; honest repairman, clear and meaningful ending."
+    }
+   },
+   "c1-28": {
+    "L1": {
+     "v": "ok",
+     "why": "Clear beginner-beekeeper chat; bees on the water bottle is real, natural humor."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Forced punchline ending; the 'equal isn't fair' point collapses into a pumpkin joke."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Believable gamer chat about loot; the friendly-fire joke sounds like real players."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Jungle canopy research camp is far from ordinary life; 'dawn slot' is unclear."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Adult's squeezable whale pillow playing ocean sounds is a forced, silly joke."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear clock-tower tour with a logical, fun cliffhanger ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Simple mystery, fair clues, clear squirrel solution and a funny ending."
+    }
+   },
+   "c1-29": {
+    "L1": {
+     "v": "ok",
+     "why": "Clear karaoke revenge prank between friends; believable humor, phrases fit naturally."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Auctioning a bunk is unrealistic; 'Hotels aren't the only shelter... We are' illogical."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Clear radio ethics moment; twist about adult sender is understandable and kind."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Two hundred screws on the floor is a forced slapstick mishap."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Believable gift-shop debate; clear ending with natural, gentle humor."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear, moving dilemma; open ending invites reflection and feels deliberate."
+    },
+    "S2": {
+     "v": "fix",
+     "why": "Note to Imani says 'her'; Malik's 'I did' is ambiguous; twist confuses."
+    }
+   },
+   "c1-30": {
+    "L1": {
+     "v": "fix",
+     "why": "Seagulls tipping trash cans, a 'seagull bouncer' joke and a random found-blanket ending."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Clock tower keeper winding gears is a job learners will never be near."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Clear workshop moment between coworkers; natural disagreement with a believable, funny ending."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Believable workplace mistake; clear roles, natural blame exchange, satisfying ending."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "A stopped ski lift is a real Canadian situation; clear, natural talk."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear, logical story about a real cost; quiet ending makes its point."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear family scene, real mystery, satisfying altitude explanation at the end."
+    }
+   },
+   "c1-31": {
+    "L1": {
+     "v": "ok",
+     "why": "Hobby club, clear joke about the tunnel; believable friends talking about printing."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Food truck coworkers, clear situation, natural humor about the customer who wants lime."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Friends on a late call; caption error is a real, clear, funny moment."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Birdwatchers, a real starling mimicry problem, natural talk about apps and volunteers."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Coffee plantation is unfamiliar; a slapstick drone crash; banana title is confusing."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear voicemail story, logical events, warm funny ending using the unit's phrases."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear group chat, surprising book choice, satisfying change of mind at the end."
+    }
+   },
+   "c1-32": {
+    "L1": {
+     "v": "fix",
+     "why": "Drone race is a niche setting; heats and propellers are hard to imagine."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Auto-posted bowling clips with names: clear, believable privacy complaint between friends."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Real consent-form moment at a tattoo studio; clear and natural."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Busy pizzeria coworkers debating a delivery app; realistic and clear."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Locked door logic unclear: socks already inside; quarters don't solve it."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear fair report; data misuse leads to a sharp, logical ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Coherent skating story; the camera twist makes a clear point."
+    }
+   },
+   "c1-33": {
+    "L1": {
+     "v": "ok",
+     "why": "Unusual plant, but clear neighbors' moment; believable C1 talk with natural humor."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Real library task, clear helper and visitor, sweet believable payoff."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Common pottery-class problem, clear cause and practical advice; nothing breaks randomly."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Everyone hates hearing their recorded voice; clear, real explanation and humor."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Balloon ride is a known activity; pilot and passenger clear, realistic field landing."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear mystery with planted clues and a warm, logical reveal."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear, touching telescope narrator; ending lands with purpose."
+    }
+   },
+   "c1-34": {
+    "L1": {
+     "v": "ok",
+     "why": "Friends at a game; doubting a fan's weak study is clear and natural."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Puzzle ending (103 from flicker timing) needs a second reading to follow."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Friends in a photo booth teasing about blinking; light, believable humor."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Topic jumps from lemonade to swimming myth, then a random umbrella ending."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Ends with a slapstick gag: the dog runs off with her glove."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear neighbor feud with a logical, ironic payoff about sunlight."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Coherent, gentle story across generations with a meaningful ending."
+    }
+   },
+   "c1-35": {
+    "L1": {
+     "v": "fix",
+     "why": "Forced 'It's a boy' balloon joke; Ruth's question doesn't follow Felix's line."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Unclear who Nils is to Fiona; the 'power' pun feels forced."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Clear salon moment, believable home-haircut disaster, natural humor."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Stopwatch twist is implausible; the ending needs a second reading."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Viral video at a flower stall is believable; clear and useful."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Coherent spooky setup with a funny, logical goat punchline."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear mystery with a fair clue and an intentional open moral ending."
+    }
+   },
+   "c1-36": {
+    "L1": {
+     "v": "fix",
+     "why": "Vendor polling a whole park from a truck is odd; sprinkles ending is unclear."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Clear bookstore coworkers preparing a reading opener; believable, gently funny."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Staff teases a panicked mother; seven-year-old acting like a pretzel critic is forced."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Barge tour guide and crewmate; clear, real situation with believable humor."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Lighthouse tour with the former keeper; clear roles and a natural opening."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear interview; deafness reveal explains the shoulders and gives the story meaning."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Backward timeline is demanding but the friend reveal makes a clear, moving point."
+    }
+   },
+   "c1-37": {
+    "L1": {
+     "v": "ok",
+     "why": "Real delay, a believable bike-share pitch, and a funny, clear ending."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Friend nudging a friend at a language exchange; clear and believable."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Clear backstage emergency; the understudy is pushed to step in under pressure."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Friends before a dentist visit; a relatable flossing confession with a natural twist."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Unclear who they are, odd adult treehouse plan, forced joke; taught phrase misquoted."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear fable about persuasion's hidden costs; the open ending shows the bridge works both ways."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear, relatable travel dilemma with a deliberate open ending."
+    }
+   },
+   "c1-38": {
+    "L1": {
+     "v": "ok",
+     "why": "Clear fitting scene; brother volunteered her; tailor's request is believable and funny."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Coach and boxer review a lost round; natural, clear, useful phrases."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Ranger records volunteer clips; forgetting to record is a small, real moment."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Dev's role is unclear; snow hotel is remote; water joke needs rereading."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Charity car wash thank-you speech cut short by a customer; clear, warm."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear letter about a nervous garden speech; the son's line lands nicely."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Stranded ferry game, untimed great minute; clear, bittersweet, logical ending."
+    }
+   },
+   "c1-39": {
+    "L1": {
+     "v": "ok",
+     "why": "Real playtest meeting; interruption is clear; ending joke lands naturally."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Rare scenic-train setting, confusing 'car', forced toaster joke, odd chef leaving."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Unclear who Naomi is; empty-bus logic shaky; random passport joke ending."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Horse steals apples and opens the lock; silly animal gag."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Sending the page to the printer behind the editor's back is unbelievable."
+    },
+    "S1": {
+     "v": "fix",
+     "why": "Phrases forced awkwardly; Isaac's lines contradict; blink timing confusing."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear, believable tour moment with real facts and a satisfying ending."
+    }
+   },
+   "c1-40": {
+    "L1": {
+     "v": "fix",
+     "why": "Sitcom accident: waving at auction buys a stuffed owl; forced jokes."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Quiz-show champion is remote; host's 'that was my job' answers wrongly."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Escaping octopus punchline is animal slapstick; outside-the-glass ending needs rereading."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Adult skating class, clear relationship, believable encouragement with natural humor."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Twist needs rereading; Hector asking about himself is unrealistic; half-mustache joke."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear, moving science-fiction farewell with consistent logic and meaningful ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear stranded-tour situation; the fisherman's twelve-seat boat resolves it logically."
+    }
+   },
+   "c2-01": {
+    "L1": {
+     "v": "ok",
+     "why": "Early bakery shift, coworker tastes new croissant; natural honest feedback, real humor."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Circus running-order logistics; ordinary adult would never be in this situation."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Brother-judge lobster twist is confusing; ending and title need a second reading."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Dog stealing helmet is a random slapstick interruption."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Repair cafe, clear moment; owner realizes the 'fault' is what she loves."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear arc: bad cabin, no game, real friendship moment, review changes."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Coherent rivalry misunderstanding with a clear, satisfying ironic ending."
+    }
+   },
+   "c2-02": {
+    "L1": {
+     "v": "ok",
+     "why": "Museum coworkers, missing statue, clear and funny resolution with the card."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Believable trip moment; flipped kayak, cancelled hike, natural humor."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "'Got a sec?' makes no sense when trapped together; ambiguous 'car'; vague ending."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Meowing parrot is a forced slapstick joke; scars argument confusing."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Clear audition moment between friends; light, believable humor."
+    },
+    "S1": {
+     "v": "fix",
+     "why": "Injured, seated man somehow has compass she dropped fifty yards away."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Gentle mystery with a quiet, touching, coherent reveal."
+    }
+   },
+   "c2-03": {
+    "L1": {
+     "v": "ok",
+     "why": "Farm visit, bee on collar, believable teasing; clear enough at C2."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Moving day, old neighbor's peace-offering cake, real small-world coincidence, clear."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Film set unfamiliar; extra eating the prop sandwich is slapstick, not real."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Puppet theater job unusual; missing dragon eye stolen by child is random."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Science fair, realistic flaw spotted, natural friendly exit lines."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Coherent compass story; open ending question is deliberate and meaningful."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear dilemma, logical bittersweet ending with emotional point."
+    }
+   },
+   "c2-04": {
+    "L1": {
+     "v": "ok",
+     "why": "Clear family call; grandpa overhearing criticism is a believable, funny moment."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Shipyard is unusual; whose boat is unclear; sawdust-filled paint can is random."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Emergency operator's IT joke and the show-tunes reveal feel forced and unrealistic."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Slapstick gull stealing a sandwich; random animal gag, not a useful moment."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Tea master bringing a sign is a forced joke; the setting is niche."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear mystery with a logical altitude explanation and a satisfying ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Coherent story; the ghostly twist ending is clear and intentional."
+    }
+   },
+   "c2-05": {
+    "L1": {
+     "v": "ok",
+     "why": "Clear friends shopping for an anniversary gift; natural, believable humor."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Friends gaming; fan-made level bought by studio is plausible and clear at C2."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Strangers sharing a sleeper compartment; snoring confession is clear and believable."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Lighting a stove with printouts at a weather station is random and odd."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Sitcom punchline with the uncle standing right behind feels forced."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear dinner disaster; vegetarian twist is set up and ends logically."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Tense race, then a clear reconciliation twist with the shared bakery lease."
+    }
+   },
+   "c2-06": {
+    "L1": {
+     "v": "ok",
+     "why": "Clear workplace problem: careless checklist, honest coworker talk, small real twist."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Believable surf lesson frustration; warm, natural humor; idioms fit the moment."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Animal steals boot, campers panic, their dog did it: random slapstick."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Pilot jokes on tower frequency, unclear cousin reveal; ending needs rereading."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Secret contest entry with only dirt confuses; ending feels forced and unclear."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Group chat mystery builds clearly; quiet, meaningful reveal and resonant ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear rivalry story; ending reveals winning pumpkin grew from Zelda's seed."
+    }
+   },
+   "c2-07": {
+    "L1": {
+     "v": "fix",
+     "why": "Space station is unrelatable; floating tortilla gag; ordinary learners can't picture using this."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Niche chess-arbiter setting; forced twist ending about his own pen needs rereading."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Wedding staff stalling for a late cake; clear, believable, natural humor."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Rainy camping trip and a looping-trail discovery; clear, relatable decision moment."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Zoo coworkers debate a flawed plan; clear workplace pushback with realistic reasons."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear, playful fair mystery; confession and floating-pumpkin ending make sense."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear, moving interview about a cracked bell; ending lands meaningfully."
+    }
+   },
+   "c2-08": {
+    "L1": {
+     "v": "ok",
+     "why": "Common bus-stop complaint; the brother reveal is a believable, clear moment of humor."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "He was just handed the kit but signed an hour ago; the ending confuses."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Realistic gym rule problem, natural banter, a clear and useful offer of help."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "An underwater hotel is a place an ordinary learner will never be."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "A normal garage visit, a believable scam product, and clear, natural dialogue."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear arc: he blames talent and equipment, then learns it was practice."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "A coherent fable with a clear warning, consequence, and a witty, fitting final line."
+    }
+   },
+   "c2-09": {
+    "L1": {
+     "v": "fix",
+     "why": "Slapstick ending: tarp blows away, inflatable dinosaur chases it; random costume gag."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Waving sign is her own shirt reflection; ending needs a second read."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Believable open-mic moment; friend pushes her; name-mispronounced joke is clear."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Leaning cake raining confetti on tuba player 'very loudly' is slapstick, unclear."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Man shouting 'emu' and 'father of invention' line are forced, silly jokes."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear, moving voicemail about restoring grandma's piano; ending image fits."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Logical story, clear turn and satisfying ending; proverbs fit naturally."
+    }
+   },
+   "c2-10": {
+    "L1": {
+     "v": "ok",
+     "why": "Friends at a kite festival; tangled kites are believable, clear and funny."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Crate tips over randomly; 'gave away forty' hayrides and the sign joke are muddled."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Forced slapstick twist: an adult mistakes a golf ball for a mushroom."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Talking robot in a lab is unrelatable; unclear who says 'to coin a phrase'."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Cheese-cave brining is niche; the ending needs expert knowledge to understand."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear, warm ferry diary with a meaningful, gentle ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Feuding neighbors and an address mix-up; the twist is clear and satisfying."
+    }
+   },
+   "c2-11": {
+    "L1": {
+     "v": "fix",
+     "why": "Haunted laundromat and cousin in a bedsheet: slapstick, not a believable everyday scene."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Clear friends' road trip; driving in circles is believable, polite irony fits."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Slapstick elephant ending; lens cap on contradicts photos he just showed."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Adult hums at a window sticker; soup kid gag is random, silly."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Clear honest-feedback moment about homemade product; useful, believable advice follows."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Coherent decades-long story with clear ironic ending about conformity."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear setup and twist; raccoon family forces moving the premiere elsewhere."
+    }
+   },
+   "c2-12": {
+    "L1": {
+     "v": "ok",
+     "why": "Courtyard balcony concert, friend tactfully flags loud bagpipes near a sleeping baby. Clear."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Friend gives honest feedback on a too-hot sauce at a market stall. Believable."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Silly 'fewer holds, fewer falls' logic, forced grape joke and 'holds' pun."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Friend hiding a broken gas gauge since April is implausible; driver would notice."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Coworker honestly says the dalmatian costume looks like a cow. Clear, warm humor."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear story about honest feedback, with a satisfying radio-host reveal at the end."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Map narrator works; the conflict is clear and the ending is sensible and kind."
+    }
+   },
+   "c2-13": {
+    "L1": {
+     "v": "fix",
+     "why": "Audience and roles unclear; 'first official sitting' pun and 'honest glue' joke feel forced."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Volunteers running low on cups; clear, believable, and the costume humor is natural."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Student changed the recipe in class; clear moment with real, light humor."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Guide changes route for volcanic gas; a clear, useful trip moment."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Haunted house worker setting; coworker sleeping in a coffin is slapstick."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Tense, clear line-call dilemma; the open question ending is deliberate and fitting."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Gentle mystery told clearly; the quiet, atmospheric ending works."
+    }
+   },
+   "c2-14": {
+    "L1": {
+     "v": "ok",
+     "why": "Clear rehearsal mix-up; partners talking; the mop joke sounds like real teasing."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Coworkers discuss a passive-aggressive sign; the twist that Bastian wrote it is clear."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Live TV cooking contest is far from ordinary life; flagging stagehands mid-show is unbelievable."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Artist and curator; a clear, believable complaint and a practical, realistic solution."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Running partners; faked shoelace stops; an honest, clear, believable resolution."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear letter to future self; the reveal and change of heart make sense."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear bet, real facts, a meaningful ending about winning feeling small."
+    }
+   },
+   "c2-15": {
+    "L1": {
+     "v": "ok",
+     "why": "Clear jealousy between friends over a cruise raffle; believable, natural ending."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Real haircut mistake; stylist goes quiet, punchline is clear and believable."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Vendor's snarky comment, customer calls it out; natural, warm resolution."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Clerk doubts claim, name check reveals truth; clear and human."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Old grudge aired honestly; missing the bird again is real, gentle humor."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Guide handles a broken clock live; coherent, wry, satisfying ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear review story; shop closing gives touching point and payoff."
+    }
+   },
+   "c2-16": {
+    "L1": {
+     "v": "ok",
+     "why": "Common Canadian ski situation; the puns arise naturally and the moment is clear."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Believable beach crowding; deliberate punning between friends fits the unit."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Random Portuguese ballad and confusing 'He's moved'; the ending needs rereading."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Unprofessional tailor joke to a groom; the slapstick pinned-sleeve ending feels forced."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Relatable forgotten-birthday apology; the joke and the friend's teasing feel natural."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear, funny disaster story with a satisfying ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Touching twist; clear enough that his late wife wrote the earlier notes."
+    }
+   },
+   "c2-17": {
+    "L1": {
+     "v": "ok",
+     "why": "Gym banter; the gray-suit story is clear, real and funny."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Nephew oiled brake pads; believable repair moment, clear cost consequence."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Beginner pot collapsing in class is realistic; light, natural teasing."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Embarrassing overheard complaint at cinema; clear, believable awkward moment."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Unusual trip but clear roles, natural joke, realistic landing instructions."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear escalating misunderstanding; trumpet ending is a fitting comic twist."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Logical race against time, fun rescue, satisfying understated ending."
+    }
+   },
+   "c2-18": {
+    "L1": {
+     "v": "ok",
+     "why": "Normal hobby club, clear request, believable banter about bad painting skills."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Ray splashes script into tank is slapstick; 'madam' and 'star pupil' confuse."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Clear DIY treehouse problems before a party; light, believable humor."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Dog steals sandwich is random slapstick; taught phrase 'cooking' doesn't match line."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Clear planetarium mistake and follow-up offer; believable self-mocking talk."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear ice-rescue story, logical action, satisfying humble ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear found-camera story with meaningful, logical sacrifice at the end."
+    }
+   },
+   "c2-19": {
+    "L1": {
+     "v": "fix",
+     "why": "Canal barge with tiller and locks is rare in North America; jargon, random duck gag."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "'Walked right into that' joke doesn't land; random note ending needs rereading."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Horse eating a glove is slapstick animal-steals-item humor."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Clear coworkers, believable insensitive joke, real apology, natural work interruption."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Sincere apology undercut by forced gag: a south-pointing lost-and-found compass."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear sci-fi setup; AI misreads banter instruction, logical dark twist ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear, believable dilemma; open ending is purposeful and invites reader response."
+    }
+   },
+   "c2-20": {
+    "L1": {
+     "v": "ok",
+     "why": "Real platform, relatable delay, clear joke and natural, witty reaction."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Accidental catalog-wave bid is a sitcom gag; 'wasted on furniture' is confusing."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Clear artist-client moment, real reference explained, believable light ending."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Niche dubbing setting; roles unclear at once; forced 'recorded our argument' gag."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Telling jokes to a plant is silly; joke never heard; phrase barely fits."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear restaurant story; etymology payoff explains the pun and ties up neatly."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Coherent mystery with a warm, logical reveal about learning humor."
+    }
+   },
+   "c2-21": {
+    "L1": {
+     "v": "ok",
+     "why": "Editor and reviewer before print; calling a memoir's author a fraud is a real risk."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Coffee plantation is unfamiliar; unclear if they are reading or listening while picking."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Translator happening to sit beside her is a forced coincidence punchline."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Train 'dining car' uses the confusing sense of car; torn page is odd."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Accidental on-air gag feels forced; a radio studio is not everyday life."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear voicemail; the blackout logically resolves the ending argument."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Reverse timeline is clearly signaled; the ending explains why Luz read aloud."
+    }
+   },
+   "c2-22": {
+    "L1": {
+     "v": "ok",
+     "why": "Clear studio moment: a lighting bug becomes a feature. Believable, natural talk."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Late call about a friend's film score; clear conflict with the director, natural humor."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Friend films a relay; clear reactions to his edit, and a kind choice at the end."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Casting praise contradicts itself; understudy cuts a speech mid-show; playwright ending is unclear."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Honest feedback on a friend's stop-motion short; the phrases fit naturally."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Warm, coherent radio story with a clear, funny punchline about the bees."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Tense build-up, logical twist: card full two seconds early, no second chance."
+    }
+   },
+   "c2-23": {
+    "L1": {
+     "v": "fix",
+     "why": "Niche drone-race setting; 'she' means pilot and drone; crash-into-net punchline feels forced."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Clear camp tradition; director cheating early is a believable, human workplace joke."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Torn last page and cryptic final line are random; ending needs second reading."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Open window soaking the passenger is slapstick; forced joke ending."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Subtitle accusation comes from nowhere; line doesn't follow from the previous one."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear mystery, logical reveal, touching ending that fits the theme."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear suspense, believable owl explanation, honest and funny final twist."
+    }
+   },
+   "c2-24": {
+    "L1": {
+     "v": "fix",
+     "why": "Malik's 'only because it's faithful' logic is confusing; the scarf twist needs rereading."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "A documentary changing how the goal was scored makes no sense; coincidence ending feels forced."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Clear kitchen moment, believable grandmother surprise, natural humor real coworkers would use."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Strangers making a six-month deal for 'our next cleaning' is unbelievable."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Snack-cabinet twist is a random gag; the 390 code logic feels forced."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear, accurate story with a satisfying point about generations finishing the journey."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear, moving letter to future self; the ending fits and has a point."
+    }
+   },
+   "c2-25": {
+    "L1": {
+     "v": "fix",
+     "why": "Who is 'her'? Lens unclear; cutting 'rocks' ending needs second reading."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Friends discussing nephew's show; clear, believable, light real humor about borrowed mic."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Snow hotel, melting ice cello, frozen pen: far from ordinary life."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Being a quiz show contestant is rare; contrived final-question twist."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Clock starts early: forced joke, abrupt confusing ending, unclear relationship."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear fable; judge learns patience; logical, meaningful ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear, funny local news story; missing snail ending works."
+    }
+   },
+   "c2-26": {
+    "L1": {
+     "v": "ok",
+     "why": "Clear festival moment; judge asks the secret, cook explains browning with natural humor."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Believable photo booth chat about mirror images; clear, kind, realistic humor."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Common ER triage frustration, clear roles, the analogy fits, and the ending explains the order."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Snowbound hut survival is unusual; the fuel-canister ending is unclear and needs rereading."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Normal bowling night, clear advice, with a natural teasing ending about the nephew."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear pottery struggle; the reversed left-handed wheel twist logically explains everything."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear, interesting job interview with a logical, funny ending about the thrown bag."
+    }
+   },
+   "c2-27": {
+    "L1": {
+     "v": "ok",
+     "why": "Real sleep study; clear patient-technician moment, natural and useful phrases."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Space station; ordinary adults will never be in this situation."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Film-set owl; unrelatable setting, plus a slapstick bird-shredding joke."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Driver and gas station attendant; believable desert advice, light real humor."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Clear fair moment; grower refuses to judge wild mushrooms, natural and useful."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear family dilemma, logical choice, moving and meaningful ending."
+    },
+    "S2": {
+     "v": "fix",
+     "why": "Unresolved ending; keeping the prizes forever is odd, so the point is unclear."
+    }
+   },
+   "c2-28": {
+    "L1": {
+     "v": "fix",
+     "why": "Niche chess French joke; 'un-resign' is forced; learners need special knowledge to follow."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Clear parade rules dispute with older drummers; believable, gently funny ending."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Family call, gluten mix-up, believable niece correction; screen-share ending lands clearly."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Clear farm tour moment; natural questions and answers; light, realistic humor."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "'Bitter enough to argue back' is a forced joke; batch twist needs rereading."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clever key narrator; twist about Abena is clear and satisfying."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear neighbor feud with a touching, logical farewell ending."
+    }
+   },
+   "c2-29": {
+    "L1": {
+     "v": "fix",
+     "why": "Landmark-on-left navigation is illogical; the circling joke needs a second reading."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Backwards-helmet punchline is a forced slapstick gag; no real adult does this."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Zoo kitchen feeding meerkats is far from ordinary life; escaping-cricket slapstick ending."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Clear, believable cold bus-stop moment; the full-bus ending is real and relatable."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Clear vendor-customer moment; melting rolled ice cream and a discount are believable."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear mystery, logical explanation, satisfying twist about the shortcut and the policy."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Coherent story; the reveal explains Alma's behavior and the guide's care."
+    }
+   },
+   "c2-30": {
+    "L1": {
+     "v": "fix",
+     "why": "Game jargon (wipe, tail swipe) is unclear; formal panel phrases used as forced joke."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Clear farm disagreement about frost and picking; humor feels natural and real."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Clear gym misunderstanding about colors; fits 'cross purposes' well and is believable."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "TV contest setting is remote; dropped tart is slapstick; phrase use feels forced."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Backstage comedy club is uncommon; cat locking him in bathroom is silly."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear, tense rescue story with logical clues and a meaningful ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear lost-camera mystery; the cat photos lead neatly to a satisfying ending."
+    }
+   },
+   "c2-31": {
+    "L1": {
+     "v": "ok",
+     "why": "Believable club moment, clear joke about the setter, natural banter."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Clear tour moment; the guide jumping at a steam vent is believable."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Real festival dispute; the judge twist is clear and funny."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Adult mistakes her own reflection for 'a guy waving'; slapstick, not believable."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Leaky tent and weather debate: a clear, real camping moment."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear story with a meaningful ending about fairness and kindness."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Logical, moving discovery; the ending clearly resolves the privacy debate."
+    }
+   },
+   "c2-32": {
+    "L1": {
+     "v": "fix",
+     "why": "Unclear chalkboard task; kazoo/'early' punchline is forced and needs rereading."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Jumps from memories box to friendship plan; lines don't follow naturally."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Robot lab is unfamiliar; robot stuck mid-bow is slapstick."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Normal repair cafe, believable chat about cheap appliances, clear ending."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Real marathon scene; costume runners and grabbed cups are believable humor."
+    },
+    "S1": {
+     "v": "fix",
+     "why": "Dog changing timing with their routine is illogical; 'left-pawed' ending is odd."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear misunderstanding with a logical funny result: blank bid sheets."
+    }
+   },
+   "c2-33": {
+    "L1": {
+     "v": "ok",
+     "why": "Paramedics rehearse a hearing speech; clear stakes, natural interruption by a call."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Random planetarium joke; front-row icing ending is forced and confusing."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Friends debate a kayak detour; believable, clear, natural ending."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Surf coaching moment, clear advice, natural humor, believable wave ending."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Clear safety-versus-money argument on a fishing boat; realistic and useful."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Coherent dilemma, logical choice, meaningful ending with the old tape."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear coming-of-age story; refusing the money pays off the bike setup."
+    }
+   },
+   "c2-34": {
+    "L1": {
+     "v": "fix",
+     "why": "Lawnmower punchline is a forced joke; 'those headlights are his' needs rereading."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Alaska-style cruise excursion choice; clear argument, believable fog ending."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Debate-club interruption mid-service is unreal; best man stealing tray is slapstick."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Unclear who plays cello; leaf blower at 8 p.m. is a staged gag."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "'Proves my point' reply is strained; fake 'after' picture ending confuses."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear paradox: prevented wrecks leave no proof; coherent, satisfying ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear sibling kitchen mishap; smoke alarm and early guests make a logical ending."
+    }
+   },
+   "c2-35": {
+    "L1": {
+     "v": "fix",
+     "why": "Circus band debate is remote from life; random cymbal crash is a slapstick gag."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Ending is a forced pun on 'sit with that'; the wet rail is random."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Lantern going out is a spooky gag; the ending needs a second reading."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Clear workshop disagreement, a real argument, natural concession and a believable ending."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Underwater hotel is unimaginable for ordinary adults; the staring grouper is a forced joke."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Coherent mystery; the twist explains the refusal and the sticker logically."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear sci-fi dilemma; the open ending is deliberate and thought-provoking."
+    }
+   },
+   "c2-36": {
+    "L1": {
+     "v": "ok",
+     "why": "Clear artist-client commission talk at an opening; the fountain humor feels natural."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Remote weather station; the 'mugs' joke is unexplained and needs a second reading."
+    },
+    "L3": {
+     "v": "fix",
+     "why": "Film shoot lowering a museum whale: unrelatable, roles unclear, forced fish joke."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Community theater costume deposit; the glitter humor is believable and clear."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Control tower fox standoff is unrelatable; negotiation phrase 'anchor' is misused here."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Playful pie mystery, logical clues, and the punchline ending lands clearly."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Believable neighbor conflict with a clear, touching reveal at the end."
+    }
+   },
+   "c2-37": {
+    "L1": {
+     "v": "ok",
+     "why": "Real market haggling; natural humor; the cousin twist is clear at once."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Negotiation phrases forced into an elevator; puns; scary cliffhanger ending feels unresolved."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Friends camping trade favors for shade; believable banter, clear deal."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Cable car relay-team merger is confusing; recess joke forced; unclear situation."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Owner 'walks away' from vet over strawberries; tortoise steals salad, slapstick."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear puzzle contest, consistent logic, ironic ending with a point."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Long rivalry with a moving twist that reframes the conflict meaningfully."
+    }
+   },
+   "c2-38": {
+    "L1": {
+     "v": "fix",
+     "why": "Who 'she' is stays unclear; the reserved-tag twist and six-way tasting need rereading."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Unclear relationship; elephants-on-road ending is random and needs a second reading."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Strangers sharing a sleeper negotiate clearly; believable, unresolved but clear ending."
+    },
+    "L4": {
+     "v": "ok",
+     "why": "Clear booking negotiation; payment plan is realistic, and the humor sounds natural."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "'Lighting guy' twist was never said earlier; forced joke, and the actor acts childishly."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear, charming story; the negotiation fits, and the ending image lands."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Believable roommate chat; the quiet ending has a clear emotional point."
+    }
+   },
+   "c2-39": {
+    "L1": {
+     "v": "ok",
+     "why": "Marathon official hears a cheating report; clear roles, natural overpass joke."
+    },
+    "L2": {
+     "v": "ok",
+     "why": "Perfume shop customer avoids his ex's scent; believable, warm humor."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Mechanic finds the real need behind a costly repair; clear, useful."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Haunted house workers, confusing 'kid in wedding dress', random spooky ending."
+    },
+    "L5": {
+     "v": "ok",
+     "why": "Bakers solve a broken proofing cabinet; clear, real workplace problem."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Grandpa settles a lightning argument with facts; logical, satisfying ending."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear, moving voicemail about a garden dispute and a goodbye."
+    }
+   },
+   "c2-40": {
+    "L1": {
+     "v": "fix",
+     "why": "Puppet 'business partner' growling is a forced joke; the niche dragon-puppet deal is hard to picture."
+    },
+    "L2": {
+     "v": "fix",
+     "why": "Shipping a piano by ferry in a storm is unrelatable; rude moose, seasick piano are silly."
+    },
+    "L3": {
+     "v": "ok",
+     "why": "Coworkers agreeing on a stray dog's care: clear, believable, with gentle real humor."
+    },
+    "L4": {
+     "v": "fix",
+     "why": "Cheese cave is remote; the knocking, hollow-wheel moment is unclear on one listen."
+    },
+    "L5": {
+     "v": "fix",
+     "why": "Robot stealing marshmallows is slapstick; the ending gag undercuts the agreement."
+    },
+    "S1": {
+     "v": "ok",
+     "why": "Clear fable: the children's simple rope solution beats the adults' arguing. Clear point."
+    },
+    "S2": {
+     "v": "ok",
+     "why": "Clear, moving dilemma about loyalty versus money; the open ending invites reflection."
+    }
+   }
+  }
+ },
+ "errors": [],
+ "usd": 5.855,
+ "el_chars": 0,
+ "updated": 1798241004.2489338,
+ "finished": 1798241004.2488978
+}
