@@ -1,0 +1,167 @@
+{
+ "run": "remix-blind-2",
+ "request": {
+  "run": "remix-blind-2",
+  "steps": [
+   "blind"
+  ],
+  "max_usd": 8,
+  "live": true,
+  "batch_ids": {
+   "blind": "msgbatch_01N5tPFxGP5ZYbkPqMbL8YW2"
+  }
+ },
+ "started": 1798192891.1311526,
+ "steps": {
+  "batches": {
+   "blind": "msgbatch_01N5tPFxGP5ZYbkPqMbL8YW2"
+  },
+  "blind": {
+   "questions": 12736,
+   "disagree": 70,
+   "fixed": 42,
+   "examples": [
+    {
+     "path": "lessons.3.q.0.o",
+     "context": "SCENE Asha: Water, please! Where's the finish? Is it near here? / Freya: Yes, two minutes. / Asha: Two minutes? Great! I can walk! / Freya: Two minutes by car. It's two kilometers. / Asha: Two kilometers? Okay. Can I have two waters, please?",
+     "question": "What will Asha do next?",
+     "options_first_is_the_key": [
+      "Go two more kilometers to the finish",
+      "Get to the finish in two minutes",
+      "Go to the finish in Freya's car"
+     ],
+     "blind_answer": "B"
+    },
+    {
+     "path": "lessons.0.x.next.o",
+     "context": "SCENE Carmen: Karl, before you go on stage, can I talk to you? I owe you an apology. / Karl: Now? The curtain goes up in four minutes, Carmen. / Carmen: I know. Yesterday I laughed when you fell down the stairs. I didn't mean to upset you. / Karl: I wasn't upset. I was embarrassed. My mom was sitting in the third row. / Carmen: Then I owe her an apology too. Also, your fake mustache is upside down. / Karl: Great. Now I'm upset.",
+     "question": "What really happens after line 2? Karl says the curtain goes up in four minutes. What will Carmen probably do?",
+     "options_first_is_the_key": [
+      "Quickly explain why she's sorry",
+      "Wait and talk to him after the show",
+      "Ask him to help her move the stairs"
+     ],
+     "blind_answer": "A"
+    },
+    {
+     "path": "story.0.q.1.o",
+     "context": "STORY Thwack. Farah slapped the wet clay onto the wheel, and her younger cousin Jae winced at the splash.\n\nFor eleven years, every teapot in her little shop had started the same way: a bucket, a shovel and a quiet bend in the river behind the old mill. The clay there was smooth and red, and it cost nothing.\n\nThat spring, a hotel ordered two hundred teapots. It was the biggest order Farah had ever had. Jae did the math on a napkin and whistled.\n\nThen they went to the river. The bend had changed. Part of the bank had collapsed into the water, and the little holes where kingfishers nested were gone.\n\n\"Other potters dig here too,\" Jae said. \"It's easy to shift the blame.\"\n\n\"Maybe. But I've dug here longer than anyone,\" Farah said. \"The onus is on me first.\"\n\nJae argued that one shop stopping was a drop in the ocean, unless the others stopped too. Farah agreed. That was exactly the point. Somebody had to lead by example, and the long-term consequences of doing nothing could be a river with no bend at all.\n\nSo she ordered clay from a supplier three hundred miles away. It arrived gray, stiff and expensive. Each teapot now cost her twice as much to make.\n\nShe called the hotel. They wouldn't pay more. Within a few days, they had found another potter.\n\nJae still has the napkin with the numbers on it. Farah has the river.",
+     "question": "How does Jae probably feel at the end?",
+     "options_first_is_the_key": [
+      "Still regretful about the money they could have made",
+      "Relieved that the big order was canceled",
+      "Annoyed that the new clay arrived late"
+     ],
+     "blind_answer": "X"
+    },
+    {
+     "path": "lessons.4.q.5.o",
+     "context": "",
+     "question": "Best thing to say or write: It's late at the community garden, and you've planted everything you can. A friend asks if you're staying. You say:",
+     "options_first_is_the_key": [
+      "No, I'm calling it a day.",
+      "No, I'm calling the day.",
+      "Yes, I'm calling it a day."
+     ],
+     "blind_answer": "B"
+    },
+    {
+     "path": "lessons.0.x.next.o",
+     "context": "SCENE Yusuf: Did you see that? Clean drop-in, first try. I'm doing the big bowl next. / Sora: It was clean. I'd be inclined to think the bowl can wait until you've done that ten more times, though. / Yusuf: Ten? Sora, I've got momentum. / Sora: It strikes me that you've also got one shoelace untied and a twelve-year-old filming you. / Yusuf: She's filming? Okay. Nine more times, then.",
+     "question": "What really happens after line 2? How will Yusuf react to Sora's advice?",
+     "options_first_is_the_key": [
+      "He argues that he has momentum",
+      "He agrees right away and packs up",
+      "He asks Sora to try the bowl first"
+     ],
+     "blind_answer": "X"
+    },
+    {
+     "path": "lessons.2.x.lie.o",
+     "context": "SCENE Hazel: Cameras ready? There are giraffes on the left. / Stefan: Wow! My wife will love these photos. We're here on holiday for two weeks. / Hazel: Nice. Where are you going after the safari? / Stefan: To the coast. Could you recommend a good beach? / Hazel: Sure, but first, don't move. Look behind you, slowly. / Stefan: I only see a big gray rock. Oh. The rock has ears.",
+     "question": "Which statement is FALSE?",
+     "options_first_is_the_key": [
+      "Hazel recommends a beach on the coast",
+      "Stefan is on holiday for two weeks",
+      "Stefan wants to go to the coast after the safari"
+     ],
+     "blind_answer": "AC"
+    },
+    {
+     "path": "lessons.3.q.2.o",
+     "context": "SCENE Farid: Excuse me. My bed is made of ice! Is that normal? / Rafael: Yes, sir, it's a snow hotel. But you get a very warm sleeping bag. / Farid: Okay... Do you sleep here too? / Rafael: No way! On weekdays, I build new snow rooms. At night, I go home to my warm apartment. / Farid: Do guests ever run away in the night? / Rafael: Once or twice a week. They usually go to the warm hotel across the road!",
+     "question": "\"Once or twice a week\" does NOT mean:",
+     "options_first_is_the_key": [
+      "every single day",
+      "one or two times each week",
+      "sometimes, but not every day"
+     ],
+     "blind_answer": "AC"
+    },
+    {
+     "path": "lessons.3.q.7.o",
+     "context": "",
+     "question": "Complete: ___? I think the stage design matters more than the posters right now.",
+     "options_first_is_the_key": [
+      "Could we revisit the priorities",
+      "If it were up to me",
+      "I'd be glad to help with that"
+     ],
+     "blind_answer": "C"
+    },
+    {
+     "path": "lessons.0.q.2.o",
+     "context": "SCENE Oscar: Okay, moment of truth. Cardamom and black pepper croissant. Be brutal. / Amina: How can I put this? It's... memorable. In the way a sneeze is memorable. / Oscar: So you hate it. / Amina: I mean, it's not like I spat it out. The pepper just ambushes you halfway through. / Oscar: Well, that's awkward, because I already printed two hundred labels for it. / Amina: At three in the morning? Oscar, you need a hobby that doesn't involve a printer.",
+     "question": "In \"I mean, it's not like I spat it out,\" what is Amina NOT saying?",
+     "options_first_is_the_key": [
+      "That the croissant was a total disaster",
+      "That the croissant was at least edible",
+      "That her criticism has its limits"
+     ],
+     "blind_answer": "C"
+    },
+    {
+     "path": "lessons.3.q.5.o",
+     "context": "",
+     "question": "Best thing to say or write: Your phone won't charge with your cable, but it charges fine with your friend's cable. You say:",
+     "options_first_is_the_key": [
+      "That rules out the phone. It must be my cable.",
+      "That rules out the cable. It must be my phone.",
+      "That rule out the phone. It must be my cable."
+     ],
+     "blind_answer": "A"
+    },
+    {
+     "path": "lessons.1.x.lie.o",
+     "context": "SCENE Goran: Two more hikers just knocked. There's one bunk left, so I'm thinking we auction it. / Arturo: Auction a bed in a blizzard? Honestly, Goran, that's morally questionable. / Goran: It's just supply and demand. Hotels raise their prices on holidays. / Arturo: Hotels aren't the only shelter for ten miles around. We are. It raises serious questions about what this hut is actually for. / Goran: Fine. They can share it, then. Although one of them is about six foot five. / Arturo: Then he gets the bunk, and you get the floor by the stove.",
+     "question": "Which statement is FALSE?",
+     "options_first_is_the_key": [
+      "Goran's first idea is to let the hikers share the bunk",
+      "Two hikers arrive when only one bunk is left",
+      "Arturo suggests Goran sleep on the floor by the stove"
+     ],
+     "blind_answer": "AC"
+    },
+    {
+     "path": "lessons.1.q.5.o",
+     "context": "",
+     "question": "Best thing to say or write: Introducing your cousin, a dentist, you say she \"really knows the drill,\" and realize the joke a second too late. You add:",
+     "options_first_is_the_key": [
+      "No pun intended.",
+      "Pun very much intended.",
+      "I see what you did there."
+     ],
+     "blind_answer": "A"
+    }
+   ]
+  },
+  "blind_to_app": 42
+ },
+ "errors": [
+  "blind c1-02: not readable"
+ ],
+ "usd": 2.422,
+ "el_chars": 0,
+ "updated": 1798192985.965738,
+ "finished": 1798192985.965729
+}
