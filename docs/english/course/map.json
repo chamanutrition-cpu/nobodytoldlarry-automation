@@ -1511,7 +1511,7 @@
       {
        "id": "b1-36",
        "t": "Should I Move Abroad?",
-       "d": "Ana gets a job offer in another country and must make a big decision.",
+       "d": "A laugh on a first song, rain over red coffee cherries, a cold lake race: learn to talk your way through tough choices.",
        "goal": "I can talk through a difficult decision and ask for advice.",
        "skills": [
         "Describing a dilemma",
@@ -1537,7 +1537,7 @@
       {
        "id": "b1-37",
        "t": "City or Countryside?",
-       "d": "Peter and his friends have a lively debate about where it's best to live.",
+       "d": "Sharks, a stuck ski lift, lucky socks and a soup with nowhere to go: say what you think and still keep the peace.",
        "goal": "I can give and defend my opinion in a friendly discussion.",
        "skills": [
         "Giving a clear opinion",
@@ -1563,7 +1563,7 @@
       {
        "id": "b1-38",
        "t": "Did You Hear?",
-       "d": "Rosa hears surprising news at work and isn't sure what to believe.",
+       "d": "A clock that rings at the wrong moment, a box hidden under a bike seat, a stranger in row three: learn to pass on news, keep secrets, and doubt a rumor.",
        "goal": "I can pass on news and report what other people said.",
        "skills": [
         "Introducing news you heard",
@@ -1589,7 +1589,7 @@
       {
        "id": "b1-39",
        "t": "My Five-Year Plan",
-       "d": "Jamal sets clear goals for his career and personal life.",
+       "d": "Five small adventures, from a canal barge to a wobbly treehouse, where big plans run into small problems.",
        "goal": "I can describe my future goals and how I plan to reach them.",
        "skills": [
         "Stating a long-term goal",
@@ -1615,7 +1615,7 @@
       {
        "id": "b1-40",
        "t": "Maya's Big Presentation",
-       "d": "Maya, now confident on her team, presents a year of progress to the company.",
+       "d": "A melting hotel, a border bus, a balloon that lands too soon: speak to any group with confidence.",
        "goal": "I can give a short presentation and answer questions with confidence.",
        "skills": [
         "Opening a presentation",
@@ -1652,7 +1652,7 @@
       {
        "id": "b2-01",
        "t": "First Impressions",
-       "d": "Lena moves into a shared flat and can't work out her quiet new flatmate, Jonas, until a late-night chat changes everything.",
+       "d": "A runner who keeps turning back, a stranger who hums to bees, and a haircut that goes wrong: how good are you at reading people?",
        "goal": "I can describe and speculate about people's personalities and explain how my impression of someone changed.",
        "skills": [
         "Describe personality with precise adjectives",
@@ -1678,7 +1678,7 @@
       {
        "id": "b2-02",
        "t": "If Only I'd Spoken",
-       "d": "Daniel never told his best friend he was hurt before she moved away, and now he wonders whether to reach out.",
+       "d": "A surf beach, a smoking volcano, a very smelly science fair, a pumpkin field and one awkward video call: five places where people wish they could rewind.",
        "goal": "I can express regrets and wishes about the past and present and talk about moving on.",
        "skills": [
         "Express regret about past actions with wish + past perfect",
@@ -1704,7 +1704,7 @@
       {
        "id": "b2-03",
        "t": "Mixed Signals",
-       "d": "Priya's new friend Arjun cancels plans twice and goes quiet, and she tries to work out what's really going on.",
+       "d": "A cake at a pie contest, a cheese sold behind someone's back and a walkout at a comedy club: what really happened, and what does it mean?",
        "goal": "I can speculate about the reasons for someone's past behaviour and ask where I stand without jumping to conclusions.",
        "skills": [
         "Speculate about past events with must have and might have",
@@ -1730,7 +1730,7 @@
       {
        "id": "b2-04",
        "t": "Setting Boundaries",
-       "d": "Tom\u00e1s loves his younger brother, but after one too many last-minute requests, he decides it's time for an honest talk.",
+       "d": "A leaking tent, a sweaty chicken suit, and a pin that won't fall: learn to say no without burning bridges.",
        "goal": "I can politely but firmly set limits with family or friends and suggest a fair compromise.",
        "skills": [
         "Say what you would rather someone did or didn't do",
@@ -1756,7 +1756,7 @@
       {
        "id": "b2-05",
        "t": "The Wedding Speech",
-       "d": "Amara is asked to give a speech at her oldest friend's wedding and has one week to write something funny and moving.",
+       "d": "A tortoise that walks into kitchens, a 71-year-old on the hardest wall, and a toast that keeps getting cut: learn to talk warmly about the people in your life.",
        "goal": "I can give a short, warm personal speech that introduces and praises someone.",
        "skills": [
         "Introduce yourself to a mixed audience",
@@ -1788,7 +1788,7 @@
       {
        "id": "b2-06",
        "t": "Culture Shock",
-       "d": "Kenji relocates for work and finds that greetings, queues and office habits are all different from what he's used to.",
+       "d": "Ice baths, flying backpacks and a very offended dumpling seller: what do you do when the local rules catch you by surprise?",
        "goal": "I can talk about adapting to a new culture and describe what still feels strange.",
        "skills": [
         "Contrast be used to and get used to",
@@ -1814,7 +1814,7 @@
       {
        "id": "b2-07",
        "t": "Festival Season",
-       "d": "Sofia visits a small town during its famous summer harvest festival and records a video guide for her followers.",
+       "d": "Cheese races, haunted bells, pumpkin boats and a party on Mars: talk about festivals like you've been to every one.",
        "goal": "I can describe a local festival or tradition, including its history and how it is celebrated.",
        "skills": [
         "Describe events with the present passive",
@@ -1840,7 +1840,7 @@
       {
        "id": "b2-08",
        "t": "Dinner Guest Etiquette",
-       "d": "Malik is invited to his manager's family home for dinner and worries about every small detail of how to behave.",
+       "d": "A wedding cake in the freezer, a tortilla floating in space and a scream you should never insult: the unwritten rules of being a good guest, almost anywhere.",
        "goal": "I can ask about and follow social expectations as a guest and recover from a small mistake.",
        "skills": [
         "Ask what is expected with be supposed to",
@@ -1866,7 +1866,7 @@
       {
        "id": "b2-09",
        "t": "Lost in Translation",
-       "d": "In\u00eas keeps getting confused by her colleagues' expressions until she starts a notebook of idioms, with funny results.",
+       "d": "A coat at a summer audition, a bear with a sore head, and a paper moon that lands in row three: words rarely mean exactly what they say.",
        "goal": "I can ask about and explain idioms and handle misunderstandings caused by language.",
        "skills": [
         "Recognise idioms in context",
@@ -1892,7 +1892,7 @@
       {
        "id": "b2-10",
        "t": "Old Ways, New Ways",
-       "d": "Rosa and her grandson Mateo disagree over whether the family's old Sunday traditions are still worth keeping.",
+       "d": "A turtle at the window, a storm at sea, a stuck elevator: talk about how life used to be and what's worth keeping.",
        "goal": "I can compare past and present customs and discuss which traditions are worth keeping.",
        "skills": [
         "Describe past habits with would",
@@ -1924,7 +1924,7 @@
       {
        "id": "b2-11",
        "t": "Breaking News",
-       "d": "Ravi, a trainee local reporter, has to go live for the first time when a storm floods the town centre.",
+       "d": "A fox with a shoe habit, a honking oven and a goose that rides the bus: learn to report news that nobody's sure about yet.",
        "goal": "I can report events clearly and cautiously when the facts are still uncertain.",
        "skills": [
         "Report facts with impersonal passives",
@@ -1950,7 +1950,7 @@
       {
        "id": "b2-12",
        "t": "Fake or Fact?",
-       "d": "Chloe's uncle shares a shocking story in the family chat, and she has to check it without starting an argument.",
+       "d": "A pirate map, a frog that never sleeps and a maze legend: learn to doubt, check and question before you fall for it.",
        "goal": "I can question doubtful information politely and explain why a story might be false.",
        "skills": [
         "Express doubt about a claim",
@@ -1976,7 +1976,7 @@
       {
        "id": "b2-13",
        "t": "Going Viral",
-       "d": "Omar posts a simple cooking video from his tiny kitchen, wakes up to a million views, and struggles with sudden attention.",
+       "d": "A fox on the runway, a whale hung upside down and a mushroom nobody trusts: what really happens when the internet suddenly notices you?",
        "goal": "I can tell a detailed story about a sudden change using a range of past tenses.",
        "skills": [
         "Set the scene with past perfect continuous",
@@ -2002,7 +2002,7 @@
       {
        "id": "b2-14",
        "t": "Worth Watching?",
-       "d": "Hana starts a short weekly review slot on a community radio show and has to say what she really thought of a much-hyped film.",
+       "d": "Snowed-in strangers, a gasping passenger on a sleeper train and a bar of soap that turns the wrong color: learn to review anything honestly.",
        "goal": "I can give a balanced, detailed review of a film, book or show.",
        "skills": [
         "Describe plot without spoilers",
@@ -2028,7 +2028,7 @@
       {
        "id": "b2-15",
        "t": "The Podcast Guest",
-       "d": "Felix, who builds tiny furniture as a hobby, is invited onto a popular hobby podcast and tries not to freeze.",
+       "d": "A runaway octopus, a pickle-flavored bet and a chess player who reads hands: learn to sound great whenever someone hands you the microphone.",
        "goal": "I can take part in an interview, answering questions at length and asking questions back.",
        "skills": [
         "Open an interview naturally",
@@ -2060,7 +2060,7 @@
       {
        "id": "b2-16",
        "t": "The Career Change",
-       "d": "After ten years as an accountant, Nadia secretly trains as a pastry chef and now must decide whether to quit.",
+       "d": "Barges, rooftop movies and a plant that smells like socks: talk about big leaps, second chances and the lives we almost lived.",
        "goal": "I can discuss a major career decision, imagining different paths and their consequences.",
        "skills": [
         "Imagine alternative pasts with mixed conditionals",
@@ -2086,7 +2086,7 @@
       {
        "id": "b2-17",
        "t": "Asking for a Raise",
-       "d": "Ben has quietly taken on two people's work for a year and finally books a meeting with his manager to ask for more pay.",
+       "d": "Ten phrases that help you get paid what you're worth, tested at a karaoke bar, a swimming race and a muddy dog park.",
        "goal": "I can make a polite, evidence-based case for a pay rise and respond to the answer.",
        "skills": [
         "Open a sensitive topic tentatively",
@@ -2112,7 +2112,7 @@
       {
        "id": "b2-18",
        "t": "Networking Night",
-       "d": "Yuki hates small talk but forces herself to attend an industry evening, where one conversation leads somewhere unexpected.",
+       "d": "A cake at a border checkpoint, a stove with a name, a mug that went missing: learn to start, keep going and end a conversation with anyone, anywhere.",
        "goal": "I can start, keep going and politely end professional conversations with new contacts.",
        "skills": [
         "Open a conversation with a stranger",
@@ -2138,7 +2138,7 @@
       {
        "id": "b2-19",
        "t": "The Difficult Colleague",
-       "d": "Carlos discovers his teammate presented Carlos's idea as her own, and he must handle it without damaging the team.",
+       "d": "A wooden train with a secret, a dragon that won't stop melting, and a bowling nickname that might become a legend.",
        "goal": "I can raise a conflict with a colleague professionally and report what happened accurately.",
        "skills": [
         "Report events with verbs like admit, deny and insist",
@@ -2164,7 +2164,7 @@
       {
        "id": "b2-20",
        "t": "Performance Review",
-       "d": "Aisha prepares for her first annual review, determined to discuss both her mistakes and her ambitions honestly.",
+       "d": "A pink shirt, a balloon landing in a pumpkin field and a dog in the photo: talk about how things went and what comes next.",
        "goal": "I can discuss my performance, accept feedback constructively and agree on goals.",
        "skills": [
         "Reflect on achievements",
