@@ -1,0 +1,48 @@
+{
+ "run": "remix-audio-2",
+ "request": {
+  "run": "remix-audio-2",
+  "steps": [
+   "remix_apply",
+   "phrases"
+  ],
+  "tts_model": "eleven_v4_turbo",
+  "tts_parallel": 10,
+  "max_minutes": 240,
+  "checkpoint": true
+ },
+ "started": 1798172809.2504938,
+ "steps": {
+  "remix_apply": {
+   "a1-01": "115 clips",
+   "a1-02": "91 clips",
+   "a1-03": "105 clips",
+   "a1-04": "104 clips",
+   "a1-05": "96 clips",
+   "a1-06": "98 clips",
+   "a1-07": "109 clips",
+   "a1-08": "102 clips",
+   "a1-09": "97 clips",
+   "a1-10": "102 clips",
+   "a1-11": "101 clips",
+   "a1-12": "106 clips",
+   "a1-13": "87 clips",
+   "a1-14": "105 clips",
+   "a1-15": "106 clips",
+   "a1-16": "109 clips",
+   "a1-17": "95 clips",
+   "a1-18": "108 clips",
+   "a1-19": "93 clips",
+   "a1-20": "110 clips",
+   "a2-01": "110 clips",
+   "a2-02": "110 clips",
+   "a2-03": "111 clips",
+   "a2-04": "115 clips",
+   "a2-05": "110 clips"
+  }
+ },
+ "errors": [],
+ "usd": 0.0,
+ "el_chars": 96356,
+ "updated": 1798172981.6764925
+}

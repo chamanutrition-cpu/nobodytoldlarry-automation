@@ -10,7 +10,7 @@
       {
        "id": "a2-01",
        "t": "My Daily Routine",
-       "d": "Lena, a nurse, starts a new early shift and tells Banty how her days change.",
+       "d": "Ice cream at seven in the morning, a bed made of ice, and a plant taller than a house.",
        "goal": "I can describe my typical day and ask others about their routines.",
        "skills": [
         "Say what time you do daily activities",
@@ -36,7 +36,7 @@
       {
        "id": "a2-02",
        "t": "Right Now",
-       "d": "Omar is stuck at a bus stop in the rain and calls his sister to explain why he's late.",
+       "d": "A bus that hides in plain sight, an otter making dinner, and a car wash with an open window: talk about what's happening right now.",
        "goal": "I can say what I and other people are doing now or around this time.",
        "skills": [
         "Say what you are doing at the moment",
@@ -62,7 +62,7 @@
       {
        "id": "a2-03",
        "t": "Home Sweet Home",
-       "d": "Mia moves into her first flat and gives her friend a video tour.",
+       "d": "A squirrel in a birdhouse, a bell about to ring, laundry in space: talk about homes in places you never expected.",
        "goal": "I can describe my home and say where things are.",
        "skills": [
         "Describe the rooms in a home",
@@ -88,7 +88,7 @@
       {
        "id": "a2-04",
        "t": "Food and Drink",
-       "d": "Daniel plans a dinner for friends but has almost nothing in his fridge.",
+       "d": "A monkey steals breakfast, a horse eats lunch, and a drone carries cake. Learn to talk about food anywhere!",
        "goal": "I can talk about food quantities and offer food to guests.",
        "skills": [
         "Check what food you have at home",
@@ -114,7 +114,7 @@
       {
        "id": "a2-05",
        "t": "Free Time",
-       "d": "Priya feels bored on weekends and decides to join a local walking club.",
+       "d": "A pink shirt, a funny drawing and a stuck ski lift: talk about what you love, hate and want to try.",
        "goal": "I can talk about my hobbies and invite someone to join an activity.",
        "skills": [
         "Say what activities you like and dislike",
@@ -4931,7 +4931,7 @@
       {
        "id": "a1-01",
        "t": "Hello, I'm Leo",
-       "d": "Leo goes to his first evening class and says hello to his teacher, Anna.",
+       "d": "Say hello and goodbye on a night train, a film set, a car garage, a weather station with a cat, and a crossword club.",
        "goal": "I can say hello and goodbye, say my name and ask someone's name.",
        "skills": [
         "Say hello and goodbye",
@@ -4957,7 +4957,7 @@
       {
        "id": "a1-02",
        "t": "Where Are You From?",
-       "d": "At the class break, Leo meets Mia, and they talk about their countries, cities and jobs.",
+       "d": "A rooftop, a midnight parking lot, a river, and an ice rink: ask people where they're from, where they live, and what they do.",
        "goal": "I can say where I'm from and what my job is, and ask other people.",
        "skills": [
         "Say my country",
@@ -4983,7 +4983,7 @@
       {
        "id": "a1-03",
        "t": "Numbers and Age",
-       "d": "Mia joins a gym and gives her age, phone number and address at the front desk.",
+       "d": "Fish that jump, a phone that quacks, a hat on a statue, and too many candles at sea.",
        "goal": "I can give and ask for my age, phone number, email and address.",
        "skills": [
         "Count from 1 to 100",
@@ -5009,7 +5009,7 @@
       {
        "id": "a1-04",
        "t": "My Family",
-       "d": "Leo shows Mia photos of his family on his phone.",
+       "d": "Loud trumpets, a strong mom, a snowy bus stop and a sandwich thief: talk about families anywhere.",
        "goal": "I can talk about the people in my family.",
        "skills": [
         "Name family members",
@@ -5035,7 +5035,7 @@
       {
        "id": "a1-05",
        "t": "What's This?",
-       "d": "Mia visits Leo's new office and asks about the things on his desk.",
+       "d": "Floating eggs, hungry monkeys and soap that looks like cake: ask what things are and whose they are.",
        "goal": "I can name everyday things and ask what they are and whose they are.",
        "skills": [
         "Name everyday objects",
@@ -5067,7 +5067,7 @@
       {
        "id": "a1-06",
        "t": "What Time Is It?",
-       "d": "Sara is late for everything this week, so her friend Tom helps her check the time and the days.",
+       "d": "Mirrors, ovens, chess clocks and a stuck elevator: every minute counts.",
        "goal": "I can ask and say the time, the day and when things happen.",
        "skills": [
         "Ask the time",
@@ -5093,7 +5093,7 @@
       {
        "id": "a1-07",
        "t": "My Day",
-       "d": "Tom tells Sara about a normal day in his job as a nurse.",
+       "d": "Surfboards, zombies, big waves and a climbing rope: say your day anywhere.",
        "goal": "I can describe my normal day in simple sentences.",
        "skills": [
         "Say when I wake up",
@@ -5119,7 +5119,7 @@
       {
        "id": "a1-08",
        "t": "My Home",
-       "d": "Sara visits Tom's new flat for the first time.",
+       "d": "A bed behind the snacks, a robot in your chair, water up a ladder: small places, big surprises.",
        "goal": "I can describe my home and say what is in it.",
        "skills": [
         "Name rooms in a home",
@@ -5145,7 +5145,7 @@
       {
        "id": "a1-09",
        "t": "Food I Like",
-       "d": "Sara and Tom go to the supermarket and talk about the food they like.",
+       "d": "A seagull, a volcano kitchen, a dragon puppet that won't eat rice: food talk in strange places.",
        "goal": "I can say what food and drink I like and don't like.",
        "skills": [
         "Name common food and drink",
@@ -5171,7 +5171,7 @@
       {
        "id": "a1-10",
        "t": "Her Busy Week",
-       "d": "Tom tells his mum about Sara's busy week of work, sport and English class.",
+       "d": "A chocolate soccer ball, a very strong mom, a late wedding cake and a hungry dog: talk about other people's lives!",
        "goal": "I can talk about another person's week.",
        "skills": [
         "Say what someone does",
@@ -5203,7 +5203,7 @@
       {
        "id": "a1-11",
        "t": "At the Caf\u00e9",
-       "d": "Omar orders breakfast at a busy caf\u00e9 near his new job.",
+       "d": "Buy a drink from a ghost guide, laugh at a comedy club, freeze in a cable car, and find out why one actor runs from an audition.",
        "goal": "I can order food and drink politely in a caf\u00e9.",
        "skills": [
         "Order a drink",
@@ -5229,7 +5229,7 @@
       {
        "id": "a1-12",
        "t": "At the Market",
-       "d": "Omar buys fruit and vegetables at the Saturday market.",
+       "d": "Free repairs, tiny shoes, dragon eggs and a very strange kind of change: talk about prices anywhere.",
        "goal": "I can ask for things in a shop and understand prices.",
        "skills": [
         "Ask the price of things",
@@ -5255,7 +5255,7 @@
       {
        "id": "a1-13",
        "t": "Where's the Bank?",
-       "d": "Omar is new in town and asks people the way to the bank.",
+       "d": "Ask the way to a bank, a boat tour, a far-away finish line and a runaway cat's home.",
        "goal": "I can ask the way and understand simple directions.",
        "skills": [
         "Ask where a place is",
@@ -5281,7 +5281,7 @@
       {
        "id": "a1-14",
        "t": "On the Bus",
-       "d": "Omar takes the bus to visit his sister and later takes a taxi home.",
+       "d": "A bus that sells tea, a cold cheese cave, busy bees and a taxi stuck in a parade: get around in easy English.",
        "goal": "I can use a bus or taxi and ask simple travel questions.",
        "skills": [
         "Find the bus stop",
@@ -5307,7 +5307,7 @@
       {
        "id": "a1-15",
        "t": "Weather and Clothes",
-       "d": "Lina packs a bag for a weekend trip and checks the weather with her friend Ben.",
+       "d": "Kites with no wind, a hotel under the sea, lost gloves, and a game hero in snow boots: talk about the weather and your clothes!",
        "goal": "I can talk about the weather and say what clothes to wear.",
        "skills": [
         "Ask about the weather",
@@ -5339,7 +5339,7 @@
       {
        "id": "a1-16",
        "t": "I Can Swim",
-       "d": "Lina joins a sports club and tells the coach what she can and can't do.",
+       "d": "A late train, a hidden key, a 500-dollar guitar: talk about what you can and can't do.",
        "goal": "I can say what I can and can't do and ask about other people's abilities.",
        "skills": [
         "Say what I can do",
@@ -5365,7 +5365,7 @@
       {
        "id": "a1-17",
        "t": "I'm Not Well",
-       "d": "Lina feels ill at work and calls her friend Ben for help.",
+       "d": "A half-done tattoo, a too-hot chili, and a bear with no arm: learn to say you're not well.",
        "goal": "I can say I'm ill and understand simple advice.",
        "skills": [
         "Say I'm ill",
@@ -5391,7 +5391,7 @@
       {
        "id": "a1-18",
        "t": "At the Pharmacy",
-       "d": "Ben goes to the pharmacy to buy something for Lina's cold.",
+       "d": "A sneeze on live TV, an empty seat under the stars and a red pill that is not a pill: say what's wrong, who it's for and how to help.",
        "goal": "I can ask for medicine and understand simple instructions.",
        "skills": [
         "Ask for something for an illness",
@@ -5417,7 +5417,7 @@
       {
        "id": "a1-19",
        "t": "Can You Help Me?",
-       "d": "Ben's phone is dead at the train station, so he asks a kind stranger for help.",
+       "d": "A dead phone on a windy hill, a lost guest in a busy kitchen, and a goose in the library: ask for help anywhere.",
        "goal": "I can ask for help and say when I don't understand.",
        "skills": [
         "Ask for help politely",
@@ -5443,7 +5443,7 @@
       {
        "id": "a1-20",
        "t": "The Class Party",
-       "d": "Leo, Mia, Sara, Tom, Omar, Lina and Ben meet at an end-of-course party and chat about their lives.",
+       "d": "A cake that looks like a bowling ball, a dog's party, a tiny train man, and a boat that does not stop for you.",
        "goal": "I can chat with new people at a party using simple questions and answers.",
        "skills": [
         "Welcome guests",
