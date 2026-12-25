@@ -146,7 +146,7 @@
       {
        "id": "a2-06",
        "t": "At the Shops",
-       "d": "Carlos needs a warm jacket for a trip and can't find the right size.",
+       "d": "Crowns, capes, a squirrel and a cat filter: shopping English in places you'd never expect.",
        "goal": "I can buy clothes and ask about sizes, prices and payment.",
        "skills": [
         "Ask about prices",
@@ -172,7 +172,7 @@
       {
        "id": "a2-07",
        "t": "Getting Around",
-       "d": "Aisha arrives in a new city and gets lost on the way to her hotel.",
+       "d": "Ask the way everywhere: in a dentist's waiting room, on a volcano, on a slow tractor, and even on Mars.",
        "goal": "I can ask for and give directions and use public transport.",
        "skills": [
         "Ask how to get somewhere",
@@ -198,7 +198,7 @@
       {
        "id": "a2-08",
        "t": "Comparing Options",
-       "d": "Tom and Yuki argue about how to travel to a wedding: train, bus or car.",
+       "d": "Dragons made of umbrellas, firefighters in slippers and a bird that rings doorbells: compare, choose, and sometimes pay the price.",
        "goal": "I can compare two or more options and say which one I prefer.",
        "skills": [
         "Compare two things with adjectives",
@@ -224,7 +224,7 @@
       {
        "id": "a2-09",
        "t": "Eating Out",
-       "d": "Sofia takes her family to a restaurant for her birthday, but there's a problem with the order.",
+       "d": "Order soup before a pig race, ask for water under the sea, and pay with real money on stage.",
        "goal": "I can order food in a restaurant and ask for what I need politely.",
        "skills": [
         "Ask for a table",
@@ -250,7 +250,7 @@
       {
        "id": "a2-10",
        "t": "Making Plans",
-       "d": "Ben tries to organise a picnic, but all his friends are busy on different days.",
+       "d": "Invite, say no and meet up: at a lonely gas station, deep in a mushroom forest, and behind a movie camera.",
        "goal": "I can make, accept and refuse invitations and agree on a time and place.",
        "skills": [
         "Ask about someone's plans",
@@ -282,7 +282,7 @@
       {
        "id": "a2-11",
        "t": "Last Weekend",
-       "d": "Nadia comes back to work on Monday and her colleagues want to hear about her weekend.",
+       "d": "Fish, kayaks, a stuck cable car and a cat on a plane: talk about what you did and how it was.",
        "goal": "I can talk about what I did recently and ask others about their weekend.",
        "skills": [
         "Ask about someone's weekend",
@@ -308,7 +308,7 @@
       {
        "id": "a2-12",
        "t": "Life Stories",
-       "d": "Grandpa Leo tells his granddaughter how he grew up, moved country and started a family.",
+       "d": "A giant fish float, a stuck elevator, and a robot that dances out the door: tell your life story in small, surprising pieces.",
        "goal": "I can tell the main events of my life in order.",
        "skills": [
         "Say where and when you were born",
@@ -334,7 +334,7 @@
       {
        "id": "a2-13",
        "t": "What Happened?",
-       "d": "Kim leaves her bag on the train and has to explain everything at the lost property office.",
+       "d": "A kite flies away, a game sword gets sold, and a scarf comes back smelling of perfume: learn to say what went wrong.",
        "goal": "I can explain a problem that happened and describe a lost item.",
        "skills": [
         "Say what went wrong",
@@ -360,7 +360,7 @@
       {
        "id": "a2-14",
        "t": "Future Plans",
-       "d": "Marco is tired of his job and tells his friend about his big plans for next year.",
+       "d": "Fish on bikes, clowns on ropes, bread in pizza ovens: big plans meet real life.",
        "goal": "I can talk about my plans and intentions for the future.",
        "skills": [
         "Say what you are going to do",
@@ -386,7 +386,7 @@
       {
        "id": "a2-15",
        "t": "Holiday Time",
-       "d": "Elena and her brother arrive at a seaside hotel, but their room isn't quite right.",
+       "d": "Lost suitcases, a singing parrot and a rock with ears: book rooms, ask questions and get help anywhere.",
        "goal": "I can check in at a hotel and ask for information and help.",
        "skills": [
         "Check in with a reservation",
@@ -418,7 +418,7 @@
       {
        "id": "a2-16",
        "t": "First Day at Work",
-       "d": "Sam starts a new job in a busy office and has lots of questions.",
+       "d": "Cake for a bear, a robot that steals a box, and a goat in the library: say hello, ask the right questions and get help anywhere.",
        "goal": "I can introduce myself at work and ask about my job and duties.",
        "skills": [
         "Introduce yourself to new colleagues",
@@ -444,7 +444,7 @@
       {
        "id": "a2-17",
        "t": "Feeling Unwell",
-       "d": "Rosa wakes up with a bad cold the day before an important exam.",
+       "d": "A scared owner at the vet, a wet tent, a storm on the roof and a doctor asleep on a night train: learn to talk about feeling ill.",
        "goal": "I can say how I feel, describe simple symptoms and give health advice.",
        "skills": [
         "Say you feel ill",
@@ -470,7 +470,7 @@
       {
        "id": "a2-18",
        "t": "Making Appointments",
-       "d": "Ahmed needs a dentist appointment, but his busy week keeps changing.",
+       "d": "A chef who cuts hair, a comedian with the wrong jokes, and a goat at midnight: booking a time is never boring.",
        "goal": "I can make, change and cancel an appointment on the phone.",
        "skills": [
         "Ask for an appointment",
@@ -496,7 +496,7 @@
       {
        "id": "a2-19",
        "t": "Rules and Advice",
-       "d": "Julia joins a sports centre and keeps breaking rules she doesn't know about.",
+       "d": "Stormy ferries, ghost chairs and hungry mice: learn to talk about rules anywhere.",
        "goal": "I can understand and explain simple rules and ask what is allowed.",
        "skills": [
         "Understand signs and simple rules",
@@ -522,7 +522,7 @@
       {
        "id": "a2-20",
        "t": "Sorting Things Out",
-       "d": "Hana orders a new kettle online, but the wrong one arrives and she has to call customer service.",
+       "d": "Noodles ordered by phone, a button that does nothing, a torn poster after dark, and a doorbell with a strange visitor.",
        "goal": "I can explain a problem on the phone and ask for a solution.",
        "skills": [
         "Explain why you are calling",
@@ -559,7 +559,7 @@
       {
        "id": "b1-01",
        "t": "Work & Business",
-       "d": "Maya's first week on a new team",
+       "d": "A fish-painted surfboard, a cat-filter auntie and a dragon for three: say the right thing when plans go sideways.",
        "goal": "I can handle everyday conversations with new colleagues and keep work moving politely.",
        "skills": [
         "Following up on a task or email",
@@ -585,7 +585,7 @@
       {
        "id": "b1-02",
        "t": "Job Interview Nerves",
-       "d": "Daniel prepares for and attends an interview for his dream job.",
+       "d": "A freezing cheese cave, a locked room, a runaway dog and a lost parrot head: talk about what you've done and who you are.",
        "goal": "I can talk about my work experience and strengths in a job interview.",
        "skills": [
         "Describing how long you have done a job",
@@ -611,7 +611,7 @@
       {
        "id": "b1-03",
        "t": "Deadlines and Favours",
-       "d": "Priya needs a colleague's help to finish a big report before Friday.",
+       "d": "Someone trapped behind a wall of newspapers, a $300 mistake at an auction, and a birthday cake that needs saving on a moving train.",
        "goal": "I can ask colleagues for help and offer help in return.",
        "skills": [
         "Asking for help politely",
@@ -637,7 +637,7 @@
       {
        "id": "b1-04",
        "t": "Speaking Up in Meetings",
-       "d": "Tom\u00e1s finally shares his idea in a team meeting.",
+       "d": "Learn to jump in, agree, push back and wrap things up: soap floods a laundromat, a ski lift runs backwards, and a wolf tattoo goes wrong.",
        "goal": "I can give my opinion, agree and disagree politely in a meeting.",
        "skills": [
         "Interrupting politely to add a point",
@@ -663,7 +663,7 @@
       {
        "id": "b1-05",
        "t": "Too Much Work",
-       "d": "Aisha talks to her manager about her growing workload.",
+       "d": "Wind turbines, a midnight foal, sixty hungry customers and a train in a lake: learn to say you're overloaded before you snap.",
        "goal": "I can explain that I am overworked and ask for changes or time off.",
        "skills": [
         "Describing a stressful period",
@@ -695,7 +695,7 @@
       {
        "id": "b1-06",
        "t": "Catching Up",
-       "d": "Leo runs into an old school friend at a caf\u00e9.",
+       "d": "Old friends turn up in the strangest places, from the top of a lighthouse to inside a ringing clock.",
        "goal": "I can catch up with someone I haven't seen for a long time.",
        "skills": [
         "Greeting an old friend warmly",
@@ -721,7 +721,7 @@
       {
        "id": "b1-07",
        "t": "A Party to Remember",
-       "d": "Sofia tells her colleagues a funny story from a friend's party.",
+       "d": "Green hair, a plant that moves, and a toy train full of coins: learn to tell stories people really want to hear.",
        "goal": "I can tell an interesting story about something that happened to me.",
        "skills": [
         "Starting a story to get attention",
@@ -747,7 +747,7 @@
       {
        "id": "b1-08",
        "t": "The Birthday Dinner",
-       "d": "Kenji organises a birthday dinner and invites his friends.",
+       "d": "A live mic, a sandcastle judge and a penguin called a goat: learn to say yes, no and maybe without the awkward pause.",
        "goal": "I can invite people, accept invitations and say no politely.",
        "skills": [
         "Inviting friends to your home",
@@ -773,7 +773,7 @@
       {
        "id": "b1-09",
        "t": "Friendships Then and Now",
-       "d": "Grace looks through old photos and remembers her school friends.",
+       "d": "From a sleep lab to a hot-air balloon: talk about old friends, lost friends, and the ones who never leave.",
        "goal": "I can talk about past habits and how my friendships have changed.",
        "skills": [
         "Describing past habits",
@@ -799,7 +799,7 @@
       {
        "id": "b1-10",
        "t": "Making Up",
-       "d": "Omar apologises to his best friend after an argument.",
+       "d": "Monkeys in the food tent, an upside-down mustache, and a canoe with a deep scratch: this time, learn to say sorry like you really mean it.",
        "goal": "I can apologise sincerely and repair a friendship after a disagreement.",
        "skills": [
         "Starting an apology",
