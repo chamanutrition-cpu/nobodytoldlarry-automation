@@ -17,7 +17,7 @@ for d in (UNITS, AUDIO, OUT): os.makedirs(d, exist_ok=True)
 REQ = json.load(open(os.path.join(T, 'request.json')))
 RUN = REQ.get('run') or datetime.datetime.utcnow().strftime('%Y%m%d-%H%M')
 MODEL = REQ.get('model', 'claude-opus-5-5')
-PRICE = {'claude-opus-5-5': (4.0, 20.0), 'claude-sonnet-5-5': (2.0, 10.0), 'claude-haiku-5-5': (0.1, 0.5)}
+PRICE = {'claude-opus-5-5': (4.0, 20.0), 'claude-opus-5-6': (4.0, 20.0), 'claude-sonnet-5-5': (2.0, 10.0), 'claude-haiku-5-5': (0.1, 0.5)}
 LOG = {'run': RUN, 'request': REQ, 'started': time.time(), 'steps': {}, 'errors': [], 'usd': 0.0, 'el_chars': 0}
 
 def save_log():
@@ -368,12 +368,16 @@ def next_story_n():
         _NLAST[0] = max([2439, _NLAST[0]] + used) + 1
         return _NLAST[0]
 
+def narrator(uid, pi, p, F, Mv):
+    if 'v' not in p: return F[0] if pi == 0 else Mv[0]
+    X = F if p['v'] == 'f' else Mv; return X[(unit_index(uid) * 2 + pi) % len(X)]
+
 def audio_unit(uid, F, Mv, keep=True, story_changed=None):
     u = json.load(open(os.path.join(UNITS, uid + '.json')))
     OLD = {}
     if keep:
         for nm in ('a', 'b'): OLD.update(_old(os.path.join(AUDIO, uid + nm + '.json')))
-    g = u.get('castg', {}); fi = mi = 0; V = {}
+    g = u.get('castg', {}); fi = mi = (unit_index(uid) * 5 if any('v' in p for p in u['story']) else 0); V = {}
     for k in u['cast']:
         if g.get(k, 'f') == 'm': V[k] = Mv[mi % len(Mv)]; mi += 1
         else: V[k] = F[fi % len(F)]; fi += 1
@@ -390,6 +394,8 @@ def audio_unit(uid, F, Mv, keep=True, story_changed=None):
             if q['t'] in ('say', 'build'): add(A, q.get('text'), 'N')
             if q['t'] == 'revl': add(A, q.get('audio'), 'Q')
             if q['t'] in ('play', 'mine'): add(A, q.get('ex'), 'N')
+        w = (L.get('x') or {}).get('where')
+        if w: add(A, w['audio'], 'Q' if len(w['audio']) % 2 else 'N')
     for x in u['listen']:
         for who, t in x['lines']: add(B, t, who)
     for i, (t, _) in enumerate(u['shadow']): add(B, t, 'N' if i % 2 == 0 else 'Q')
@@ -412,7 +418,7 @@ def audio_unit(uid, F, Mv, keep=True, story_changed=None):
         SP[n]['_h'] = h
         ss = re.findall(r'[^.!?]+[.!?]+["”]?\s*', p['text']) or [p['text']]
         for i, t in enumerate(ss):
-            SP[n][f'p{n}s{i}'] = None; jobs.append((SP[n], f'p{n}s{i}', F[0] if pi == 0 else Mv[0], t.strip()))
+            SP[n][f'p{n}s{i}'] = None; jobs.append((SP[n], f'p{n}s{i}', narrator(uid, pi, p, F, Mv), t.strip()))
     if changed: json.dump(u, open(os.path.join(UNITS, uid + '.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     def run(j):
         if len(j) == 4: D, key, vid, text = j
@@ -425,6 +431,40 @@ def audio_unit(uid, F, Mv, keep=True, story_changed=None):
     for n, D in SP.items():
         json.dump(D, open(os.path.join(APPAUDIO, f'p{n}.json'), 'w'), separators=(',', ':'))
     return len(jobs)
+
+REMIX = os.path.join(T, 'remix')
+def all_ids(): return [x['id'] for lv in ORDER for ch in load_map()['levels'].get(lv, {}).get('chapters', []) for x in ch['units']]
+def step_remix():
+    import remix; os.makedirs(REMIX, exist_ok=True)
+    ALL = all_ids(); A = remix.assign(ALL); ids = REQ.get('ids') or ALL; res = {}; t0 = time.time()
+    def one(uid):
+        f = os.path.join(REMIX, uid + '.json')
+        if os.path.exists(f) and not REQ.get('redo'): return 'exists'
+        if LOG['usd'] > float(REQ.get('max_usd', 5)): return 'stopped: cost limit'
+        if (time.time() - t0) / 60 > float(REQ.get('max_minutes', 280)): return 'stopped: time'
+        u, n = remix.write(uid, A[uid], sys.modules[__name__]); json.dump(u, open(f, 'w'), ensure_ascii=False, separators=(',', ':')); return f'ok, {n} edits'
+    with cf.ThreadPoolExecutor(int(REQ.get('parallel', 6))) as ex:
+        futs = {ex.submit(one, i): i for i in ids}
+        for k, fu in enumerate(cf.as_completed(futs)):
+            i = futs[fu]
+            try: res[i] = fu.result()
+            except Exception as e: res[i] = 'error'; err(f'remix {i}: {e}')
+            print('remix', i, res[i], f'usd={LOG["usd"]:.2f}', flush=True); LOG['steps']['remix'] = res; save_log()
+def step_remix_apply():
+    """Moves checked text into the app together with its recordings, unit by unit."""
+    F, Mv = voices(); ids = REQ.get('ids') or sorted(f[:-5] for f in os.listdir(REMIX) if f.endswith('.json')); res = {}; M = load_map(); t0 = time.time()
+    for uid in ids:
+        if (time.time() - t0) / 60 > float(REQ.get('max_minutes', 280)): res[uid] = 'stopped: time'; continue
+        src = os.path.join(REMIX, uid + '.json'); f = os.path.join(UNITS, uid + '.json'); old = open(f).read()
+        if json.load(open(src))['story'][0]['text'] == json.loads(old)['story'][0]['text'] and not REQ.get('redo'): res[uid] = 'done before'; continue
+        try:
+            open(f, 'w').write(open(src).read()); res[uid] = f'{audio_unit(uid, F, Mv, keep=True, story_changed={0, 1})} clips'
+            for ch in M['levels'][uid[:2].upper()]['chapters']:
+                for x in ch['units']:
+                    if x['id'] == uid: x['d'] = json.load(open(f))['d']
+        except Exception as e: open(f, 'w').write(old); res[uid] = 'error'; err(f'apply {uid}: {e}')
+        print('apply', uid, res[uid], 'chars', LOG['el_chars'], flush=True); LOG['steps']['remix_apply'] = res; save_log()
+    json.dump(M, open(MAP_F, 'w'), indent=1)
 
 def step_audio():
     F, Mv = voices()
@@ -504,7 +544,7 @@ def step_phrases():
 if __name__ == '__main__':
     for st in REQ.get('steps', []):
         print('==== step', st, flush=True)
-        try: {'check': step_check, 'map': step_map, 'units': step_units, 'audio': step_audio, 'index': write_index, 'fix': step_fix, 'phrases': step_phrases}[st]()
+        try: {'check': step_check, 'map': step_map, 'units': step_units, 'audio': step_audio, 'index': write_index, 'fix': step_fix, 'phrases': step_phrases, 'remix': step_remix, 'remix_apply': step_remix_apply}[st]()
         except Exception as e: err(f'step {st}: {e}')
     LOG['finished'] = time.time(); LOG['usd'] = round(LOG['usd'], 3); save_log()
     print('DONE usd', LOG['usd'], 'el_chars', LOG['el_chars'], flush=True)

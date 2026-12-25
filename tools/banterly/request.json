@@ -1,1 +1,1 @@
-{"run": "phrases-1", "steps": ["phrases"], "tts_model": "eleven_v4_turbo", "tts_parallel": 6}
+{"run": "remix-pilot-1", "steps": ["remix"], "ids": ["a1-05", "a2-01", "a2-02", "b1-05", "c1-05"], "max_usd": 4, "parallel": 5}
