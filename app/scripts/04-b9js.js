@@ -3,7 +3,7 @@
 (function(){const mine=+(((document.querySelector('meta[name=app-version]')||{}).content||'v0').slice(1));let busy=false;
 async function check(){if(busy||!navigator.onLine)return;busy=true;try{const t=await (await fetch('sw.js?t='+Date.now(),{cache:'no-store'})).text();const m=t.match(/banterly-v(\d+)/);const live=m?+m[1]:0;
  if(live>mine){const safe=!document.querySelector('#lesson:not(.hide)')&&!document.body.classList.contains('calling');
-  if(safe){let tried='';try{tried=sessionStorage.getItem('bl_upd')||''}catch(e){}if(tried==String(live)){busy=false;return}try{sessionStorage.setItem('bl_upd',String(live))}catch(e){}try{const reg=await navigator.serviceWorker?.getRegistration();await reg?.update()}catch(e){}location.replace(location.pathname+'?v='+live+location.hash)}else window.__updWait=1}}catch(e){}busy=false}
+  if(safe){let tried='';try{tried=sessionStorage.getItem('bl_upd')||''}catch(e){}if(tried==String(live)){busy=false;return}try{sessionStorage.setItem('bl_upd',String(live))}catch(e){}try{const reg=await navigator.serviceWorker?.getRegistration();await reg?.update()}catch(e){}location.replace(location.pathname+'?v='+live+tabNow())}else window.__updWait=1}}catch(e){}busy=false}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});addEventListener('hashchange',()=>{if(window.__updWait)check()});setTimeout(check,2500)})();
 
 /* daily reminder via the phone calendar (works without a server) */

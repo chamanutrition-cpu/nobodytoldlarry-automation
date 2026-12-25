@@ -6,10 +6,10 @@ function log(kind,detail){try{L.push([new Date().toISOString().slice(11,19),kind
 window.blog=log;
 addEventListener('error',e=>log('error',(e.message||'')+' @'+(e.lineno||'')));
 addEventListener('unhandledrejection',e=>log('promise',e.reason&&(e.reason.message||e.reason)));
-addEventListener('hashchange',()=>log('screen',location.hash||'#home'));
+addEventListener('hashchange',()=>log('screen',tabNow()||'#home'));
 function wrap(name,fn){const o=window[name];if(typeof o!=='function')return;window[name]=function(...a){try{fn(a)}catch(e){}const r=o.apply(this,a);if(r&&r.then)r.then(v=>{if(v===false)log(name,'failed: '+String(a[0]).slice(0,80))}).catch(err=>log(name,'error '+err));return r}}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,a');if(b)log('tap',(b.id?'#'+b.id+' ':'')+(b.getAttribute('aria-label')||b.textContent||'').trim().slice(0,40))},{capture:true,passive:true});
-function where(){const p=[location.hash||'#home'];try{if(document.querySelector('#lesson:not(.hide)')&&window.__ls){const s=__ls();p.push('lesson '+(window.__u2?__u2().U2.id:'')+' step '+(s.i+1)+' type '+((s.q[s.i]||{}).t||''))}}catch(e){}
+function where(){const p=[tabNow()||'#home'];try{if(document.querySelector('#lesson:not(.hide)')&&window.__ls){const s=__ls();p.push('lesson '+(window.__u2?__u2().U2.id:'')+' step '+(s.i+1)+' type '+((s.q[s.i]||{}).t||''))}}catch(e){}
  if(document.querySelector('#call:not(.hide),body.calling'))p.push('in a call');return p.join(' · ')}
 function sheet(){if(document.getElementById('rpSheet'))return;const d=document.createElement('div');d.id='rpSheet';d.setAttribute('role','dialog');d.setAttribute('aria-label','Report a problem');
  d.innerHTML='<div class="rpin"><h2>Report a problem</h2><p class="muted small">Tell us what went wrong. The app adds what happened on this screen.</p><textarea id="rpNote" rows="4" placeholder="The speaker did not play the phrase"></textarea><p class="small muted" id="rpWhere"></p><button class="main wide" id="rpSend">Send report</button><button class="ghost wide" id="rpClose" style="margin-top:8px">Cancel</button></div>';

@@ -63,7 +63,7 @@ document.addEventListener('click',function(e){var el=e.target.closest&&e.target.
  say(el,LINES[Math.floor(Math.random()*LINES.length)])});
 
 /* hello once a day */
-function hello(){if(location.hash&&location.hash!=='#home')return;var S={};try{S=JSON.parse(localStorage.ec_state||'{}')}catch(e){}if(!S.onb)return;
+function hello(){if(tabNow()&&tabNow()!=='#home')return;var S={};try{S=JSON.parse(localStorage.ec_state||'{}')}catch(e){}if(!S.onb)return;
  var d=new Date().toDateString();try{if(localStorage.bl_hi===d)return;localStorage.bl_hi=d}catch(e){return}
  if(document.getElementById('call')&&!document.getElementById('call').classList.contains('hide'))return;
  var w=document.createElement('div');w.id='bhello';w.setAttribute('role','status');var l=live('lb-hi');l._say=performance.now()+1700;

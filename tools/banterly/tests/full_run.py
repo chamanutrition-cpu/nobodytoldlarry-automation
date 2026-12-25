@@ -9,7 +9,7 @@ async def img(route):
     u=route.request.url
     await route.abort()
 
-SR = r'''class FSR{start(){const s=this;this._t=setTimeout(()=>{const t=typeof window.__sayFn==='function'?window.__sayFn():(window.__say||'');if(t)s.onresult&&s.onresult({results:[{0:{transcript:t},isFinal:true,length:1}]})},250)}stop(){clearTimeout(this._t);setTimeout(()=>this.onend&&this.onend(),20)}abort(){clearTimeout(this._t);this.onend&&this.onend()}}window.webkitSpeechRecognition=FSR;window.SpeechRecognition=FSR;
+SR = r'''class FSR{start(){const s=this;setTimeout(()=>s.onstart&&s.onstart(),20);this._t=setTimeout(()=>{const t=typeof window.__sayFn==='function'?window.__sayFn():(window.__say||'');if(t)s.onresult&&s.onresult({results:[{0:{transcript:t},isFinal:true,length:1}]})},250)}stop(){clearTimeout(this._t);setTimeout(()=>this.onend&&this.onend(),20)}abort(){clearTimeout(this._t);this.onend&&this.onend()}}window.webkitSpeechRecognition=FSR;window.SpeechRecognition=FSR;
 window.speechSynthesis&&(window.speechSynthesis.speak=u=>{setTimeout(()=>u.onend&&u.onend(),50)});
 HTMLMediaElement.prototype.play=function(){const a=this;setTimeout(()=>{a.onended&&a.onended()},60);return Promise.resolve()};'''
 STEP = open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','step.js')).read()

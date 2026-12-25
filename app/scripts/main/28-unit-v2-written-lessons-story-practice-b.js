@@ -26,11 +26,15 @@ async function sayU(t,rate=1){rate*=LVRATE(0);for(const n of (U2.pk||['u2a','u2b
 let u2tok=0,u2rec=null;
 function u2Quiet(){u2tok++;stopAll();u2Stop()}
 async function u2Lines(lines,box){const tok=++u2tok;for(let i=0;i<lines.length;i++){if(tok!==u2tok)return false;$$(box+' .sl').forEach((x,j)=>x.classList.toggle('on',j===i));await sayU(lines[i][1]);await new Promise(r=>setTimeout(r,220))}if(tok===u2tok)$$(box+' .sl').forEach(x=>x.classList.remove('on'));return tok===u2tok}
+/* the microphone: asked once, inside a tap, before any clock starts */
+const MIC={ok:false};
+function micAsk(){return new Promise(res=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return res('none');let d=false;const r=new SR(),fin=v=>{if(d)return;d=true;if(v==='ok')MIC.ok=true;r.onend=r.onerror=null;try{r.abort()}catch(e){}setTimeout(()=>{spkReset();res(v)},250)};
+ r.lang='en-US';r.onstart=()=>fin('ok');r.onresult=()=>fin('ok');r.onerror=e=>fin(/not-allowed|service/.test((e&&e.error)||'')?'no':'ok');r.onend=()=>fin('no');aSess('play-and-record');try{r.start()}catch(e){fin('no')}})}
 function u2Hear({onText,onEnd,onStart,max=25,silence=2200}){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return false;u2Stop();
  let heard='',done=false,t1=null,t2=null;const r=new SR();u2rec=r;r.lang='en-US';r.interimResults=true;r.continuous=true;r.maxAlternatives=1;
  const end=why=>{if(done)return;done=true;clearTimeout(t1);clearTimeout(t2);if(u2rec===r)u2rec=null;try{r.stop()}catch(e){}setTimeout(spkReset,200);if(!r._x)onEnd&&onEnd(heard.trim(),why)};
  r._end=end;r.onresult=e=>{heard=joinRes(e.results);onText&&onText(heard.trim());clearTimeout(t2);t2=setTimeout(()=>end('silence'),silence)};
- r.onerror=()=>end('error');r.onend=()=>end('end');t1=setTimeout(()=>end('max'),max*1000);aSess('play-and-record');
+ r.onstart=()=>{MIC.ok=true;clearTimeout(t1);t1=setTimeout(()=>end('max'),max*1000)};r.onerror=()=>end('error');r.onend=()=>end('end');t1=setTimeout(()=>end('max'),(MIC.ok?max:max+40)*1000);aSess('play-and-record');
  try{r.start();onStart&&onStart()}catch(e){end('error')}return true}
 function u2Stop(){const r=u2rec;u2rec=null;if(r){r._x=1;try{r.abort()}catch(e){}}}
 function u2HearOnce(o){return new Promise(res=>{if(!u2Hear(Object.assign({},o,{onEnd:h=>res(h)})))res(null)})}

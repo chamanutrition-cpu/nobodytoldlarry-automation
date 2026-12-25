@@ -5,9 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Banterly</title>
 <meta name="robots" content="noindex">
-<meta name="app-version" content="v59">
+<meta name="app-version" content="v60">
 <meta name="theme-color" content="#F6F6FA">
-<script>document.documentElement.dataset.theme="light"</script>
+<script>document.documentElement.dataset.theme="light";
+/* Tabs. In an iPhone Home Screen app a change of #address makes iOS forget the microphone permission and ask again
+   (webkit.org/b/215884), so there the tab lives in a variable and the address never changes. */
+(function(){var v=window.__iosApp!==undefined?window.__iosApp:navigator.standalone===true,cur=location.hash;
+window.tabNow=function(){return v?cur:location.hash};
+window.setTab=function(h){if(!v){location.hash=h;return}if(h.charAt(0)!=='#')h='#'+h;if(h===cur)return;cur=h;window.dispatchEvent(new Event('hashchange'));window.scrollTo(0,0)};
+if(v)document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented)return;e.preventDefault();window.setTab(a.getAttribute('href'))})})();
+
+</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -1589,10 +1597,10 @@ function realDay(d){return !!d&&['lesson','checkpoint','talk','review','quick','
 function streak(){let k=dkey(),n=0;if(!realDay(S.days[k]))k=addDays(k,-1);while(realDay(S.days[k])){n++;k=addDays(k,-1)}return n}
 function level(){const t=S.tests.at(-1),s=[...S.sessions].reverse().find(x=>x.level);return (s&&(!t||s.date>t.date))?s.level:(t?t.level:'?')}
 function renderHeader(){$('#stStreak').textContent=streak();$('#stLevel').textContent=level()!=='?'?level():(S.lvk?String(S.lvk).replace('+',''):'Level ?');
- const h=new Date().getHours(),v=location.hash.slice(1),T={talk:'Talk with Banty',read:'Read',listen:'Listen',words:'Review',progress:'Me',test:'Level test'};$('#hello').textContent=T[v]||(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+(S.name?', '+S.name:'');
+ const h=new Date().getHours(),v=tabNow().slice(1),T={talk:'Talk with Banty',read:'Read',listen:'Listen',words:'Review',progress:'Me',test:'Level test'};$('#hello').textContent=T[v]||(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+(S.name?', '+S.name:'');
  $('#dateLine').textContent=T[v]?'':' · '+new Date().toLocaleDateString('en-CA',{weekday:'long',month:'long',day:'numeric'})}
 const VIEWS=['home','talk','read','listen','words','progress','test'];
-function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';stopAll();if(call&&call.done)closeCall();
+function route(){const v=VIEWS.includes(tabNow().slice(1))?tabNow().slice(1):'home';stopAll();if(call&&call.done)closeCall();
  $$('.view').forEach(s=>s.classList.toggle('hide',s.id!=='v-'+v));
  const tab=v==='test'?'progress':v;$$('nav.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(v==='home')renderHome();if(v==='words')renderWords();if(v==='progress')renderProgress();if(v==='test')renderTest();if(v==='listen'){pack('listen');pack('wpairs')}
@@ -1747,7 +1755,7 @@ function showDone(me,r,mins){const c=COACH[me.who],m=Math.max(1,Math.round(mins)
  if(me.u2res)$('#doneBody').insertAdjacentHTML('afterbegin',u2ResHtml(me));nervWire('dNerv',n=>{const b=me.opt.nb||null;S.nerves=S.nerves||[];const k=me.t0||Date.now(),x=S.nerves.find(v=>v.id===k);if(x)x.a=n;else S.nerves.push({id:k,d:dkey(),b,a:n});save();$('#dNerveMsg').textContent=b&&n<b?'Calmer by '+(b-n)+' 😌 Speaking is how nerves go down.':b&&n>b?'That\'s okay. Hard talks get easier each time you repeat them.':(nervTrend()||'Saved. Watch this number go down over the weeks.')});
  $('#dPrac').classList.toggle('hide',!me.opt.first&&!(r&&r.added));callEl.className='hide';document.body.classList.remove('calling','docked');$('#done').classList.remove('hide');$('#done').scrollTop=0}
 $('#dClose').onclick=()=>{closeCall()};
-$('#dPrac').onclick=()=>{const f=call&&call.opt.first;closeCall();if(f){location.hash='#home';S.warmDay=dkey();$('#goLesson').click();return}wTab='rev';if(location.hash==='#words')renderWords();else location.hash='#words'};
+$('#dPrac').onclick=()=>{const f=call&&call.opt.first;closeCall();if(f){setTab('#home');S.warmDay=dkey();$('#goLesson').click();return}wTab='rev';if(tabNow()==='#words')renderWords();else setTab('#words')};
 function autoEnd(me){if(me.done||call!==me||!conv)return;const c=conv;try{c.endSession()}catch(e){}finishCall(me)}
 function closeCall(){if(call&&!call.done){try{conv&&conv.endSession()}catch(e){}try{finishCall(call)}catch(e){}}try{gumHold&&gumHold.getTracks().forEach(t=>t.stop())}catch(e){}gumHold=null;callEl.className='hide';$('#done').classList.add('hide');document.body.classList.remove('calling','docked');call=null;renderHome()}
 $('#callSpk').onclick=()=>{spkKick();callStatus('Speaker on 🔊 — if it is still quiet, turn up the volume buttons');};
@@ -1855,9 +1863,9 @@ $('#gPairs').onclick=()=>{$('#gPairs').classList.add('on');$('#gDict').classList
 const GAP=[0,1,3,7,14,30,60];let wTab='rev';
 let WUP=null;
 function warmThen(fn){const k=dkey(),q=mDue().slice(0,2).concat(due());if(S.warmDay===k||!q.length){S.warmDay=k;save();return fn()}
- WUP={n:Math.min(5,q.length),k:0,fn};wTab='rev';if(location.hash==='#words')renderWords();else location.hash='#words'}
+ WUP={n:Math.min(5,q.length),k:0,fn};wTab='rev';if(tabNow()==='#words')renderWords();else setTab('#words')}
 function warmStep(){if(!WUP)return;WUP.k++;if(WUP.k>=WUP.n||!(mxNext()||due().length)){S.warmDay=dkey();save();const f=WUP.fn;WUP=null;
- toast('Warm-up done. Now your lesson.',2500);location.hash='#home';setTimeout(f,450)}}
+ toast('Warm-up done. Now your lesson.',2500);setTab('#home');setTimeout(f,450)}}
 window.__warm=()=>WUP;
 
 function addWord(w,g){w=wkey(w);if(w.length<3)return;const x=S.words.find(o=>o.w===w);if(x){x.n=(x.n||1)+1;if(g&&!x.g)x.g=g}else S.words.push({w,g,n:1});S.words=S.words.slice(-300)}
@@ -2448,7 +2456,7 @@ const UREQ=[['rev','🔁','Review the unit phrases'],['shadow','🦜','1 Shadowi
 function uProg(){const id=curUnit().id;S.uprog=S.uprog||{};return S.uprog[id]=S.uprog[id]||{}}
 function uDone(k){const p=uProg();if(!p[k]){p[k]=1;save();try{renderHome()}catch(e){}}}
 function uMissing(){const p=uProg(),out=[];if(S.path.l<5)out.push(['lessons','📚','Finish the 5 lessons']);UREQ.forEach(r=>{if(!p[r[0]])out.push(r)});return out}
-function uStart(k){if(k==='lessons')return startLesson(S.path.u,Math.min(4,S.path.l));if(k==='rev')return startReview();if(k==='shadow')return startShadow();if(k==='qr')return startQuick();if(k==='read'){location.hash='#read';setTimeout(()=>toast('Open any text, tap "🎙 Record yourself & compare" and record one sentence.',6000),400);return}if(k==='talk')return talkChallenge(curUnit());if(k==='check')return startCheck(false)}
+function uStart(k){if(k==='lessons')return startLesson(S.path.u,Math.min(4,S.path.l));if(k==='rev')return startReview();if(k==='shadow')return startShadow();if(k==='qr')return startQuick();if(k==='read'){setTab('#read');setTimeout(()=>toast('Open any text, tap "🎙 Record yourself & compare" and record one sentence.',6000),400);return}if(k==='talk')return talkChallenge(curUnit());if(k==='check')return startCheck(false)}
 function renderUnitCheck(){const el=$('#unitCheck');if(!el)return;const p=uProg(),miss=uMissing(),u=curUnit(),last=S.path.u>=UNITS.length-1,done=miss.length===0;
  const rows=[['lessons','📚',`5 lessons (${Math.min(5,S.path.l)}/5)`,S.path.l>=5]].concat(UREQ.map(r=>[r[0],r[1],r[2],!!p[r[0]]]));
  const nd=rows.filter(r=>r[3]).length,open=S.ucOpen!=null?S.ucOpen:S.path.l>=5;el.style.setProperty('--uc',u.c);
@@ -2494,7 +2502,7 @@ function renderPlan(){const el=$('#planCard');if(!el)return;const it=planItems()
  if(n===3&&!(S.planDone||{})[k]){S.planDone=S.planDone||{};S.planDone[k]=1;addXP(15);confetti();save()}
  el.innerHTML=`<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><b style="font:800 18px Bricolage Grotesque,system-ui,sans-serif">Today's plan</b><span class="pill">${n}/3${n===3?' 🎉':''}</span></div><p class="small muted" style="margin:2px 0 8px">${n===3?'All done! +15 bonus XP earned.':'Finish all 3 for +15 bonus XP.'}</p>
  <div class="ucl">${it.map(x=>`<button class="uci ${x.done?'ok':''}" data-pk="${x.k}"><span class="ico">${x.done?'✓':x.i}</span><span>${esc(x.t)}</span></button>`).join('')}</div>`;
- $$('#planCard [data-pk]').forEach(b=>b.onclick=()=>{const k=b.dataset.pk;if(k==='words'){wTab='rev';location.hash='#words';return}if(k==='talk2')return openSheet('sam','Daily Chat','Daily chat');uStart(k)})}
+ $$('#planCard [data-pk]').forEach(b=>b.onclick=()=>{const k=b.dataset.pk;if(k==='words'){wTab='rev';setTab('#words');return}if(k==='talk2')return openSheet('sam','Daily Chat','Daily chat');uStart(k)})}
 
 let LS=null;window.__ls=()=>LS;window.__rq=()=>renderQ();
 function buildLesson(ui,li){const u=UNITS[ui],its=u.items,A=its[li*2],B=its[li*2+1];
@@ -2601,11 +2609,15 @@ async function sayU(t,rate=1){rate*=LVRATE(0);for(const n of (U2.pk||['u2a','u2b
 let u2tok=0,u2rec=null;
 function u2Quiet(){u2tok++;stopAll();u2Stop()}
 async function u2Lines(lines,box){const tok=++u2tok;for(let i=0;i<lines.length;i++){if(tok!==u2tok)return false;$$(box+' .sl').forEach((x,j)=>x.classList.toggle('on',j===i));await sayU(lines[i][1]);await new Promise(r=>setTimeout(r,220))}if(tok===u2tok)$$(box+' .sl').forEach(x=>x.classList.remove('on'));return tok===u2tok}
+/* the microphone: asked once, inside a tap, before any clock starts */
+const MIC={ok:false};
+function micAsk(){return new Promise(res=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return res('none');let d=false;const r=new SR(),fin=v=>{if(d)return;d=true;if(v==='ok')MIC.ok=true;r.onend=r.onerror=null;try{r.abort()}catch(e){}setTimeout(()=>{spkReset();res(v)},250)};
+ r.lang='en-US';r.onstart=()=>fin('ok');r.onresult=()=>fin('ok');r.onerror=e=>fin(/not-allowed|service/.test((e&&e.error)||'')?'no':'ok');r.onend=()=>fin('no');aSess('play-and-record');try{r.start()}catch(e){fin('no')}})}
 function u2Hear({onText,onEnd,onStart,max=25,silence=2200}){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return false;u2Stop();
  let heard='',done=false,t1=null,t2=null;const r=new SR();u2rec=r;r.lang='en-US';r.interimResults=true;r.continuous=true;r.maxAlternatives=1;
  const end=why=>{if(done)return;done=true;clearTimeout(t1);clearTimeout(t2);if(u2rec===r)u2rec=null;try{r.stop()}catch(e){}setTimeout(spkReset,200);if(!r._x)onEnd&&onEnd(heard.trim(),why)};
  r._end=end;r.onresult=e=>{heard=joinRes(e.results);onText&&onText(heard.trim());clearTimeout(t2);t2=setTimeout(()=>end('silence'),silence)};
- r.onerror=()=>end('error');r.onend=()=>end('end');t1=setTimeout(()=>end('max'),max*1000);aSess('play-and-record');
+ r.onstart=()=>{MIC.ok=true;clearTimeout(t1);t1=setTimeout(()=>end('max'),max*1000)};r.onerror=()=>end('error');r.onend=()=>end('end');t1=setTimeout(()=>end('max'),(MIC.ok?max:max+40)*1000);aSess('play-and-record');
  try{r.start();onStart&&onStart()}catch(e){end('error')}return true}
 function u2Stop(){const r=u2rec;u2rec=null;if(r){r._x=1;try{r.abort()}catch(e){}}}
 function u2HearOnce(o){return new Promise(res=>{if(!u2Hear(Object.assign({},o,{onEnd:h=>res(h)})))res(null)})}
@@ -2960,15 +2972,16 @@ function tpOpts(q,pick){return `<div class="tpo">${q.opt.map((o,k)=>`<${pick?'bu
 function tpRender(q,B){tpStop();const on=()=>LS&&LS.q[LS.i]===q,full=LS.full,head=()=>`<p class="tpk">Task ${q.i+1} of 8</p><h2 class="tph">${esc(q.name)}</h2>`,clock=(id,l)=>`<div class="tpclock" role="timer"><span>${l}</span><b id="${id}"></b><div class="pbar"><i id="${id}B" style="width:0%"></i></div></div>`;
  const run=(sec,id,end)=>{clearInterval(tpTick);const t0=Date.now(),f=()=>{if(!on()){tpStop();return}const l=Math.max(0,sec-Math.floor((Date.now()-t0)/1000)),e=$('#'+id);if(e){e.textContent=Math.floor(l/60)+':'+String(l%60).padStart(2,'0');$('#'+id+'B').style.width=Math.min(100,(sec-l)/sec*100)+'%'}if(l<=0){clearInterval(tpTick);end()}};f();tpTick=setInterval(f,250)};
  const task=()=>`<div class="u2sit">${esc(q.choice!=null?q.q2:q.q)}</div>${tpPicHtml(q)}`;
- function intro(){B.innerHTML=head()+(q.pic==null&&q.svg==null?`<div class="tpban">${tpThumb(q.s,q.i)}</div>`:'')+(q.opt?`<div class="u2sit">First you choose. Then you persuade someone.</div>`:task())+`<p class="tpl center">${q.opt?'60 seconds to choose, ':''}${q.prep} seconds to prepare, ${q.sec} seconds to speak.</p><details class="tpstart"><summary>Ways to start</summary>${TPSAY[q.i].map(x=>`<p>${esc(x)}</p>`).join('')}</details>`;foot('');setBtn('Start',false,q.opt?choose:prep)}
+ function intro(){B.innerHTML=head()+(q.pic==null&&q.svg==null?`<div class="tpban">${tpThumb(q.s,q.i)}</div>`:'')+(q.opt?`<div class="u2sit">First you choose. Then you persuade someone.</div>`:task())+`<p class="tpl center">${q.opt?'60 seconds to choose, ':''}${q.prep} seconds to prepare, ${q.sec} seconds to speak.</p><details class="tpstart"><summary>Ways to start</summary>${TPSAY[q.i].map(x=>`<p>${esc(x)}</p>`).join('')}</details>`;foot('');setBtn('Start',false,()=>mic(q.opt?choose:prep))}
+ function mic(go){if(MIC.ok||!(window.SpeechRecognition||window.webkitSpeechRecognition))return go();B.innerHTML=head()+`<div class="center" style="padding:28px 0"><div style="display:flex;justify-content:center;margin-bottom:14px">${bantySvg(110,'talk')}</div><h3 style="font-size:22px;font-weight:800;margin:0 0 6px">First, the microphone</h3><p class="tpl" id="tpMicT">If your phone asks, tap Allow. The clock has not started.</p></div>`;foot('');let gone=false;const on2=()=>{if(gone||!on())return;gone=true;go()};setBtn('Continue without the microphone',false,on2);micAsk().then(v=>{if(gone||!on())return;if(v==='no'){$('#tpMicT').textContent='The microphone is off. You can try again, or type your answers.';setBtn('Try again',false,()=>{gone=true;mic(go)});const b=document.createElement('button');b.className='ghost wide';b.textContent='Continue and type';b.onclick=on2;B.appendChild(b);return}on2()})}
  function choose(){q.choice=null;let k=null;const ok=()=>{clearInterval(tpTick);q.choice=k==null?0:k;prep()};B.innerHTML=head()+`<div class="u2sit">${esc(q.q)}</div>${clock('tpC','Choose')}${tpOpts(q,1)}`;foot('');setBtn('Choose this',true,ok);$$('#lBody .tpc').forEach(b=>b.onclick=()=>{$$('#lBody .tpc').forEach(x=>x.classList.remove('on'));b.classList.add('on');k=+b.dataset.k;setBtn('Choose this',false,ok)});run(60,'tpC',ok)}
  function prep(){B.innerHTML=head()+clock('tpP','Prepare')+task()+(q.opt?tpOpts(q):'')+(full?'':`<details class="tpstart"><summary>Ways to start</summary>${TPSAY[q.i].map(x=>`<p>${esc(x)}</p>`).join('')}</details>`);foot('');if(full)setBtn('Speaking starts soon…',true,()=>{});else setBtn('I am ready',false,speak);run(q.prep,'tpP',speak);$('#lBody').scrollTop=0}
- function speak(){clearInterval(tpTick);if(!on())return;let done=false,began=false;const T0=Date.now();B.innerHTML=head()+clock('tpS','Speak now')+task()+(q.opt?tpOpts(q):'')+`<p class="tpw center" id="tpW" aria-live="off">Start speaking now</p><button class="linkbtn" id="tpType" style="display:block;margin:0 auto">Type the answer instead</button>`;foot('');tone([660,880],.12,'sine',.1);
+ function speak(){clearInterval(tpTick);if(!on())return;let done=false,began=false,T0=Date.now();B.innerHTML=head()+clock('tpS','Speak now')+task()+(q.opt?tpOpts(q):'')+`<p class="tpw center" id="tpW" aria-live="off">Getting ready to listen…</p><button class="linkbtn" id="tpType" style="display:block;margin:0 auto">Type the answer instead</button>`;foot('');tone([660,880],.12,'sine',.1);
   const end=async()=>{if(done)return;done=true;clearInterval(tpTick);const r=tpRec;tpRec=null;setBtn('One moment…',true,()=>{});const said=r?await r.stop():'';if(on())got(said,Math.round((Date.now()-T0)/1000))};
   const type=()=>{if(done)return;done=true;clearInterval(tpTick);const r=tpRec;tpRec=null;r&&r.kill();typed()};
-  const start=()=>{const w=()=>$('#tpW');tpRec=tpListen({onLive:()=>{began=true;if(w())w().textContent='I am listening…';setBtn('I am finished',false,end)},onText:t=>{if(w())w().textContent=wcount(t)+' words'},onFail:()=>{if(done||!on())return;clearInterval(tpTick);if(w())w().textContent='The microphone is blocked. Allow it in your phone settings, or type your answer.'}});if(!tpRec)return type();
-   setTimeout(()=>{if(!began&&!done&&on()){clearInterval(tpTick);if(w())w().textContent='Your phone needs one more tap.';setBtn('Tap to start speaking',false,()=>{const r=tpRec;tpRec=null;r&&r.kill();speak()})}},2500)};
-  $('#tpType').onclick=type;setBtn('I am finished',true,end);start();run(q.sec,'tpS',end)}
+  const start=()=>{const w=()=>$('#tpW');tpRec=tpListen({onLive:()=>{if(done||!on())return;began=true;MIC.ok=true;T0=Date.now();run(q.sec,'tpS',end);if(w())w().textContent='I am listening…';setBtn('I am finished',false,end)},onText:t=>{if(w())w().textContent=wcount(t)+' words'},onFail:()=>{if(done||!on())return;clearInterval(tpTick);if(w())w().textContent='The microphone is blocked. Allow it in your phone settings, or type your answer.'}});if(!tpRec)return type();
+   setTimeout(()=>{if(!began&&!done&&on()){clearInterval(tpTick);if(w())w().textContent='Your phone needs one more tap.';setBtn('Tap to start speaking',false,()=>{const r=tpRec;tpRec=null;r&&r.kill();speak()})}},MIC.ok?2500:12000)};
+  $('#tpType').onclick=type;setBtn('I am finished',true,end);$('#tpS').textContent=Math.floor(q.sec/60)+':'+String(q.sec%60).padStart(2,'0');start()}
  function typed(){B.innerHTML=head()+task()+(q.opt?tpOpts(q):'')+`<textarea id="tpA" rows="7" aria-label="Your answer" placeholder="Write what you would say…"></textarea>`;const a=$('#tpA'),ok=()=>got(a.value.trim(),q.sec);a.oninput=()=>setBtn('Check my answer',wcount(a.value)<5,ok);setBtn('Check my answer',true,ok)}
  function got(said,sec){const first=q.last;q.said=said;q.used=sec;
   if(wcount(said)<5){B.innerHTML=head()+'<div class="card center"><b>I could not hear enough.</b><p class="muted">Speak close to the phone, in a quiet place.</p></div>';foot('');if(full){q.res=null;setBtn('Next task',false,next)}else setBtn('Try again',false,prep);return}
@@ -3050,7 +3063,7 @@ function u2Home(){const p=u2P(),u=U2,st=u2Steps(),nd=st.filter(Boolean).length,c
 /* ===== Course: levels A2-C2, units loaded one by one ===== */
 const U2BASE=U2,AVAIL={'b1-01':1};let CMAP=null,CSEL=null;
 function cList(){const o=[];if(!CMAP)return o;['A1','A2','B1','B2','C1','C2'].forEach(lv=>{const L=CMAP.levels[lv];if(L)L.chapters.forEach(ch=>ch.units.forEach(x=>o.push({id:x.id,t:x.t,d:x.d,lv,chn:ch.n,cht:ch.t})))});return o}
-function cUse(id,d){U2=d?u2FixData(id,d):U2BASE;if(d)U2.pk=['../course/audio/'+id+'a','../course/audio/'+id+'b'];S.us=S.us||{};S.us[id]=S.us[id]||{l:0,story:0,tasks:{},sec:0};S.u2=S.us[id];S.cu=id;setTimeout(()=>{try{if(location.hash==='#talk')todayCall()}catch(e){}},0);U2RE=U2.P.map(u2Re);U2PB.forEach(r=>{if(r[0].startsWith('call_')){const c=(U2.calls||[]).find(x=>x.k===r[0].slice(5));if(c)r[2]='Banty call: '+c.t+(c.k==='mission'?' (mission)':'')}});save()}
+function cUse(id,d){U2=d?u2FixData(id,d):U2BASE;if(d)U2.pk=['../course/audio/'+id+'a','../course/audio/'+id+'b'];S.us=S.us||{};S.us[id]=S.us[id]||{l:0,story:0,tasks:{},sec:0};S.u2=S.us[id];S.cu=id;setTimeout(()=>{try{if(tabNow()==='#talk')todayCall()}catch(e){}},0);U2RE=U2.P.map(u2Re);U2PB.forEach(r=>{if(r[0].startsWith('call_')){const c=(U2.calls||[]).find(x=>x.k===r[0].slice(5));if(c)r[2]='Banty call: '+c.t+(c.k==='mission'?' (mission)':'')}});save()}
 async function cLoad(id){if(id==='b1-01'){try{const r=await fetch('course/units/b1-01.json',{cache:'no-cache'});if(r.ok){cUse(id,await r.json());return true}}catch(e){}cUse(id);return true}try{const r=await fetch('course/units/'+id+'.json',{cache:'no-cache'});if(!r.ok)return false;cUse(id,await r.json());return true}catch(e){return false}}
 async function cAdvance(){if(!S.u2||!S.u2.passed)return;const L=cList(),i=L.findIndex(x=>x.id===S.cu);for(let j=i+1;j<L.length;j++)if(AVAIL[L[j].id]){if(!(S.us[L[j].id]||{}).passed){await cLoad(L[j].id);return}}}
 async function cStart(k){let want={A1:'a1-01',A2:'a2-01',B1:'b1-01','B1+':'b1-01',B2:'b2-01',C1:'c1-01',C2:'c2-01'}[k];if(want&&!AVAIL[want]){const pre=want.slice(0,3);want=Object.keys(AVAIL).filter(i=>i.startsWith(pre)).sort()[0]||null}if(want&&AVAIL[want]&&want!==S.cu){await cLoad(want);renderHome()}}
@@ -3063,10 +3076,10 @@ function cCard(){let c=document.getElementById('courseCard');if(!c){c=document.c
  c.innerHTML=`<h3 style="margin:0 0 10px">All levels</h3><div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:10px">${lvs.map(l=>`<button class="chip ${l===CSEL?'on':''}" data-clv="${l}">${l}</button>`).join('')}</div>`+(()=>{const v=LVSAY[CSEL];if(!v)return '';const all=L.filter(x=>x.lv===CSEL),dn=all.filter(x=>st(x)==='done').length;return `<div class="lvcard"><div class="lvsay"><p>${esc(v[1])}</p></div><img class="lvb" src="img/banty/${v[0]}.webp" alt="" aria-hidden="true"><div class="lvfoot"><div><b>Level ${CSEL}</b><span>${esc(v[2])}</span></div><span class="lvn">${dn} / ${all.length} units</span></div><div class="lvbar"><i style="width:${all.length?Math.round(dn/all.length*100):0}%"></i></div></div>`})()+chs.map(n=>{const us=L.filter(x=>x.lv===CSEL&&x.chn===n);return `<details class="cch" ${CSEL===cur.lv&&n===cur.chn?'open':''}><summary><b>Chapter ${n} · ${esc(us[0].cht)}</b><span>${us.filter(x=>st(x)==='done').length}/${us.length}</span></summary>${us.map(x=>{const k=st(x);return `<button class="prow ${k==='done'?'done':k==='cur'?'cur':'lock'} cu" data-cu="${x.id}"><span class="pi">${k==='done'?'✓':k==='cur'?'▶':+x.id.split('-')[1]}</span><span class="pt"><small>Unit ${+x.id.split('-')[1]}${k==='cur'?' · Up next':k==='open'?' · Ready':k==='soon'?' · Soon':''}</small><b>${esc(x.t)}</b></span>${uPic(x.id,1)?`<img class="cthumb" loading="lazy" alt="" src="${uPic(x.id,1)}">`:''}</button>`}).join('')}</details>`}).join('');
  c.querySelectorAll('[data-clv]').forEach(b=>b.onclick=()=>{CSEL=b.dataset.clv;cCard()});c.querySelectorAll('[data-cu]').forEach(b=>b.onclick=()=>cSwitch(b.dataset.cu))}
 let PICS={};function uPic(id,sm){return id&&PICS[id]?'img/units/'+id+(sm?'-s':'')+'.webp':''}
-async function courseInit(){try{if(S.cu&&S.us&&S.us[S.cu]&&S.u2&&S.u2!==S.us[S.cu]){const a=S.us[S.cu],b=S.u2;if((b.l||0)>(a.l||0)||(!a.story&&b.story)||(!a.passed&&b.passed))S.us[S.cu]=Object.assign({},a,b);S.u2=S.us[S.cu]}}catch(e){}fetch('course/pics.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(a=>{(a||[]).forEach(i=>PICS[i]=1);if(!location.hash||location.hash==='#home')renderHome()}).catch(()=>{});try{const [m,ix]=await Promise.all([fetch('course/map.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null),fetch('course/units/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[])]);CMAP=m;(ix||[]).forEach(i=>AVAIL[i]=1)}catch(e){}
+async function courseInit(){try{if(S.cu&&S.us&&S.us[S.cu]&&S.u2&&S.u2!==S.us[S.cu]){const a=S.us[S.cu],b=S.u2;if((b.l||0)>(a.l||0)||(!a.story&&b.story)||(!a.passed&&b.passed))S.us[S.cu]=Object.assign({},a,b);S.u2=S.us[S.cu]}}catch(e){}fetch('course/pics.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(a=>{(a||[]).forEach(i=>PICS[i]=1);if(!tabNow()||tabNow()==='#home')renderHome()}).catch(()=>{});try{const [m,ix]=await Promise.all([fetch('course/map.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null),fetch('course/units/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[])]);CMAP=m;(ix||[]).forEach(i=>AVAIL[i]=1)}catch(e){}
  S.us=S.us||{};if(!S.cu){S.cu='b1-01';S.us['b1-01']=S.u2||S.us['b1-01']}
  if(S.cu==='b1-01'){S.us['b1-01']=S.us['b1-01']||{l:0,story:0,tasks:{},sec:0};S.u2=S.us['b1-01'];await cLoad('b1-01')}else if(!(await cLoad(S.cu))){const keep=S.cu;cUse('b1-01');S.cu=keep;save();try{const pop=$('#wpop');pop.textContent="Can't load your unit right now. Check your internet — your progress is safe.";pop.classList.remove('hide');clearTimeout(pop._t);pop._t=setTimeout(()=>pop.classList.add('hide'),6000)}catch(e){}return}
- await cAdvance();save();if(!location.hash||location.hash==='#home')renderHome()}
+ await cAdvance();save();if(!tabNow()||tabNow()==='#home')renderHome()}
 document.addEventListener('click',e=>{if(!e.target.closest)return;if(e.target.closest('#spGo,#spAgain'))u2Speed();const x=e.target.closest('#exGo');if(x)u2Extra(+x.dataset.li)});
 setInterval(()=>{const el=document.getElementById('callTime');if(!el)return;if(typeof call!=='undefined'&&call&&call.t0&&!call.done){if(call.opt.first){el.textContent=helloTime(call);return}const t=Math.floor((Date.now()-call.t0)/1000);el.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}else el.textContent=''},1000);
 function todayCall(){const v=document.getElementById('v-talk');if(!v)return;let c=document.getElementById('todayCall');if(!c){c=document.createElement('div');c.id='todayCall';const h=v.querySelector('.bhero');h?h.after(c):v.prepend(c)}const p=u2P()||{},mc=(U2.calls||[]).find(x=>x.k==='mission')||(U2.calls||[])[0],open=true,pic=uPic(S.cu);c.className='card tcall';c.innerHTML=`${pic?`<div class="tpic" style="background-image:url(${pic})"></div>`:''}<div class="tbody"><small>Today's call · Unit ${S.cu?+S.cu.split('-')[1]:1}</small><b>${open?esc(mc?mc.t:'Daily chat with Banty'):futOf()?'Warm-up: '+esc(futOf().m[1])+' (3 min)':'Warm-up: quick daily chat (3 min)'}</b><p>${open?'Use this unit’s phrases in a real conversation.':'🔒 '+esc(mc?mc.t:'The unit mission')+' opens after the unit story.'}</p><button class="main wide" id="tcGo">${open?'📞 Start the call':futOf()?futOf().e+' Start: '+esc(futOf().m[1]):'💬 Quick daily chat'}</button></div>`;helloTalk();tpCard();document.getElementById('tcGo').onclick=()=>{if(open&&mc)return u2Start('call_'+mc.k);const f=futOf();if(f)return openSheet(f.m[0],f.m[1],f.m[2]);const m=document.querySelector('#modes .mode');m&&m.click()}}
@@ -3227,10 +3240,10 @@ function log(kind,detail){try{L.push([new Date().toISOString().slice(11,19),kind
 window.blog=log;
 addEventListener('error',e=>log('error',(e.message||'')+' @'+(e.lineno||'')));
 addEventListener('unhandledrejection',e=>log('promise',e.reason&&(e.reason.message||e.reason)));
-addEventListener('hashchange',()=>log('screen',location.hash||'#home'));
+addEventListener('hashchange',()=>log('screen',tabNow()||'#home'));
 function wrap(name,fn){const o=window[name];if(typeof o!=='function')return;window[name]=function(...a){try{fn(a)}catch(e){}const r=o.apply(this,a);if(r&&r.then)r.then(v=>{if(v===false)log(name,'failed: '+String(a[0]).slice(0,80))}).catch(err=>log(name,'error '+err));return r}}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,a');if(b)log('tap',(b.id?'#'+b.id+' ':'')+(b.getAttribute('aria-label')||b.textContent||'').trim().slice(0,40))},{capture:true,passive:true});
-function where(){const p=[location.hash||'#home'];try{if(document.querySelector('#lesson:not(.hide)')&&window.__ls){const s=__ls();p.push('lesson '+(window.__u2?__u2().U2.id:'')+' step '+(s.i+1)+' type '+((s.q[s.i]||{}).t||''))}}catch(e){}
+function where(){const p=[tabNow()||'#home'];try{if(document.querySelector('#lesson:not(.hide)')&&window.__ls){const s=__ls();p.push('lesson '+(window.__u2?__u2().U2.id:'')+' step '+(s.i+1)+' type '+((s.q[s.i]||{}).t||''))}}catch(e){}
  if(document.querySelector('#call:not(.hide),body.calling'))p.push('in a call');return p.join(' · ')}
 function sheet(){if(document.getElementById('rpSheet'))return;const d=document.createElement('div');d.id='rpSheet';d.setAttribute('role','dialog');d.setAttribute('aria-label','Report a problem');
  d.innerHTML='<div class="rpin"><h2>Report a problem</h2><p class="muted small">Tell us what went wrong. The app adds what happened on this screen.</p><textarea id="rpNote" rows="4" placeholder="The speaker did not play the phrase"></textarea><p class="small muted" id="rpWhere"></p><button class="main wide" id="rpSend">Send report</button><button class="ghost wide" id="rpClose" style="margin-top:8px">Cancel</button></div>';
@@ -3255,7 +3268,7 @@ addButtons();setTimeout(addButtons,1500);
 (function(){const mine=+(((document.querySelector('meta[name=app-version]')||{}).content||'v0').slice(1));let busy=false;
 async function check(){if(busy||!navigator.onLine)return;busy=true;try{const t=await (await fetch('sw.js?t='+Date.now(),{cache:'no-store'})).text();const m=t.match(/banterly-v(\d+)/);const live=m?+m[1]:0;
  if(live>mine){const safe=!document.querySelector('#lesson:not(.hide)')&&!document.body.classList.contains('calling');
-  if(safe){let tried='';try{tried=sessionStorage.getItem('bl_upd')||''}catch(e){}if(tried==String(live)){busy=false;return}try{sessionStorage.setItem('bl_upd',String(live))}catch(e){}try{const reg=await navigator.serviceWorker?.getRegistration();await reg?.update()}catch(e){}location.replace(location.pathname+'?v='+live+location.hash)}else window.__updWait=1}}catch(e){}busy=false}
+  if(safe){let tried='';try{tried=sessionStorage.getItem('bl_upd')||''}catch(e){}if(tried==String(live)){busy=false;return}try{sessionStorage.setItem('bl_upd',String(live))}catch(e){}try{const reg=await navigator.serviceWorker?.getRegistration();await reg?.update()}catch(e){}location.replace(location.pathname+'?v='+live+tabNow())}else window.__updWait=1}}catch(e){}busy=false}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});addEventListener('hashchange',()=>{if(window.__updWait)check()});setTimeout(check,2500)})();
 
 /* daily reminder via the phone calendar (works without a server) */
@@ -3494,7 +3507,7 @@ document.addEventListener('click',function(e){var el=e.target.closest&&e.target.
  say(el,LINES[Math.floor(Math.random()*LINES.length)])});
 
 /* hello once a day */
-function hello(){if(location.hash&&location.hash!=='#home')return;var S={};try{S=JSON.parse(localStorage.ec_state||'{}')}catch(e){}if(!S.onb)return;
+function hello(){if(tabNow()&&tabNow()!=='#home')return;var S={};try{S=JSON.parse(localStorage.ec_state||'{}')}catch(e){}if(!S.onb)return;
  var d=new Date().toDateString();try{if(localStorage.bl_hi===d)return;localStorage.bl_hi=d}catch(e){return}
  if(document.getElementById('call')&&!document.getElementById('call').classList.contains('hide'))return;
  var w=document.createElement('div');w.id='bhello';w.setAttribute('role','status');var l=live('lb-hi');l._say=performance.now()+1700;

@@ -2,9 +2,9 @@
 const GAP=[0,1,3,7,14,30,60];let wTab='rev';
 let WUP=null;
 function warmThen(fn){const k=dkey(),q=mDue().slice(0,2).concat(due());if(S.warmDay===k||!q.length){S.warmDay=k;save();return fn()}
- WUP={n:Math.min(5,q.length),k:0,fn};wTab='rev';if(location.hash==='#words')renderWords();else location.hash='#words'}
+ WUP={n:Math.min(5,q.length),k:0,fn};wTab='rev';if(tabNow()==='#words')renderWords();else setTab('#words')}
 function warmStep(){if(!WUP)return;WUP.k++;if(WUP.k>=WUP.n||!(mxNext()||due().length)){S.warmDay=dkey();save();const f=WUP.fn;WUP=null;
- toast('Warm-up done. Now your lesson.',2500);location.hash='#home';setTimeout(f,450)}}
+ toast('Warm-up done. Now your lesson.',2500);setTab('#home');setTimeout(f,450)}}
 window.__warm=()=>WUP;
 
 function addWord(w,g){w=wkey(w);if(w.length<3)return;const x=S.words.find(o=>o.w===w);if(x){x.n=(x.n||1)+1;if(g&&!x.g)x.g=g}else S.words.push({w,g,n:1});S.words=S.words.slice(-300)}

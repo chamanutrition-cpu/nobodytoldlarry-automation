@@ -3,7 +3,7 @@ const UREQ=[['rev','🔁','Review the unit phrases'],['shadow','🦜','1 Shadowi
 function uProg(){const id=curUnit().id;S.uprog=S.uprog||{};return S.uprog[id]=S.uprog[id]||{}}
 function uDone(k){const p=uProg();if(!p[k]){p[k]=1;save();try{renderHome()}catch(e){}}}
 function uMissing(){const p=uProg(),out=[];if(S.path.l<5)out.push(['lessons','📚','Finish the 5 lessons']);UREQ.forEach(r=>{if(!p[r[0]])out.push(r)});return out}
-function uStart(k){if(k==='lessons')return startLesson(S.path.u,Math.min(4,S.path.l));if(k==='rev')return startReview();if(k==='shadow')return startShadow();if(k==='qr')return startQuick();if(k==='read'){location.hash='#read';setTimeout(()=>toast('Open any text, tap "🎙 Record yourself & compare" and record one sentence.',6000),400);return}if(k==='talk')return talkChallenge(curUnit());if(k==='check')return startCheck(false)}
+function uStart(k){if(k==='lessons')return startLesson(S.path.u,Math.min(4,S.path.l));if(k==='rev')return startReview();if(k==='shadow')return startShadow();if(k==='qr')return startQuick();if(k==='read'){setTab('#read');setTimeout(()=>toast('Open any text, tap "🎙 Record yourself & compare" and record one sentence.',6000),400);return}if(k==='talk')return talkChallenge(curUnit());if(k==='check')return startCheck(false)}
 function renderUnitCheck(){const el=$('#unitCheck');if(!el)return;const p=uProg(),miss=uMissing(),u=curUnit(),last=S.path.u>=UNITS.length-1,done=miss.length===0;
  const rows=[['lessons','📚',`5 lessons (${Math.min(5,S.path.l)}/5)`,S.path.l>=5]].concat(UREQ.map(r=>[r[0],r[1],r[2],!!p[r[0]]]));
  const nd=rows.filter(r=>r[3]).length,open=S.ucOpen!=null?S.ucOpen:S.path.l>=5;el.style.setProperty('--uc',u.c);
@@ -49,7 +49,7 @@ function renderPlan(){const el=$('#planCard');if(!el)return;const it=planItems()
  if(n===3&&!(S.planDone||{})[k]){S.planDone=S.planDone||{};S.planDone[k]=1;addXP(15);confetti();save()}
  el.innerHTML=`<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><b style="font:800 18px Bricolage Grotesque,system-ui,sans-serif">Today's plan</b><span class="pill">${n}/3${n===3?' 🎉':''}</span></div><p class="small muted" style="margin:2px 0 8px">${n===3?'All done! +15 bonus XP earned.':'Finish all 3 for +15 bonus XP.'}</p>
  <div class="ucl">${it.map(x=>`<button class="uci ${x.done?'ok':''}" data-pk="${x.k}"><span class="ico">${x.done?'✓':x.i}</span><span>${esc(x.t)}</span></button>`).join('')}</div>`;
- $$('#planCard [data-pk]').forEach(b=>b.onclick=()=>{const k=b.dataset.pk;if(k==='words'){wTab='rev';location.hash='#words';return}if(k==='talk2')return openSheet('sam','Daily Chat','Daily chat');uStart(k)})}
+ $$('#planCard [data-pk]').forEach(b=>b.onclick=()=>{const k=b.dataset.pk;if(k==='words'){wTab='rev';setTab('#words');return}if(k==='talk2')return openSheet('sam','Daily Chat','Daily chat');uStart(k)})}
 
 let LS=null;window.__ls=()=>LS;window.__rq=()=>renderQ();
 function buildLesson(ui,li){const u=UNITS[ui],its=u.items,A=its[li*2],B=its[li*2+1];
