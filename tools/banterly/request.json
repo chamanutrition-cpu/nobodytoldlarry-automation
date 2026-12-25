@@ -1,1 +1,1 @@
-{"run": "remix-audio-2", "steps": ["remix_apply", "phrases"], "tts_model": "eleven_v4_turbo", "tts_parallel": 10, "max_minutes": 240, "checkpoint": true}
+{"run": "remix-blind-1", "steps": ["blind"], "max_usd": 8, "batch_ids": {"blind": "msgbatch_01N5tPFxGP5ZYbkPqMbL8YW2"}}
