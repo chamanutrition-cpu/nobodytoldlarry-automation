@@ -526,11 +526,166 @@
      []
     ],
     "changed": true
+   },
+   "a2-20": {
+    "left": {},
+    "log": [
+     [
+      "L2"
+     ],
+     []
+    ],
+    "changed": true
+   },
+   "b1-06": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b1-14": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b1-05": {
+    "left": {},
+    "log": [
+     [
+      "L1"
+     ],
+     []
+    ],
+    "changed": true
+   },
+   "b1-16": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b1-15": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b1-12": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b1-04": {
+    "left": {},
+    "log": [
+     [
+      "L4"
+     ],
+     []
+    ],
+    "changed": true
+   },
+   "b1-17": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b1-21": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b1-11": {
+    "left": {},
+    "log": [
+     [
+      "L4"
+     ],
+     []
+    ],
+    "changed": true
+   },
+   "b1-09": {
+    "left": {},
+    "log": [
+     [
+      "L3"
+     ],
+     []
+    ],
+    "changed": true
+   },
+   "b1-20": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b1-23": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b1-22": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b1-27": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b1-24": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b1-25": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b1-26": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
+   },
+   "b1-31": {
+    "left": {},
+    "log": [
+     []
+    ],
+    "changed": true
    }
   }
  },
  "errors": [],
- "usd": 23.681620900000006,
+ "usd": 25.343256100000005,
  "el_chars": 0,
- "updated": 1798241831.8974347
+ "updated": 1798241886.1925488
 }
