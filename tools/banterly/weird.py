@@ -95,15 +95,20 @@ def problems(u, ks, G):
 def rewrite(G, marks, cap):
     """marks: {uid: {"L2": why}}. Writes the new text to tools/banterly/remix/<uid>.json. A fresh reader judges it again; what is still weird is written again."""
     SD = seeds(marks); done = {}; sysb = [{'type': 'text', 'text': WRITER, 'cache_control': {'type': 'ephemeral'}}]; rsys = [{'type': 'text', 'text': READER, 'cache_control': {'type': 'ephemeral'}}]
+    def request(uid, cur, base, todo, note):
+        ask = '\n'.join(f'- {k}: {why}' + (f'\n  Situations you may choose from (take the one where the two phrases fit best): {"; ".join(SD[uid, k])}. Letters: {", ".join(sorted({a + " = " + base["cast"][a] + " (" + base["castg"][a] + ")" for a, _ in cur["lessons"][int(k[1]) - 1]["scene"]}))}' if k[0] == 'L' else '') for k, why in todo.items())
+        parts = {k: (base['lessons'] if k[0] == 'L' else base['story'])[int(k[1]) - 1] for k in todo}
+        others = [f'L{i+1}: {L["t"]} ({L["day"]})' for i, L in enumerate(base['lessons']) if f'L{i+1}' not in todo]
+        return (f'LEVEL {cur["lv"]}: {G.LEVELS[cur["lv"]]["desc"].split("Topics:")[0]}\nUNIT: {cur["t"]}. Goal: {cur["goal"]}\nPHRASES (p = phrase, k = pattern): {json.dumps(cur["P"], ensure_ascii=False)}\nStory length: {remix_len(cur["lv"])} words.\nLessons that stay: {"; ".join(others) or "none"}\n\nREPLACE THESE:\n{ask}\n\nOLD PARTS (for the format only): {json.dumps(parts, ensure_ascii=False)}' + (f'\nCURRENT RETELL CALL: {json.dumps(cur["calls"][1], ensure_ascii=False)}' if 'S1' in todo else '') + note)
+    load = lambda uid: json.load(open(os.path.join(G.UNITS, uid + '.json')))
+    first = bulk(G, {u: (sysb, request(u, c, c, marks[u], '')) for u in marks for c in [load(u)]}) if G.REQ.get('bulk') else {}
     def one(uid):
         if G.LOG['usd'] > cap: raise RuntimeError('cost limit')
         cur = json.load(open(os.path.join(G.UNITS, uid + '.json'))); todo = dict(marks[uid]); base = cur; note = ''; log = []
         for rnd in range(3):
             if G.LOG['usd'] > cap: break
-            ask = '\n'.join(f'- {k}: {why}' + (f'\n  Situations you may choose from (take the one where the two phrases fit best): {"; ".join(SD[uid, k])}. Letters: {", ".join(sorted({a + " = " + base["cast"][a] + " (" + base["castg"][a] + ")" for a, _ in cur["lessons"][int(k[1]) - 1]["scene"]}))}' if k[0] == 'L' else '') for k, why in todo.items())
-            parts = {k: (base['lessons'] if k[0] == 'L' else base['story'])[int(k[1]) - 1] for k in todo}
-            others = [f'L{i+1}: {L["t"]} ({L["day"]})' for i, L in enumerate(base['lessons']) if f'L{i+1}' not in todo]
-            t = G.ask(sysb, f'LEVEL {cur["lv"]}: {G.LEVELS[cur["lv"]]["desc"].split("Topics:")[0]}\nUNIT: {cur["t"]}. Goal: {cur["goal"]}\nPHRASES (p = phrase, k = pattern): {json.dumps(cur["P"], ensure_ascii=False)}\nStory length: {remix_len(cur["lv"])} words.\nLessons that stay: {"; ".join(others) or "none"}\n\nREPLACE THESE:\n{ask}\n\nOLD PARTS (for the format only): {json.dumps(parts, ensure_ascii=False)}' + (f'\nCURRENT RETELL CALL: {json.dumps(cur["calls"][1], ensure_ascii=False)}' if 'S1' in todo else '') + note, 32000, f'write{rnd} {uid}')
+            t = first.pop(uid, None) if rnd == 0 else None
+            if t is None: t = G.ask(sysb, request(uid, cur, base, todo, note), 32000, f'write{rnd} {uid}')
             try: new = G.parse_json(t); new = {k: v for k, v in new.items() if k in todo or k == 'd'}; assert set(todo) <= set(new), 'parts missing'; u = put(base, new); e = problems(u, todo, G)
             except Exception as x: note = f'\n\nYour last answer could not be used: {x!r}'[:300]; log.append('unreadable'); continue
             for _ in range(2):
@@ -130,3 +135,21 @@ def rewrite(G, marks, cap):
     return dict(sorted(done.items()))
 def remix_len(lv):
     import remix; a, b = remix.LEN[lv]; return f'{a + 8}-{b - 5}'
+
+def bulk(G, reqs):
+    """The first draft of every unit at half price. After the time limit the rest is written the normal way."""
+    import time
+    c = G.client(); bid = G.REQ.get('batch_id') or c.messages.batches.create(requests=[{'custom_id': u, 'params': {'model': G.MODEL, 'max_tokens': 32000, 'system': s, 'messages': [{'role': 'user', 'content': q}]}} for u, (s, q) in reqs.items()]).id
+    print('BULK', bid, len(reqs), flush=True); G.LOG['steps']['batch_id'] = bid; G.save_log(); t0 = time.time(); stop = False
+    while True:
+        b = c.messages.batches.retrieve(bid)
+        if b.processing_status == 'ended': break
+        print('  bulk', b.request_counts.succeeded, 'of', len(reqs), flush=True)
+        if not stop and time.time() - t0 > 60 * float(G.REQ.get('bulk_minutes', 100)): c.messages.batches.cancel(bid); stop = True
+        time.sleep(45)
+    out = {}
+    for r in c.messages.batches.results(bid):
+        if r.result.type != 'succeeded': continue
+        m = r.result.message; G.LOG['usd'] += G.cost(m.usage, batch=True)
+        if m.stop_reason != 'max_tokens': out[r.custom_id] = ''.join(x.text for x in m.content if getattr(x, 'type', '') == 'text')
+    print('BULK done', len(out), f'usd={G.LOG["usd"]:.2f}', flush=True); G.save_log(); return out
