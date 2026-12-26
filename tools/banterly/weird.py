@@ -153,3 +153,61 @@ def bulk(G, reqs):
         m = r.result.message; G.LOG['usd'] += G.cost(m.usage, batch=True)
         if m.stop_reason != 'max_tokens': out[r.custom_id] = ''.join(x.text for x in m.content if getattr(x, 'type', '') == 'text')
     print('BULK done', len(out), f'usd={G.LOG["usd"]:.2f}', flush=True); G.save_log(); return out
+
+# ---------------- Agent 3: North American English, and no title used twice ----------------
+BRIT = re.compile(r"\b(neighbou?rs? *noise|\w*neighbour\w*|mould\w*|colour\w*|favourite\w*|humour\w*|(?:organ|real|recogn|apolog)is(?:e|es|ed|ing)|mum|mums|car parks?|queue\w*|queuing|till|fortnight|boilers?|damp|(?:come|comes|came|coming) round|on holiday|holidays?|flats?(?! (?:tire|note|shoe|surface))|flatmates?|fancy (?!\w*(?:dress|dinner|restaurant|hotel|suit))|jumpers?|haven't got|hasn't got|have (?:you|they|we) got|has (?:he|she|it) got|straight away|lorry|petrol|rubbish|trousers|cheque|metre\w*|centre\w*|theatre\w*|travell\w+|cancell(?:ed|ing)|jewellery|pyjamas|post it|hire a|bill, please|tap water|check my diary|in my diary|quite (?:bright|loud))\b", re.I)
+AMER = """You are a copy editor who grew up in Ohio. The course teaches NORTH AMERICAN English. Below are texts from one unit, each with its path. Change every British word, spelling or phrase to what an American says in daily life, for example flat -> apartment, on holiday -> on vacation, check my diary -> check my calendar, come round -> come over / come by, damp on the walls -> water stains on the walls / the walls are damp-looking -> moisture, boiler -> furnace or water heater, mould -> mold, Have you got...? -> Do you have...?, I haven't got -> I don't have, straight away -> right away, fancy joining us -> want to join us, bill -> check (in a restaurant), till -> register or until, sort out -> figure out / take care of. Keep words that Americans also use (I've got, voice diary, fell flat, ski lift, public holiday).
+A key phrase ("P") that is British gets a new American phrase with the same meaning and level: change p, m (meaning) and k (the regular expression that recognizes it, lowercase, must match the new phrase), and then EVERY text of the unit that uses the old phrase. Keep everything else exactly the same: length, meaning, order, answers. In "fix" questions the wrong sentences stay wrong for the same reason.
+Return ONLY a JSON list [{"path": "...", "value": "the whole new text"}] with only the texts that change; [] if none."""
+def leaves(o, p=''):
+    if isinstance(o, dict):
+        for k, v in o.items(): yield from leaves(v, f'{p}.{k}' if p else k)
+    elif isinstance(o, list):
+        for i, v in enumerate(o): yield from leaves(v, f'{p}.{i}')
+    elif isinstance(o, str): yield p, o
+SKIP = re.compile(r'(^|\.)(id|c|img|lv|level|read|form|kind|h|v|t)$')
+def setp(u, path, v):
+    ks = [int(k) if k.isdigit() else k for k in path.split('.')]; o = u
+    for k in ks[:-1]: o = o[k]
+    assert isinstance(o[ks[-1]], str) and isinstance(v, str); o[ks[-1]] = v
+def american(G, cap):
+    res = {}; ids = sorted(f[:-5] for f in os.listdir(G.REMIX) if f.endswith('.json')); C = set(G.REQ['changed'])
+    def one(uid):
+        f = os.path.join(G.REMIX, uid + '.json'); u = json.load(open(f if uid in C else os.path.join(G.UNITS, uid + '.json')))
+        T = [(p, t) for p, t in leaves(u) if not p.split('.')[-1] in ('id', 'c', 'img', 'lv', 'level', 'read', 'form', 'kind', 'h', 'v', 'src', 'skill') ]
+        hit = [t for p, t in T if BRIT.search(t)]
+        if not hit or G.LOG['usd'] > cap: return uid, 0
+        inP = any(BRIT.search(p['p']) for p in u['P']); rx = [re.compile('(' + p['k'] + ')', re.I) for p in u['P'] if BRIT.search(p['p'])]
+        send = [(p, t) for p, t in T if p.startswith('P.') and inP or BRIT.search(t) or any(r.search(t) for r in rx)]
+        ch = 0
+        for a in range(2):
+            t = G.ask([{'type': 'text', 'text': AMER}], f'Level {u["lv"]}\n' + '\n'.join(json.dumps({'path': p, 'text': t}, ensure_ascii=False) for p, t in send), 24000, f'us{a} {uid}'); w = copy.deepcopy(u)
+            for it in G.parse_json(t):
+                try: setp(w, it['path'], it['value']); ch += 1
+                except Exception: pass
+            for s in w['story']: s['read'] = s['text']; s.pop('h', None)
+            import remix
+            e = [x for x in remix.check(w, None, G.validate) if 'day must' not in x and x not in remix.check(u, None, G.validate)]
+            if not e: json.dump(w, open(f, 'w'), ensure_ascii=False, separators=(',', ':')); return uid, ch
+            send.append(('NOTE', 'your last answer caused: ' + '; '.join(e[:8])))
+        return uid, 'kept old: ' + '; '.join(e[:4])
+    with cf.ThreadPoolExecutor(8) as ex:
+        for x in cf.as_completed([ex.submit(one, u) for u in ids]):
+            try: k, v = x.result(); res[k] = v
+            except Exception as e: G.err(f'american: {e!r}'[:200])
+    # titles used twice
+    seen = {}; rows = []; U = {i: json.load(open(os.path.join(G.REMIX, i + '.json'))) for i in ids}
+    for i in ids:
+        for n, L in enumerate(U[i]['lessons']):
+            k = L['t'].lower()
+            if k in seen: rows.append({'id': f'{i}#{n}', 'title': L['t'], 'scene': ' / '.join(t for _, t in L['scene'])})
+            seen[k] = 1
+    if rows:
+        try:
+            for a in G.parse_json(G.ask([{'type': 'text', 'text': 'These lesson titles are already used by another lesson. Give each a new plain title of 2-5 words that names a detail special to THIS scene, all different from each other. Return ONLY JSON [{"id":"...","title":"..."}].'}], json.dumps(rows, ensure_ascii=False), 6000, 'titles')):
+                i, n = a['id'].split('#')
+                if a['title'].lower() in seen: continue
+                seen[a['title'].lower()] = 1; U[i]['lessons'][int(n)]['t'] = a['title']
+                if i in C or res.get(i): json.dump(U[i], open(os.path.join(G.REMIX, i + '.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+        except Exception as e: G.err(f'titles: {e!r}'[:200])
+    return {k: v for k, v in sorted(res.items()) if v}

@@ -448,6 +448,9 @@ def step_rewrite():
     j = json.load(open(os.path.join(OUT, REQ['judge'] + '.json')))['steps']['judge']; ids = REQ.get('ids') or list(j)
     marks = {u: {k: x['why'] for k, x in j[u].items() if x['v'] == 'fix'} for u in ids if u in j}; marks = {u: m for u, m in marks.items() if m}
     LOG['steps']['rewrite'] = weird.rewrite(sys.modules[__name__], marks, float(REQ.get('max_usd', 5))); save_log()
+def step_american():
+    import weird
+    LOG['steps']['american'] = weird.american(sys.modules[__name__], float(REQ.get('max_usd', 5))); save_log()
 def step_reopen():
     import remix
     LOG['steps']['reopen'] = remix.reopen(sys.modules[__name__], REMIX); save_log()
@@ -561,7 +564,7 @@ def step_phrases():
 if __name__ == '__main__':
     for st in REQ.get('steps', []):
         print('==== step', st, flush=True)
-        try: {'check': step_check, 'map': step_map, 'units': step_units, 'audio': step_audio, 'index': write_index, 'fix': step_fix, 'phrases': step_phrases, 'remix': step_remix, 'reopen': step_reopen, 'judge': step_judge, 'rewrite': step_rewrite, 'blind': step_blind, 'remix_apply': step_remix_apply}[st]()
+        try: {'check': step_check, 'map': step_map, 'units': step_units, 'audio': step_audio, 'index': write_index, 'fix': step_fix, 'phrases': step_phrases, 'remix': step_remix, 'reopen': step_reopen, 'judge': step_judge, 'rewrite': step_rewrite, 'american': step_american, 'blind': step_blind, 'remix_apply': step_remix_apply}[st]()
         except Exception as e: err(f'step {st}: {e}')
     LOG['finished'] = time.time(); LOG['usd'] = round(LOG['usd'], 3); save_log()
     print('DONE usd', LOG['usd'], 'el_chars', LOG['el_chars'], flush=True)
