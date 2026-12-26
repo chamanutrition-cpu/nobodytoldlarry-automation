@@ -95,8 +95,8 @@
    "lesson": 3,
    "step": "say",
    "kind": "swapped",
-   "said": "How often do you ride bike?",
-   "target": "How often do you ride your bike?",
+   "said": "How often do you feed cat?",
+   "target": "How often do you feed your cat?",
    "app": "Close! I did not hear: \u201cyour\u201d\n\nSay it again with every word, or continue.",
    "fail": false
   },
@@ -196,9 +196,9 @@
    "lesson": 5,
    "step": "say",
    "kind": "swapped",
-   "said": "After work, I usually sit the garden.",
-   "target": "After work, I usually sit in the garden.",
-   "app": "Close! I did not hear: \u201cin\u201d\n\nSay it again with every word, or continue.",
+   "said": "After work, I usually cook with kids.",
+   "target": "After work, I usually cook with my kids.",
+   "app": "Close! I did not hear: \u201cmy\u201d\n\nSay it again with every word, or continue.",
    "fail": false
   },
   {
