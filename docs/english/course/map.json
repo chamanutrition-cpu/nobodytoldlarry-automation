@@ -1511,7 +1511,7 @@
       {
        "id": "b1-36",
        "t": "Should I Move Abroad?",
-       "d": "A laugh on a first song, rain over red coffee cherries, a cold lake race: learn to talk your way through tough choices.",
+       "d": "From a recording studio and a newspaper office to movie night, an office rumor and a cold swim, learn to talk through tough choices out loud.",
        "goal": "I can talk through a difficult decision and ask for advice.",
        "skills": [
         "Describing a dilemma",
@@ -1537,7 +1537,7 @@
       {
        "id": "b1-37",
        "t": "City or Countryside?",
-       "d": "Sharks, a stuck ski lift, lucky socks and a soup with nowhere to go: say what you think and still keep the peace.",
+       "d": "Argue about sharks, bedrooms, lucky socks, study plans and a birthday weekend, and learn to disagree without starting a fight.",
        "goal": "I can give and defend my opinion in a friendly discussion.",
        "skills": [
         "Giving a clear opinion",
@@ -1563,7 +1563,7 @@
       {
        "id": "b1-38",
        "t": "Did You Hear?",
-       "d": "A clock that rings at the wrong moment, a box hidden under a bike seat, a stranger in row three: learn to pass on news, keep secrets, and doubt a rumor.",
+       "d": "From a friend who's late for dinner to a stadium desk, a driving lesson, a soccer field and backstage at a theater: pass on news, keep a secret and ask \"Who told you that?\"",
        "goal": "I can pass on news and report what other people said.",
        "skills": [
         "Introducing news you heard",
@@ -1589,7 +1589,7 @@
       {
        "id": "b1-39",
        "t": "My Five-Year Plan",
-       "d": "Five small adventures, from a canal barge to a wobbly treehouse, where big plans run into small problems.",
+       "d": "A nervous first week, a missed bus, a locked room, a quiet bird hut and a half-built treehouse: five real moments to talk about the goals you're working towards.",
        "goal": "I can describe my future goals and how I plan to reach them.",
        "skills": [
         "Stating a long-term goal",
@@ -1615,7 +1615,7 @@
       {
        "id": "b1-40",
        "t": "Maya's Big Presentation",
-       "d": "A melting hotel, a border bus, a balloon that lands too soon: speak to any group with confidence.",
+       "d": "From a goodbye speech at work to a balloon landing in a sunflower field, learn to open a talk, give clear examples, be honest about what was hard, and finish by taking questions with confidence.",
        "goal": "I can give a short presentation and answer questions with confidence.",
        "skills": [
         "Opening a presentation",
@@ -1652,7 +1652,7 @@
       {
        "id": "b2-01",
        "t": "First Impressions",
-       "d": "A runner who keeps turning back, a stranger who hums to bees, and a haircut that goes wrong: how good are you at reading people?",
+       "d": "Guess who people really are, from a quiet roommate and a neighbor's barking dog to meeting a girlfriend's dad in the barber's chair, and talk about how your first impressions change.",
        "goal": "I can describe and speculate about people's personalities and explain how my impression of someone changed.",
        "skills": [
         "Describe personality with precise adjectives",
@@ -1678,7 +1678,7 @@
       {
        "id": "b2-02",
        "t": "If Only I'd Spoken",
-       "d": "A surf beach, a smoking volcano, a very smelly science fair, a pumpkin field and one awkward video call: five places where people wish they could rewind.",
+       "d": "From a wrong name at surf school to a missed birthday at the airport, learn how to say what you regret, what you wish, and how to finally let it go.",
        "goal": "I can express regrets and wishes about the past and present and talk about moving on.",
        "skills": [
         "Express regret about past actions with wish + past perfect",
@@ -1704,7 +1704,7 @@
       {
        "id": "b2-03",
        "t": "Mixed Signals",
-       "d": "A cake at a pie contest, a cheese sold behind someone's back and a walkout at a comedy club: what really happened, and what does it mean?",
+       "d": "A missing cameraman, a brother's \"Again?\", a polite note from downstairs, a bake sale moved without asking and a coworker who skips his usual ride: learn to guess why people act the way they do, and ask where you stand.",
        "goal": "I can speculate about the reasons for someone's past behaviour and ask where I stand without jumping to conclusions.",
        "skills": [
         "Speculate about past events with must have and might have",
@@ -1730,7 +1730,7 @@
       {
        "id": "b2-04",
        "t": "Setting Boundaries",
-       "d": "A leaking tent, a sweaty chicken suit, and a pin that won't fall: learn to say no without burning bridges.",
+       "d": "A wet tent, a repair cafe, a snowy driveway, a friend short on rent and a long study night: learn to say no kindly and find a deal that's fair to both sides.",
        "goal": "I can politely but firmly set limits with family or friends and suggest a fair compromise.",
        "skills": [
         "Say what you would rather someone did or didn't do",
@@ -1756,7 +1756,7 @@
       {
        "id": "b2-05",
        "t": "The Wedding Speech",
-       "d": "A tortoise that walks into kitchens, a 71-year-old on the hardest wall, and a toast that keeps getting cut: learn to talk warmly about the people in your life.",
+       "d": "Introduce yourself, praise a friend, tell a warm story and raise a glass: everything you need for a speech people will remember.",
        "goal": "I can give a short, warm personal speech that introduces and praises someone.",
        "skills": [
         "Introduce yourself to a mixed audience",
@@ -1788,7 +1788,7 @@
       {
        "id": "b2-06",
        "t": "Culture Shock",
-       "d": "Ice baths, flying backpacks and a very offended dumpling seller: what do you do when the local rules catch you by surprise?",
+       "d": "Snow days, an invitation that went wrong, dumpling prices at a night market, a new neighbor's garage sale and a cold plunge at the gym: learn to talk about what still feels strange in a new place.",
        "goal": "I can talk about adapting to a new culture and describe what still feels strange.",
        "skills": [
         "Contrast be used to and get used to",
@@ -1814,7 +1814,7 @@
       {
        "id": "b2-07",
        "t": "Festival Season",
-       "d": "Cheese races, haunted bells, pumpkin boats and a party on Mars: talk about festivals like you've been to every one.",
+       "d": "From a mix-up in a parking lot to a fishing boat, a newsletter typo and a festival food drive, learn to talk about the traditions that bring a town to life.",
        "goal": "I can describe a local festival or tradition, including its history and how it is celebrated.",
        "skills": [
         "Describe events with the present passive",
@@ -1840,7 +1840,7 @@
       {
        "id": "b2-08",
        "t": "Dinner Guest Etiquette",
-       "d": "A wedding cake in the freezer, a tortilla floating in space and a scream you should never insult: the unwritten rules of being a good guest, almost anywhere.",
+       "d": "A marathon water stand, a wedding kitchen, a half-painted room, a dinner party and a heat wave: learn what good guests say, and how to bounce back when you slip up.",
        "goal": "I can ask about and follow social expectations as a guest and recover from a small mistake.",
        "skills": [
         "Ask what is expected with be supposed to",
@@ -1866,7 +1866,7 @@
       {
        "id": "b2-09",
        "t": "Lost in Translation",
-       "d": "A coat at a summer audition, a bear with a sore head, and a paper moon that lands in row three: words rarely mean exactly what they say.",
+       "d": "From a woodshop to an ambulance station, a gym and a tricky job offer: learn to ask what people really mean and to sort out the mix-ups when words get lost in translation.",
        "goal": "I can ask about and explain idioms and handle misunderstandings caused by language.",
        "skills": [
         "Recognise idioms in context",
@@ -1892,7 +1892,7 @@
       {
        "id": "b2-10",
        "t": "Old Ways, New Ways",
-       "d": "A turtle at the window, a storm at sea, a stuck elevator: talk about how life used to be and what's worth keeping.",
+       "d": "From taping songs off the radio to a stormy ferry, a neighborhood cleanup, a museum after hours and a festival drum, decide which old ways are worth holding on to.",
        "goal": "I can compare past and present customs and discuss which traditions are worth keeping.",
        "skills": [
         "Describe past habits with would",
@@ -1924,7 +1924,7 @@
       {
        "id": "b2-11",
        "t": "Breaking News",
-       "d": "A fox with a shoe habit, a honking oven and a goose that rides the bus: learn to report news that nobody's sure about yet.",
+       "d": "A blocked street, a problem at the farmers' fair, a cake with the wrong name, smoke at a fire station and a worrying call about Dad: learn to share news clearly when you don't have all the facts yet.",
        "goal": "I can report events clearly and cautiously when the facts are still uncertain.",
        "skills": [
         "Report facts with impersonal passives",
@@ -1950,7 +1950,7 @@
       {
        "id": "b2-12",
        "t": "Fake or Fact?",
-       "d": "A pirate map, a frog that never sleeps and a maze legend: learn to doubt, check and question before you fall for it.",
+       "d": "A garden plot that costs almost nothing, a strange crossword fact, a quote about mint, a running tip from a doctor nobody can find, and a scary insurance rumor. Learn to spot the catch and push back politely.",
        "goal": "I can question doubtful information politely and explain why a story might be false.",
        "skills": [
         "Express doubt about a claim",
@@ -1976,7 +1976,7 @@
       {
        "id": "b2-13",
        "t": "Going Viral",
-       "d": "A fox on the runway, a whale hung upside down and a mushroom nobody trusts: what really happens when the internet suddenly notices you?",
+       "d": "A tomato trick, a freezing apartment, a game-night grandma, a cleanup that drew a crowd and a bride's sneeze at sea: learn to tell the story of the day it all went viral.",
        "goal": "I can tell a detailed story about a sudden change using a range of past tenses.",
        "skills": [
         "Set the scene with past perfect continuous",
@@ -2002,7 +2002,7 @@
       {
        "id": "b2-14",
        "t": "Worth Watching?",
-       "d": "Snowed-in strangers, a gasping passenger on a sleeper train and a bar of soap that turns the wrong color: learn to review anything honestly.",
+       "d": "Talk about films, books and shows like a real critic: share a plot without spoilers, rave about a thriller that kept you up all night, admit when something didn't live up to the hype, and rate what you've seen out of five.",
        "goal": "I can give a balanced, detailed review of a film, book or show.",
        "skills": [
         "Describe plot without spoilers",
@@ -2028,7 +2028,7 @@
       {
        "id": "b2-15",
        "t": "The Podcast Guest",
-       "d": "A runaway octopus, a pickle-flavored bet and a chess player who reads hands: learn to sound great whenever someone hands you the microphone.",
+       "d": "A farewell office episode, advice between chess rounds, a pickle ice cream, an escaped octopus and kids bursting in mid-interview: learn to answer at length and ask questions back like a real podcast guest.",
        "goal": "I can take part in an interview, answering questions at length and asking questions back.",
        "skills": [
         "Open an interview naturally",
@@ -2060,7 +2060,7 @@
       {
        "id": "b2-16",
        "t": "The Career Change",
-       "d": "Barges, rooftop movies and a plant that smells like socks: talk about big leaps, second chances and the lives we almost lived.",
+       "d": "Leave a team that never passed you the ball, weigh a job offer, make a now-or-never call at a hospital desk, sign up for a class with zero experience and defend a bread stand at fifty-six: talk through the big changes real life throws at you.",
        "goal": "I can discuss a major career decision, imagining different paths and their consequences.",
        "skills": [
         "Imagine alternative pasts with mixed conditionals",
@@ -2086,7 +2086,7 @@
       {
        "id": "b2-17",
        "t": "Asking for a Raise",
-       "d": "Ten phrases that help you get paid what you're worth, tested at a karaoke bar, a swimming race and a muddy dog park.",
+       "d": "A karaoke break, a jammed printer, a dead Wi-Fi, a food bank shift and a party cake: five real moments to ask for the raise you've earned and handle whatever answer you get.",
        "goal": "I can make a polite, evidence-based case for a pay rise and respond to the answer.",
        "skills": [
         "Open a sensitive topic tentatively",
@@ -2112,7 +2112,7 @@
       {
        "id": "b2-18",
        "t": "Networking Night",
-       "d": "A cake at a border checkpoint, a stove with a name, a mug that went missing: learn to start, keep going and end a conversation with anyone, anywhere.",
+       "d": "Small talk on a border bus, a mixed-up latte, a study-group rescue, the end of a job interview and a lost mug at pottery class: learn to start, keep going and politely end conversations with new people.",
        "goal": "I can start, keep going and politely end professional conversations with new contacts.",
        "skills": [
         "Open a conversation with a stranger",
@@ -2138,7 +2138,7 @@
       {
        "id": "b2-19",
        "t": "The Difficult Colleague",
-       "d": "A wooden train with a secret, a dragon that won't stop melting, and a bowling nickname that might become a legend.",
+       "d": "A coworker steals your idea, a meeting talks right over you, the beach gets tense, a rumor spreads at a food festival, and bowling night turns heated. Learn to speak up calmly and set the record straight.",
        "goal": "I can raise a conflict with a colleague professionally and report what happened accurately.",
        "skills": [
         "Report events with verbs like admit, deny and insist",
@@ -2164,7 +2164,7 @@
       {
        "id": "b2-20",
        "t": "Performance Review",
-       "d": "A pink shirt, a balloon landing in a pumpkin field and a dog in the photo: talk about how things went and what comes next.",
+       "d": "A shirt gone pink, the wrong song on air, a cabin with no hot water, a coach in wraps and a night-shift chat: practice hearing feedback, owning mistakes and setting goals you can actually reach.",
        "goal": "I can discuss my performance, accept feedback constructively and agree on goals.",
        "skills": [
         "Reflect on achievements",
