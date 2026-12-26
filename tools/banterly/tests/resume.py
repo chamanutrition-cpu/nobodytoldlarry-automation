@@ -14,7 +14,7 @@ async def run():
         await pg.click('#onbBtn'); await pg.wait_for_timeout(3000)
         await pg.click('#goLesson'); await pg.wait_for_timeout(800)
         for k in range(3):
-            await pg.evaluate("(async()=>{const L=__ls();const q=L.q[L.i];const o=[...document.querySelectorAll('#lBody .opt')].find(x=>x.dataset.v===q.o[0]);if(o){o.click();document.getElementById('lBtn').click();await new Promise(r=>setTimeout(r,300));document.getElementById('lBtn').click()}})()")
+            await pg.evaluate("(async()=>{const L=__ls();const q=L.q[L.i];if(q.t==='new'){document.getElementById('lBtn').click();return}const o=[...document.querySelectorAll('#lBody .opt')].find(x=>x.dataset.v===q.o[0]);if(o){o.click();document.getElementById('lBtn').click();await new Promise(r=>setTimeout(r,300));document.getElementById('lBtn').click()}})()")
             await pg.wait_for_timeout(700)
         print('at step', await pg.evaluate('__ls().i'))
         await pg.reload(); await pg.wait_for_timeout(2500)

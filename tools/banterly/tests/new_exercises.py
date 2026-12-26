@@ -18,26 +18,27 @@ async def run():
         pg = await ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
         await pg.route('**/elevenlabs-client.js', lambda r: r.fulfill(body=MOCK, content_type='application/javascript')); await pg.route('**cloudfront.net/**', lambda r: r.abort())
         await pg.goto('http://localhost:8765/english/'); await pg.wait_for_timeout(1200); await pg.evaluate("document.querySelectorAll('#onb,.onb').forEach(x=>x.remove())")
-        seen = {}; stuck = []; wrong = []
+        seen = {}; start = []; stuck = []; wrong = []
         ids = [i for i in (os.environ.get('IDS') or 'a1-05,a1-06,b1-05,b1-06').split(',') if os.path.exists(f'{DIR}/{i}.json')]
         for uid in ids:
             d = json.load(open(f'{DIR}/{uid}.json')); await pg.evaluate("([i,d])=>__u2set(i,d)", [uid, d])
             for li in range(5):
                 await pg.evaluate(f'u2Lesson({li})'); await pg.wait_for_timeout(200)
                 T = await pg.evaluate('__ls().q.map(q=>q.t+(q.m?":"+q.m:"")+(q.van?":van":""))')
+                if T[:3] != ['new', 'new', 'gist'] or 'next' in T: start.append((uid, li + 1, T[:4]))
                 for n, t in enumerate(T):
                     if t in seen: continue
                     seen[t] = uid
-                    if t.split(':')[0] in ('next', 'lie', 'where', 'who', 'finish', 'type', 'talk') or t == 'say:van':
+                    if t.split(':')[0] in ('lie', 'where', 'who', 'finish', 'type', 'talk') or t == 'say:van':
                         await pg.evaluate(f'(()=>{{__ls().i={n};__rq()}})()'); await pg.wait_for_timeout(700)
                         if SHOT: await pg.screenshot(path=f"{SHOT}/x-{t.replace(':', '-')}.png")
                         if t != 'say:van':
                             r = await pg.evaluate(WRONG); wrong.append((t, r['res'], r['fb'][:70]))
-                            if SHOT and t == 'next': await pg.screenshot(path=f'{SHOT}/x-next2.png')
                 await pg.evaluate(f'u2Lesson({li})'); await pg.wait_for_timeout(200)
                 r = await asyncio.wait_for(pg.evaluate(STEP), 200)
                 if not await pg.evaluate('!!__ls().fin') or any(str(x).startswith(('STUCK', 'UNKNOWN')) for x in r): stuck.append((uid, li + 1, r[-3:]))
         print('kinds of steps', sorted(seen)); [print('  wrong answer ->', w) for w in wrong]
+        ok('every lesson teaches first: two phrases, the conversation, then exercises', not start, start[:4])
         ok('all lessons can be finished', not stuck, stuck[:4]); ok('wrong answers are never "right"', all((r or 0) < 1 for _, r, _ in wrong), wrong)
         ok('at least 18 kinds of steps', len(seen) >= 18, len(seen)); ok('no page errors', not errs, errs[:3]); await b.close()
 asyncio.run(run()); print('new_exercises:', 'FAIL' if fails else 'PASS'); sys.exit(1 if fails else 0)

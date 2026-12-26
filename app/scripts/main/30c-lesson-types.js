@@ -1,5 +1,5 @@
 /* ---------- five lesson types: the same lesson content, five different ways to learn it ---------- */
-const LTYPE=[['📖','Story','Listen, fill the gaps, then say it from memory.'],['🔎','Detective','Listen well and find what is wrong.'],['💬','Chat','Put a chat in order, then write your own reply.'],['🎭','On stage','Match, act the scene, then speak freely.'],['🏆','Challenge','Right or wrong? Decide fast, then speak.'],['⚡','Quick talk','Answer fast. No time to translate.'],['✍️','Writer','Hear it, type it, then say it.'],['📻','Radio','Close your eyes and use your ears.'],['🔮','What next?','Guess what happens, then tell the story.'],['🧠','Memory','Read it once. Say it without looking.']];
+const LTYPE=[['📖','Story','Listen, fill the gaps, then say it from memory.'],['🔎','Detective','Listen well and find what is wrong.'],['💬','Chat','Put a chat in order, then write your own reply.'],['🎭','On stage','Match, act the scene, then speak freely.'],['🏆','Challenge','Right or wrong? Decide fast, then speak.'],['⚡','Quick talk','Answer fast. No time to translate.'],['✍️','Writer','Hear it, type it, then say it.'],['📻','Radio','Close your eyes and use your ears.'],['🎬','Storyteller','Listen to a story, then tell it yourself.'],['🧠','Memory','Read it once. Say it without looking.']];
 /* ten types; two units in a row never share one */
 function u2Type(i){const g=((+String(S.cu||U2.id||'').split('-')[1]||1)-1)*5+i;return (g+Math.floor(g/10)*3)%10}
 const u2Low=t=>/^I\b/.test(t)?t:t.charAt(0).toLowerCase()+t.slice(1);
@@ -17,23 +17,30 @@ function u2Judges(L,li){const out=[],add=(ctx,text,good,right)=>out.push({t:'jud
 function u2Plan(i){const L=U2.lessons[i],T=u2Type(i),used=new Set(),all=t=>L.q.filter(x=>x.t===t),cp=(x,o)=>{if(!x)return null;used.add(x);return Object.assign({},x,o)};
  const gist=()=>cp(all('gist')[0]),no=k=>cp(all('notice')[k]),say=(k,o)=>cp(all('say')[k],o),best=o=>cp(all('best')[0],o),fix=()=>cp(all('fix')[0]||all('build')[0]),play=o=>cp(all('play')[0],o),mine=()=>cp(all('mine')[0]),gap=k=>u2Gap(L,k)||no(k),sp=L.scene.map((l,n)=>u2Spot(l,n+i)).filter(Boolean).sort((a,b)=>b.show.length-a.show.length);
  const X=k=>u2X(L,k),un=(+String(S.cu||U2.id||'').split('-')[1]||1)*3+i;
- const q=[()=>[X('next')||gist(),gap(0),gap(1),say(0,{mem:1}),say(1,{mem:1,van:1}),u2Tale(L,'retell'),mine()],
-  ()=>[sp[0]||gist(),X('lie')||sp[1],no(0),no(1),fix(),say(0),play()],
-  ()=>[{t:'order',lines:L.scene.slice(0,4)},no(0),no(1),best({chat:1}),say(1),play({t:'write',chat:1,q:all('play')[0]&&all('play')[0].sit,min:5}),mine()],
-  ()=>[gist(),u2Pairs(L,i),say(0,{mood:1}),cp(all('roleread')[0]),mine(),play()],
-  ()=>[no(0),no(1),...u2Judges(L,i),cp(all('revl')[0]),say(1),play()],
-  ()=>[no(0),u2Quick(un),say(0,{mem:1,van:1}),u2Quick(un+4),best(),u2Quick(un+8),mine()],
-  ()=>[{t:'type',text:(all('say')[0]||{}).text},no(0),{t:'type',text:(all('say')[1]||{}).text},no(1),fix(),play({t:'write',chat:1,q:all('play')[0]&&all('play')[0].sit,min:5}),mine()],
-  ()=>[X('where'),gist(),u2Who(L,0),u2Half(L,0),X('where')?null:u2Half(L,1),no(1),say(1),play()],
-  ()=>[X('next')||gist(),gap(0),X('lie')||no(1),u2Tale(L,'retell'),u2Tale(L,'idea'),say(0,{mem:1,van:1}),mine()],
-  ()=>[gist(),u2Who(L,2),say(0,{mem:1,van:1}),gap(1),u2Pairs(L,i),say(1,{mem:1,van:1}),play()]][T]().filter(Boolean);
- return {q,T,rest:L.q.filter(x=>!used.has(x)&&!['gist','notice'].includes(x.t))}}
-function u2TypeTag(){if(!LS||LS.kind!=='u2l'||LS.i>0||LS.T==null)return '';const t=LTYPE[LS.T];return `<div class="ltype"><span>${t[0]}</span><div><b>${t[1]} lesson</b><small>${t[2]}</small></div></div>`}
+ /* every lesson starts the same clear way: learn the two phrases, hear the whole conversation, answer about what you heard. Nothing is asked before it was taught. */
+ const intro=[...L.ph.map((p,k)=>({t:'new',ph:p,k,n:L.ph.length,L,intro:1})),Object.assign(gist()||{},{intro:1})].filter(x=>x.t);
+ const q=[()=>[gap(0),gap(1),say(0,{mem:1}),say(1,{mem:1,van:1}),u2Tale(L,'retell'),mine()],
+  ()=>[sp[0],X('lie')||sp[1],no(1),fix(),say(0),play()],
+  ()=>[{t:'order',lines:L.scene.slice(0,4)},no(1),best({chat:1}),say(1),play({t:'write',chat:1,q:all('play')[0]&&all('play')[0].sit,min:5}),mine()],
+  ()=>[u2Pairs(L,i),say(0,{mood:1}),cp(all('roleread')[0]),mine(),play()],
+  ()=>[no(0),...u2Judges(L,i),cp(all('revl')[0]),say(1),play()],
+  ()=>[no(0),u2Quick(un),say(0,{mem:1,van:1}),u2Quick(un+4),best(),mine()],
+  ()=>[{t:'type',text:(all('say')[0]||{}).text},no(1),{t:'type',text:(all('say')[1]||{}).text},fix(),play({t:'write',chat:1,q:all('play')[0]&&all('play')[0].sit,min:5}),mine()],
+  ()=>[u2Who(L,0),u2Half(L,0),X('where')||u2Half(L,1),say(1),play()],
+  ()=>[gap(0),X('lie')||no(1),u2Tale(L,'retell'),u2Tale(L,'idea'),say(0,{mem:1,van:1}),mine()],
+  ()=>[u2Who(L,2),say(0,{mem:1,van:1}),gap(1),u2Pairs(L,i),say(1,{mem:1,van:1}),play()]][T]().filter(Boolean);
+ return {q:intro.concat(q),T,rest:L.q.filter(x=>!used.has(x)&&!['gist','notice'].includes(x.t))}}
+/* a new phrase: see it, hear it, know what it means, see where it will come */
+function u2New(q,B,auto){const P=U2.P[q.ph],L=q.L,ln=L.scene.find(l=>U2RE[q.ph].test(u2Str(l[1]))),open=/\.\.\.|…/.test(P.p),snd=open&&ln?ln[1]:P.p,play=()=>sayU(snd);
+ B.innerHTML=btyW(`<p class="lq">${q.k?'And one more':'Learn this first'}</p><div class="nph"><small>New phrase ${q.k+1} of ${q.n}</small><b>${esc(P.p)}</b><button class="hear" id="u2Play" aria-label="Hear it">🔊</button><p>It means: <span>${esc(P.m)}</span></p></div>${ln?`<p class="small muted" style="margin:14px 0 6px">In today's conversation:</p>${u2Scene([ln],null,[q.ph])}`:''}`,q);
+ $('#u2Play').onclick=play;const s=$('#u2Sc .sl');if(s)s.onclick=()=>sayU(ln[1]);setBtn('Continue',false,u2Adv);auto(play)}
+function u2TypeTag(){if(!LS||LS.kind!=='u2l'||LS.T==null||LS.i!==LS.q.findIndex(q=>!q.intro))return '';const t=LTYPE[LS.T];return `<div class="ltype"><span>${t[0]}</span><div><b>${t[1]} lesson</b><small>${t[2]}</small></div></div>`}
 function u2Miss(q,msg){q.tried=1;LS.tries++;sfx.bad();foot('bad','Not quite — try once more',msg)}
 function u2Right(q,sub){q.res=q.tried?.5:1;LS.done++;sfx.ok();foot('ok',U2PRAISE[Math.floor(Math.random()*5)],sub||'');u2Go()}
 function u2Wrong(q,sub){q.res=0;LS.errs++;sfx.bad();foot('bad','The answer is:',sub);u2Go()}
 /* draws the new steps; returns false when the step is an old one */
 function u2RenderX(q,B){if(q.t==='tp'){tpRender(q,B);return true}if(u2RenderY(q,B))return true;const auto=f=>setTimeout(()=>{if(LS&&LS.q[LS.i]===q)f()},400);
+ if(q.t==='new'){u2New(q,B,auto);return true}
  if(q.t==='gap'){const t=u2Str(q.text);B.innerHTML=u2TypeTag()+btyW(`<p class="lq">Listen and fill the gap 🎧</p><div class="center"><button class="bigplay2" id="u2Play" aria-label="Play">🔊</button></div><div class="gapline"><small class="who">${esc(U2.cast[q.who]||'')}</small>${esc(t.slice(0,q.a))}<u>&nbsp;?&nbsp;</u>${esc(t.slice(q.b))}</div><p class="small muted center">It means: ${esc(U2.P[q.ph].m)}</p>${u2Opts(q)}`,q);$('#u2Play').onclick=()=>sayU(q.text);auto(()=>sayU(q.text));u2Wire(q);return true}
  if(q.t==='judge'){B.innerHTML=u2TypeTag()+btyW(`<p class="lq">Right or wrong? 🏆</p>${q.ctx?`<div class="u2sit">${esc(q.ctx)}</div>`:'<p class="small muted center">Is this good English?</p>'}<div class="jcard">“${esc(q.text)}”</div><div class="jrow">${u2Opts(q)}</div>`,q);u2Wire(q);return true}
  if(q.t==='spot'){B.innerHTML=u2TypeTag()+btyW(`<p class="lq">Find the wrong word 🕵️</p><p class="small muted">Listen. One word on the screen is different. Tap it.</p><div class="center"><button class="bigplay2" id="u2Play" aria-label="Play">🔊</button></div><div class="spotl"><small class="who">${esc(U2.cast[q.who]||'')}</small>${q.show.map((w,k)=>`<button class="spw" data-k="${k}">${esc(w)}</button>`).join(' ')}</div>`,q);
