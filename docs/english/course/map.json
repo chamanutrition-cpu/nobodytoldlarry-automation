@@ -831,7 +831,7 @@
       {
        "id": "b1-11",
        "t": "Stuck at the Airport",
-       "d": "Cancelled flights, a frozen hotel room and a photo booth with a mind of its own: learn to talk your way through travel chaos.",
+       "d": "From a long wait in a bookstore and a late taxi ride to a last day at work, learn to explain a travel problem and ask what you can do next.",
        "goal": "I can explain a travel problem and ask about my options at an airport.",
        "skills": [
         "Reporting a cancelled or delayed flight",
@@ -857,7 +857,7 @@
       {
        "id": "b1-12",
        "t": "The Missing Suitcase",
-       "d": "Lost bags, muddy bikes and a runaway drone: learn to sort out trouble on the road in clear, calm English.",
+       "d": "On a canal barge, in a dentist's waiting room, at a delayed gate, in a bike shop and at the baggage desk: learn to describe your bag, get someone to track it down, and get news fast.",
        "goal": "I can report lost luggage and describe my bag clearly.",
        "skills": [
         "Explaining what happened at baggage claim",
@@ -883,7 +883,7 @@
       {
        "id": "b1-13",
        "t": "Not What I Booked",
-       "d": "Wrong seats, a banana instead of pancakes, a sleeve that's too short: learn to complain so things actually get fixed.",
+       "d": "A room with the wrong view, a motel with no breakfast, old gym towels, a rooftop movie night gone wrong, and a day off to ask for: learn to complain politely and actually get results.",
        "goal": "I can make a firm but polite complaint at a hotel and get a solution.",
        "skills": [
         "Saying there is a mistake",
@@ -909,7 +909,7 @@
       {
        "id": "b1-14",
        "t": "Wrong Train, Wrong Town",
-       "d": "A heron at the wrong pond, a bookshop right above your head, a ferry leaving in ten minutes: get lost and find your way back in English.",
+       "d": "Call the bank from the wrong train, show up late to meet a new roommate, stay for one more song, find a bookshop above a tea house, and race for the last ferry.",
        "goal": "I can explain that I am lost and get help to find my way.",
        "skills": [
         "Realising and explaining a mistake",
@@ -935,7 +935,7 @@
       {
        "id": "b1-15",
        "t": "Holiday Disasters",
-       "d": "A home haircut, a lost castle, a runaway volcano: learn to tell a disaster story people actually want to hear.",
+       "d": "A bad home haircut, a trip that cost too much, a lost tourist, a cold night bus and forgotten laundry: learn to tell your worst stories well.",
        "goal": "I can tell a longer story about a bad trip and react to it.",
        "skills": [
         "Introducing a disaster story",
@@ -967,7 +967,7 @@
       {
        "id": "b1-16",
        "t": "At the Doctor's",
-       "d": "Coughing on live TV, salt in the 3 a.m. dough, an elephant behind you: learn to talk about feeling sick wherever you are.",
+       "d": "A late contractor, a camping trip with no food, a mix-up in the pharmacy line, a snowy call to a nurse, and a night-shift break: learn to explain what's wrong and ask the doctor exactly what you need to know.",
        "goal": "I can describe symptoms in detail and ask a doctor questions.",
        "skills": [
         "Saying how long you have had symptoms",
@@ -993,7 +993,7 @@
       {
        "id": "b1-17",
        "t": "Getting Back in Shape",
-       "d": "Lost hills, curious bees, stilts in a parade, a leaking tent and a missing pizza: talk about getting fit again.",
+       "d": "A wrong turn on a road trip, a food bank shift, a long passport line, a rainy campsite and a fire station lunch: real moments to talk honestly about your health and the changes you're making.",
        "goal": "I can talk about my health habits and the changes I am making.",
        "skills": [
         "Comparing past and present habits",
@@ -1019,7 +1019,7 @@
       {
        "id": "b1-18",
        "t": "Worried About a Friend",
-       "d": "A dragon tail lost on a bus, chocolate nobody asked for, and a balloon that flew away empty: learn to care for people when things go wrong.",
+       "d": "From a busy costume shop and a long wait on hold to a day-off request, a tough first week and a meeting gone wrong, learn what to say when someone you care about is doing too much.",
        "goal": "I can give caring advice and warn someone about possible results.",
        "skills": [
         "Noticing and mentioning a problem",
@@ -1045,7 +1045,7 @@
       {
        "id": "b1-19",
        "t": "A Bad Fall",
-       "d": "From whipped-cream wipeouts to a fake hero who can't swim: learn to explain accidents, give advice, and talk about getting better.",
+       "d": "Explain a crash in a wood shop, check in at a clinic, turn down bowling after a bike fall, talk about a hurt knee in a locker room, and pick up crutches at the pharmacy.",
        "goal": "I can explain how an accident happened and describe an injury.",
        "skills": [
         "Explaining what you were doing when it happened",
@@ -1071,7 +1071,7 @@
       {
        "id": "b1-20",
        "t": "Sleepless Nights",
-       "d": "A lemon mistake, a missing mattress and a zombie on the bus: five strange places to talk about bad nights.",
+       "d": "A perfume shop, a repair cafe, a moving van, a heat wave and a late study night: real talk about bad sleep and how to change it.",
        "goal": "I can talk about sleep problems and plan changes to my routine.",
        "skills": [
         "Describing sleep problems",
@@ -1103,7 +1103,7 @@
       {
        "id": "b1-21",
        "t": "Saving for Something",
-       "d": "Rattling cars, pricey photos, a stuck cable car and a cat that steals discounts: talk about money where it really happens.",
+       "d": "From a garage bill to a taxi shortcut, learn to talk honestly about tight money, small savings, and waiting for a better price.",
        "goal": "I can talk about my spending and plans to save money.",
        "skills": [
         "Explaining your money situation",
@@ -1129,7 +1129,7 @@
       {
        "id": "b1-22",
        "t": "The Mystery Payment",
-       "d": "Hot chocolate thieves, a cave full of salt, a parrot who knows too much, and one cent from a lighthouse: bank problems have never been this strange.",
+       "d": "A key fob mix-up, a double charge for an eye test, a card frozen on the way to a wedding, a farm at harvest and a night market: learn to tell anyone exactly what went wrong with your money and get it fixed.",
        "goal": "I can report a problem with my bank account and ask for action.",
        "skills": [
         "Reporting a wrong payment",
@@ -1155,7 +1155,7 @@
       {
        "id": "b1-23",
        "t": "Borrowing and Lending",
-       "d": "A painting hangs upside down, an elevator stops between floors, and a boot comes up from the sea: so who owes who?",
+       "d": "Borrow a car, ask a friend for a loan, settle up after a trip and sort out who owes what, all without the awkward silence.",
        "goal": "I can borrow, lend and share costs with friends without awkwardness.",
        "skills": [
         "Asking to borrow money or things",
@@ -1181,7 +1181,7 @@
       {
        "id": "b1-24",
        "t": "If I Were Rich",
-       "d": "Chess nerves, a lost car at midnight, a giant mushroom and a gold jet: what would you do?",
+       "d": "From a tense chess game to a lost car, a giant mushroom, a cold bus stop and a ride home after a big job offer, learn to talk about the life you'd live if you could.",
        "goal": "I can talk about imaginary situations and what I would do.",
        "skills": [
         "Describing an imaginary situation",
@@ -1207,7 +1207,7 @@
       {
        "id": "b1-25",
        "t": "Selling Second-Hand",
-       "d": "Haggle on a space station, buy boots on a volcano, and find out what a crossword has to do with a fair price.",
+       "d": "From an exercise bike at a garage sale to a snowblower before a storm: describe what you sell, check the price, and haggle your way to a fair deal.",
        "goal": "I can describe something I'm selling and negotiate a fair price.",
        "skills": [
         "Describing the condition of an item",
@@ -1239,7 +1239,7 @@
       {
        "id": "b1-26",
        "t": "Moving House",
-       "d": "A dragon puppet lost in a box, a joke nobody laughs at, and a boat with the wrong name: talk about new places that don't feel ready yet.",
+       "d": "Borrow a drill, beat a broken elevator, find a gift in a give-away box, pick a paint color and finally sleep well: real English for your next move.",
        "goal": "I can organise a move and talk about settling into a new home.",
        "skills": [
         "Talking about moving dates",
@@ -1265,7 +1265,7 @@
       {
        "id": "b1-27",
        "t": "The Noisy Neighbour",
-       "d": "A forgotten van radio, half a bottle of lavender, and tap shoes in the quiet part: learn to complain kindly and stay friends.",
+       "d": "A package at the wrong door, a bus that leaves early, a soap class, a dance rehearsal and a work call at home: learn to say what bothers you and still stay friends.",
        "goal": "I can raise a problem with a neighbour politely and reach an agreement.",
        "skills": [
         "Starting a difficult conversation politely",
@@ -1291,7 +1291,7 @@
       {
        "id": "b1-28",
        "t": "The Leaking Ceiling",
-       "d": "Water where it shouldn't be: over a cello, under the sea, at a lonely gas station and on a bakery wall.",
+       "d": "A leak at midnight, a freezing apartment, a broken garden pipe, mold in the bedroom and hammering during a work call: learn to report it, get a repair scheduled and ask who pays.",
        "goal": "I can report a problem in my home and arrange repairs.",
        "skills": [
         "Describing household damage",
@@ -1317,7 +1317,7 @@
       {
        "id": "b1-29",
        "t": "House Rules",
-       "d": "A man who talks about cookies in his sleep, a missing star, and a dragon that sounds like a goat: learn to share the work without a fight.",
+       "d": "A noisy drill at 8 a.m., a missing star at the planetarium, a ticket mess on the subway, glitter at the tattoo studio and a stolen lunch: learn to share the work, sort out problems and report who promised what.",
        "goal": "I can discuss shared responsibilities and report what others said.",
        "skills": [
         "Reminding someone of their chores",
@@ -1343,7 +1343,7 @@
       {
        "id": "b1-30",
        "t": "The Street Party",
-       "d": "A flower that blooms for one night, a dog that steals tennis balls and a pink lighthouse: learn to gather people and get things done.",
+       "d": "Turn leftover tomatoes into a street dinner, pass on what the shelter said about a new dog, and talk about how months of road work brought a whole street closer.",
        "goal": "I can organise a community event and pass on requests and instructions.",
        "skills": [
         "Suggesting a community event",
@@ -1375,7 +1375,7 @@
       {
        "id": "b1-31",
        "t": "It Won't Turn On",
-       "d": "A sneeze caught on camera, a dead microphone thirty seconds before air, a password stuck at home: tech trouble follows you everywhere, so learn to talk about it.",
+       "d": "Frozen laptops, forgotten passwords, lost files and an oven that won't start before the in-laws arrive: learn to explain the problem and suggest a fix.",
        "goal": "I can describe a technical problem and suggest simple solutions.",
        "skills": [
         "Describing what a device is doing",
@@ -1401,7 +1401,7 @@
       {
        "id": "b1-32",
        "t": "A Suspicious Message",
-       "d": "From a drone race to a horse that ate a PIN, learn to spot online tricks and stop them fast.",
+       "d": "A fake email from the boss, a sticker at a flower market, missing game tickets, a new gym and a long bank line: learn to spot a scam and tell people how to stay safe.",
        "goal": "I can explain an online security problem and give safety advice.",
        "skills": [
         "Describing a suspicious message",
@@ -1427,7 +1427,7 @@
       {
        "id": "b1-33",
        "t": "Too Much Screen Time",
-       "d": "Flying pizza dough, a noon bell, a soaked phone: what really happens when screens take over?",
+       "d": "A half-shoveled driveway, a crooked bowl at pottery class, the last order at a team lunch, a coworker's goodbye and a laundromat mix-up: five everyday moments to help you talk honestly about your phone habits.",
        "goal": "I can talk about my technology habits and how they affect my life.",
        "skills": [
         "Describing phone and internet habits",
@@ -1453,7 +1453,7 @@
       {
        "id": "b1-34",
        "t": "Teaching Mum Tech",
-       "d": "A quiz buzzer, a robot dog that holds a grudge, a kite with its own plans: learn how to teach anything, anywhere.",
+       "d": "A blackout, a rooftop movie, a broken toy dog, a nervous photographer and a tricky form: learn to walk anyone through tech, one calm step at a time.",
        "goal": "I can give clear step-by-step instructions and encourage a learner.",
        "skills": [
         "Giving step-by-step instructions",
@@ -1479,7 +1479,7 @@
       {
        "id": "b1-35",
        "t": "Read but No Reply",
-       "d": "A cake made with salt, a haircut meant for a dog, and a free piano nobody can lift: what happens when messages go wrong.",
+       "d": "A karaoke duet, a bike sold too soon, a moved train bridge, a shift swap and a call instead of a text: learn to clear up message mix-ups before they grow.",
        "goal": "I can explain and clear up a misunderstanding in messages.",
        "skills": [
         "Reporting what someone wrote",
