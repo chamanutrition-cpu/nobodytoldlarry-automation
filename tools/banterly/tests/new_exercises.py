@@ -25,7 +25,8 @@ async def run():
             for li in range(5):
                 await pg.evaluate(f'u2Lesson({li})'); await pg.wait_for_timeout(200)
                 T = await pg.evaluate('__ls().q.map(q=>q.t+(q.m?":"+q.m:"")+(q.van?":van":""))')
-                if T[:3] != ['new', 'new', 'gist'] or 'next' in T: start.append((uid, li + 1, T[:4]))
+                TT = [x for x in T if x.split(':')[0] != 'warm']
+                if TT[:3] != ['new', 'new', 'gist'] or 'next' in T or (d['lessons'][li].get('turn') and TT[-3:] != ['roleread', 'turn', 'again']): start.append((uid, li + 1, T))
                 for n, t in enumerate(T):
                     if t in seen: continue
                     seen[t] = uid

@@ -6,7 +6,7 @@
 <script>if(location.protocol==='http:'&&/(^|\.)lumbli\.com$/.test(location.hostname))location.replace('https://lumbli.com'+location.pathname+location.search+location.hash)</script>
 <title>Lumbli</title>
 <meta name="robots" content="noindex">
-<meta name="app-version" content="v64">
+<meta name="app-version" content="v65">
 <meta name="theme-color" content="#F6F6FA">
 <script>document.documentElement.dataset.theme="light";
 /* Tabs. In an iPhone Home Screen app a change of #address makes iOS forget the microphone permission and ask again
@@ -1219,6 +1219,10 @@ body:has(#lFoot.note) .bp-teach,body:has(#lFoot.bad) .bp-teach,body:has(#lFoot.o
 .nph b{display:block;font-size:30px;line-height:1.2;color:var(--ink)}
 .nph .hear{margin:16px auto 12px}
 .nph p{margin:0;font-size:17px;line-height:1.45;color:var(--muted,#5F5A6E)}.nph p span{color:var(--ink);font-weight:600}
+
+.stepn{font-size:14px;color:var(--muted,#5F5A6E);margin:0 0 10px}.stepn b{color:var(--ink);margin-right:6px}
+.tpts{margin:12px 0 4px;padding-left:22px;font-size:18px;line-height:1.6;color:var(--ink)}
+.spb{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:15px}.spb span{width:78px}.spb i{flex:1;height:12px;border-radius:6px;background:#EEE9FB;overflow:hidden}.spb em{display:block;height:100%;border-radius:6px;background:var(--ac,#6246EA)}.spb b{width:34px;text-align:right}
 </style>
 </head>
 <body>
@@ -2600,8 +2604,8 @@ function u2SelfTest(id,d){const bad=[];(d.P||[]).forEach((p,i)=>{if(!u2Re(p).tes
 async function selfTestAll(){let total=u2SelfTest('b1-01',U2BASE),ids=[];try{ids=await fetch('course/units/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[])}catch(e){}for(const id of ids||[]){if(id==='b1-01')continue;try{const r=await fetch('course/units/'+id+'.json',{cache:'no-cache'});if(!r.ok){console.warn('[selftest] '+id+': could not load');continue}total+=u2SelfTest(id,u2FixData(id,await r.json()))}catch(e){console.warn('[selftest] '+id+': error',e)}}console.log('[selftest] done: '+total+' phrase(s) fail their own pattern')}
 if(SELFTEST)setTimeout(()=>selfTestAll(),2000);
 let U2RE=U2.P.map(u2Re);
-let U2PB=[['call_mission','🎙','Lumbli call: Friday check-in (mission)',1,8],['call_retell','🎙',"Lumbli call: retell Maya's week",1,8],['call_free','🎙','Lumbli call: your own work week',1,8],['tasks','🗣','Speaking tasks',8,64],['shadow','🦜','Shadowing sets',3,18],['qr','⚡','Quick Reply sets',3,18],['listen','🎧','Listening practice',3,30],['review','🔁','Review sets',3,30],['write','✍️','Writing tasks',3,20]];
-const U2MIN=285,U2PRAISE=['Great!','Nice!','Perfect!','You got it!','Excellent!'];
+let U2PB=[['call_mission','🎙','Lumbli call: Friday check-in (mission)',1,4],['call_retell','🎙',"Lumbli call: retell Maya's week",1,4],['call_free','🎙','Lumbli call: your own work week',1,4],['tasks','🗣','Speaking tasks',8,8],['shadow','🦜','Shadowing sets',3,5],['qr','⚡','Quick Reply sets',3,4],['listen','🎧','Listening practice',3,6],['review','🔁','Review sets',3,5],['write','✍️','Writing tasks',3,7]];
+const U2MIN=80,U2PRAISE=['Great!','Nice!','Perfect!','You got it!','Excellent!'];
 function u2P(){S.u2=S.u2||{l:0,story:0,tasks:{},sec:0};const p=S.u2;p.tasks=p.tasks||{};return p}
 function u2On(){if(S.u2&&S.u2.passed&&window.cAdvance&&!window._cadv){window._cadv=1;cAdvance().then(()=>{if(S.u2&&!S.u2.passed)renderHome()}).finally(()=>setTimeout(()=>window._cadv=0,3000))}return !!(S.u2&&!S.u2.passed)}
 function u2Cnt(k){return u2P().tasks[k]||0}
@@ -2755,7 +2759,7 @@ function u2Finish(){const s=Math.round((Date.now()-LS.t0)/1000);LS.fin=1;u2Time(
  if(LS.kind==='u2l'){const L=LS.L,first=p.l===LS.li;if(first)p.l=LS.li+1;L.ph.forEach(i=>{const P=U2.P[i],c=core(P.p),ln=L.scene.find(l=>U2RE[i].test(l[1]));if(!S.phrases.some(x=>x.p.toLowerCase()===c.toLowerCase()))S.phrases.push({id:Math.random().toString(36).slice(2),p:c,m:P.m,ex:ln?ln[1]:'',box:1,due:dkey(),src:'Lesson'})});
   mark('lesson');addXP(15,false);save();
   return finCard('trophy','Lesson complete!',`${esc(U2.t)} · Lesson ${LS.li+1} of 5 · ${esc(L.day)}`,[ST('Total XP','+15',XPg),ST('Accuracy',acc+'%',ACg),ST('Time',tm,TMg)],`<div class="cando"><span>You can now</span><b>${esc(L.end.replace(/^You can now /i,'').replace(/^./,c=>c.toUpperCase()))}</b></div><div class="card" style="text-align:left"><b>New phrases</b>${L.ph.map(i=>{const t=L.q.find(x=>x.t==='say'&&U2RE[i].test(x.text));return `<div class="ph-row"><button class="hear sm" data-u2="${esc(t?t.text:U2.P[i].p)}">🔊</button><div style="flex:1"><b>${esc(U2.P[i].p)}</b><div class="small muted">${esc(U2.P[i].m)}</div></div></div>`}).join('')}</div>${p.l===5&&first?'<p class="small muted center">📖 The unit story is now open.</p>':''}`)}
- if(LS.kind==='u2s'){const first=!p.story;p.story=1;mark('read');addXP(15,false);save();return finCard('trophy','Story done!','Both stories are now in your Read library.',[ST('Total XP','+15',XPg),ST('Accuracy',acc+'%',ACg),ST('Time',tm,TMg)],first?'<div class="card u2can"><b>🏋️ The practice block is open.</b><p class="small muted" style="margin:4px 0 0">Lumbli calls, speaking tasks, shadowing, listening and writing. About 3 hours, in short pieces.</p></div>':'')}
+ if(LS.kind==='u2s'){const first=!p.story;p.story=1;mark('read');addXP(15,false);save();return finCard('trophy','Story done!','Both stories are now in your Read library.',[ST('Total XP','+15',XPg),ST('Accuracy',acc+'%',ACg),ST('Time',tm,TMg)],first?'<div class="card u2can"><b>🏋️ The practice block is open.</b><p class="small muted" style="margin:4px 0 0">Lumbli calls, speaking tasks, shadowing, listening and writing. About 45 minutes, in short pieces.</p></div>':'')}
  if(LS.kind==='u2e'){addXP(10,false);save();return finCard('trophy','Extra practice done!',`Lesson ${LS.li+1} · ${acc}% correct`,[ST('Total XP','+10',XPg),ST('Accuracy',acc+'%',ACg),ST('Time',tm,TMg)],'')}
  if(LS.kind==='u2sp'){const sec=Math.round((Date.now()-LS.t0)/1000),best=S.spBest||0,nb=acc===100&&(!best||sec<best);if(nb)S.spBest=sec;addXP(5,false);save();return finCard('trophy',nb?'New best time!':'Speed round done',`${sec} seconds · ${acc}% correct${best&&!nb?' · your best: '+best+'s':''}`,[ST('Accuracy',acc+'%',ACg),ST('Time',sec+'s',TMg)],'<button class="ghost wide" id="spAgain" style="margin-top:10px">⚡ Try again</button>')}
  if(LS.kind==='u2x'){p.outTry=1;if(acc>=80){p.l=5;p.story=1;p.out=1;U2.P.forEach(P=>{const c=core(P.p);if(!S.phrases.some(x=>x.p.toLowerCase()===c.toLowerCase()))S.phrases.push({id:Math.random().toString(36).slice(2),p:c,m:P.m,ex:'',box:1,due:dkey(),src:'Lesson'})});addXP(20,false);save();return finCard('trophy','You tested out!',`${acc}% correct · ${esc(U2.t)}`,[ST('Total XP','+20',XPg),ST('Accuracy',acc+'%',ACg),ST('Time',tm,TMg)],'<div class="card u2can"><b>🎙 The Lumbli calls are open.</b><p class="small muted" style="margin:4px 0 0">Do the mission call, then take the checkpoint to finish the unit. Lessons and the story stay open if you want them.</p></div>')}save();return finCard('trophy','Good try!',`${acc}% correct. You need 80% to skip.`,[ST('Accuracy',acc+'%',ACg),ST('Time',tm,TMg)],'<div class="card u2can"><b>Start with Lesson '+(p.l+1)+'.</b><p class="small muted" style="margin:4px 0 0">You already know a lot, so it will go fast.</p></div>')}
@@ -3051,6 +3055,61 @@ function u2RenderY(q,B){const now=f=>setTimeout(()=>{if(LS&&LS.q[LS.i]===q)f()},
    LS.errs++;sfx.bad();u2FixCard(q,h,r);T.textContent='Now tap the mic and say the better sentence.';foot('note','Almost! Look at the better sentence','Then say it out loud.');setBtn('Continue',false,()=>end(.5,'note','Good work','It is saved in your fixes for review.'));$('#fixWrong').onclick=()=>{LS.errs--;u2FixUndo(q);foot('');T.textContent='Tap the mic and say it again.';setBtn('Continue',false,()=>end(.5,'note','Good work',model))}};
   M.onclick=()=>{if(u2rec){u2rec._end&&u2rec._end('stop');return}foot('');const b=$('#qkBar');b&&b.classList.remove('go');stopVoice();const ok=u2Hear({max:quick?15:45,silence:quick?1800:2600,onStart:()=>{M.classList.add('rec');T.textContent='Listening… tap the mic when you finish'},onText:t=>{const hb=$('#u2Heard');hb.classList.remove('hide');hb.innerHTML='<span class="lbl">🎧 I heard</span>“'+esc(t)+'”'},onEnd:fin});if(!ok){T.textContent='Answer out loud, then tap "I said it".';setBtn('I said it ✓',false,()=>end(.5,'ok','Marked as done',''))}};return true}
  return false}
+/* ---------- the lesson: warm up, learn, listen, practice, act, your turn, again faster. Used by every lesson that has a "turn" ---------- */
+LTYPE.push(['👂','Listen','Hear it, understand it, then say it.'],['🎭','Act','Answer like a real person.'],['💬','Tell','Remember it, then tell it.']);
+const TURNT={A1:[10,8,45],A2:[15,14,50],B1:[25,28,60],B2:[30,38,70],C1:[35,48,80],C2:[40,55,90]};/* seconds to aim for, words that are enough, longest recording */
+const turnT=()=>TURNT[U2.lv]||TURNT.B1;
+/* two old phrases, remembered from their meaning: one from the last lesson, one from longer ago */
+function warmQ(i){const pick=[],add=o=>{if(o&&pick.length<2&&!pick.some(x=>x.p===o.p))pick.push(o)},mine=n=>{const L=U2.lessons[n];return shuffle(L.ph).map(j=>({p:U2.P[j].p,m:U2.P[j].m,re:U2RE[j]}))};
+ const own=new Set(U2.P.map(P=>core(P.p).toLowerCase())),old=(S.phrases||[]).filter(x=>x.p&&x.m&&!own.has(x.p.toLowerCase())).sort((a,b)=>String(a.due||'').localeCompare(String(b.due||''))||(a.seen||0)-(b.seen||0));
+ if(i>0)add(mine(i-1)[0]);if(old.length)add({p:old[0].p,m:old[0].m});for(let n=Math.max(0,i-2);n>=0&&pick.length<2&&i>1;n--)add(mine(n)[0]);if(old.length>1)add({p:old[1].p,m:old[1].m});if(i>0)add(mine(i-1)[1]);
+ return pick.map((x,k)=>Object.assign({t:'warm',k,n:pick.length},x))}
+const u2Plan0=u2Plan;
+u2Plan=function(i){const L=U2.lessons[i];if(!L||!L.turn)return u2Plan0(i);const K=i%3,all=t=>L.q.filter(x=>x.t===t),used=new Set(),cp=(x,o)=>{if(!x)return null;used.add(x);return Object.assign({},x,o)},step=(name,a)=>a.filter(Boolean).map(q=>Object.assign(q,{st:name}));
+ const gap=k=>u2Gap(L,k)||cp(all('notice')[k]),prac=K===0?[gap(0),u2X(L,'lie')||gap(1)]:K===1?[gap(1),cp(all('best')[0])]:[gap(0),/^A/.test(U2.lv)?{t:'order',lines:L.scene.slice(0,4)}:cp(all('fix')[0])];
+ const turn={t:'turn',sit:L.turn.q,pts:L.turn.pts,ex:L.turn.ex,ph:L.ph,L},parts=[step('Warm up',warmQ(i)),step('Learn',L.ph.map((p,k)=>({t:'new',ph:p,k,n:L.ph.length,L}))),step('Listen',[cp(all('gist')[0])]),step('Practice',prac),step('Act',[cp(all('roleread')[0])||{t:'roleread'}]),step('Your turn',[turn]),step('Again, faster',[{t:'again',from:turn,sit:turn.sit,ph:L.ph,ex:turn.ex,L}])].filter(a=>a.length);
+ parts.forEach((a,n)=>a.forEach(q=>{q.sn=n+1;q.sN=parts.length;q.intro=1}));
+ return {q:parts.flat(),T:10+K,rest:L.q.filter(x=>!used.has(x)&&!['gist','notice'].includes(x.t))}};
+const u2Type0=u2Type;u2Type=function(i){return U2.lessons[i]&&U2.lessons[i].turn?10+i%3:u2Type0(i)};
+/* "Step 3 of 7 · Listen" on top of every screen of the lesson */
+const btyW0=btyW;btyW=function(h,q){return (q&&q.st?`<div class="stepn"><b>${q.sn} of ${q.sN}</b> ${esc(q.st)}</div>`:'')+btyW0(h,q)};
+const wpm=r=>r&&r.sec>0?Math.round(r.w/r.sec*60):0;
+function u2Talk(q,M,T,{max,silence,onEnd}){let t0=0,t1=0;const o={max,silence,onStart:()=>{t0=Date.now();M.classList.add('rec');T.textContent='Listening… tap the mic when you finish'},onText:t=>{const n=Date.now();if(!t1)t0=Math.max(t0,n-900);t1=n;const hb=$('#u2Heard');hb.classList.remove('hide');hb.innerHTML='<span class="lbl">🎧 I heard</span>“'+esc(t)+'”'},onEnd:h=>{M.classList.remove('rec');const w=wcount(h||'');onEnd(h,{w,sec:Math.max(w/4.5,(t1-t0)/1000,1)})}};
+ M.onclick=()=>{if(u2rec){u2rec._end&&u2rec._end('stop');return}t0=t1=0;foot('');stopVoice();if(!u2Hear(o)){T.textContent='Say it out loud, then tap "I said it".';setBtn('I said it ✓',false,()=>{q.res=.5;LS.done++;foot('ok','Marked as done','');u2Go()})}}}
+function u2NoHear(q,T){q.miss=(q.miss||0)+1;T.textContent='I could not hear you. Tap the mic and try again.';if(q.miss>1)setBtn('I said it ✓',false,()=>{q.res=.5;LS.done++;foot('ok','Marked as done','Not scored: the app did not hear you.');u2Go()})}
+const micH='<button class="mic" id="u2Mic" aria-label="Speak">🎙️</button><p class="center small muted" id="u2MicT"></p><div class="heardbox hide" id="u2Heard"></div>';
+const u2RenderX0=u2RenderX;
+u2RenderX=function(q,B){
+ if(q.t==='warm'){const hint=u2Str(q.p).split(/\s+/).map(w=>{const a=w.replace(/[^A-Za-z0-9']/g,'');return a?a[0]+'•'.repeat(Math.min(6,a.length-1)):w}).join(' '),re=q.re||null;
+  B.innerHTML=btyW(`<p class="lq">Do you remember?</p><div class="nph"><small>Say the English phrase that means</small><p style="font-size:21px"><span>${esc(q.m)}</span></p><b class="memw" id="wmT" style="margin-top:14px">${esc(hint)}</b></div>${micH}<button class="linkbtn" id="wmS">Show me</button>`,q);
+  const M=$('#u2Mic'),T=$('#u2MicT');T.textContent='Tap the mic and say it.';setBtn('Check',true,()=>{});
+  const show=()=>{const e=$('#wmT');e.textContent=q.p;e.classList.remove('memw');const b=$('#wmS');b&&b.remove()},end=(res,k,a,b)=>{q.res=res;LS.done++;show();M.remove();T.remove();const z=$('#u2Quiet');z&&z.remove();foot(k,a,b);u2Go()};
+  $('#wmS').onclick=()=>{q.peek=1;show();sayU(q.p);T.textContent='Now say it.'};
+  const u=(S.phrases||[]).find(x=>x.p.toLowerCase()===core(q.p).toLowerCase()),grade=ok=>{if(!u)return;u.box=ok?Math.min(6,(u.box||0)+1):0;u.due=ok?addDays(dkey(),Math.max(1,GAP[u.box])):dkey();u.seen=Date.now();save()};
+  u2Talk(q,M,T,{max:12,silence:1500,onEnd:h=>{if(!h)return u2NoHear(q,T);addSpeak(wcount(h)/2.2);const ok=re?re.test(u2Str(h).toLowerCase()):u2Exact(core(q.p),h).s>=.75;
+   if(ok){sfx.ok();if(!q.gr){q.gr=1;grade(!q.peek)}return end(q.peek?.75:1,'ok',q.peek?'Good!':'You remembered it!',`<b>${esc(q.p)}</b>`)}
+   q.att=(q.att||0)+1;sfx.bad();if(!q.gr){q.gr=1;grade(false)}show();sayU(q.p);if(q.att>1)return end(.25,'note','Keep this one',`It will come back soon: <b>${esc(q.p)}</b>`);T.textContent='Listen, then say it.';foot('note','Not this one. Listen and say it once',`<b>${esc(q.p)}</b>`)}});
+  u2QuietBtn(q);return true}
+ if(q.t==='turn'){const [aim,need,max]=turnT();
+  B.innerHTML=btyW(`<p class="lq">Your turn</p><div class="u2sit">${esc(q.sit)}</div><ul class="tpts">${q.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="small muted" style="margin:8px 0 4px">Try to use: ${q.ph.map(i=>`<span class="u2chip">${esc(U2.P[i].p)}</span>`).join(' ')}</p>${micH}<div id="u2Fb"></div><button class="ghost sm" id="u2Ex" style="display:block;margin:8px auto 0">Hear an example</button><div class="hide card" id="u2ExT" style="margin-top:8px"><div class="ph-row"><button class="hear sm" id="u2ExP" aria-label="Hear it">🔊</button><div style="flex:1">“${esc(q.ex)}”</div></div></div>`,q);
+  const M=$('#u2Mic'),T=$('#u2MicT'),say0=`Talk for about ${aim} seconds. Mistakes are fine.`;T.textContent=say0;setBtn('Check',true,()=>{});chkSoon();u2QuietBtn(q);
+  $('#u2Ex').onclick=()=>{$('#u2ExT').classList.remove('hide');$('#u2Ex').remove();q.peek=1;sayU(q.ex)};$('#u2ExP').onclick=()=>sayU(q.ex);
+  const end=(res,k,a,b)=>{q.res=res;LS.done++;M.remove();T.remove();['u2Quiet','u2Ex','u2ExT'].forEach(i=>{const e=document.getElementById(i);e&&e.remove()});foot(k,a,b);u2Go()};
+  u2Talk(q,M,T,{max,silence:3500,onEnd:async(h,r)=>{if(!h)return u2NoHear(q,T);addSpeak(r.sec);
+   if(r.w<need&&!q.short){q.short=1;T.textContent=say0;return foot('note','Good start. Say a bit more',`You said ${r.w} words. Use the ideas above and try again.`)}
+   q.said=h;q.one=r;M.disabled=true;T.textContent='Lumbli is listening to your English…';setBtn('Checking…',true,()=>{});const c=await banCheck(q,h);if(!LS||LS.q[LS.i]!==q||!M.isConnected)return;M.disabled=false;
+   if(!c)return end(.75,'note','You said it!','I could not check the grammar right now. Next, say it again.');
+   if(c.ok){sfx.ok();return end(q.peek?.75:1,'ok','Clear and correct!','Next, say it once more, a little faster.')}
+   u2FixCard(q,h,c);q.why=c.why;$('#fixWrong').onclick=()=>{u2FixUndo(q);q.said=q.one=null;foot('');T.textContent=say0;setBtn('Check',true,()=>{});M.classList.remove('hide');$('#lBody').scrollTop=0};q.res=.75;LS.done++;M.classList.add('hide');T.textContent='';foot('note','Good talking! One thing to fix','Read the better version. Next, you say it again.');setBtn('Continue',false,u2Adv)}});return true}
+ if(q.t==='again'){const f=q.from,better=f.fix||f.said||f.ex,one=f.one;
+  B.innerHTML=btyW(`<p class="lq">Say it again, a little faster</p><p class="small muted" style="margin:0 0 8px">${esc(q.sit)}</p><div class="nph" style="text-align:left"><small>${f.fix?'Your words, corrected':f.said?'Your words':'An example'}</small><p style="font-size:19px"><span>“${esc(better)}”</span></p><button class="linkbtn" id="agH">Hear it</button></div>${micH}<div id="agR"></div>`,q);
+  const M=$('#u2Mic'),T=$('#u2MicT');T.textContent='Read it once. Then look up and say it. It can be a little different.';$('#agH').onclick=()=>sayU(better);setBtn('Check',true,()=>{});u2QuietBtn(q);
+  u2Talk(q,M,T,{max:turnT()[2],silence:2600,onEnd:(h,r)=>{if(!h)return u2NoHear(q,T);addSpeak(r.sec);const base=one?one.w:wcount(better);
+   if(r.w<base*.6&&!q.short){q.short=1;T.textContent='Tap the mic and say all of it.';return foot('note','Say all of it',`You said ${r.w} words. The first time it was ${base}.`)}
+   const a=wpm(one),b=wpm(r),up=a&&b>=a*1.05,bar=(n,v,m)=>`<div class="spb"><span>${n}</span><i><em style="width:${Math.max(8,Math.round(v/Math.max(1,m)*100))}%"></em></i><b>${v}</b></div>`;
+   if(a)$('#agR').innerHTML=`<div class="card" style="margin-top:10px"><b>Words in a minute</b>${bar('First time',a,Math.max(a,b))}${bar('Now',b,Math.max(a,b))}</div>`;q.res=1;q.two=r;LS.done++;sfx.ok();M.remove();T.remove();const z=$('#u2Quiet');z&&z.remove();
+   foot('ok',up?'Faster!':'Well done!',up?'The second time is easier. That is how you get fluent.':'Clear is better than fast. Saying it twice helps you remember.');u2Go()}});return true}
+ return u2RenderX0(q,B)};
 /* ---------- home screen for the unit ---------- */
 function u2Up(){const p=u2P();if(p.l<5)return ['lesson','Lesson '+(p.l+1)+' · '+U2.lessons[p.l].t];if(!p.story)return ['story','Unit story 📖'];const m=U2PB.find(r=>u2Cnt(r[0])<r[3]);if(m)return [m[0],m[2]];return ['check','Checkpoint 🏁']}
 function u2Home(){const p=u2P(),u=U2,st=u2Steps(),nd=st.filter(Boolean).length,cur=st.indexOf(false);
@@ -3061,15 +3120,15 @@ function u2Home(){const p=u2P(),u=U2,st=u2Steps(),nd=st.filter(Boolean).length,c
  $('#path').innerHTML=`<div class="phead"><div><b>${U2.lv||'B1'} · Chapter ${U2.ch?U2.ch.n:1}</b><span>${esc(U2.ch?U2.ch.t:u.t)} · ${nd} of 8 steps done</span></div><div class="pbarS"><i style="width:${nd/8*100}%"></i></div></div>`+st.map((d,i)=>{const k=d?'done':i===cur?'cur':'lock';return `<button class="prow ${k}" data-n="${i}"><span class="pi">${k==='lock'&&i<5?'<b style="font-size:17px;font-weight:900">'+(i+1)+'</b>':IC[k]}</span><span class="pt"><small>${ty[i]}${d?' · Done':i===cur?' · Up next':''}</small><b>${esc(tt[i])}</b></span></button>`}).join('')+(!p.story&&!p.outTry?`<button class="${/^c/.test(S.cu||'')?'main':'ghost'} wide" id="u2Out" style="margin-top:12px">${/^c/.test(S.cu||'')?'Fluent already? Take the 3-minute test and go straight to the Lumbli calls':'Already know these phrases? Take a 3-minute test and skip to the Lumbli calls'}</button>`:'');
  if($('#u2Out'))$('#u2Out').onclick=u2TestOut;
  $$('#path [data-n]').forEach(b=>b.onclick=()=>{const i=+b.dataset.n;if(i<5){if(i<=p.l&&i<5)return u2Lesson(i);return toast('Finish Lesson '+(p.l+1)+' first.',3000)}if(i===5)return u2Start('story');if(i===6){if(!p.story)return u2Start('tasks');$('#unitCheck').scrollIntoView({behavior:'smooth',block:'start'});return}return u2Start('check')});
- const nx=u2Up(),go=$('#goLesson');const isL=nx[0]==='lesson'&&p.l<5,nt=isL?LT[p.l].t:nx[1].replace(/^[^A-Za-z]+/,''),ns=isL?'Lesson '+(p.l+1)+' of 5 · '+LTYPE[u2Type(p.l)][1]+' · about 5 min':esc(u.t);
+ const nx=u2Up(),go=$('#goLesson');const isL=nx[0]==='lesson'&&p.l<5,nt=isL?LT[p.l].t:nx[1].replace(/^[^A-Za-z]+/,''),ns=isL?'Lesson '+(p.l+1)+' of 5 · '+LTYPE[u2Type(p.l)][1]+' · '+(LT[p.l].turn?'about 8 min':'about 5 min'):esc(u.t);
  un.innerHTML=(uPic(S.cu)?`<div class="uhero" style="background-image:url(${uPic(S.cu)})"></div>`:'')+`<div class="ucont"><div><div class="lv">Unit ${S.cu?+S.cu.split('-')[1]:1} · ${esc(u.t)}</div><h2>${esc(nt)}</h2><p>${ns}</p></div>${bantySvg(64,'happy')}</div>`;un.appendChild(go);go.textContent=nd===0&&p.l===0?'Start':'Continue';go.onclick=()=>u2Start(nx[0]);const rs=S.resume;if(rs&&rs.cu===S.cu&&Date.now()-rs.at<864e5&&rs.li===p.l){go.textContent='Resume Lesson '+(rs.li+1)+' · step '+(rs.i+1);go.onclick=()=>{u2Lesson(rs.li);if(LS&&LS.kind==='u2l'&&rs.i<LS.q.length){Object.assign(LS,{i:rs.i,done:rs.done,errs:rs.errs,tries:rs.tries});renderQ()}}}
  {const g0=go.onclick;go.onclick=()=>warmThen(g0)}helloCard();tpHome();if(window.todayList)todayList();if(window.cCard)cCard();['planCard','futCard','missionCard'].forEach(id=>{const e=$('#'+id);if(e)e.classList.add('hide')});const sc=$('#statsCard');if(sc&&sc.closest('#v-home'))$('#v-progress').appendChild(sc);
- const um=Math.round((p.sec||0)/60),hrs=(p.sec||0)/3600;
- const rows=[['lesson','📚',`5 lessons (${p.l}/5)`,p.l>=5,'25 min'],['story','📖','Unit story: 2 stories + reading aloud',!!p.story,'35 min']].concat(U2PB.map(r=>[r[0],r[1],r[2]+(r[3]>1?` (${Math.min(u2Cnt(r[0]),r[3])}/${r[3]})`:''),u2Cnt(r[0])>=r[3],r[4]+' min',!p.story]));
+ const um=Math.round((p.sec||0)/60),lvN=+String(S.cu||'').split('-')[1]||1,lvT=/^a/.test(S.cu||'')?20:40;
+ const rows=[['lesson','📚',`5 lessons (${p.l}/5)`,p.l>=5,'about 25 min'],['story','📖','Unit story: 2 stories + reading aloud',!!p.story,'8 min']].concat(U2PB.map(r=>[r[0],r[1],r[2]+(r[3]>1?` (${Math.min(u2Cnt(r[0]),r[3])}/${r[3]})`:''),u2Cnt(r[0])>=r[3],r[4]+' min',!p.story]));
  const el=$('#unitCheck');el.style.setProperty('--uc',u.c);
  el.innerHTML=`<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><b style="font:800 18px Bricolage Grotesque,system-ui,sans-serif">Unit steps</b><span class="pill">${nd}/8</span></div>
- <p class="small muted" style="margin:6px 0 2px">Unit study time: <b>${um} of ${U2MIN} min</b></p><div class="ucbar"><i style="width:${Math.min(100,um/U2MIN*100)}%"></i></div>
- <p class="small muted" style="margin:8px 0 2px">B1 level: <b>${hrs<1?hrs.toFixed(1):Math.round(hrs)} of 200 hours</b></p><div class="ucbar"><i style="width:${Math.max(.5,Math.min(100,hrs/2))}%"></i></div>
+ <p class="small muted" style="margin:6px 0 2px">Unit study time: <b>${um} min</b> (a unit takes about ${U2MIN})</p><div class="ucbar"><i style="width:${Math.min(100,um/U2MIN*100)}%"></i></div>
+ <p class="small muted" style="margin:8px 0 2px">${esc(U2.lv||'B1')} level: <b>unit ${lvN} of ${lvT}</b></p><div class="ucbar"><i style="width:${Math.max(.5,lvN/lvT*100)}%"></i></div>
  <div class="ucl" style="margin-top:10px">${rows.map(r=>`<button class="uci ${r[3]?'ok':''} ${r[5]?'u2lock':''}" data-uk="${r[0]}"><span class="ico">${r[3]?'✓':r[5]?'🔒':r[1]}</span><span style="flex:1">${esc(r[2])}</span><span class="small muted">${r[4]}</span></button>`).join('')}</div>
  <button class="main wide" id="ucCheck" ${p.story&&u2PBdone()?'':'disabled'} style="margin-top:10px">${p.check?'✓ Checkpoint passed':p.story&&u2PBdone()?'🏁 Take the checkpoint':'🔒 Checkpoint (finish the practice block)'}</button>`;
  $$('#unitCheck [data-uk]').forEach(b=>b.onclick=()=>u2Start(b.dataset.uk));$('#ucCheck').onclick=()=>u2Start('check');

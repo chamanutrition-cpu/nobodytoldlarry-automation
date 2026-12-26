@@ -1,7 +1,8 @@
 (async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const seen=[];const btn=()=>document.getElementById('lBtn');
  const waitBtn=async(txt)=>{for(let k=0;k<120;k++){const b=btn();if(!b.disabled&&(!txt||b.textContent.startsWith(txt)))return true;await W(100)}return false};
  for(let n=0;n<80;n++){const L=__ls();if(!L||L.fin)return seen;const q=L.q[L.i];seen.push(q.t);window.__sayFn=null;
-  if(q.t==='new'){await waitBtn('Continue');btn().click()}
+  if(q.t==='warm'||q.t==='turn'||q.t==='again'){window.__say=q.t==='warm'?q.p:q.ex;document.getElementById('u2Mic').click();if(!await waitBtn('Continue'))return seen.concat(['STUCK '+q.t,document.getElementById('lFb').textContent]);btn().click()}
+  else if(q.t==='new'){await waitBtn('Continue');btn().click()}
   else if(['gist','notice','best','fix','rev','revl','sq','cq','gap','judge','lie','where','who','finish'].includes(q.t)){await W(150);const o=[...document.querySelectorAll('#lBody .opt')].find(x=>x.dataset.v===q.o[0]);o.click();btn().click();await waitBtn('Continue');btn().click()}
   else if(q.t==='build'){for(const w of q.text.split(/\s+/)){const b=[...document.querySelectorAll('#lBank .wt:not(.used)')].find(x=>x.textContent===w);b&&b.click()}btn().click();await waitBtn('Continue');btn().click()}
   else if(q.t==='say'||q.t==='read'){window.__say=q.text;document.getElementById('u2Mic').click();if(!await waitBtn('Continue'))return seen.concat(['STUCK say',document.getElementById('lFb').textContent]);btn().click()}

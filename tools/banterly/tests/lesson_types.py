@@ -26,7 +26,7 @@ async def run():
         await b.close(); return res, errs
 res, errs = asyncio.run(run()); bad = [(r['id'], r['i'] + 1, x) for r in res for x in r['bad']]
 sig = collections.Counter(r['sig'] for r in res); rep = sum(a['T'] == b['T'] for a, b in zip(res, res[1:]) if a['id'][:2] == b['id'][:2])
-end = [r['id'] for r in res if r['last'] not in ('play', 'mine')]; few = [(r['id'], r['i'], r['sig']) for r in res if r['n'] < 6]
+end = [r['id'] for r in res if r['last'] not in ('play', 'mine', 'again')]; few = [(r['id'], r['i'], r['sig']) for r in res if r['n'] < 6]
 print(len(res), 'lessons'); [print(' ', v, k) for k, v in sig.most_common(8)]
 print('steps per lesson', min(r['n'] for r in res), '-', max(r['n'] for r in res))
 for name, v in (('problems', bad), ('page errors', errs), ('do not end with speaking', end), ('under 6 steps', few)): print('PASS' if not v else 'FAIL', name, len(v), v[:6])

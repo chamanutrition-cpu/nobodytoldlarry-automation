@@ -69,3 +69,7 @@ body:has(#lFoot.note) .bp-teach,body:has(#lFoot.bad) .bp-teach,body:has(#lFoot.o
 .nph b{display:block;font-size:30px;line-height:1.2;color:var(--ink)}
 .nph .hear{margin:16px auto 12px}
 .nph p{margin:0;font-size:17px;line-height:1.45;color:var(--muted,#5F5A6E)}.nph p span{color:var(--ink);font-weight:600}
+
+.stepn{font-size:14px;color:var(--muted,#5F5A6E);margin:0 0 10px}.stepn b{color:var(--ink);margin-right:6px}
+.tpts{margin:12px 0 4px;padding-left:22px;font-size:18px;line-height:1.6;color:var(--ink)}
+.spb{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:15px}.spb span{width:78px}.spb i{flex:1;height:12px;border-radius:6px;background:#EEE9FB;overflow:hidden}.spb em{display:block;height:100%;border-radius:6px;background:var(--ac,#6246EA)}.spb b{width:34px;text-align:right}

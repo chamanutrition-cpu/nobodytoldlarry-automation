@@ -7,8 +7,8 @@ function u2SelfTest(id,d){const bad=[];(d.P||[]).forEach((p,i)=>{if(!u2Re(p).tes
 async function selfTestAll(){let total=u2SelfTest('b1-01',U2BASE),ids=[];try{ids=await fetch('course/units/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[])}catch(e){}for(const id of ids||[]){if(id==='b1-01')continue;try{const r=await fetch('course/units/'+id+'.json',{cache:'no-cache'});if(!r.ok){console.warn('[selftest] '+id+': could not load');continue}total+=u2SelfTest(id,u2FixData(id,await r.json()))}catch(e){console.warn('[selftest] '+id+': error',e)}}console.log('[selftest] done: '+total+' phrase(s) fail their own pattern')}
 if(SELFTEST)setTimeout(()=>selfTestAll(),2000);
 let U2RE=U2.P.map(u2Re);
-let U2PB=[['call_mission','🎙','Lumbli call: Friday check-in (mission)',1,8],['call_retell','🎙',"Lumbli call: retell Maya's week",1,8],['call_free','🎙','Lumbli call: your own work week',1,8],['tasks','🗣','Speaking tasks',8,64],['shadow','🦜','Shadowing sets',3,18],['qr','⚡','Quick Reply sets',3,18],['listen','🎧','Listening practice',3,30],['review','🔁','Review sets',3,30],['write','✍️','Writing tasks',3,20]];
-const U2MIN=285,U2PRAISE=['Great!','Nice!','Perfect!','You got it!','Excellent!'];
+let U2PB=[['call_mission','🎙','Lumbli call: Friday check-in (mission)',1,4],['call_retell','🎙',"Lumbli call: retell Maya's week",1,4],['call_free','🎙','Lumbli call: your own work week',1,4],['tasks','🗣','Speaking tasks',8,8],['shadow','🦜','Shadowing sets',3,5],['qr','⚡','Quick Reply sets',3,4],['listen','🎧','Listening practice',3,6],['review','🔁','Review sets',3,5],['write','✍️','Writing tasks',3,7]];
+const U2MIN=80,U2PRAISE=['Great!','Nice!','Perfect!','You got it!','Excellent!'];
 function u2P(){S.u2=S.u2||{l:0,story:0,tasks:{},sec:0};const p=S.u2;p.tasks=p.tasks||{};return p}
 function u2On(){if(S.u2&&S.u2.passed&&window.cAdvance&&!window._cadv){window._cadv=1;cAdvance().then(()=>{if(S.u2&&!S.u2.passed)renderHome()}).finally(()=>setTimeout(()=>window._cadv=0,3000))}return !!(S.u2&&!S.u2.passed)}
 function u2Cnt(k){return u2P().tasks[k]||0}
