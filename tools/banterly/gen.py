@@ -394,8 +394,9 @@ def audio_unit(uid, F, Mv, keep=True, story_changed=None):
             if q['t'] in ('say', 'build'): add(A, q.get('text'), 'N')
             if q['t'] == 'revl': add(A, q.get('audio'), 'Q')
             if q['t'] in ('play', 'mine'): add(A, q.get('ex'), 'N')
-        w = (L.get('x') or {}).get('where')
+        w = (L.get('x') or {}).get('where'); tn = L.get('turn')
         if w: add(A, w['audio'], 'Q' if len(w['audio']) % 2 else 'N')
+        if tn: add(A, tn['ex'], 'N')
     for x in u['listen']:
         for who, t in x['lines']: add(B, t, who)
     for i, (t, _) in enumerate(u['shadow']): add(B, t, 'N' if i % 2 == 0 else 'Q')
