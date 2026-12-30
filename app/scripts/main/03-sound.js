@@ -7,8 +7,8 @@ function unlock(){if(unlocked)return;unlocked=true;try{AUD.src=SILENT;const p=AU
 document.addEventListener('pointerdown',unlock,{capture:true});document.addEventListener('touchstart',unlock,{capture:true,passive:true});
 /* lumbli.com plays the recordings from the big storage site (1 GB of voice does not fit twice) */
 const ABASE=/(^|\.)lumbli\.com$/.test(location.hostname)?'https://chamanutrition-cpu.github.io/nobodytoldlarry-automation/english/':'';
-const PACKS={};
-function pack(n){return PACKS[n]||(PACKS[n]=fetch(ABASE+'audio/'+n+'.json').then(r=>r.ok?r.json():{}).catch(()=>({})))}
+const PACKS={},PACKV={};/* PACKV: packs that are already here, for checks that cannot wait */
+function pack(n){return PACKS[n]||(PACKS[n]=fetch(ABASE+'audio/'+n+'.json').then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>PACKV[n]=j))}
 let playTok=0;
 function playData(b64,rate=1){const tok=++playTok;return new Promise(res=>{try{AUD.pause();AUD.src='data:audio/mpeg;base64,'+b64;AUD.playbackRate=rate;AUD.preservesPitch=true;AUD.webkitPreservesPitch=true;
  AUD.onended=()=>res(tok===playTok);AUD.onerror=()=>res(false);const p=AUD.play();p&&p.catch(()=>res(false))}catch(e){res(false)}})}

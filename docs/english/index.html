@@ -6,7 +6,7 @@
 <script>if(location.protocol==='http:'&&/(^|\.)lumbli\.com$/.test(location.hostname))location.replace('https://lumbli.com'+location.pathname+location.search+location.hash)</script>
 <title>Lumbli</title>
 <meta name="robots" content="noindex">
-<meta name="app-version" content="v66">
+<meta name="app-version" content="v67">
 <meta name="theme-color" content="#F6F6FA">
 <script>document.documentElement.dataset.theme="light";
 /* Tabs. In an iPhone Home Screen app a change of #address makes iOS forget the microphone permission and ask again
@@ -1227,6 +1227,7 @@ body:has(#lFoot.note) .bp-teach,body:has(#lFoot.bad) .bp-teach,body:has(#lFoot.o
 .tpts li.done::before{content:"✓";background:#0E7F5B;border-color:#0E7F5B}
 .tpts li.miss{font-weight:700}.tpts li.miss::before{border-color:#C2410C;border-width:3px}
 .spb{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:15px}.spb span{width:78px}.spb i{flex:1;height:12px;border-radius:6px;background:#EEE9FB;overflow:hidden}.spb em{display:block;height:100%;border-radius:6px;background:var(--ac,#6246EA)}.spb b{width:34px;text-align:right}
+.agh{display:block;margin:12px 0 0}
 </style>
 </head>
 <body>
@@ -1579,8 +1580,8 @@ function unlock(){if(unlocked)return;unlocked=true;try{AUD.src=SILENT;const p=AU
 document.addEventListener('pointerdown',unlock,{capture:true});document.addEventListener('touchstart',unlock,{capture:true,passive:true});
 /* lumbli.com plays the recordings from the big storage site (1 GB of voice does not fit twice) */
 const ABASE=/(^|\.)lumbli\.com$/.test(location.hostname)?'https://chamanutrition-cpu.github.io/nobodytoldlarry-automation/english/':'';
-const PACKS={};
-function pack(n){return PACKS[n]||(PACKS[n]=fetch(ABASE+'audio/'+n+'.json').then(r=>r.ok?r.json():{}).catch(()=>({})))}
+const PACKS={},PACKV={};/* PACKV: packs that are already here, for checks that cannot wait */
+function pack(n){return PACKS[n]||(PACKS[n]=fetch(ABASE+'audio/'+n+'.json').then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>PACKV[n]=j))}
 let playTok=0;
 function playData(b64,rate=1){const tok=++playTok;return new Promise(res=>{try{AUD.pause();AUD.src='data:audio/mpeg;base64,'+b64;AUD.playbackRate=rate;AUD.preservesPitch=true;AUD.webkitPreservesPitch=true;
  AUD.onended=()=>res(tok===playTok);AUD.onerror=()=>res(false);const p=AUD.play();p&&p.catch(()=>res(false))}catch(e){res(false)}})}
@@ -2623,7 +2624,9 @@ function u2PBdone(){const p=u2P();if(p&&p.out&&u2Cnt('call_mission')>=1)return t
 function u2Steps(){const p=u2P();return [p.l>=1,p.l>=2,p.l>=3,p.l>=4,p.l>=5,!!p.story,u2PBdone(),!!p.check]}
 /* beginners hear everything a little slower; the voice stays natural */
 const LVRATE=k=>({A1:[.84,.74],A2:[.92,.82]}[U2.lv]||[1,1])[k];
-async function sayU(t,rate=1){rate*=LVRATE(0);for(const n of (U2.pk||['u2a','u2b'])){const p=await pack(n);if(p&&p[t])return playData(p[t],rate)}(window.__miss=window.__miss||[]).push(t);return fallbackSay(t,rate)}
+/* the learner's own words are never recorded: the phone voice must start inside the tap, so no waiting before it (iPhone rule) */
+async function sayOwn(t){if(u2rec)u2Stop();const ok=await fallbackSay(t,LVRATE(0));if(!ok)toast('No sound. Turn the volume up, then tap again.',4000);return ok}
+async function sayU(t,rate=1){const ks=U2.pk||['u2a','u2b'];if(ks.every(n=>PACKV[n]&&!PACKV[n][t]))return fallbackSay(t,rate*LVRATE(0));rate*=LVRATE(0);for(const n of (U2.pk||['u2a','u2b'])){const p=await pack(n);if(p&&p[t])return playData(p[t],rate)}(window.__miss=window.__miss||[]).push(t);return fallbackSay(t,rate)}
 let u2tok=0,u2rec=null;
 function u2Quiet(){u2tok++;stopAll();u2Stop()}
 async function u2Lines(lines,box){const tok=++u2tok;for(let i=0;i<lines.length;i++){if(tok!==u2tok)return false;$$(box+' .sl').forEach((x,j)=>x.classList.toggle('on',j===i));await sayU(lines[i][1]);await new Promise(r=>setTimeout(r,220))}if(tok===u2tok)$$(box+' .sl').forEach(x=>x.classList.remove('on'));return tok===u2tok}
@@ -2810,7 +2813,7 @@ function u2Diff(said,fixed){const S1=String(said).split(/\s+/).filter(Boolean),F
 function u2FixCard(q,said,r,typed){const d=u2Diff(said,r.fixed);q.fix=r.fixed;q.mk={said,better:r.fixed,type:'grammar',date:dkey(),src:'Lesson'};S.mistakes.push(q.mk);S.mistakes=S.mistakes.slice(-300);save();
  const F=$('#u2Fb');F.innerHTML=`<div class="fixc"><div class="fixl">You ${typed?'wrote':'said'}</div><p class="fixs">${d.s}</p><div class="fixl good">Better</div><div class="fixb"><button class="hear sm" id="fixHear" aria-label="Hear the better sentence">🔊</button><b>${d.f}</b></div>${r.why?`<p class="fixw">${esc(r.why)}</p>`:''}${typed?'':'<button class="linkbtn" id="fixWrong">The app heard me wrong</button>'}</div>`;
  if(!typed){const M=$('#u2Mic'),T=$('#u2MicT');F.after(M,T);['u2Quiet','u2Ex','u2Heard','u2Hint'].forEach(i=>{const e=document.getElementById(i);e&&e.classList.add('hide')})}
- $('#fixHear').onclick=()=>sayU(r.fixed);setTimeout(()=>F.isConnected&&F.scrollIntoView({block:'center',behavior:'smooth'}),200)}
+ $('#fixHear').onclick=()=>sayOwn(r.fixed);setTimeout(()=>F.isConnected&&F.scrollIntoView({block:'center',behavior:'smooth'}),200)}
 function u2FixUndo(q){S.mistakes=S.mistakes.filter(x=>x!==q.mk);q.mk=q.fix=null;save();$('#u2Fb').innerHTML=''}
 window.__bc=(q,t)=>banCheck(q,t);
 /* ---------- five lesson types: the same lesson content, five different ways to learn it ---------- */
@@ -3109,15 +3112,16 @@ u2RenderX=function(q,B){
    if(ms.length||!c.on_task){const all=ms.length===q.pts.length||(!ms.length&&!c.on_task),also=c.ok?'':`<br>Also: ${esc(c.why)}`;
     if(!q.retry){q.retry=1;sfx.bad();T.textContent='Tap the mic and say it all again.';setBtn('Check',true,()=>{});$('#lBody').scrollTop=0;return foot('note',all?'Talk about the ideas on the list':ms.length===1?'Almost! You missed one thing':`Almost! You missed ${ms.length} things`,(list||'Use the ideas above.')+also)}
     q.useEx=1;return end(.5,'note',ms.length?'You still missed something':'Let’s look at an example',(list?list+'<br>':'')+'Next, read an example with everything in it.')}
+   /* the same words with commas, full stops and capital letters */const flat=x=>u2Can(x).replace(/ /g,'');q.nice=c.fixed&&flat(c.fixed)===flat(h)?c.fixed:null;
    if(c.ok){sfx.ok();return end(q.peek?.75:1,'ok','You said everything, and it is correct!','Next, say it once more, a little faster.')}
    u2FixCard(q,h,c);q.why=c.why;$('#fixWrong').onclick=()=>{u2FixUndo(q);q.said=q.one=null;turnTicks(null);foot('');T.textContent=say0;setBtn('Check',true,()=>{});M.classList.remove('hide');$('#lBody').scrollTop=0};q.res=.75;LS.done++;M.classList.add('hide');T.textContent='';foot('note','Good talking! One thing to fix','Read the better version. Next, you say it again.');setBtn('Continue',false,u2Adv)}});return true}
- if(q.t==='again'){const f=q.from,own=!f.useEx&&f.said,better=own?(f.fix||f.said):f.ex,one=own?f.one:null;
-  B.innerHTML=btyW(`<p class="lq">Say it again, a little faster</p><p class="small muted" style="margin:0 0 8px">${esc(q.sit)}</p><div class="nph" style="text-align:left"><small>${!own?'An example with everything in it':f.fix?'Your words, corrected':'Your words'}</small><p style="font-size:19px"><span>“${esc(better)}”</span></p><button class="linkbtn" id="agH">Hear it</button></div>${micH}<div id="agR"></div>`,q);
-  const M=$('#u2Mic'),T=$('#u2MicT');T.textContent='Read it once. Then look up and say it. It can be a little different.';$('#agH').onclick=()=>sayU(better);setBtn('Check',true,()=>{});u2QuietBtn(q);
+ if(q.t==='again'){const f=q.from,own=!f.useEx&&f.said,better=own?(f.fix||f.nice||f.said):f.ex,one=own?f.one:null;
+  B.innerHTML=btyW(`<p class="lq">Say it again, a little faster</p><p class="small muted" style="margin:0 0 8px">${esc(q.sit)}</p><div class="nph" style="text-align:left"><small>${!own?'An example with everything in it':f.fix?'Your words, corrected':'Your words'}</small><p style="font-size:19px"><span>“${esc(better)}”</span></p><button class="ghost sm agh" id="agH">🔊 Hear it</button></div>${micH}<div id="agR"></div>`,q);
+  const M=$('#u2Mic'),T=$('#u2MicT');T.textContent='Read it once. Then look up and say it. It can be a little different.';$('#agH').onclick=()=>own?sayOwn(better):sayU(better);setBtn('Check',true,()=>{});u2QuietBtn(q);
   u2Talk(q,M,T,{max:turnT()[2],silence:2600,onEnd:(h,r)=>{if(!h)return u2NoHear(q,T);addSpeak(r.sec);const base=one?one.w:wcount(better);
    if(r.w<base*.6&&!q.short){q.short=1;T.textContent='Tap the mic and say all of it.';return foot('note','Say all of it',`You said ${r.w} words. The first time it was ${base}.`)}
    const a=wpm(one),b=wpm(r),up=a&&b>=a*1.05,bar=(n,v,m)=>`<div class="spb"><span>${n}</span><i><em style="width:${Math.max(8,Math.round(v/Math.max(1,m)*100))}%"></em></i><b>${v}</b></div>`;
-   if(a)$('#agR').innerHTML=`<div class="card" style="margin-top:10px"><b>Words in a minute</b>${bar('First time',a,Math.max(a,b))}${bar('Now',b,Math.max(a,b))}</div>`;q.res=1;q.two=r;LS.done++;sfx.ok();M.remove();T.remove();const z=$('#u2Quiet');z&&z.remove();
+   if(a)$('#agR').innerHTML=`<div class="card" style="margin-top:10px"><b>Words in a minute</b>${bar('First time',a,Math.max(a,b))}${bar('Now',b,Math.max(a,b))}</div>`;q.res=1;q.two=r;LS.done++;sfx.ok();M.remove();T.remove();['u2Quiet','u2Heard'].forEach(i=>{const e=document.getElementById(i);e&&e.remove()});
    foot('ok',up?'Faster!':'Well done!',up?'The second time is easier. That is how you get fluent.':'Clear is better than fast. Saying it twice helps you remember.');u2Go()}});return true}
  return u2RenderX0(q,B)};
 /* ---------- home screen for the unit ---------- */

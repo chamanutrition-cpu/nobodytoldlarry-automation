@@ -22,7 +22,9 @@ function u2PBdone(){const p=u2P();if(p&&p.out&&u2Cnt('call_mission')>=1)return t
 function u2Steps(){const p=u2P();return [p.l>=1,p.l>=2,p.l>=3,p.l>=4,p.l>=5,!!p.story,u2PBdone(),!!p.check]}
 /* beginners hear everything a little slower; the voice stays natural */
 const LVRATE=k=>({A1:[.84,.74],A2:[.92,.82]}[U2.lv]||[1,1])[k];
-async function sayU(t,rate=1){rate*=LVRATE(0);for(const n of (U2.pk||['u2a','u2b'])){const p=await pack(n);if(p&&p[t])return playData(p[t],rate)}(window.__miss=window.__miss||[]).push(t);return fallbackSay(t,rate)}
+/* the learner's own words are never recorded: the phone voice must start inside the tap, so no waiting before it (iPhone rule) */
+async function sayOwn(t){if(u2rec)u2Stop();const ok=await fallbackSay(t,LVRATE(0));if(!ok)toast('No sound. Turn the volume up, then tap again.',4000);return ok}
+async function sayU(t,rate=1){const ks=U2.pk||['u2a','u2b'];if(ks.every(n=>PACKV[n]&&!PACKV[n][t]))return fallbackSay(t,rate*LVRATE(0));rate*=LVRATE(0);for(const n of (U2.pk||['u2a','u2b'])){const p=await pack(n);if(p&&p[t])return playData(p[t],rate)}(window.__miss=window.__miss||[]).push(t);return fallbackSay(t,rate)}
 let u2tok=0,u2rec=null;
 function u2Quiet(){u2tok++;stopAll();u2Stop()}
 async function u2Lines(lines,box){const tok=++u2tok;for(let i=0;i<lines.length;i++){if(tok!==u2tok)return false;$$(box+' .sl').forEach((x,j)=>x.classList.toggle('on',j===i));await sayU(lines[i][1]);await new Promise(r=>setTimeout(r,220))}if(tok===u2tok)$$(box+' .sl').forEach(x=>x.classList.remove('on'));return tok===u2tok}

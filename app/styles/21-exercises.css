@@ -77,3 +77,4 @@ body:has(#lFoot.note) .bp-teach,body:has(#lFoot.bad) .bp-teach,body:has(#lFoot.o
 .tpts li.done::before{content:"✓";background:#0E7F5B;border-color:#0E7F5B}
 .tpts li.miss{font-weight:700}.tpts li.miss::before{border-color:#C2410C;border-width:3px}
 .spb{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:15px}.spb span{width:78px}.spb i{flex:1;height:12px;border-radius:6px;background:#EEE9FB;overflow:hidden}.spb em{display:block;height:100%;border-radius:6px;background:var(--ac,#6246EA)}.spb b{width:34px;text-align:right}
+.agh{display:block;margin:12px 0 0}

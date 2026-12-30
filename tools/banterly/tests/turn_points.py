@@ -24,5 +24,12 @@ async def run():
         await at(); await say(SAID,miss); f=await say(SAID,miss); ck('second miss shows an example next','still missed' in f and 'example' in f,f); await g.click('#lBtn'); await g.wait_for_timeout(700); t=await g.inner_text('#lBody'); await shot('p2'); ck('again step shows the example',"It's my first day here" in t,t[:200])
         await at(); f=await say(SAID,dict(miss,ok=False,fixed='Hi! My name is Angie. What is your name? It is my first day.',why='Say my, not me.')); ck('missing point and grammar are both told','missed 2' in f and 'Say my, not me' in f,f)
         await at(); f=await say(SAID,dict(ok=True,fixed='',why='',on_task=False)); ck('off topic is not correct','correct' not in f.lower(),f)
+        # the learner's own words are spoken inside the tap (iPhone blocks sound that starts later)
+        await g.evaluate("""()=>{window.__sp=[];window.__in=false;document.addEventListener('click',()=>{window.__in=true;setTimeout(()=>window.__in=false,0)},true);
+          speechSynthesis.speak=u=>{window.__sp.push([u.text,window.__in]);setTimeout(()=>{u.onstart&&u.onstart();u.onend&&u.onend()},10)}}""")
+        await at(); await say('hi my name is Omar O M A R what is your name it is my first day and you',dict(full,fixed='Hi! My name is Omar, O-M-A-R. What is your name? It is my first day. And you?')); await g.click('#lBtn'); await g.wait_for_timeout(700); await g.click('#agH'); await g.wait_for_timeout(300)
+        sp=await g.evaluate('__sp'); ck('Hear it speaks inside the tap',len(sp)==1 and sp[0][1] and sp[0][0].startswith('Hi! My name is Omar, O-M-A-R.'),sp); await shot('q0')
+        await g.click('#u2Mic'); await g.wait_for_timeout(4600); await shot('q1'); await g.evaluate('__sp.length=0'); await g.click('#agH'); await g.wait_for_timeout(300); ck('Hear it still works after speaking',len(await g.evaluate('__sp'))==1)
+        await at(); await say(SAID,dict(full,ok=False,fixed='Hi! My name is Angie. What is your name? It is my first day.',why='Say my.')); await g.evaluate('__sp.length=0'); await g.click('#fixHear'); await g.wait_for_timeout(300); sp=await g.evaluate('__sp'); ck('Better sentence speaks inside the tap',len(sp)==1 and sp[0][1],sp)
         await b.close()
 asyncio.run(run()); print('turn_points:','FAIL' if bad else 'PASS'); sys.exit(bool(bad))

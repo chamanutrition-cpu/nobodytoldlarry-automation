@@ -32,6 +32,6 @@ function u2Diff(said,fixed){const S1=String(said).split(/\s+/).filter(Boolean),F
 function u2FixCard(q,said,r,typed){const d=u2Diff(said,r.fixed);q.fix=r.fixed;q.mk={said,better:r.fixed,type:'grammar',date:dkey(),src:'Lesson'};S.mistakes.push(q.mk);S.mistakes=S.mistakes.slice(-300);save();
  const F=$('#u2Fb');F.innerHTML=`<div class="fixc"><div class="fixl">You ${typed?'wrote':'said'}</div><p class="fixs">${d.s}</p><div class="fixl good">Better</div><div class="fixb"><button class="hear sm" id="fixHear" aria-label="Hear the better sentence">🔊</button><b>${d.f}</b></div>${r.why?`<p class="fixw">${esc(r.why)}</p>`:''}${typed?'':'<button class="linkbtn" id="fixWrong">The app heard me wrong</button>'}</div>`;
  if(!typed){const M=$('#u2Mic'),T=$('#u2MicT');F.after(M,T);['u2Quiet','u2Ex','u2Heard','u2Hint'].forEach(i=>{const e=document.getElementById(i);e&&e.classList.add('hide')})}
- $('#fixHear').onclick=()=>sayU(r.fixed);setTimeout(()=>F.isConnected&&F.scrollIntoView({block:'center',behavior:'smooth'}),200)}
+ $('#fixHear').onclick=()=>sayOwn(r.fixed);setTimeout(()=>F.isConnected&&F.scrollIntoView({block:'center',behavior:'smooth'}),200)}
 function u2FixUndo(q){S.mistakes=S.mistakes.filter(x=>x!==q.mk);q.mk=q.fix=null;save();$('#u2Fb').innerHTML=''}
 window.__bc=(q,t)=>banCheck(q,t);
