@@ -16,6 +16,8 @@ u2Plan=function(i){const L=U2.lessons[i];if(!L||!L.turn)return u2Plan0(i);const 
 const u2Type0=u2Type;u2Type=function(i){return U2.lessons[i]&&U2.lessons[i].turn?10+i%3:u2Type0(i)};
 /* "Step 3 of 7 · Listen" on top of every screen of the lesson */
 const btyW0=btyW;btyW=function(h,q){return (q&&q.st?`<div class="stepn"><b>${q.sn} of ${q.sN}</b> ${esc(q.st)}</div>`:'')+btyW0(h,q)};
+/* a tick on every idea the learner said, an empty circle on the ones that are missing */
+function turnTicks(ms){document.querySelectorAll('.tpts li').forEach((e,i)=>{e.className=!ms?'':ms.includes(i)?'miss':'done';e.setAttribute('aria-label',e.textContent+(!ms?'':ms.includes(i)?': missing':': done'))})}
 const wpm=r=>r&&r.sec>0?Math.round(r.w/r.sec*60):0;
 function u2Talk(q,M,T,{max,silence,onEnd}){let t0=0,t1=0;const o={max,silence,onStart:()=>{t0=Date.now();M.classList.add('rec');T.textContent='Listening… tap the mic when you finish'},onText:t=>{const n=Date.now();if(!t1)t0=Math.max(t0,n-900);t1=n;const hb=$('#u2Heard');hb.classList.remove('hide');hb.innerHTML='<span class="lbl">🎧 I heard</span>“'+esc(t)+'”'},onEnd:h=>{M.classList.remove('rec');const w=wcount(h||'');onEnd(h,{w,sec:Math.max(w/4.5,(t1-t0)/1000,1)})}};
  M.onclick=()=>{if(u2rec){u2rec._end&&u2rec._end('stop');return}t0=t1=0;foot('');stopVoice();if(!u2Hear(o)){T.textContent='Say it out loud, then tap "I said it".';setBtn('I said it ✓',false,()=>{q.res=.5;LS.done++;foot('ok','Marked as done','');u2Go()})}}}
@@ -41,11 +43,15 @@ u2RenderX=function(q,B){
   u2Talk(q,M,T,{max,silence:3500,onEnd:async(h,r)=>{if(!h)return u2NoHear(q,T);addSpeak(r.sec);
    if(r.w<need&&!q.short){q.short=1;T.textContent=say0;return foot('note','Good start. Say a bit more',`You said ${r.w} words. Use the ideas above and try again.`)}
    q.said=h;q.one=r;M.disabled=true;T.textContent='Lumbli is listening to your English…';setBtn('Checking…',true,()=>{});const c=await banCheck(q,h);if(!LS||LS.q[LS.i]!==q||!M.isConnected)return;M.disabled=false;
-   if(!c)return end(.75,'note','You said it!','I could not check the grammar right now. Next, say it again.');
-   if(c.ok){sfx.ok();return end(q.peek?.75:1,'ok','Clear and correct!','Next, say it once more, a little faster.')}
-   u2FixCard(q,h,c);q.why=c.why;$('#fixWrong').onclick=()=>{u2FixUndo(q);q.said=q.one=null;foot('');T.textContent=say0;setBtn('Check',true,()=>{});M.classList.remove('hide');$('#lBody').scrollTop=0};q.res=.75;LS.done++;M.classList.add('hide');T.textContent='';foot('note','Good talking! One thing to fix','Read the better version. Next, you say it again.');setBtn('Continue',false,u2Adv)}});return true}
- if(q.t==='again'){const f=q.from,better=f.fix||f.said||f.ex,one=f.one;
-  B.innerHTML=btyW(`<p class="lq">Say it again, a little faster</p><p class="small muted" style="margin:0 0 8px">${esc(q.sit)}</p><div class="nph" style="text-align:left"><small>${f.fix?'Your words, corrected':f.said?'Your words':'An example'}</small><p style="font-size:19px"><span>“${esc(better)}”</span></p><button class="linkbtn" id="agH">Hear it</button></div>${micH}<div id="agR"></div>`,q);
+   if(!c)return end(.75,'note','You said it!','I could not check it right now. Next, say it again.');
+   const ms=c.missed||[],list=ms.map(i=>`<b>${esc(q.pts[i])}</b>`).join('<br>');if(c.missed)turnTicks(ms);q.missed=ms;
+   if(ms.length||!c.on_task){const all=ms.length===q.pts.length||(!ms.length&&!c.on_task),also=c.ok?'':`<br>Also: ${esc(c.why)}`;
+    if(!q.retry){q.retry=1;sfx.bad();T.textContent='Tap the mic and say it all again.';setBtn('Check',true,()=>{});$('#lBody').scrollTop=0;return foot('note',all?'Talk about the ideas on the list':ms.length===1?'Almost! You missed one thing':`Almost! You missed ${ms.length} things`,(list||'Use the ideas above.')+also)}
+    q.useEx=1;return end(.5,'note',ms.length?'You still missed something':'Let’s look at an example',(list?list+'<br>':'')+'Next, read an example with everything in it.')}
+   if(c.ok){sfx.ok();return end(q.peek?.75:1,'ok','You said everything, and it is correct!','Next, say it once more, a little faster.')}
+   u2FixCard(q,h,c);q.why=c.why;$('#fixWrong').onclick=()=>{u2FixUndo(q);q.said=q.one=null;turnTicks(null);foot('');T.textContent=say0;setBtn('Check',true,()=>{});M.classList.remove('hide');$('#lBody').scrollTop=0};q.res=.75;LS.done++;M.classList.add('hide');T.textContent='';foot('note','Good talking! One thing to fix','Read the better version. Next, you say it again.');setBtn('Continue',false,u2Adv)}});return true}
+ if(q.t==='again'){const f=q.from,own=!f.useEx&&f.said,better=own?(f.fix||f.said):f.ex,one=own?f.one:null;
+  B.innerHTML=btyW(`<p class="lq">Say it again, a little faster</p><p class="small muted" style="margin:0 0 8px">${esc(q.sit)}</p><div class="nph" style="text-align:left"><small>${!own?'An example with everything in it':f.fix?'Your words, corrected':'Your words'}</small><p style="font-size:19px"><span>“${esc(better)}”</span></p><button class="linkbtn" id="agH">Hear it</button></div>${micH}<div id="agR"></div>`,q);
   const M=$('#u2Mic'),T=$('#u2MicT');T.textContent='Read it once. Then look up and say it. It can be a little different.';$('#agH').onclick=()=>sayU(better);setBtn('Check',true,()=>{});u2QuietBtn(q);
   u2Talk(q,M,T,{max:turnT()[2],silence:2600,onEnd:(h,r)=>{if(!h)return u2NoHear(q,T);addSpeak(r.sec);const base=one?one.w:wcount(better);
    if(r.w<base*.6&&!q.short){q.short=1;T.textContent='Tap the mic and say all of it.';return foot('note','Say all of it',`You said ${r.w} words. The first time it was ${base}.`)}

@@ -12,13 +12,13 @@ function chkOpen(){if(chkS&&chkN<20)return Promise.resolve(chkS);if(chkP)return 
 function chkSoon(){if(navigator.onLine!==false)chkOpen();chkRest()}
 function chkRest(){clearTimeout(chkIdle);chkIdle=setTimeout(chkClose,180000)}
 /* returns {ok,fixed,why,on_task} or null when the check could not run */
-async function banCheck(q,said){if(u2Can(said)===u2Can(q.ex||''))return {ok:true,on_task:true};if(navigator.onLine===false)return null;
+async function banCheck(q,said){if(u2Can(said)===u2Can(q.ex||''))return {ok:true,on_task:true,missed:[]};if(navigator.onLine===false)return null;
  const id=++chkId,late=ms=>new Promise(r=>setTimeout(()=>r(null),ms));
- const job=(async()=>{const s=await chkOpen();if(!s)return null;chkN++;return await new Promise(res=>{chkWait[id]=res;try{s.sendUserMessage(JSON.stringify({id,level:U2.lv||S.lv||'B1',task:q.sit||q.q||'',use:(q.ph||[]).map(i=>core(U2.P[i].p)),example:q.ex||'',said:String(said).slice(0,600)}))}catch(e){delete chkWait[id];chkS=null;res(null)}})})();
+ const job=(async()=>{const s=await chkOpen();if(!s)return null;chkN++;return await new Promise(res=>{chkWait[id]=res;try{s.sendUserMessage(JSON.stringify({id,level:U2.lv||S.lv||'B1',task:q.sit||q.q||'',use:(q.ph||[]).map(i=>core(U2.P[i].p)),example:q.ex||'',said:String(said).slice(0,600),points:q.pts?Object.fromEntries(q.pts.map((x,i)=>[i+1,x])):undefined}))}catch(e){delete chkWait[id];chkS=null;res(null)}})})();
  const r=await Promise.race([job,late(10000)]);delete chkWait[id];chkRest();window.blog&&blog('check',r?(r.ok?'ok':'fix'):'none');
- if(!r||typeof r.ok!=='boolean')return null;const fx=String(r.fixed||'').trim();if(!r.ok&&!fx)return null;
- if(!r.ok&&u2Can(fx)===u2Can(said))return {ok:true,on_task:r.on_task!==false};
- return {ok:r.ok,fixed:fx,why:String(r.why||'').trim(),on_task:r.on_task!==false}}
+ if(!r||typeof r.ok!=='boolean')return null;const fx=String(r.fixed||'').trim(),/* the points on the list that nobody heard; null = not checked */missed=q.pts&&r.found?q.pts.map((x,i)=>i).filter(i=>!String(r.found[i+1]||'').trim()):null;if(!r.ok&&!fx)return null;
+ if(!r.ok&&u2Can(fx)===u2Can(said))return {ok:true,on_task:r.on_task!==false,missed};
+ return {ok:r.ok,fixed:fx,why:String(r.why||'').trim(),on_task:r.on_task!==false,missed}}
 /* the same words written in different ways count as the same: I'm = I am, 2 = two */
 const CANN={zero:'0',one:'1',two:'2',three:'3',four:'4',five:'5',six:'6',seven:'7',eight:'8',nine:'9',ten:'10',eleven:'11',twelve:'12',okay:'ok',gonna:'going to',wanna:'want to',cannot:'can not',mister:'mr',"o'clock":''};
 function u2Can(t){return normalizeSaid(t).replace(/[-–—/]/g,' ').replace(/[^a-z0-9':% ]/g,'').replace(/:00\b/g,'').replace(/\bcan't\b/g,'can not').replace(/\bwon't\b/g,'will not').replace(/n't\b/g,' not').replace(/'re\b/g,' are').replace(/'ll\b/g,' will').replace(/'ve\b/g,' have').replace(/\bi'm\b/g,'i am').replace(/\b(it|that|what|there|he|she|where|who|here|how)'s\b/g,'$1 is').split(/\s+/).map(w=>w in CANN?CANN[w]:w.replace(/^'|'$/g,'')).join(' ').replace(/\s+/g,' ').trim()}
