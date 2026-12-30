@@ -20,6 +20,7 @@ run('new_home.py', lambda t: [('lumbli.com: recordings play and progress moves o
 run('variety.py', lambda t: [('the course does not repeat itself', 'variety: PASS' in t)])
 run('new_exercises.py', lambda t: [('new exercises work and catch wrong answers', 'new_exercises: PASS' in t)])
 run('turn_points.py', lambda t: [('a missing point is never called correct', 'turn_points: PASS' in t)])
+run('read_aloud.py', lambda t: [('reading aloud waits for the reader', 'read_aloud: PASS' in t)])
 run('full_run.py', lambda t: [('a new student finishes unit 1 (passed 1)', bool(re.search(r'^passed 1 ', t, re.M))), ('no page errors', 'errors []' in t)])
 run('extra.py', lambda t: [('8-step lesson finishes', 'lesson done 1' in t), ('extra practice finishes', 'extra done 1' in t), ('no page errors', t.strip().endswith('[]'))])
 run('resume.py', lambda t: [('lesson resumes after reload', bool(re.search(r'resumed at 3', t))), ('no page errors', t.strip().endswith('[]'))])
