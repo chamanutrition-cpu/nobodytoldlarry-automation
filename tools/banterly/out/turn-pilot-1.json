@@ -1,0 +1,85 @@
+{
+ "run": "turn-pilot-1",
+ "request": {
+  "run": "turn-pilot-1",
+  "steps": [
+   "turn"
+  ],
+  "ids": [
+   "a1-02",
+   "a2-07",
+   "b1-12",
+   "b2-10",
+   "c1-15",
+   "c2-20"
+  ],
+  "max_usd": 3,
+  "model": "claude-opus-5-6"
+ },
+ "started": 1798749174.0974874,
+ "steps": {
+  "turn_notes": {
+   "b1-12": {
+    "changed": {
+     "0.2": "Bus changed to train; too close to the bus station in task 1",
+     "0.3": "Point 3 was unclear: 'there' could mean the store or the hotel"
+    },
+    "left": []
+   },
+   "a1-02": {
+    "changed": {
+     "0.2": "'That place' was unclear (home or city); the call now gives a natural reason to talk about city size",
+     "0.4": "Made it clear the learner is going to the airport; fixed the unnatural 'My train stop is the airport too'"
+    },
+    "left": []
+   },
+   "b2-10": {
+    "changed": {
+     "0.0": "A video call doesn't fit with the internet being down; made point 2 clearer and matched point 3 to the new situation",
+     "0.3": "Point 1 now gives a natural reason to use the first phrase"
+    },
+    "left": []
+   },
+   "a2-07": {
+    "changed": {
+     "0.0": "Gave a reason to ask about going straight; made \"Excuse me\" fit better",
+     "0.1": "Fixed awkward directions in q; removed an unsupported step from ex",
+     "0.4": "Made Ana's directions and point 3 clearer; more natural check in ex"
+    },
+    "left": []
+   },
+   "c2-20": {
+    "changed": {
+     "0.1": "more natural wording: \"one look out the window\"",
+     "0.2": "shortened q, kept the story facts; matched the first line of ex to the new question",
+     "0.3": "shortened q, kept the joke and both questions",
+     "0.4": "removed the dots from the trainer's counting"
+    },
+    "left": []
+   },
+   "c1-15": {
+    "changed": {
+     "0.1": "Point 2 was too abstract; one sentence in the answer now sounds more natural",
+     "0.3": "Point 1 was awkwardly worded",
+     "0.4": "The noise problem wasn't stated, and it was unclear who made the elephant comment",
+     "1.2": "First point asked for a reason; now it matches the phrase and the answer",
+     "1.4": "Situation was too long; shortened with the same facts"
+    },
+    "left": []
+   }
+  },
+  "turn": {
+   "b1-12": "ok",
+   "a1-02": "ok",
+   "b2-10": "ok",
+   "a2-07": "ok",
+   "c2-20": "ok",
+   "c1-15": "ok"
+  }
+ },
+ "errors": [],
+ "usd": 0.9,
+ "el_chars": 0,
+ "updated": 1798749250.3650434,
+ "finished": 1798749250.3650336
+}
