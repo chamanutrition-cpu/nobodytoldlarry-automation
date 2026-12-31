@@ -45,7 +45,7 @@ function lcs(target,got){const a=norm(target),b=norm(got),n=a.length,m=b.length,
  const ok=new Array(n).fill(false);let i=0,j=0;while(i<n&&j<m){if(a[i]===b[j]){ok[i]=true;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}return{words:a,ok}}
 function checkReading(){const {words,ok}=lcs(cur.text,heard);let k=0;const miss=[];$$('#rText .w').forEach(sp=>{if(!norm(sp.textContent)[0])return;sp.classList.toggle('miss',!ok[k]);if(!ok[k])miss.push(norm(sp.textContent)[0]);k++});
  const u=[...new Set(miss)].slice(0,12);u.forEach(w=>addWord(w,''));mark('read');save();
- $('#dOut').innerHTML=`<b>${Math.round(ok.filter(Boolean).length/Math.max(1,words.length)*100)}% matched.</b> `+(u.length?'Red words to practise: '+u.map(w=>`<button class="chip" data-w="${esc(w)}">🔊 ${esc(w)}</button>`).join(''):'Excellent!');
+ $('#dOut').innerHTML=`<b>${Math.round(ok.filter(Boolean).length/Math.max(1,words.length)*100)}% matched.</b> `+(u.length?'Red words to practice: '+u.map(w=>`<button class="chip" data-w="${esc(w)}">🔊 ${esc(w)}</button>`).join(''):'Excellent!');
  $$('#dOut .chip').forEach(c=>c.onclick=()=>sayWord(c.dataset.w))}
 $('#btnGen').onclick=async()=>{if(!sample)return;const topic=$('#genTopic').value.trim()||'everyday life';$('#genNote').textContent='Writing your text…';$('#btnGen').disabled=true;
  try{const r=await sample.json(`Write an original reading text for an adult English learner at level ${level()==='?'?'B1+':level()}. Topic: ${topic}. 80-110 words, plain English, interesting, few idioms. Return JSON only: {"title": string (2-5 words), "text": string, "hard": array of 5 words from the text that are hard to pronounce}.`,{modelTier:'quick'});

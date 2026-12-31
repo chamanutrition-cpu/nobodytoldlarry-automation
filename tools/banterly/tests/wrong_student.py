@@ -32,9 +32,7 @@ async def run():
         pg = await ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
         await pg.route('**/elevenlabs-client.js', lambda r: r.fulfill(body=MOCK, content_type='application/javascript')); await pg.route('**cloudfront.net/**', lambda r: r.abort())
         await pg.goto('http://localhost:8765/english/'); await pg.wait_for_timeout(900)
-        await pg.click('#onbBtn'); await pg.click('.lvopt >> nth=1')
-        for _ in range(4): await pg.click('#onbBtn'); await pg.click('.lvopt >> nth=1')
-        await pg.click('#onbBtn'); await pg.wait_for_timeout(3000)
+        await pg.click('.lvopt >> nth=1'); await pg.click('#onbBtn'); await pg.wait_for_timeout(200); await pg.click('#onbBtn'); await pg.wait_for_timeout(3000)
         # The real checker is tested live by checker_live.py. Here a stand-in marks the wrong sentences, so this proves the app obeys it.
         await pg.evaluate("void (window.__chk=m=>/no informations|banana window|because she go/.test(m.said)?{ok:false,fixed:'This is a better sentence for you today.',why:'Test.',on_task:true}:{ok:true,on_task:true})")
         off = 'offline' in sys.argv

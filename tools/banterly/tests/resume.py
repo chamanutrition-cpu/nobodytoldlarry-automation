@@ -8,10 +8,7 @@ async def run():
         pg=await ctx.new_page(); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e)))
         await pg.route('**cloudfront.net/**',lambda r:r.abort())
         await pg.goto('http://localhost:8765/english/'); await pg.wait_for_timeout(800)
-        await pg.click('#onbBtn'); await pg.click('.lvopt >> nth=1')
-        for i in range(3): await pg.click('#onbBtn'); await pg.click('.lvopt >> nth=1')
-        await pg.click('#onbBtn'); await pg.click('.lvopt >> nth=1')
-        await pg.click('#onbBtn'); await pg.wait_for_timeout(3000)
+        await pg.click('.lvopt >> nth=1'); await pg.click('#onbBtn'); await pg.wait_for_timeout(200); await pg.click('#onbBtn'); await pg.wait_for_timeout(3000)
         await pg.click('#goLesson'); await pg.wait_for_timeout(800)
         for k in range(3):
             await pg.evaluate("(async()=>{const L=__ls();const q=L.q[L.i];if(q.t==='new'){document.getElementById('lBtn').click();return}const o=[...document.querySelectorAll('#lBody .opt')].find(x=>x.dataset.v===q.o[0]);if(o){o.click();document.getElementById('lBtn').click();await new Promise(r=>setTimeout(r,300));document.getElementById('lBtn').click()}})()")

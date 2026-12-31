@@ -22,7 +22,7 @@ const UNITS=[
  {p:"Could I get a...?",m:'A polite way to order something',ex:"Could I get a medium coffee, please?",good:"Could I get a large tea, please?",bad:"Give me one tea large."},
  {p:"Is this seat taken?",m:'Is someone already sitting here?',ex:"Excuse me, is this seat taken?",good:"Sorry, is this seat taken?",bad:"Sorry, this seat is taking?"},
  {p:"I'm just looking, thanks",m:'I do not need help right now',ex:"Can I help you? — I'm just looking, thanks.",good:"I'm just looking, thanks.",bad:"I'm only see, thanks."},
- {p:"Do you have this in...?",m:'Is there another size or colour?',ex:"Do you have this in a large?",good:"Do you have this in black?",bad:"You have this one in black?"},
+ {p:"Do you have this in...?",m:'Is there another size or color?',ex:"Do you have this in a large?",good:"Do you have this in black?",bad:"You have this one in black?"},
  {p:"Can I pay by tap?",m:'Can I pay with my card by touching it?',ex:"Can I pay by tap, or is it cash only?",good:"Can I pay by tap?",bad:"Can I pay with tapping?"},
  {p:"Where's the nearest...?",m:'Where is the closest...?',ex:"Excuse me, where's the nearest pharmacy?",good:"Where's the nearest bus stop?",bad:"Where is the most near bus stop?"},
  {p:"I'd like to return this",m:'I want to give this back to the store',ex:"Hi, I'd like to return this. It doesn't fit.",good:"I'd like to return this, please.",bad:"I want to make return of this."},
@@ -51,7 +51,7 @@ const UNITS=[
  {p:"Could you slow down a bit?",m:'Please speak more slowly',ex:"Sorry, could you slow down a bit?",good:"Could you slow down a bit?",bad:"Could you speak more slow?"},
  {p:"Let me double-check",m:'Let me check again to be sure',ex:"Let me double-check the address.",good:"Let me double-check that.",bad:"Let me check double that."},
  {p:"I'll call you back",m:'I will phone you again later',ex:"I'm driving. I'll call you back in ten.",good:"I'll call you back later.",bad:"I'll call back you later."}]},
-{id:'u5',t:'Small Talk & Humour',lv:'B2',c:'#F43F5E',c2:'#FFE4E6',img:'u5',d:'Chat, joke and connect',items:[
+{id:'u5',t:'Small Talk & Humor',lv:'B2',c:'#F43F5E',c2:'#FFE4E6',img:'u5',d:'Chat, joke and connect',items:[
  {p:"Cold enough for you?",m:'A joking way to talk about very cold weather',ex:"Minus thirty today! Cold enough for you?",good:"Cold enough for you?",bad:"Is it enough cold for you?"},
  {p:"What are you up to?",m:'What are you doing or planning?',ex:"What are you up to this weekend?",good:"What are you up to tonight?",bad:"What are you up for tonight?"},
  {p:"That's hilarious",m:'That is very funny',ex:"He fell in the snow? That's hilarious.",good:"That's hilarious!",bad:"That's very hilarious funny!"},
@@ -62,7 +62,7 @@ const UNITS=[
  {p:"Long time no see",m:'I have not seen you for a long time',ex:"Hey! Long time no see. How have you been?",good:"Long time no see!",bad:"Long time not seeing!"},
  {p:"How have you been?",m:'How is your life since we last met?',ex:"Long time no see! How have you been?",good:"How have you been?",bad:"How you have been?"},
  {p:"It was nice chatting with you",m:'A polite way to end a conversation',ex:"Well, it was nice chatting with you. Have a good one!",good:"It was nice chatting with you.",bad:"It was nice to chat to you with."}]},
-{id:'u6',t:'Opinions & Ideas',lv:'B2+',c:'#8B5CF6',c2:'#EDE9FE',img:'u6',d:'Explain, agree and disagree',items:[
+{id:'u6',t:'Opinions & Ideas',lv:'B2+',c:'#E53B0D',c2:'#FFE7DC',img:'u6',d:'Explain, agree and disagree',items:[
  {p:"The way I see it...",m:'In my opinion...',ex:"The way I see it, AI will change every job.",good:"The way I see it, it's a good deal.",bad:"How I see it, is a good deal."},
  {p:"On the other hand...",m:'Looking at the opposite side...',ex:"It's cheap. On the other hand, the quality is low.",good:"On the other hand, it takes time.",bad:"In the other hand, it takes time."},
  {p:"That depends on...",m:'The answer changes with...',ex:"Is it worth it? That depends on the price.",good:"That depends on the weather.",bad:"That depends of the weather."},
@@ -78,7 +78,7 @@ const UNITS=[
  {p:"Is breakfast included?",m:'Is breakfast part of the price?',ex:"Is breakfast included in the room rate?",good:"Is breakfast included?",bad:"Is included the breakfast?"},
  {p:"How do I get to...?",m:'Which way should I go to reach...?',ex:"Excuse me, how do I get to the train station?",good:"How do I get to the museum?",bad:"How I can go to the museum?"},
  {p:"Is it within walking distance?",m:'Can I walk there easily?',ex:"Is the beach within walking distance?",good:"Is it within walking distance?",bad:"Is it in walking distance far?"},
- {p:"My flight got cancelled",m:'The airline stopped my flight',ex:"My flight got cancelled, so I need a new one.",good:"My flight got cancelled.",bad:"My flight was cancel."},
+ {p:"My flight got canceled",m:'The airline stopped my flight',ex:"My flight got canceled, so I need a new one.",good:"My flight got canceled.",bad:"My flight was cancel."},
  {p:"Could I get a window seat?",m:'Polite way to ask for a seat by the window',ex:"Could I get a window seat, please?",good:"Could I get a window seat, please?",bad:"Can you give me window seat?"},
  {p:"What time is check-out?",m:'When must I leave the hotel room?',ex:"What time is check-out tomorrow?",good:"What time is check-out?",bad:"At what hour is the check out?"},
  {p:"I think I'm lost",m:'I don\'t know where I am',ex:"Sorry, I think I'm lost. Is this Main Street?",good:"Sorry, I think I'm lost.",bad:"Sorry, I think I lost."},
@@ -117,7 +117,7 @@ const UNITS=[
  {p:"Back when I was...",m:'In the past, at that time of my life',ex:"Back when I was a student, I worked in a café.",good:"Back when I was a kid, I loved soccer.",bad:"Back when I were a kid, I loved soccer."},
  {p:"I was about to...",m:'I was going to do it very soon',ex:"I was about to leave when my phone rang.",good:"I was about to call you.",bad:"I was about calling you."},
  {p:"Anyway...",m:'Use it to go back to the main point',ex:"Anyway, the trip was amazing.",good:"Anyway, where was I?",bad:"Anyways, where I was?"}]},
-{id:'u11',t:'Feelings & Reactions',lv:'B2',c:'#A855F7',c2:'#F3E8FF',img:'u6',d:'Say how you feel, kindly and clearly',items:[
+{id:'u11',t:'Feelings & Reactions',lv:'B2',c:'#EE3C0B',c2:'#FFE8DE',img:'u6',d:'Say how you feel, kindly and clearly',items:[
  {p:"I'm a bit overwhelmed",m:'There is too much and I feel stressed',ex:"I'm a bit overwhelmed with work this week.",good:"I'm a bit overwhelmed right now.",bad:"I'm a bit overwhelming right now."},
  {p:"That must be hard",m:'Show you understand someone\'s problem',ex:"You're working two jobs? That must be hard.",good:"That must be really hard.",bad:"That must to be hard."},
  {p:"I'm so happy for you!",m:'Celebrate good news',ex:"You got the job? I'm so happy for you!",good:"I'm so happy for you!",bad:"I'm so happy about you!"},
@@ -150,7 +150,7 @@ function joinRes(rs){let out='';for(const x of rs){const t=((x[0]&&x[0].transcri
 let AC=null;function tone(fs,dur=.12,type='sine',vol=.12){try{if(!(call&&!call.done)&&navigator.audioSession&&navigator.audioSession.type!=='playback')aSess('playback');AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running'&&AC.resume)AC.resume().catch(()=>{});let t=AC.currentTime+.02;fs.forEach(f=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0008,t+dur*1.6);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+dur*1.7);t+=dur*.85})}catch(e){}}
 document.addEventListener('pointerdown',()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume().catch(()=>{})}catch(e){}},{capture:true,passive:true});
 const sfx={ok:()=>{tone([784,1175],.13,'triangle',.3);window.haptic&&haptic('ok');navigator.vibrate&&navigator.vibrate(18)},bad:()=>{tone([294,247],.15,'triangle',.18);window.haptic&&haptic('bad');navigator.vibrate&&navigator.vibrate([40,40,40])},win:()=>{tone([523,659,784,1046],.13,'triangle',.28)}};window.__sfx=sfx;window.__ac=()=>AC;
-function confetti(){const c=document.createElement('div');c.className='confetti';const cols=['#6246EA','#EC4899','#F5B700','#10B981','#3B82F6','#FF7A59'];for(let i=0;i<60;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.background=cols[i%cols.length];p.style.animationDelay=Math.random()*.6+'s';p.style.animationDuration=1.8+Math.random()*1.4+'s';c.appendChild(p)}document.body.appendChild(c);setTimeout(()=>c.remove(),3600)}
+function confetti(){const c=document.createElement('div');c.className='confetti';const cols=['#B73815','#EC4899','#F5B700','#10B981','#3B82F6','#FF7A59'];for(let i=0;i<60;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.background=cols[i%cols.length];p.style.animationDelay=Math.random()*.6+'s';p.style.animationDuration=1.8+Math.random()*1.4+'s';c.appendChild(p)}document.body.appendChild(c);setTimeout(()=>c.remove(),3600)}
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const nrm=t=>String(t).toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ').trim();
 function normalizeSaid(text){return String(text??'').toLowerCase().replace(/[\u2019\u2018\u02bc]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/[.,!?\u2026]+(?=\s|$|")/g,'').replace(/\s+/g,' ').trim()}

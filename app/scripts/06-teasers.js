@@ -24,7 +24,7 @@ var q=0;new MutationObserver(function(){if(q)return;q=requestAnimationFrame(func
 function sgoal(){var g=document.getElementById('goalCard');if(!g)return;var S={};try{S=JSON.parse(localStorage.ec_state||'{}')}catch(e){}
  var goal=S.streakGoal;var row=g.querySelector('.sgoal');if(!goal){if(row)row.remove();return}
  var n=parseInt((document.getElementById('stStreak')||{}).textContent,10)||0,done=n>=goal;
- var txt=done?'You reached your '+goal+'-day goal!':(n?'Day '+n+' of your '+goal+'-day streak goal':'Practise today to start your '+goal+'-day goal');
+ var txt=done?'You reached your '+goal+'-day goal!':(n?'Day '+n+' of your '+goal+'-day streak goal':'Practice today to start your '+goal+'-day goal');
  if(!row){row=document.createElement('div');row.className='sgoal';row.innerHTML='<span class="sgf" aria-hidden="true"><svg viewBox="0 0 48 56"><path d="M24 2c4 10 16 16 16 31a16 16 0 0 1-32 0c0-7 3-11 6-14 0 5 2 8 5 9-1-12 3-20 5-26z"/></svg></span><span class="sgt"></span><span class="sgbar"><i></i></span>';g.appendChild(row)}
  var w=Math.min(100,Math.round(n/goal*100))+'%';if(row.querySelector('.sgt').textContent!==txt)row.querySelector('.sgt').textContent=txt;var bar=row.querySelector('.sgbar i');if(bar.style.width!==w)bar.style.width=w}
 var qOpen=false;

@@ -14,7 +14,7 @@ const WARM={
 'Mission Debrief':[["It went better than I expected.","Positive"],["I got a bit nervous when…","Be honest"],["I didn't know what to say when…","Ask for help"],["Next time I'll…","Plan"]],
 'Speaking Test':[["Let me think for a second.","Buy time"],["If I had the chance, I'd…","Hypothetical"],["What I mean is…","Rephrase"],["In my experience…","Give examples"]],
 'Small Talk':[["Busy day today, huh?","Easy opener"],["How's your day going?","Friendly question"],["Oh nice! How was it?","Keep it going"],["Well, nice chatting with you!","Polite exit"]],
-'Humour Lab':[["I'm not a morning person, clearly.","Light self-joke"],["This line is moving slower than my Wi-Fi.","Friendly exaggeration"],["Ha, fair enough!","React to a joke"],["You're not wrong!","Play along"]],
+'Humor Lab':[["I'm not a morning person, clearly.","Light self-joke"],["This line is moving slower than my Wi-Fi.","Friendly exaggeration"],["Ha, fair enough!","React to a joke"],["You're not wrong!","Play along"]],
 'Dating & Flirting':[["Is this seat taken?","Easy opener"],["I like your style.","Light compliment"],["Want to grab a coffee sometime?","Ask someone out"],["No worries, nice talking to you!","Handle a 'no'"]],
 'Texting':[["Hey, it was great meeting you!","First text"],["Are you free this weekend?","Suggest a plan"],["Haha, that's hilarious","React"],["Sounds good, see you then!","Confirm"]],
 'Party Hello':[["Mind if I join you?","Join a group"],["How do you all know each other?","Group question"],["Wait, what happened next?","Show interest"],["I'm gonna grab a drink, catch you later.","Exit"]],

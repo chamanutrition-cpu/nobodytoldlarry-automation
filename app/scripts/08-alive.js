@@ -72,7 +72,7 @@ function hello(){if(tabNow()&&tabNow()!=='#home')return;var S={};try{S=JSON.pars
  w.appendChild(b);w.appendChild(l);document.body.appendChild(w);
  w.addEventListener('click',function(){w.classList.add('out')});
  addEventListener('hashchange',function(){w.remove()},{once:true});setTimeout(function(){w.classList.add('out')},3600);setTimeout(function(){w.remove()},4300)}
-setTimeout(hello,1400);
+/* no pop-up hello: it covered the lesson card */
 
 var q=0;new MutationObserver(function(){if(q)return;q=requestAnimationFrame(function(){q=0;lesson();react()})}).observe(document.body,{childList:true,subtree:true});
 })();

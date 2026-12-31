@@ -21,6 +21,7 @@ run('variety.py', lambda t: [('the course does not repeat itself', 'variety: PAS
 run('new_exercises.py', lambda t: [('new exercises work and catch wrong answers', 'new_exercises: PASS' in t)])
 run('turn_points.py', lambda t: [('a missing point is never called correct', 'turn_points: PASS' in t)])
 run('read_aloud.py', lambda t: [('reading aloud waits for the reader', 'read_aloud: PASS' in t)])
+run('first_visit.py', lambda t: [('first visit, Learn card and day 1 voice work', 'first_visit: PASS' in t)])
 run('full_run.py', lambda t: [('a new student finishes unit 1 (passed 1)', bool(re.search(r'^passed 1 ', t, re.M))), ('no page errors', 'errors []' in t)])
 run('extra.py', lambda t: [('8-step lesson finishes', 'lesson done 1' in t), ('extra practice finishes', 'extra done 1' in t), ('no page errors', t.strip().endswith('[]'))])
 run('resume.py', lambda t: [('lesson resumes after reload', bool(re.search(r'resumed at 3', t))), ('no page errors', t.strip().endswith('[]'))])
@@ -30,7 +31,6 @@ run('warmup.py', lambda t: [('daily warm-up review runs before the lesson', 'ban
 run('first_hello.py', lambda t: [('first 2-minute talk works and opens lesson 1', 'first_hello: PASS' in t)])
 run('my_mistakes.py', lambda t: [('own mistakes come back and are checked', 'my_mistakes: PASS' in t)])
 run('speaking_test.py', lambda t: [('speaking test practice works', 'speaking_test: PASS' in t)])
-run('quests.py', lambda t: [('daily quest chest can be opened', 'opened 1 errors []' in t)])
 os.environ['UNITS']='a2-01'
 run('lesson_types.py', lambda t: [('all 1,000 lessons build and draw', 'same order:' in t)] + [(l, False) for l in t.splitlines() if l.startswith('FAIL ')])
 run('wrong_student.py', lambda t: [('wrong spoken answers are not praised more than before', 'wrong_student: NOT WORSE' in t), ('no page errors', 'page errors: []' in t)])

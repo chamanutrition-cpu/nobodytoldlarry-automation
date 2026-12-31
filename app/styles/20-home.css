@@ -7,5 +7,5 @@
 #v-home>#path{order:3}
 #v-home>#unitCheck{order:4}
 #goalCard.qcol #todayL{display:none}
-#goalCard .qtog{display:block;margin:10px 0 0;padding:6px 0;font-weight:800;font-size:15px;color:var(--accink,#3B2FB0);background:none;border:0;text-align:left;min-height:44px}
+#goalCard .qtog{display:block;margin:10px 0 0;padding:6px 0;font-weight:800;font-size:15px;color:var(--accink,#7E2912);background:none;border:0;text-align:left;min-height:44px}
 #goalCard.qcol .sgoal{margin-top:6px}

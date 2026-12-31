@@ -88,7 +88,7 @@
       {
        "id": "a2-04",
        "t": "Food and Drink",
-       "d": "Bake muffins for a school sale, fix a caf\u00e9 mix-up, cook for the in-laws, meet a new cooking partner and share banana bread in the park.",
+       "d": "Bake muffins for a school sale, fix a café mix-up, cook for the in-laws, meet a new cooking partner and share banana bread in the park.",
        "goal": "I can talk about food quantities and offer food to guests.",
        "skills": [
         "Check what food you have at home",
@@ -150,7 +150,7 @@
        "goal": "I can buy clothes and ask about sizes, prices and payment.",
        "skills": [
         "Ask about prices",
-        "Ask for a different size or colour",
+        "Ask for a different size or color",
         "Ask to try something on",
         "Say what is wrong with an item",
         "Pay and finish a purchase"
@@ -190,7 +190,7 @@
         "Is it far from here?",
         "It's about five minutes on foot",
         "Take the second right",
-        "Which bus goes to the centre?",
+        "Which bus goes to the center?",
         "A return ticket, please",
         "Where do I get off?"
        ]
@@ -477,7 +477,7 @@
         "Talk about days, dates and times",
         "Give personal details",
         "Change or cancel an appointment",
-        "Apologise and explain if you are late"
+        "Apologize and explain if you are late"
        ],
        "grammar": "Prepositions of time (at, on, in) + polite questions",
        "phrases": [
@@ -800,7 +800,7 @@
        "id": "b1-10",
        "t": "Making Up",
        "d": "A borrowed drill, a locked door, a pottery class, new house rules and a dinner lost to snow: learn the words that fix things after you get it wrong.",
-       "goal": "I can apologise sincerely and repair a friendship after a disagreement.",
+       "goal": "I can apologize sincerely and repair a friendship after a disagreement.",
        "skills": [
         "Starting an apology",
         "Accepting responsibility",
@@ -834,15 +834,15 @@
        "d": "From a long wait in a bookstore and a late taxi ride to a last day at work, learn to explain a travel problem and ask what you can do next.",
        "goal": "I can explain a travel problem and ask about my options at an airport.",
        "skills": [
-        "Reporting a cancelled or delayed flight",
+        "Reporting a canceled or delayed flight",
         "Asking about the delay",
         "Asking to be rebooked",
         "Asking about refunds and rights",
         "Checking what happens to your luggage"
        ],
-       "grammar": "Present perfect passive: has been cancelled / delayed",
+       "grammar": "Present perfect passive: has been canceled / delayed",
        "phrases": [
-        "My flight has been cancelled",
+        "My flight has been canceled",
         "How long is the delay?",
         "I've missed my connection",
         "Is there a later flight?",
@@ -912,7 +912,7 @@
        "d": "Call the bank from the wrong train, show up late to meet a new roommate, stay for one more song, find a bookshop above a tea house, and race for the last ferry.",
        "goal": "I can explain that I am lost and get help to find my way.",
        "skills": [
-        "Realising and explaining a mistake",
+        "Realizing and explaining a mistake",
         "Checking where a train stops",
         "Asking about connections and times",
         "Asking for directions back",
@@ -1141,7 +1141,7 @@
        "grammar": "Passive basics: past simple and present perfect passive",
        "phrases": [
         "I'd like to report a problem",
-        "I don't recognise this payment",
+        "I don't recognize this payment",
         "I've been charged twice",
         "Money was taken from my account",
         "Could you freeze my card?",
@@ -1234,13 +1234,13 @@
     },
     {
      "n": 6,
-     "t": "Home & Neighbours",
+     "t": "Home & Neighbors",
      "units": [
       {
        "id": "b1-26",
        "t": "Moving House",
        "d": "Borrow a drill, beat a broken elevator, find a gift in a give-away box, pick a paint color and finally sleep well: real English for your next move.",
-       "goal": "I can organise a move and talk about settling into a new home.",
+       "goal": "I can organize a move and talk about settling into a new home.",
        "skills": [
         "Talking about moving dates",
         "Giving instructions while moving things",
@@ -1264,9 +1264,9 @@
       },
       {
        "id": "b1-27",
-       "t": "The Noisy Neighbour",
+       "t": "The Noisy Neighbor",
        "d": "A package at the wrong door, a bus that leaves early, a soap class, a dance rehearsal and a work call at home: learn to say what bothers you and still stay friends.",
-       "goal": "I can raise a problem with a neighbour politely and reach an agreement.",
+       "goal": "I can raise a problem with a neighbor politely and reach an agreement.",
        "skills": [
         "Starting a difficult conversation politely",
         "Describing the problem",
@@ -1281,7 +1281,7 @@
         "It's been going on for weeks",
         "I've got an early start",
         "Would you mind turning it down?",
-        "I didn't realise it was so loud",
+        "I didn't realize it was so loud",
         "I'll keep it down",
         "Just let me know next time",
         "Thanks for being understanding",
@@ -1344,7 +1344,7 @@
        "id": "b1-30",
        "t": "The Street Party",
        "d": "Turn leftover tomatoes into a street dinner, pass on what the shelter said about a new dog, and talk about how months of road work brought a whole street closer.",
-       "goal": "I can organise a community event and pass on requests and instructions.",
+       "goal": "I can organize a community event and pass on requests and instructions.",
        "skills": [
         "Suggesting a community event",
         "Getting people involved",
@@ -1354,7 +1354,7 @@
        ],
        "grammar": "Reported questions and requests: asked if, told me to",
        "phrases": [
-        "Let's get the neighbours together",
+        "Let's get the neighbors together",
         "Are you up for it?",
         "The more the merrier",
         "Leave it with me",
@@ -1452,7 +1452,7 @@
       },
       {
        "id": "b1-34",
-       "t": "Teaching Mum Tech",
+       "t": "Teaching Mom Tech",
        "d": "A blackout, a rooftop movie, a broken toy dog, a nervous photographer and a tricky form: learn to walk anyone through tech, one calm step at a time.",
        "goal": "I can give clear step-by-step instructions and encourage a learner.",
        "skills": [
@@ -1485,7 +1485,7 @@
         "Reporting what someone wrote",
         "Explaining what you meant",
         "Describing how a message sounded",
-        "Apologising for slow replies",
+        "Apologizing for slow replies",
         "Moving the conversation to a better channel"
        ],
        "grammar": "Reported speech: statements and questions",
@@ -1869,7 +1869,7 @@
        "d": "From a woodshop to an ambulance station, a gym and a tricky job offer: learn to ask what people really mean and to sort out the mix-ups when words get lost in translation.",
        "goal": "I can ask about and explain idioms and handle misunderstandings caused by language.",
        "skills": [
-        "Recognise idioms in context",
+        "Recognize idioms in context",
         "Ask for the meaning of an expression",
         "Explain a misunderstanding",
         "Ask someone to rephrase",
@@ -2197,7 +2197,7 @@
        "id": "b2-21",
        "t": "The Power Cut",
        "d": "A soaked groom at a car wash, a tattoo typo, a lost walking stick, a sandwich at the planetarium and a diner with a broken grill: learn to stay calm, find plan B and laugh about it later.",
-       "goal": "I can react calmly to an unexpected problem, organise quick solutions and reflect afterwards.",
+       "goal": "I can react calmly to an unexpected problem, organize quick solutions and reflect afterwards.",
        "skills": [
         "Keep a team calm in a crisis",
         "Suggest quick backup plans",
@@ -2304,7 +2304,7 @@
        "goal": "I can calm upset customers, explain conditions and offer solutions to put things right.",
        "skills": [
         "Acknowledge frustration",
-        "Apologise formally",
+        "Apologize formally",
         "Offer alternatives with conditions",
         "Take personal responsibility",
         "Follow through and restore trust"
@@ -2312,7 +2312,7 @@
        "grammar": "Conditionals with unless, provided that, as long as",
        "phrases": [
         "I understand your frustration",
-        "We sincerely apologise for the inconvenience",
+        "We sincerely apologize for the inconvenience",
         "Let me see what I can do",
         "Here's what we can offer",
         "Provided that...",
@@ -2682,7 +2682,7 @@
       {
        "id": "b2-39",
        "t": "Telling the Data Story",
-       "d": "Turn numbers into news people care about: a job review, a caf\u00e9 on a dug-up street, a packed doctor's office, a repair caf\u00e9 and a friend's first business.",
+       "d": "Turn numbers into news people care about: a job review, a café on a dug-up street, a packed doctor's office, a repair café and a friend's first business.",
        "goal": "I can describe trends and figures clearly and highlight what they mean.",
        "skills": [
         "Introduce a chart",
@@ -2778,7 +2778,7 @@
         "Referring to things loosely without listing them",
         "Avoiding details without sounding rude",
         "Keeping a secret in casual conversation",
-        "Recognising when others are being deliberately vague"
+        "Recognizing when others are being deliberately vague"
        ],
        "grammar": "Vague language and approximation (-ish, or so, sort of, and that kind of thing)",
        "phrases": [
@@ -2804,7 +2804,7 @@
         "Praising with careful limits",
         "Using double negatives for nuance",
         "Making gentle suggestions for improvement",
-        "Recognising understatement in others' speech"
+        "Recognizing understatement in others' speech"
        ],
        "grammar": "Understatement and litotes (not un-, not without, a touch, could do with)",
        "phrases": [
@@ -2885,7 +2885,7 @@
        "goal": "I can use cleft sentences to highlight the most important part of my message.",
        "skills": [
         "Highlighting feelings with wh-clefts",
-        "Pinpointing a moment of realisation",
+        "Pinpointing a moment of realization",
         "Correcting a misunderstanding with emphasis",
         "Making a direct request sound reasonable",
         "Explaining the real reason behind a decision"
@@ -2893,7 +2893,7 @@
        "grammar": "It-clefts and wh-clefts",
        "phrases": [
         "What gets me is...",
-        "It was only when... that I realised",
+        "It was only when... that I realized",
         "What I can't stand is...",
         "All I'm asking is...",
         "The thing that struck me was...",
@@ -2920,7 +2920,7 @@
        "phrases": [
         "Never have I seen...",
         "Not once did he...",
-        "Only then did I realise...",
+        "Only then did I realize...",
         "No sooner had we... than...",
         "Hardly had I sat down when...",
         "Not only was it late, but...",
@@ -3012,7 +3012,7 @@
     },
     {
      "n": 3,
-     "t": "Humour & Irony",
+     "t": "Humor & Irony",
      "units": [
       {
        "id": "c1-11",
@@ -3020,7 +3020,7 @@
        "d": "From a fake deadline to an upside-down magazine, learn to spot a joke, tease back and laugh at yourself without missing a beat.",
        "goal": "I can take part in friendly banter and respond to teasing with confidence.",
        "skills": [
-        "Recognising friendly teasing",
+        "Recognizing friendly teasing",
         "Teasing back without going too far",
         "Checking whether a comment was a dig",
         "Accepting a joke at my own expense",
@@ -3031,20 +3031,20 @@
         "You're having me on",
         "I'm only pulling your leg",
         "Don't take it to heart",
-        "He's got a dry sense of humour",
+        "He's got a dry sense of humor",
         "Nice try!",
         "Very funny",
         "Was that a dig at me?",
         "I'll take that as a compliment",
         "No offence meant",
-        "Touch\u00e9"
+        "Touché"
        ]
       },
       {
        "id": "c1-12",
        "t": "Oh, Brilliant",
        "d": "A flat tire in a good suit, a storm on party day, the last peonies gone, roadwork that never ends and a drill at dawn: learn to say \"Oh, perfect\" and mean the exact opposite.",
-       "goal": "I can use and recognise irony and sarcasm through words and intonation.",
+       "goal": "I can use and recognize irony and sarcasm through words and intonation.",
        "skills": [
         "Using ironic praise for bad situations",
         "Hearing sarcasm through intonation",
@@ -3070,7 +3070,7 @@
        "id": "c1-13",
        "t": "Laugh It Off",
        "d": "A slammed classroom door, a presentation nobody heard, a slip at a game studio, towels that came out pink and a hug that went wrong: learn to laugh at yourself before anyone else can.",
-       "goal": "I can use self-deprecating humour to handle an embarrassing moment.",
+       "goal": "I can use self-deprecating humor to handle an embarrassing moment.",
        "skills": [
         "Making a joke about my own mistake",
         "Turning embarrassment into a light moment",
@@ -3096,13 +3096,13 @@
        "id": "c1-14",
        "t": "The Funny Speech",
        "d": "From a quick opening joke to a kind story, a perfect quote and a well-timed pause, learn to make a room laugh and then say what really matters.",
-       "goal": "I can add well-timed humour to a speech and then switch to a sincere tone.",
+       "goal": "I can add well-timed humor to a speech and then switch to a sincere tone.",
        "skills": [
         "Opening a speech with a light joke",
         "Sharing funny anecdotes affectionately",
         "Quoting someone for comic effect",
         "Timing a punchline",
-        "Shifting from humour to sincerity"
+        "Shifting from humor to sincerity"
        ],
        "grammar": "Comment adverbials and sentence adverbs (needless to say, believe it or not, in fairness)",
        "phrases": [
@@ -3126,7 +3126,7 @@
        "skills": [
         "Explaining that I was joking",
         "Clarifying irony and tone",
-        "Handling humour across cultures",
+        "Handling humor across cultures",
         "Asking whether someone is joking",
         "Rebuilding rapport after a misunderstanding"
        ],
@@ -3138,7 +3138,7 @@
         "I was half joking",
         "That didn't land quite right",
         "I should explain the joke, shouldn't I?",
-        "Humour doesn't always travel",
+        "Humor doesn't always travel",
         "In all seriousness,...",
         "I can never tell when you're joking",
         "I think we're on the same wavelength now"
@@ -3232,7 +3232,7 @@
        "id": "c1-19",
        "t": "Motivating the Team",
        "d": "A market stall, a family cookbook, a late kitchen job, a kids' garden and a snowy bus stop: learn the words that carry tired people over the finish line.",
-       "goal": "I can motivate a group by recognising their effort and inspiring a final push.",
+       "goal": "I can motivate a group by recognizing their effort and inspiring a final push.",
        "skills": [
         "Acknowledging effort and fatigue",
         "Giving credit to individuals",
@@ -3347,7 +3347,7 @@
         "Opening formal messages",
         "Making formal requests",
         "Switching to an informal tone",
-        "Apologising at the right level of formality",
+        "Apologizing at the right level of formality",
         "Closing in the appropriate register"
        ],
        "grammar": "Formal and informal register (nominalisation versus everyday verbs)",
@@ -3429,7 +3429,7 @@
        "goal": "I can discuss the ethics of honesty and white lies with nuance.",
        "skills": [
         "Posing hypothetical dilemmas",
-        "Discussing grey areas",
+        "Discussing gray areas",
         "Weighing intentions against outcomes",
         "Expressing moral discomfort",
         "Asking others to reflect"
@@ -3438,7 +3438,7 @@
        "phrases": [
         "Suppose you knew...",
         "Is it ever OK to...?",
-        "It's a grey area",
+        "It's a gray area",
         "It's a slippery slope",
         "A white lie never hurt anyone",
         "Honesty is the best policy, up to a point",
@@ -3508,7 +3508,7 @@
        "skills": [
         "Stating moral obligations",
         "Questioning ethical practices",
-        "Recognising complexity",
+        "Recognizing complexity",
         "Prioritising competing values",
         "Reaching a reflective conclusion"
        ],
@@ -3802,7 +3802,7 @@
        "id": "c1-40",
        "t": "The Final Address",
        "d": "A record day at the food bank, a last morning run, a block party speech, a word at the ice rink and a goodbye at a market stand: learn to give final words people actually remember.",
-       "goal": "I can deliver a memorable closing speech that combines emphasis, humour and persuasion.",
+       "goal": "I can deliver a memorable closing speech that combines emphasis, humor and persuasion.",
        "skills": [
         "Using inversion for rhetorical effect",
         "Reflecting on a shared journey",
@@ -3927,8 +3927,8 @@
        ],
        "grammar": "Spoken grammar: heads, tails and quotative 'be like' and 'go'",
        "phrases": [
-        "She's lovely, your mum",
-        "That new caf\u00e9 on the corner, have you tried it?",
+        "She's lovely, your mom",
+        "That new café on the corner, have you tried it?",
         "It's a nightmare, this traffic",
         "...and all that",
         "...or whatever",
@@ -3973,7 +3973,7 @@
      "units": [
       {
        "id": "c2-06",
-       "t": "Colourful Idioms",
+       "t": "Colorful Idioms",
        "d": "An ambulance bay before a shift, a surf lesson gone sideways, a card that won't go through, office news that leaks too early and a tailor racing closing time: five real moments where the right idiom says exactly what you mean.",
        "goal": "I can use common idioms accurately and at the right moment in conversation.",
        "skills": [
@@ -4001,7 +4001,7 @@
        "id": "c2-07",
        "t": "Living Metaphors",
        "d": "A neighbor's quiet plan, a rejected form, a wedding kitchen, a rainy trail and a zoo kitchen: hear how people really talk about ideas, arguments and time running out.",
-       "goal": "I can recognise and use everyday metaphors for ideas, arguments and time.",
+       "goal": "I can recognize and use everyday metaphors for ideas, arguments and time.",
        "skills": [
         "Talk about ideas as food",
         "Talk about arguments as battles",
@@ -4059,7 +4059,7 @@
         "Advise caution with a proverb",
         "Encourage quick action",
         "Argue that results matter more than promises",
-        "Change a proverb for humour"
+        "Change a proverb for humor"
        ],
        "grammar": "Truncated proverbs and generic present tense",
        "phrases": [
@@ -4110,8 +4110,8 @@
       {
        "id": "c2-11",
        "t": "Damning with Praise",
-       "d": "Orange shag carpet, a road trip past the same sign twice, a forty-minute birthday slideshow, Grandpa's first video call and jalape\u00f1o fudge: learn to say exactly what you think so kindly that nobody notices.",
-       "goal": "I can recognise faint praise and give polite feedback that hints at reservations.",
+       "d": "Orange shag carpet, a road trip past the same sign twice, a forty-minute birthday slideshow, Grandpa's first video call and jalapeño fudge: learn to say exactly what you think so kindly that nobody notices.",
+       "goal": "I can recognize faint praise and give polite feedback that hints at reservations.",
        "skills": [
         "Hear the doubt behind a polite compliment",
         "Use hesitation to signal reservations",
@@ -4189,7 +4189,7 @@
        "id": "c2-14",
        "t": "Passive Aggression",
        "d": "Rehearsal halls, factory floors, a stalled study group, a gallery opening and a marathon route: learn to hear the edge behind polite phrasing and answer it calmly, without taking the bait.",
-       "goal": "I can recognise passive-aggressive language and respond to it directly but calmly.",
+       "goal": "I can recognize passive-aggressive language and respond to it directly but calmly.",
        "skills": [
         "Spot criticism hidden in polite phrases",
         "Explain how a message really comes across",
@@ -4215,7 +4215,7 @@
        "id": "c2-15",
        "t": "Between the Lines",
        "d": "A raffle won by accident, a sideburn that didn't survive, and a bird nobody will talk about. Learn to hear what people aren't saying.",
-       "goal": "I can recognise subtext and invite someone to say what they really mean.",
+       "goal": "I can recognize subtext and invite someone to say what they really mean.",
        "skills": [
         "Notice a change in someone's tone",
         "Comment on silence or hesitation",
@@ -4247,7 +4247,7 @@
        "id": "c2-16",
        "t": "Puns Intended",
        "d": "A stuck ski lift, a packed beach, a cleanup flyer, a gym that won't let you quit and a flower-market mix-up: five everyday moments to catch, make and groan at puns like a native speaker.",
-       "goal": "I can make, recognise and respond to puns and other plays on words.",
+       "goal": "I can make, recognize and respond to puns and other plays on words.",
        "skills": [
         "Spot double meanings",
         "Make a simple pun",
@@ -4278,7 +4278,7 @@
         "Set the scene in the historic present",
         "Build tension before a punchline",
         "Use a twist for surprise",
-        "Use observational humour",
+        "Use observational humor",
         "Recover when a joke falls flat"
        ],
        "grammar": "Historic present and the rule of three",
@@ -4299,7 +4299,7 @@
        "id": "c2-18",
        "t": "Self-Deprecation",
        "d": "Tiny train painters, a confusing government form, squirrels in a treehouse, a cake with the wrong name and a bad guess at the planetarium: learn to laugh at yourself and win people over.",
-       "goal": "I can use self-deprecating humour to build rapport without undermining myself.",
+       "goal": "I can use self-deprecating humor to build rapport without undermining myself.",
        "skills": [
         "Joke about your own weaknesses",
         "Use ironic overstatement",
@@ -4351,18 +4351,18 @@
        "id": "c2-20",
        "t": "Explaining a Joke",
        "d": "A hopeful subway timetable, a dead elevator, a rubber duck in a tattoo studio, a punch line in the middle of a run and a delayed flight: five everyday moments that teach you exactly why a joke lands, and why explaining it kind of kills it.",
-       "goal": "I can explain why a joke is funny and how humour depends on language and culture.",
+       "goal": "I can explain why a joke is funny and how humor depends on language and culture.",
        "skills": [
         "Identify what a joke depends on",
         "Explain wordplay clearly",
         "Describe background knowledge listeners need",
-        "Compare humour across languages",
+        "Compare humor across languages",
         "Explain a joke without killing the fun"
        ],
        "grammar": "Cleft sentences and relative clauses for explanation",
        "phrases": [
         "It hinges on...",
-        "The humour comes from...",
+        "The humor comes from...",
         "It's a reference to...",
         "The joke turns on a double meaning",
         "You'd have to have grown up with it",
@@ -5160,7 +5160,7 @@
         "I don't like coffee.",
         "Do you like rice?",
         "Yes, I love it!",
-        "What's your favourite food?",
+        "What's your favorite food?",
         "I eat a lot of fruit.",
         "I don't eat meat.",
         "I'm hungry.",
@@ -5202,9 +5202,9 @@
      "units": [
       {
        "id": "a1-11",
-       "t": "At the Caf\u00e9",
+       "t": "At the Café",
        "d": "Order coffee before a movie, grab lunch before a train, deal with no Wi-Fi, run late for class, and get drinks for the whole team.",
-       "goal": "I can order food and drink politely in a caf\u00e9.",
+       "goal": "I can order food and drink politely in a café.",
        "skills": [
         "Order a drink",
         "Order food politely",
@@ -5269,7 +5269,7 @@
         "Excuse me, where's the bank?",
         "Turn right.",
         "Walk to the end of the street.",
-        "It's next to the caf\u00e9.",
+        "It's next to the café.",
         "It's opposite the park.",
         "It's between the shop and the hotel.",
         "Is it near here?",
@@ -5321,7 +5321,7 @@
         "What's the weather like?",
         "It's sunny today.",
         "It's cold and windy.",
-        "It's cloudy and grey.",
+        "It's cloudy and gray.",
         "It's hot in summer.",
         "Take a coat.",
         "Put on your hat.",

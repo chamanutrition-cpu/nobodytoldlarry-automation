@@ -15,8 +15,8 @@ async function recVoice({max=15,auto=true,onTick}={}){if(!VREC.ok)return null;st
   const stop=()=>{if(done)return;done=true;cancelAnimationFrame(raf);clearTimeout(tm);try{if(mr.state!=='inactive')mr.stop();else fin()}catch(e){fin()}};
   mr.onstop=fin;vr={stop};
   const buf=an?new Uint8Array(an.fftSize):null;
-  const tick=()=>{const now=performance.now();if(an){an.getByteTimeDomainData(buf);let s=0;for(let i=0;i<buf.length;i++){const x=(buf[i]-128)/128;s+=x*x}const rms=Math.sqrt(s/buf.length);if(!live&&buf.some(v=>v!==128))live=true;if(rms>0.035){spoke=true;lastLoud=now}}
-   onTick&&onTick((now-t0)/1000);
+  const tick=()=>{let lvl=0;const now=performance.now();if(an){an.getByteTimeDomainData(buf);let s=0;for(let i=0;i<buf.length;i++){const x=(buf[i]-128)/128;s+=x*x}const rms=Math.sqrt(s/buf.length);lvl=rms;if(!live&&buf.some(v=>v!==128))live=true;if(rms>0.035){spoke=true;lastLoud=now}}
+   onTick&&onTick((now-t0)/1000,lvl);
    if(auto&&live&&spoke&&now-lastLoud>1500)return stop();if(auto&&live&&!spoke&&now-t0>8000)return stop();raf=requestAnimationFrame(tick)};
   tm=setTimeout(stop,max*1000);try{mr.start(250)}catch(e){return stop()}tick()})}
 function stopVoice(){if(vr)vr.stop()}

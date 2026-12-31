@@ -62,7 +62,7 @@ function finishCall(me){window.blog&&blog('call','end');me=me||call;if(!me||me.d
 function readResult(txt){const {ok}=lcs(cur.text,txt);let last=-1;ok.forEach((v,i)=>{if(v)last=i});if(last<0)return;const miss=[];let k=0,hits=0;
  $$('#rText .w').forEach(sp=>{const w=norm(sp.textContent)[0];if(!w)return;if(k<=last){if(ok[k])hits++;else miss.push(w)}k++});
  const u=[...new Set(miss)].slice(0,12);u.forEach(w=>addWord(w,''));mark('read');save();const all=k;
- $('#dOut').innerHTML=`<b>${Math.round(hits/(last+1)*100)}% heard right</b>${last+1<all?` (you read ${last+1} of ${all} words)`:''}. `+(u.length?'Practise the red words: '+u.map(w=>`<button class="chip" data-w="${esc(w)}">🔊 ${esc(w)}</button>`).join(''):'Excellent!');
+ $('#dOut').innerHTML=`<b>${Math.round(hits/(last+1)*100)}% heard right</b>${last+1<all?` (you read ${last+1} of ${all} words)`:''}. `+(u.length?'Practice the red words: '+u.map(w=>`<button class="chip" data-w="${esc(w)}">🔊 ${esc(w)}</button>`).join(''):'Excellent!');
  $$('#dOut .chip').forEach(c=>c.onclick=()=>sayWord(c.dataset.w))}
 function showDone(me,r,mins){const c=COACH[me.who],m=Math.max(1,Math.round(mins)),mode=String(val(me.notes,'mode')||me.opt.title||'Talk'),fl=+val(me.notes,'fluency_score')||0;
  $('#doneBody').innerHTML=`<div class="dhero pop"><div class="dico">${r?'🎉':'👏'}</div><h2>${r?'Session complete!':'Nice talk!'}</h2><p class="muted">${esc(mode)} with ${esc(c.n)} · ${m} min</p></div>
@@ -71,7 +71,7 @@ function showDone(me,r,mins){const c=COACH[me.who],m=Math.max(1,Math.round(mins)
  ${r&&r.fx.length?`<h3 style="margin-top:18px">Say it like this</h3>`+r.fx.map(m=>fixCard(m)).join(''):''}
  ${r&&r.ph.length?`<div class="card"><h3>New phrases</h3>`+r.ph.map(p=>`<div class="ph-row"><button class="hear sm" data-say="${esc(p.p+(p.ex?'. '+p.ex:''))}" aria-label="Hear it">🔊</button><div style="flex:1"><b>${esc(p.p)}</b><div class="small muted">${esc(p.m||'')}</div></div></div>`).join('')+`</div>`:''}
  ${r?'':`<div class="card">💡 Next time say <b>"wrap up"</b> before you end. ${esc(c.n)} will save your fixes and new phrases here.</div>`}`;
- if(me.opt.first)helloDone(me,r,mins);$('#dPrac').textContent=me.opt.first?'Start lesson 1':'Practise new phrases';$('#dClose').textContent=me.opt.first?'Later':'Done';
+ if(me.opt.first)helloDone(me,r,mins);$('#dPrac').textContent=me.opt.first?'Start lesson 1':'Practice new phrases';$('#dClose').textContent=me.opt.first?'Later':'Done';
  if(me.u2res)$('#doneBody').insertAdjacentHTML('afterbegin',u2ResHtml(me));nervWire('dNerv',n=>{const b=me.opt.nb||null;S.nerves=S.nerves||[];const k=me.t0||Date.now(),x=S.nerves.find(v=>v.id===k);if(x)x.a=n;else S.nerves.push({id:k,d:dkey(),b,a:n});save();$('#dNerveMsg').textContent=b&&n<b?'Calmer by '+(b-n)+' 😌 Speaking is how nerves go down.':b&&n>b?'That\'s okay. Hard talks get easier each time you repeat them.':(nervTrend()||'Saved. Watch this number go down over the weeks.')});
  $('#dPrac').classList.toggle('hide',!me.opt.first&&!(r&&r.added));callEl.className='hide';document.body.classList.remove('calling','docked');$('#done').classList.remove('hide');$('#done').scrollTop=0}
 $('#dClose').onclick=()=>{closeCall()};

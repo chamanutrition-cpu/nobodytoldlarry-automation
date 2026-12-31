@@ -15,7 +15,7 @@ function shadowRender(q,B){$('#lPbar').style.width=(LS.i/LS.total*100)+'%';
 function shadowNext(){stopVoice();const q=LS.q[LS.i];if(q.rec){LS.recs++;LS.done++}if(q.close)LS.close++;LS.i++;if(LS.i>=LS.q.length)finishShadow();else renderQ()}
 function finishShadow(){if(LS.u2&&LS.recs>=3)u2Done('shadow');if(LS.recs>=3)uDone('shadow');const xp=LS.recs*2+(LS.recs?5:0);LS.fin=1;mark('shadow');if(xp)addXP(xp,false);save();sfx.win();if(LS.recs)confetti();$('#lPbar').style.width='100%';foot('');
  $('#lBody').innerHTML=`<div class="fin pop"><div class="sq" style="${sq('trophy')}"></div><h1>${LS.recs?'Nice shadowing!':'Round done'}</h1><p class="muted">Shadowing trains rhythm and stress — the things that make you sound natural.</p>
- <div class="fstats"><div style="background:linear-gradient(135deg,#F5B700,#F59E0B)">TOTAL XP<b>+${xp}</b></div><div style="background:linear-gradient(135deg,#14B8A6,#0EA5E9)">RECORDED<b>${LS.recs}/${LS.total}</b></div><div style="background:linear-gradient(135deg,#6246EA,#8B5CF6)">CLOSE<b>${LS.close}</b></div></div>
+ <div class="fstats"><div style="background:linear-gradient(135deg,#F5B700,#F59E0B)">TOTAL XP<b>+${xp}</b></div><div style="background:linear-gradient(135deg,#14B8A6,#0EA5E9)">RECORDED<b>${LS.recs}/${LS.total}</b></div><div style="background:linear-gradient(135deg,#B73815,#E53B0D)">CLOSE<b>${LS.close}</b></div></div>
  <div class="card" style="text-align:left"><b>Tip</b><p class="small muted" style="margin:4px 0 0">Copy the music first, then the words. Stress the important words and let the small ones (to, a, the, and) be quick and soft.</p></div></div>`;
  setBtn('Continue',false,closeLesson)}
 
