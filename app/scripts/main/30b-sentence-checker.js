@@ -12,7 +12,10 @@ function chkOpen(){if(chkS&&chkN<20)return Promise.resolve(chkS);if(chkP)return 
 function chkSoon(){if(navigator.onLine!==false)chkOpen();chkRest()}
 function chkRest(){clearTimeout(chkIdle);chkIdle=setTimeout(chkClose,180000)}
 /* returns {ok,fixed,why,on_task} or null when the check could not run */
-async function banCheck(q,said){if(u2Can(said)===u2Can(q.ex||''))return {ok:true,on_task:true,missed:[]};if(navigator.onLine===false)return null;
+/* the phone often writes a name wrong (Kenji -> Kenzie). A word that is close to a name in the question becomes that name */
+function editD(a,b){const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]}
+function fixNames(q,said){const own=new Set((String(q.sit||q.q||'')+' '+(q.ex||'')).toLowerCase().match(/[a-z']+/g)||[]),names=[...new Set((String(q.sit||q.q||'')+' '+(q.ex||'')).match(/(?<=[a-z,"“] )[A-Z][a-z]{3,}/g)||[])];return String(said).replace(/\b[A-Z][A-Za-z']{3,}/g,w=>{const l=w.toLowerCase();if(own.has(l))return w;const n=names.find(n=>n[0].toLowerCase()===l[0]&&n[1]===l[1]&&editD(n.toLowerCase(),l)<=2);return n||w})}
+async function banCheck(q,said){said=fixNames(q,said);if(u2Can(said)===u2Can(q.ex||''))return {ok:true,on_task:true,missed:[]};if(navigator.onLine===false)return null;
  const id=++chkId,late=ms=>new Promise(r=>setTimeout(()=>r(null),ms));
  const job=(async()=>{const s=await chkOpen();if(!s)return null;chkN++;return await new Promise(res=>{chkWait[id]=res;try{s.sendUserMessage(JSON.stringify({id,level:U2.lv||S.lv||'B1',task:q.sit||q.q||'',use:(q.ph||[]).map(i=>core(U2.P[i].p)),example:q.ex||'',said:String(said).slice(0,600),points:q.pts?Object.fromEntries(q.pts.map((x,i)=>[i+1,x])):undefined}))}catch(e){delete chkWait[id];chkS=null;res(null)}})})();
  const r=await Promise.race([job,late(10000)]);delete chkWait[id];chkRest();window.blog&&blog('check',r?(r.ok?'ok':'fix'):'none');

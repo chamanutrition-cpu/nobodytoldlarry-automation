@@ -23,5 +23,15 @@ async def run():
         await g.click('#goLesson');await g.wait_for_timeout(700);sn=await g.evaluate(STEP);tx=await g.inner_text('#lBody');await g.wait_for_timeout(500);await g.click('#lBtn');await g.wait_for_timeout(2500);cu=await g.evaluate(ST+'.cu');ok('passing opens unit 2',cu=='a1-02',(cu,sn,tx[:300]));ok('Learn shows lesson 1 of unit 2',await g.inner_text('#goLesson')=='Start' and 'Unit 2' in await g.inner_text('#path'))
         g=await new("S.sessions=[{id:'s1',agent:'sam',date:'2026-12-31',dur:2,mode:'Real-Life Scenes',topic:'First English class, meeting a teacher and classmate'}]");ok('calls that were wrongly not counted are given back','checkpoint' in (await g.inner_text('#unitCard')).lower())
         ok('Talk offers a different call next','First class' not in await g.text_content('#todayCall'));await g.screenshot(path='/tmp/sh/cc.png')
+        # the checkpoint: a small slip in speaking does not fail it; a failed one is clear and asks only the open steps
+        PRE="S.us['a1-01'].tasks={call_mission:1}"
+        g=await new(PRE);await g.evaluate("window.__chk={}");await g.click('#goLesson');await g.wait_for_timeout(600)
+        await g.evaluate("(()=>{const L=__ls();L.q.forEach((q,i)=>{q.res=q.t==='play'?.4:i===1?.5:1});L.i=L.q.length-1;L.done=9})()");await g.evaluate("u2Finish()");await g.wait_for_timeout(300);await g.screenshot(path='/tmp/ck.png');t=await g.inner_text('#lBody')
+        ok('not passed is said clearly','steps left' in t and 'Still open' in t and 'complete' not in t.lower(),t[:200]);ok('no confetti when not passed',await g.locator('.confetti').count()==0)
+        await g.click('#ckAgain');await g.wait_for_timeout(600);ok('second try asks only the open steps',await g.evaluate("__ls().q.length")==3,await g.evaluate("__ls().q.length"))
+        await g.evaluate("closeLesson()");await g.wait_for_timeout(400);t=await g.inner_text('#unitCard');ok('Learn says what is left','3 steps left' in t,t)
+        await g.click('#goLesson');await g.wait_for_timeout(600);sn=await g.evaluate(STEP);await g.wait_for_timeout(400);await g.click('#lBtn');await g.wait_for_timeout(2500);ok('finishing them opens unit 2',await g.evaluate(ST+'.cu')=='a1-02',sn)
+        r=await g.evaluate("[fixNames({sit:'Your friend Kenji goes home.',ex:'Bye, Kenji!'},'Kenzie was nice meeting you'),fixNames({sit:'Your friend Kenji goes home.',ex:'Bye, Kenji!'},'I like kitchens and keys'),fixNames({sit:'You meet Maria at work.',ex:'Hi, Maria!'},'I want to marry her and make dinner')]");ok('names heard wrong are repaired, other words are not',r==['Kenji was nice meeting you','I like kitchens and keys','I want to marry her and make dinner'],r)
+        g=await new(PRE+";S.mistakes=[{said:'Kenzie was nice meeting you goodbye see you tomorrow',better:'x',type:'grammar',date:'2026-12-31',src:'Lesson'}]");await g.wait_for_timeout(1500);ok('a checkpoint that was wrongly not passed is given back',await g.evaluate(ST+'.cu')=='a1-02')
         ok('no page errors',not errs,errs);await b.close();print('call_counts:','PASS' if all(res) else 'FAIL')
 asyncio.run(run())

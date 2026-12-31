@@ -13,7 +13,11 @@ function u2ListenSet(){const n=u2Cnt('listen')%U2.listen.length,c=U2.listen[n],q
 function u2Shadow(){const n=u2Cnt('shadow')%3,qs=U2.shadow.slice(n*5,n*5+5).map(d=>({t:'shadow',pk:'u2b',key:d[0],text:d[0],note:d[1]}));LS={kind:'shadow',u2:'shadow',q:qs,i:0,done:0,errs:0,t0:Date.now(),total:qs.length,recs:0,close:0};pack('u2b');$('#lesson').classList.remove('hide');document.body.style.overflow='hidden';renderQ()}
 function u2QR(){const n=u2Cnt('qr')%3,qs=U2.qr.slice(n*4,n*4+4).map(x=>({t:'quick',qq:x[0],ans:x[1]}));LS={kind:'qr',u2:'qr',qi:[],round:1,prevAvg:0,q:qs,i:0,done:0,errs:0,t0:Date.now(),total:qs.length,rts:[],words:0,passed:0};$('#lesson').classList.remove('hide');document.body.style.overflow='hidden';renderQ()}
 function u2Call(k){const c=U2.calls.find(x=>x.k===k);openSheet('sam',c.t,c.say,U2.P.slice(0,6).map(p=>[p.p,p.m]));sheetSel.u2=k}
-function u2Checkpoint(){const q=U2.check.map(x=>Object.assign({},x,{sit:x.sit}));u2Open('u2c',q,{L:U2.lessons[0]})}
+/* what counts as done in the checkpoint: a written step on the first try, a speaking step when the learner answered with the phrase */
+const ckOk=(x,r)=>x.t==='play'?r>=.5:r>=1;
+function ckLeft(){const c=u2P().ck||{};return U2.check.map((x,i)=>i).filter(i=>!ckOk(U2.check[i],c[i]||0))}
+/* a second try asks only the steps that are still open */
+function u2Checkpoint(){const L=u2P().ck?ckLeft():U2.check.map((x,i)=>i),q=(L.length?L:U2.check.map((x,i)=>i)).map(i=>Object.assign({},U2.check[i],{ci:i,sit:U2.check[i].sit}));u2Open('u2c',q,{L:U2.lessons[0]})}
 function u2Start(k){const p=u2P();if(k==='lesson')return p.l>=5?toast('All 5 lessons done ✓ You can replay any lesson from the path.',3000):u2Lesson(p.l);if(k==='story')return p.l<5?toast('Finish Lesson 5 to open the story.',3000):u2Story();
  if(k==='check')return !p.story?toast('Finish the story and the unit call first.',3000):!u2PBdone()?toast('Finish the unit call to open the checkpoint.',3000):u2Checkpoint();
  if(k.startsWith('call_'))return u2Call(k.slice(5));
