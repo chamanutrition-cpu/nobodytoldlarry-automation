@@ -1780,7 +1780,8 @@ document.addEventListener('pointerdown',unlock,{capture:true});document.addEvent
 /* lumbli.com plays the recordings from the big storage site (1 GB of voice does not fit twice) */
 const ABASE=/(^|\.)lumbli\.com$/.test(location.hostname)?'https://chamanutrition-cpu.github.io/nobodytoldlarry-automation/english/':'';
 const PACKS={},PACKV={};/* PACKV: packs that are already here, for checks that cannot wait */
-function pack(n){return PACKS[n]||(PACKS[n]=fetch(ABASE+'audio/'+n+'.json').then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>PACKV[n]=j))}
+/* course/turn (the example answers) lives next to the app, everything else in the big storage */
+function pack(n){return PACKS[n]||(PACKS[n]=fetch((n.includes('/turn/')?'':ABASE)+'audio/'+n+'.json').then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>PACKV[n]=j))}
 let playTok=0;
 function playData(b64,rate=1){const tok=++playTok;return new Promise(res=>{try{AUD.pause();AUD.src='data:audio/mpeg;base64,'+b64;AUD.playbackRate=rate;AUD.preservesPitch=true;AUD.webkitPreservesPitch=true;
  AUD.onended=()=>res(tok===playTok);AUD.onerror=()=>res(false);const p=AUD.play();p&&p.catch(()=>res(false))}catch(e){res(false)}})}
@@ -3461,7 +3462,7 @@ u2Home=function(){u2Home0();const V=$('#v-home'),p=u2P(),un=$('#unitCard'),go=$(
 /* ===== Course: levels A2-C2, units loaded one by one ===== */
 const U2BASE=U2,AVAIL={'b1-01':1};let CMAP=null,CSEL=null;
 function cList(){const o=[];if(!CMAP)return o;['A1','A2','B1','B2','C1','C2'].forEach(lv=>{const L=CMAP.levels[lv];if(L)L.chapters.forEach(ch=>ch.units.forEach(x=>o.push({id:x.id,t:x.t,d:x.d,lv,chn:ch.n,cht:ch.t})))});return o}
-function cUse(id,d){U2=d?u2FixData(id,d):U2BASE;if(d)U2.pk=['../course/audio/'+id+'a','../course/audio/'+id+'b'];S.us=S.us||{};S.us[id]=S.us[id]||{l:0,story:0,tasks:{},sec:0};S.u2=S.us[id];S.cu=id;setTimeout(()=>{try{if(tabNow()==='#talk')todayCall()}catch(e){}},0);U2RE=U2.P.map(u2Re);u2CallBack();u2CheckBack();try{if(tabNow()==='#home'||!tabNow())$('#todayCall')&&todayCall()}catch(e){}U2PB.forEach(r=>{if(r[0].startsWith('call_')){const c=(U2.calls||[]).find(x=>x.k===r[0].slice(5));if(c)r[2]='Lumbli call: '+c.t+(c.k==='mission'?' (mission)':'')}});save()}
+function cUse(id,d){U2=d?u2FixData(id,d):U2BASE;if(d)U2.pk=['../course/audio/'+id+'a','../course/audio/'+id+'b','../course/turn/'+id];S.us=S.us||{};S.us[id]=S.us[id]||{l:0,story:0,tasks:{},sec:0};S.u2=S.us[id];S.cu=id;setTimeout(()=>{try{if(tabNow()==='#talk')todayCall()}catch(e){}},0);U2RE=U2.P.map(u2Re);u2CallBack();u2CheckBack();try{if(tabNow()==='#home'||!tabNow())$('#todayCall')&&todayCall()}catch(e){}U2PB.forEach(r=>{if(r[0].startsWith('call_')){const c=(U2.calls||[]).find(x=>x.k===r[0].slice(5));if(c)r[2]='Lumbli call: '+c.t+(c.k==='mission'?' (mission)':'')}});save()}
 async function cLoad(id){if(id==='b1-01'){try{const r=await fetch('course/units/b1-01.json',{cache:'no-cache'});if(r.ok){cUse(id,await r.json());return true}}catch(e){}cUse(id);return true}try{const r=await fetch('course/units/'+id+'.json',{cache:'no-cache'});if(!r.ok)return false;cUse(id,await r.json());return true}catch(e){return false}}
 async function cAdvance(){if(!S.u2||!S.u2.passed)return;const L=cList(),i=L.findIndex(x=>x.id===S.cu);for(let j=i+1;j<L.length;j++)if(AVAIL[L[j].id]){if(!(S.us[L[j].id]||{}).passed){await cLoad(L[j].id);return}}}
 async function cStart(k){let want={A1:'a1-01',A2:'a2-01',B1:'b1-01','B1+':'b1-01',B2:'b2-01',C1:'c1-01',C2:'c2-01'}[k];if(want&&!AVAIL[want]){const pre=want.slice(0,3);want=Object.keys(AVAIL).filter(i=>i.startsWith(pre)).sort()[0]||null}if(want&&AVAIL[want]&&want!==S.cu){await cLoad(want);renderHome()}}

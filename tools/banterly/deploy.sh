@@ -3,6 +3,7 @@
 # Use: tools/banterly/deploy.sh /path/to/lumbli-clone
 set -e
 SRC="$(cd "$(dirname "$0")/../.." && pwd)/docs/english"; D="$1"
+mkdir -p "$SRC/course/turn"; cp -u "$SRC"/../../lumbli-audio/*.json "$SRC/course/turn/" 2>/dev/null || true
 [ -f "$D/CNAME" ] || { echo "no CNAME in $D: wrong folder?"; exit 1; }
 find "$D" -mindepth 1 -maxdepth 1 ! -name .git ! -name CNAME ! -name README.md ! -name privacy.html -exec rm -rf {} +
 tar -C "$SRC" --exclude=./audio --exclude=./course/audio -cf - . | tar -C "$D" -xf -
