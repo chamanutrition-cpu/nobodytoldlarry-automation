@@ -15,7 +15,7 @@ function u2QR(){const n=u2Cnt('qr')%3,qs=U2.qr.slice(n*4,n*4+4).map(x=>({t:'quic
 function u2Call(k){const c=U2.calls.find(x=>x.k===k);openSheet('sam',c.t,c.say,U2.P.slice(0,6).map(p=>[p.p,p.m]));sheetSel.u2=k}
 function u2Checkpoint(){const q=U2.check.map(x=>Object.assign({},x,{sit:x.sit}));u2Open('u2c',q,{L:U2.lessons[0]})}
 function u2Start(k){const p=u2P();if(k==='lesson')return p.l>=5?toast('All 5 lessons done ✓ You can replay any lesson from the path.',3000):u2Lesson(p.l);if(k==='story')return p.l<5?toast('Finish Lesson 5 to open the story.',3000):u2Story();
- if(k==='check')return !p.story?toast('Finish the story and the practice block first.',3000):!u2PBdone()?toast('Finish the practice block to open the checkpoint.',3000):u2Checkpoint();
+ if(k==='check')return !p.story?toast('Finish the story and the unit call first.',3000):!u2PBdone()?toast('Finish the unit call to open the checkpoint.',3000):u2Checkpoint();
  if(k.startsWith('call_'))return u2Call(k.slice(5));
  if(!p.story)return toast(p.l<5?'Finish the 5 lessons and the story to open the practice block.':'Finish the unit story to open the practice block.',3500);
  if(k.startsWith('call_'))return u2Call(k.slice(5));return ({tasks:u2Tasks,shadow:u2Shadow,qr:u2QR,listen:u2ListenSet,review:u2Review,write:u2Write})[k]()}

@@ -138,3 +138,8 @@ body,main,.view,.wrap{background-color:transparent}html,html:root body{backgroun
 /* one plain card for the phrase to say, one calm dark screen for calls */
 .hpin{display:none!important}.lph.hang,.lph{border:2px solid var(--line)!important;box-shadow:none!important;border-radius:20px!important;background:#fff!important}.lph.hang::before,.lph.hang::after{display:none!important}
 #call{background:#17142B!important}
+#v-home #unitCard.unit{overflow:hidden!important}
+/* room under the phone's status bar, where iOS blurs the page */
+header.top{padding-top:calc(22px + env(safe-area-inset-top))!important}
+#hello{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#hello{line-height:1.35!important}

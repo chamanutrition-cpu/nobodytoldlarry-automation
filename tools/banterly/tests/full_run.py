@@ -72,7 +72,7 @@ async def run():
         # checkpoint
         await page.click('#ucCheck'); await page.wait_for_timeout(500)
         seen = await page.evaluate(STEP); print('check', seen); await page.screenshot(path='z_check_end.png'); await page.click('#lBtn'); await page.wait_for_timeout(500)
-        st = await page.evaluate("JSON.parse(localStorage.ec_state)"); print('passed', st['u2'].get('passed'), st['u2'].get('check'), 'path', st['path'], 'phrases', len(st['phrases']))
+        st = await page.evaluate("JSON.parse(localStorage.ec_state)"); P=st['us']['b1-01']; print('now in', st['cu']); print('passed', P.get('passed'), P.get('check'), 'path', st['path'], 'phrases', len(st['phrases']))
         await page.screenshot(path='z_home_end.png', full_page=True)
         print('errors', errs)
         await b.close()

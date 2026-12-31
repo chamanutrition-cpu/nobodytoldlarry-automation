@@ -18,7 +18,8 @@ const U2STOP=new Set('a an the to of in on at for and or but so is are was were 
 function u2Words(t){return (t||'').toLowerCase().replace(/[’]/g,"'").replace(/[^a-z' ]+/g,' ').split(/\s+/).filter(w=>w&&!U2STOP.has(w))}
 function u2Near(p,t){const pw=u2Words(core(p.p)),tw=u2Words(t);if(!pw.length)return false;const hit=pw.filter(w=>{const st=w.slice(0,Math.max(3,w.length-2));return tw.some(h=>h.startsWith(st))}).length;return hit/pw.length>=(pw.length<=2?1:.6)}
 function u2Used(t){t=normalizeSaid(t);return U2.P.map((p,i)=>U2RE[i].test(t||'')||u2Near(p,t)?i:-1).filter(i=>i>=0)}
-function u2PBdone(){const p=u2P();if(p&&p.out&&u2Cnt('call_mission')>=1)return true;return U2PB.every(r=>u2Cnt(r[0])>=r[3])}
+/* lessons + story + one real call open the checkpoint. The other practice is there for anyone who wants more */
+function u2PBdone(){return u2Cnt('call_mission')>=1}
 function u2Steps(){const p=u2P();return [p.l>=1,p.l>=2,p.l>=3,p.l>=4,p.l>=5,!!p.story,u2PBdone(),!!p.check]}
 /* beginners hear everything a little slower; the voice stays natural */
 const LVRATE=k=>({A1:[.84,.74],A2:[.92,.82]}[U2.lv]||[1,1])[k];
