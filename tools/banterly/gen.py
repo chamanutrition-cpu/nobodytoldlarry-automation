@@ -441,6 +441,10 @@ def step_remix():
     ids = [i for i in ids if REQ.get('redo') or not os.path.exists(os.path.join(REMIX, i + '.json'))]
     def save(uid, u): json.dump(u, open(os.path.join(REMIX, uid + '.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     LOG['steps']['remix'] = remix.run_all(sys.modules[__name__], ids, A, save, float(REQ.get('max_usd', 5))); save_log()
+def step_turn():
+    import turn; turn.step_turn(sys.modules[__name__])
+def step_turn_audio():
+    import turn; turn.step_turn_audio(sys.modules[__name__])
 def step_judge():
     import weird
     LOG['steps']['judge'] = weird.judge(sys.modules[__name__], REQ.get('ids') or all_ids(), float(REQ.get('max_usd', 5))); save_log()
@@ -565,7 +569,7 @@ def step_phrases():
 if __name__ == '__main__':
     for st in REQ.get('steps', []):
         print('==== step', st, flush=True)
-        try: {'check': step_check, 'map': step_map, 'units': step_units, 'audio': step_audio, 'index': write_index, 'fix': step_fix, 'phrases': step_phrases, 'remix': step_remix, 'reopen': step_reopen, 'judge': step_judge, 'rewrite': step_rewrite, 'american': step_american, 'blind': step_blind, 'remix_apply': step_remix_apply}[st]()
+        try: {'check': step_check, 'map': step_map, 'units': step_units, 'audio': step_audio, 'index': write_index, 'fix': step_fix, 'phrases': step_phrases, 'remix': step_remix, 'reopen': step_reopen, 'judge': step_judge, 'rewrite': step_rewrite, 'american': step_american, 'blind': step_blind, 'remix_apply': step_remix_apply, 'turn': step_turn, 'turn_audio': step_turn_audio}[st]()
         except Exception as e: err(f'step {st}: {e}')
     LOG['finished'] = time.time(); LOG['usd'] = round(LOG['usd'], 3); save_log()
     print('DONE usd', LOG['usd'], 'el_chars', LOG['el_chars'], flush=True)
