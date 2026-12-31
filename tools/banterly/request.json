@@ -1,1 +1,1 @@
-{"run":"turn-pilot-1","steps":["turn"],"ids":["a1-02","a2-07","b1-12","b2-10","c1-15","c2-20"],"max_usd":3,"model":"claude-opus-5-6"}
+{"run":"turn-all-1","steps":["turn"],"max_usd":34,"parallel":10,"model":"claude-opus-5-6"}
