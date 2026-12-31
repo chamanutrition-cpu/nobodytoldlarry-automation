@@ -1,6 +1,6 @@
 /* ===== The Lumbli look (Dec 31): coral, warm white, ink. This file wins over the older ones.
    One accent on every tab. Green = correct, red = fix this, nothing else. ===== */
-:root{--paper:#FFF7F0;--ink:#17142B;--ink2:#3E394F;--muted:#5F5A6E;--faint:#8A8494;--line:#F0DFD3;--line2:#E8D3C4;--panel2:#FFF7F0;--sky:#FFF1E8;--ok:#0E7F5B;--okd:#0B6A4C;--oksoft:#E3F4EC;--bad:#B42318;--badsoft:#FDECEA;--edgeC:#F0DFD3;--bgA:linear-gradient(#FFF7F0,#FFF7F0)}
+:root,:root[data-theme=light],html[data-theme=light]{--paper:#FFF7F0;--ink:#17142B;--ink2:#3E394F;--muted:#5F5A6E;--faint:#8A8494;--line:#F0DFD3;--line2:#E8D3C4;--panel2:#FFF7F0;--sky:#FFF1E8;--ok:#0E7F5B;--okd:#0B6A4C;--oksoft:#E3F4EC;--bad:#B42318;--badsoft:#FDECEA;--edgeC:#F0DFD3;--bgA:linear-gradient(#FFF7F0,#FFF7F0)}
 :root,#v-home,#v-read,#v-listen,#v-test,#lesson,#v-words,#v-talk,#call,#v-progress,#onb{--acc:#CF3A10;--acc2:#FF5E3A;--accsoft:#FFE9DF;--accink:#A53414;--accbg:#CF3A10;--accbgd:#A53414}
 html,body,#lesson,#onb,#lBody,#done,.lhead{background:#FFF7F0!important}
 body::after,#skyfx,#snowfx,.snowcap,.mchips{display:none!important}
@@ -143,3 +143,55 @@ body,main,.view,.wrap{background-color:transparent}html,html:root body{backgroun
 header.top{padding-top:calc(22px + env(safe-area-inset-top))!important}
 #hello{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 #hello{line-height:1.35!important}
+
+/* ===== from the student's pictures (Dec 31) ===== */
+.lfoot.bad .main:disabled,.lfoot .main:disabled{background:#F1E3D8!important;color:#5F5A6E!important}
+.lfoot .fbrow{min-height:56px;align-items:center;margin-bottom:8px}
+.bigplay2{display:grid!important;place-items:center;padding:0!important;line-height:0!important}.bigplay2 .ic{display:block;margin:0!important;vertical-align:0!important;top:0!important}
+.gapline u.filled{color:#0E7F5B!important;text-decoration:none!important;border-bottom:2px solid #0E7F5B!important;font-weight:700}
+#path .prow.lastv .pi::after,#path .prow.lastv .pi::before,#path .prow.lastv::after{display:none!important}
+.u2sc .sl.me.good{border-color:transparent!important}.u2sc .sl.me.good span::after{content:" ✓";font-weight:800}
+/* end of a lesson */
+.fincheer{display:block;height:150px;width:auto;margin:8px auto 4px;object-fit:contain}
+.finpic,.stars{display:none!important}
+.fin .fstats{gap:0!important;background:#fff;border-radius:20px;padding:14px 0;box-shadow:0 1px 2px rgba(80,40,20,.05)}
+.fin .fstats div{display:flex!important;flex-direction:column-reverse;align-items:center;gap:2px;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
+.fin .fstats div+div{border-left:1px solid var(--line)!important}
+.fin .fstats i{background:none!important;color:var(--muted)!important;font:500 13px/1.3 "Plus Jakarta Sans",sans-serif!important;padding:0!important;letter-spacing:0!important;text-transform:none!important}
+.fin .fstats b{color:var(--ink)!important;font-size:20px!important;padding:0!important}
+.stk{background:none!important;color:var(--muted)!important;font-weight:600!important;font-size:15px!important}
+/* question box */
+.askbox{position:fixed;inset:0;z-index:200;display:grid;place-items:end center;padding:20px 16px calc(20px + env(safe-area-inset-bottom));background:rgba(23,20,43,.45)}
+.askbox .card{width:100%;max-width:480px;padding:24px 20px 12px!important;margin:0!important}.askbox h2{margin:0 0 6px;font-size:22px!important}.askbox p{margin:0 0 18px;font-size:17px;line-height:1.45;color:var(--ink2)}
+/* the call screen is dark: every box on it must be dark too */
+#call #u2Ph{background:rgba(255,255,255,.1)!important;border:0!important;border-radius:16px!important;color:#fff!important;font-weight:600!important}#call #u2Ph *{color:#fff!important}#call #u2Ph .small{color:#D9D5E6!important}
+#call .helpp{background:#26213F!important;border:0!important;border-radius:24px 24px 0 0!important;opacity:1!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;z-index:5}
+#call .helpp .warms button,#call .helpp .warms>*{background:#3A3458!important;border:0!important;border-radius:16px!important;color:#fff!important}#call .helpp .warms *{color:#fff!important}#call .helpp .warms small,#call .helpp .warms .small,#call .helpp .warms span{color:#D9D5E6!important}
+#call .helpp .muted{color:#D9D5E6!important}#call #helpAsk{background:#CF3A10!important;color:#fff!important;opacity:1!important}
+/* warm tint instead of cold grey, everywhere */
+.uci .ico,.nerv button,.warms button,.warms>*,.fcard .num,textarea,input:not([type=checkbox]):not([type=range]){background:#FFF7F0!important}
+.nerv button.on,.nerv button[aria-pressed=true]{background:#FFE9DF!important;outline:2px solid #CF3A10}
+/* Review, Talk, Me, Listen */
+#v-words>.unit{display:none!important}
+.mode.more{display:none!important}#modes.all .mode.more{display:flex!important}
+#missionList:not(.all) .mli.rest{display:none!important}
+#dPlay.bigplay{width:104px!important;height:104px!important;border-radius:50%!important;display:grid!important;place-items:center;margin-left:auto!important;margin-right:auto!important}
+.bhero>div:last-child{padding-top:14px}
+.bigplay2{display:flex!important;align-items:center!important;justify-content:center!important;text-align:center}.bigplay2 .ic{flex:none;display:block}
+.u2sc .sl.me.good span::after{content:"\00a0✓"!important}
+#call #helpWho,#call #helpWarm,#call #helpRes{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+#call #callAv{border:0!important;background:none!important;box-shadow:none!important}
+#v-words .unit.unit.scncard,#v-words .unit.unit{display:none!important}
+.xpfloat{display:none!important}
+#sheet .in>#shGo{position:sticky;bottom:0;z-index:2;box-shadow:0 0 0 12px #fff!important}
+.gapline u:not(.filled),.gapline u,.finl u,#lBody u{color:#CF3A10}
+.u2sc .sl.me b{color:#fff!important}.spw,.wt{min-width:36px}
+
+.bigplay2 .icw{display:flex!important;align-items:center;justify-content:center;width:100%;height:100%}
+.lph.hang{margin-top:4px!important}
+.wt{border:2px solid var(--line)!important;box-shadow:none!important}
+.confetti{bottom:auto!important;height:46vh;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+.tdsay:not(.low){white-space:nowrap;max-width:none}
+.fin .fstats{display:flex!important}.fin .fstats div{flex:1!important;min-width:0}
+.cb.r{background:#F6E9DF!important}.mood{background:#FFE9DF!important;color:#7E2912!important}.mood *{color:#7E2912!important}
+.lfoot .main.quiet:not(:disabled){background:#fff!important;color:var(--ink)!important;border:2px solid var(--line)!important}

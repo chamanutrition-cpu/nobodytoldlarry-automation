@@ -4,7 +4,7 @@ function startShadow(){const all=DICT.map((d,i)=>({t:'shadow',pk:'listen',key:'d
  LS={kind:'shadow',q:qs,i:0,done:0,errs:0,t0:Date.now(),total:5,recs:0,close:0};
  pack('listen');pack('shadow');$('#lesson').classList.remove('hide');document.body.style.overflow='hidden';renderQ()}
 function shadowRender(q,B){$('#lPbar').style.width=(LS.i/LS.total*100)+'%';
- B.innerHTML=`<p class="lq">Shadowing 🦜</p><p class="small muted" style="margin-top:-6px">Listen, then say it <b>right away</b> — same speed, same rhythm, same melody. Don't worry about every word.</p>
+ B.innerHTML=`<p class="lq">Shadowing</p><p class="small muted" style="margin-top:-6px">Listen, then say it <b>right away</b> — same speed, same rhythm, same melody. Don't worry about every word.</p>
  <div class="lph"><b>${esc(q.text)}</b></div>${q.note?`<p class="small muted center" style="margin:-6px 0 12px">💡 ${esc(q.note)}</p>`:''}
  ${cmpHtml('cmpS','Listen → record → compare')}
  <div class="row hide" id="shRate" style="margin-top:12px;gap:10px"><button class="ghost" style="flex:1" data-r="0">Not yet</button><button class="ghost" style="flex:1" data-r="1">Sounds close 👍</button></div>`;

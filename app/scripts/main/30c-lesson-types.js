@@ -35,7 +35,7 @@ function u2New(q,B,auto){const P=U2.P[q.ph],L=q.L,ln=L.scene.find(l=>U2RE[q.ph].
  B.innerHTML=btyW(`<p class="lq">${q.k?'And one more':'Learn this first'}</p><div class="nph"><small>New phrase ${q.k+1} of ${q.n}</small><b>${esc(P.p)}</b><button class="hear" id="u2Play" aria-label="Hear it">🔊</button><p>It means: <span>${esc(P.m)}</span></p></div>${ln?`<p class="small muted" style="margin:14px 0 6px">In today's conversation:</p>${u2Scene([ln],null,[q.ph])}`:''}`,q);
  $('#u2Play').onclick=play;const s=$('#u2Sc .sl');if(s)s.onclick=()=>sayU(ln[1]);setBtn('Continue',false,u2Adv);auto(play)}
 function u2TypeTag(){if(!LS||LS.kind!=='u2l'||LS.T==null||LS.i!==LS.q.findIndex(q=>!q.intro))return '';const t=LTYPE[LS.T];return `<div class="ltype"><span>${t[0]}</span><div><b>${t[1]} lesson</b><small>${t[2]}</small></div></div>`}
-function u2Miss(q,msg){q.tried=1;LS.tries++;sfx.bad();foot('bad','Not quite — try once more',msg)}
+function u2Miss(q,msg){q.tried=1;LS.tries++;sfx.bad();foot('bad','Not quite. Try once more.',msg)}
 function u2Right(q,sub){q.res=q.tried?.5:1;LS.done++;sfx.ok();foot('ok',U2PRAISE[Math.floor(Math.random()*5)],sub||'');u2Go()}
 function u2Wrong(q,sub){q.res=0;LS.errs++;sfx.bad();foot('bad','The answer is:',sub);u2Go()}
 /* draws the new steps; returns false when the step is an old one */

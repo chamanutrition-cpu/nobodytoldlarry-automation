@@ -2,7 +2,7 @@
 let cur=null,sIdx=0,rRate=1,reading=false;
 const sentences=t=>t.match(/[^.!?]+[.!?]+["”]?\s*/g)||[t];
 const allP=()=>PASSAGES.concat(u2Lib(),S.custom||[]);
-function renderPlist(){$('#plist').innerHTML=allP().map((p,i)=>{const best=S.reads.filter(r=>r.n===p.n).map(r=>r.wpm);return `<button class="pitem ${best.length?'done':''}" data-i="${i}"><span class="n">${typeof p.n==='number'?p.n:'★'}</span><span><b style="font-family:Bricolage Grotesque,system-ui,sans-serif">${esc(p.title)}</b><br><span class="small muted">${esc(p.level)}${best.length?' · best '+Math.max(...best)+' wpm':''}</span></span><span class="pill">${esc(p.level)}</span></button>`}).join('');
+function renderPlist(){$('#plist').innerHTML=allP().map((p,i)=>{const best=S.reads.filter(r=>r.n===p.n).map(r=>r.wpm);return `<button class="pitem ${best.length?'done':''}" data-i="${i}"><span class="n">${typeof p.n==='number'?p.n:'★'}</span><span><b style="font-family:Bricolage Grotesque,system-ui,sans-serif">${esc(p.title)}</b><span class="small muted">${best.length?'Best '+Math.max(...best)+' words per minute':''}</span></span><span class="pill">${esc(p.level)}</span></button>`}).join('');
  $$('#plist .pitem').forEach(b=>b.onclick=()=>openReader(allP()[+b.dataset.i]))}
 function openReader(p){cur=p;sIdx=0;$('#rCmp').innerHTML='';$('#rRec').classList.remove('hide');$('#readList').classList.add('hide');$('#reader').classList.remove('hide');$('#rTitle').textContent=p.title;$('#rLevel').textContent=p.level;
  if(typeof p.n==='number'){pack('p'+p.n);pack('w'+p.n)}

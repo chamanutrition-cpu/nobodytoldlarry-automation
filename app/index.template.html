@@ -6,7 +6,7 @@
 <script>if(location.protocol==='http:'&&/(^|\.)lumbli\.com$/.test(location.hostname))location.replace('https://lumbli.com'+location.pathname+location.search+location.hash)</script>
 <title>Lumbli</title>
 <meta name="robots" content="noindex">
-<meta name="app-version" content="v71">
+<meta name="app-version" content="v72">
 <meta name="theme-color" content="#FFF4F0">
 <script>document.documentElement.dataset.theme="light";
 <!--#include scripts/00-tabs.js-->
@@ -80,7 +80,7 @@
 
 <!-- TALK -->
 <section id="v-talk" class="view hide">
-<div class="bhero"><div id="talkHeroB"></div><div><b>Talk with Lumbli</b><span>Real conversations. Lumbli fixes your mistakes and saves new phrases for you.</span></div></div>
+<div class="bhero"><div id="talkHeroB"></div><div><span>Real conversations. Lumbli fixes your mistakes and saves new phrases for you.</span></div></div>
 <div class="coachsel"><button id="cSam" class="on"><span class="sq" data-sq="sam"></span><b>Lumbli</b><span>English coach</span></button><button id="cChloe"><span class="sq" data-sq="chloe"></span><b>Chloe</b><span>Social coach</span></button></div>
 <div class="card" style="margin-top:14px"><div class="coachhead"><div class="av" id="coachAv">S</div><div><h2 style="margin:0" id="coachName">Lumbli</h2><p class="small muted" style="margin:2px 0 0" id="coachDesc"></p></div></div></div>
 <p class="small muted" style="margin:6px 2px">Tap what you want to practice.</p>
@@ -90,11 +90,10 @@
  <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2 id="shT" style="margin:0"></h2><button class="ghost" id="shX" aria-label="Close" style="min-height:42px;padding:8px 12px">✕</button></div>
  <ol class="how">
   <li><div>Tap <b>Start talking</b>. The first time, allow the microphone.</div></li>
-  <li><div>Your coach starts this practice right away. Just talk. Everything you both say appears on the screen.</div></li>
-  <li><div>Say <b>"wrap up"</b> when you're done. Your fixes and new phrases are saved in Words automatically.</div></li>
+  <li><div>Say <b>"wrap up"</b> when you're done. Your fixes and new phrases go to Review.</div></li>
  </ol>
  <div class="hide" id="shSay"></div>
- <div id="shWarmBox"><p class="small" style="margin:14px 0 8px"><b>Warm-up:</b> phrases to try in this call. Tap to hear them.</p><div class="warms" id="shWarm"></div></div>
+ <div id="shWarmBox"><p class="small" style="margin:14px 0 8px"><b>Phrases to try.</b> Tap to hear them.</p><div class="warms" id="shWarm"></div></div>
  <p class="small" style="margin:16px 0 0"><b>How nervous do you feel right now?</b> <span class="muted">(optional)</span></p><div id="shNerveBox"></div>
  <button class="main wide" id="shGo" style="margin-top:16px">🎙 Start talking</button>
 </div></div>
@@ -150,12 +149,12 @@
 <!-- LISTEN -->
 <section id="v-listen" class="view hide">
 <div class="unit" style="background:linear-gradient(135deg,#0D9488,#14B8A6 60%,#2DD4BF)"><div><div class="lv">Listening</div><h2>Train your ear</h2><p>Fast, real English. Type it, hear the difference.</p></div><div class="wd" style="background-image:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3FohKdcf9NhijWIRCTsjqT5Oa7X/3f0591e6-9eaf-4c5f-a824-6933391b3105.webp);background-position:100% 75.0%"></div></div>
-<div class="seg" style="margin-top:14px"><button id="gDict" class="on">✍️ Type what you hear</button><button id="gPairs">👂 Hear the difference</button></div>
+<div class="seg" style="margin-top:14px"><button id="gDict" class="on">Type it</button><button id="gPairs">Hear the difference</button></div>
 <div class="card game" id="gameDict">
  <div class="row" style="justify-content:space-between"><span class="pill" id="dRound">Sentence 1 of 5</span><span class="pill" id="dScore">0 perfect</span></div>
  <div class="prog"><i id="dProg" style="width:0%"></i></div>
  <button class="main bigplay" id="dPlay" aria-label="Play sentence">▶</button>
- <div class="row" style="justify-content:center"><button class="chip" id="dSlow">🐢 Slower</button><button class="chip" id="dFast">🐇 Faster</button></div>
+ <div class="row" style="justify-content:center"><button class="chip" id="dSlow">Slower</button><button class="chip" id="dFast">Faster</button></div>
  <textarea id="dIn" rows="2" placeholder="Type what you heard…" style="margin-top:12px" autocomplete="off" autocapitalize="sentences"></textarea>
  <button class="main wide" id="dCheck" style="margin-top:10px">Check</button>
  <div id="dFb"></div>
@@ -189,13 +188,13 @@
 <section id="v-progress" class="view hide">
 <div class="card"><h2 style="margin-top:8px">My progress</h2>
  <div class="stats" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
-  <div class="card" style="margin:0;background:var(--sky);box-shadow:none"><b style="font:800 28px Bricolage Grotesque,system-ui,sans-serif" id="pSes">0</b><div class="small muted">talk sessions</div></div>
+  <div class="card" style="margin:0;background:var(--sky);box-shadow:none"><b style="font:800 28px Bricolage Grotesque,system-ui,sans-serif" id="pSes">0</b><div class="small muted">talks with Lumbli</div></div>
   <div class="card" style="margin:0;background:var(--sky);box-shadow:none"><b style="font:800 28px Bricolage Grotesque,system-ui,sans-serif" id="pStr">0</b><div class="small muted">day streak</div></div>
  </div></div>
 <div class="card"><h3>Speaking score</h3><p class="small muted">Lumbli's 1–10 rating after each talk.</p><div class="bars" id="fluBars"></div></div>
 <div class="card"><h3>Reading speed (words per minute)</h3><p class="small muted">Native adults read about 200–250. Aim for +10% a month.</p><div class="bars" id="wpmBars"></div></div>
 <div class="card"><h3>Level history</h3><div id="lvlTable"></div><div class="row" style="margin-top:10px"><a class="btn main" href="#test" style="flex:1">Level test</a><button style="flex:1" id="pInterview">Speaking test with Lumbli</button></div><p class="small muted">Do both once a month. Lumbli's test is recorded so you can hear yourself improve. Every month or two, also book 30 minutes with a real tutor.</p></div>
-<div class="card"><h3>Weekly missions</h3><div id="missionList"></div></div>
+<div class="card"><h3>This week's mission</h3><div id="missionList"></div></div>
 <div class="card" id="backupCard"><h3>💾 Back up your progress</h3><p class="small muted">Your progress is saved on this phone. Save a backup file now and then, so you never lose it if you change phones.</p>
  <label class="small" style="display:flex;gap:8px;align-items:center;margin:6px 0 10px"><input type="checkbox" id="bkVoice" style="width:20px;height:20px"> Include my voice diary recordings (bigger file)</label>
  <div class="row" style="gap:8px"><button class="main" id="bkSave" style="flex:1">Save backup</button><button class="ghost" id="bkLoad" style="flex:1">Restore</button></div>

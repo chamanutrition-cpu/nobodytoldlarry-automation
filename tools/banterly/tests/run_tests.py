@@ -22,6 +22,7 @@ run('new_exercises.py', lambda t: [('new exercises work and catch wrong answers'
 run('turn_points.py', lambda t: [('a missing point is never called correct', 'turn_points: PASS' in t)])
 run('read_aloud.py', lambda t: [('reading aloud waits for the reader', 'read_aloud: PASS' in t)])
 run('first_visit.py', lambda t: [('first visit, Learn card and day 1 voice work', 'first_visit: PASS' in t)])
+run('layout_check.py', lambda t: [('lessons are readable on a small phone', 'layout_check: PASS' in t)])
 run('call_counts.py', lambda t: [('a finished call counts and opens the next unit', 'call_counts: PASS' in t)])
 run('full_run.py', lambda t: [('a new student finishes unit 1 (passed 1)', bool(re.search(r'^passed 1 ', t, re.M))), ('no page errors', 'errors []' in t)])
 run('extra.py', lambda t: [('8-step lesson finishes', 'lesson done 1' in t), ('extra practice finishes', 'extra done 1' in t), ('no page errors', t.strip().endswith('[]'))])

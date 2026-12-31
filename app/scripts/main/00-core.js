@@ -96,7 +96,7 @@ const LTEST=[["I'm gonna head out early today.",["I'm going to leave early today
 const MODES={sam:[
 ['💬','Daily Chat','Easy everyday talk','Daily chat'],
 ['💼','Job Interview','Real questions, better answers','Job interview practice'],
-['🏦','Real-Life Scenes','Bank, doctor, mechanic — with a twist','Real-life scene at the bank'],
+['🏦','Real-Life Scenes','Bank, doctor, mechanic','Real-life scene at the bank'],
 ['📞','Phone Call','Booking, complaining, customer service','Phone call practice'],
 ['🧠','Deep Talk','Your topics, 3 levels deep','Deep talk about technology and the future'],
 ['⚖️','Debate','Lumbli takes the other side','Debate: AI will take most jobs'],

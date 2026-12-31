@@ -6,7 +6,7 @@ function startQuick(again,prevAvg){const used=S.qrUsed||[];let pool=QB.map((x,i)
  $('#lesson').classList.remove('hide');document.body.style.overflow='hidden';renderQ()}
 let qrT=null,qrStart=0;
 function quickRender(q,B){clearInterval(qrT);q.rt=null;q.heard='';q.words=0;sel=null;
- B.innerHTML=`<p class="lq">Quick reply ⚡</p><p class="small muted" style="margin-top:-6px">Answer out loud in a full sentence. Start within 5 seconds — don't translate, just talk.</p>
+ B.innerHTML=`<p class="lq">Quick reply</p><p class="small muted" style="margin-top:-6px">Answer out loud in a full sentence. Start within 5 seconds — don't translate, just talk.</p>
  <div class="qrrow"><button class="bigplay2" id="qPlay" aria-label="Hear the question again">🔊</button><div class="qtimer" id="qTimer"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="none" stroke="#FFDACB" stroke-width="7"/><circle id="qArc" cx="32" cy="32" r="28" fill="none" stroke="#10B981" stroke-width="7" stroke-linecap="round" stroke-dasharray="176 176" transform="rotate(-90 32 32)"/></svg><b id="qSec">5</b></div></div>
  <div class="lph hide" id="qTxt"><b>${esc(q.qq)}</b></div><button class="ghost sm" id="qShow" style="margin:0 auto 6px;display:block">Show the question</button>
  <button class="mic" id="lMic" disabled>🎙️</button><p class="center small muted" id="lMicT">Listen to the question…</p><div class="heardbox hide" id="qHeard"></div>`;
