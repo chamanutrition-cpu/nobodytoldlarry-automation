@@ -12,7 +12,7 @@ def main():
     if not T: say('The secret SUPABASE_ACCESS_TOKEN is missing.'); return False
     orgs = api('GET', 'organizations'); allp = api('GET', 'projects'); P = next((p for p in allp if p['name'].lower() == 'lumbli'), None)
     for o in orgs: o['plan'] = api('GET', 'organizations/' + (o.get('slug') or o['id'])).get('plan')
-    say('plans:', [o['plan'] for o in orgs], '| projects:', len(allp), 'active:', sum('ACTIVE' in p['status'] for p in allp), '| lumbli:', P['status'] if P else 'not there yet')
+    say('plans:', [o['plan'] for o in orgs], '| projects:', len(allp), 'active:', sum(p['status'].startswith('ACTIVE') for p in allp), '| lumbli:', P['status'] if P else 'not there yet')
     if R['step'] == 'check': return True
     if not P:
         o = next((o for o in orgs if o['plan'] == 'free'), None)
