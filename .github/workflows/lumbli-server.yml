@@ -1,0 +1,27 @@
+name: lumbli-server
+on:
+  push: {branches: [main], paths: ["server/request.json"]}
+permissions: {contents: write}
+concurrency: {group: lumbli-server, cancel-in-progress: false}
+jobs:
+  server:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: pip install -q requests
+      - run: python server/deploy.py
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+      - if: always()
+        run: |
+          git config user.name banterly-bot && git config user.email banterly-bot@users.noreply.github.com
+          git add server/out docs/english/server.json docs/english/privacy.html 2>/dev/null || git add server/out
+          git commit -m "server: result" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase --autostash -q origin main && git push -q origin HEAD:main && break; sleep 5; done

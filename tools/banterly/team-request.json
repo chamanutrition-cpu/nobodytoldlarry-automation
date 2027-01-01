@@ -1,0 +1,3 @@
+{"run": "week-1", "model": "claude-opus-5-5", "max_usd": 25, "searches": 15,
+ "agents": ["research", "advisor", "coder", "marketing", "report"],
+ "open_pr": true, "issue": true}

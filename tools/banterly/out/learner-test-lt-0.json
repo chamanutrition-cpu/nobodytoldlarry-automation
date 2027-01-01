@@ -1,0 +1,158 @@
+{
+ "log": {
+  "run": "lt-0",
+  "usd": 0.202318,
+  "errors": []
+ },
+ "units": {
+  "a2-05": {
+   "data": [],
+   "play": {
+    "steps": {
+     "lesson 1": 12,
+     "lesson 2": 12,
+     "lesson 3": 12,
+     "lesson 4": 12,
+     "lesson 5": 12,
+     "story": 10,
+     "tasks 1": 4,
+     "tasks 2": 4,
+     "write 1": 3,
+     "listen 1": 4,
+     "review 1": 6,
+     "checkpoint": 10
+    },
+    "stuck": [],
+    "errors": [],
+    "missing_audio": [],
+    "passed": true,
+    "check": 100,
+    "sec": 143
+   },
+   "ai": {
+    "score": 9,
+    "summary": "A clean, consistent A2 unit with correct first options and natural English; the only issues are a gendered listening question, plus heavy repetition and a small story/lesson inconsistency.",
+    "issues": [
+     {
+      "where": "Lesson 5, question 9 (revl, audio 'I'm good at drawing, so I can make the posters.')",
+      "type": "confusing",
+      "severity": "low",
+      "problem": "The question says 'she', but the audio has no gender cue. The learner has to guess the speaker's gender.",
+      "fix": "q: \"The speaker can make the posters because the speaker:\" with options [\"draws well\",\"has free time\",\"likes posters\"]. Or, more naturally: \"Why can the speaker make the posters?\""
+     },
+     {
+      "where": "Story 2008 vs Lesson 3 (Wednesday scene)",
+      "type": "confusing",
+      "severity": "low",
+      "problem": "In Lesson 3 Samuel greets Priya, welcomes her to the club and asks what she can do. In the story, Priya 'calls the club leader, Samuel' and offers help herself, so the story contradicts the lesson.",
+      "fix": "Story 2008: \"Samuel, the club leader, calls Priya. \\\"What can you do?\\\" he asks. \\\"I'm good at drawing,\\\" she says.\""
+     },
+     {
+      "where": "Whole unit (Lesson 1 questions 3, 5, 6; Lesson 2 review; check item 1; qr items 2 and 9; tasks 1 and 7)",
+      "type": "repeat",
+      "severity": "low",
+      "problem": "'I can't stand waiting' (usually 'for the bus') appears in nearly every section. The learner meets the same sentence so often that it becomes boring and easy to answer by memory.",
+      "fix": "Vary the context in some items. For example, qr item 9 answer: \"I can't stand crowded buses.\" Task 7 ex: \"...But it rained all day, and I can't stand walking in the rain!\" (use only if the rain phrase is not required; otherwise keep 'I can't stand getting wet.')"
+     }
+    ]
+   }
+  },
+  "b1-06": {
+   "data": [],
+   "play": {
+    "steps": {
+     "lesson 1": 12,
+     "lesson 2": 12,
+     "lesson 3": 12,
+     "lesson 4": 12,
+     "lesson 5": 12,
+     "story": 10,
+     "tasks 1": 4,
+     "tasks 2": 4,
+     "write 1": 3,
+     "listen 1": 4,
+     "review 1": 6,
+     "checkpoint": 10
+    },
+    "stuck": [],
+    "errors": [],
+    "missing_audio": [],
+    "passed": true,
+    "check": 100,
+    "sec": 138
+   },
+   "ai": {
+    "score": 9,
+    "summary": "A clean, consistent B1 unit; only two minor ambiguities found, with no wrong answers or unnatural English.",
+    "issues": [
+     {
+      "where": "lesson 4 question 1 (gist: How do they talk to Priya?)",
+      "type": "confusing",
+      "severity": "low",
+      "problem": "The scene only says \"one call\". Nothing says it is a video call, so a learner has to guess 'video' from the photo remark. Only the story mentions a laptop.",
+      "fix": "Change Priya's first line to: \"Hi everyone! I can't believe we're all on one video call!\""
+     },
+     {
+      "where": "lesson 5 question 6 (best: your bus leaves in two minutes)",
+      "type": "wrong",
+      "severity": "low",
+      "problem": "The distractor \"Sorry, I have to go! Time flies!\" is a natural thing to say when leaving, so a strong learner may see two acceptable answers. The question does not ask for a suggestion to meet again.",
+      "fix": "Replace the distractor with \"Sorry, I have to go! Give me a call sometimes.\" Or change the question to: \"...your bus leaves in two minutes. You want to suggest meeting again. You say:\""
+     }
+    ]
+   }
+  },
+  "c1-03": {
+   "data": [],
+   "play": {
+    "steps": {
+     "lesson 1": 12,
+     "lesson 2": 12,
+     "lesson 3": 12,
+     "lesson 4": 12,
+     "lesson 5": 12,
+     "story": 10,
+     "tasks 1": 4,
+     "tasks 2": 4,
+     "write 1": 3,
+     "listen 1": 4,
+     "review 1": 6,
+     "checkpoint": 10
+    },
+    "stuck": [],
+    "errors": [],
+    "missing_audio": [],
+    "passed": true,
+    "check": 100,
+    "sec": 139
+   },
+   "ai": {
+    "score": 8,
+    "summary": "A polished, coherent unit with accurate answers and natural English; it only has a few small issues with a context-less sentence, level fit and heavy repetition of two phrases.",
+    "issues": [
+     {
+      "where": "lesson 5 question 5 (say)",
+      "type": "confusing",
+      "severity": "low",
+      "problem": "\"Forgetting her name? Not my finest hour.\" refers to \"her\" with no context. A learner has no idea whose name it is, and the sentence is odd to say aloud.",
+      "fix": "Forgetting my own lines? Not my finest hour."
+     },
+     {
+      "where": "lessons 1-5 and check: distractor options (e.g. \"Excellent in every way\", \"It was the best day of my life\", \"It was my finest hour\", \"He gets angry and ends the conversation\")",
+      "type": "level",
+      "severity": "low",
+      "problem": "For a C1 unit, many wrong options are absurd or nonsense (\"shall we told\", \"the worse idea\", \"I've had worst\"). A strong learner can eliminate them without understanding the understatement, so the questions test little.",
+      "fix": "Make some distractors plausible, e.g. for the lesson 5 'best' question: \"It was a bit of a mishap, but nothing serious.\" Or for lesson 1 notice: \"It was good, but nothing special.\""
+     },
+     {
+      "where": "lessons 1-5, story 2204/2205, listen, shadow, check",
+      "type": "repeat",
+      "severity": "low",
+      "problem": "\"left a little to be desired\" and \"a touch overpriced\" (croissant, cocktail, concert ticket) recur in almost every lesson's review, in the stories, the listening and the check. The same prices and croissant example become predictable.",
+      "fix": "Vary the contexts in later reviews, e.g. lesson 3 revl audio: \"The seats were comfortable, but the tickets were a touch overpriced.\" Check item 8: \"The gym was well equipped, but at ninety dollars a month, it was ___ overpriced.\""
+     }
+    ]
+   }
+  }
+ }
+}

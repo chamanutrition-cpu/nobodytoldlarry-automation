@@ -1,0 +1,12 @@
+{
+ "run": "install-3",
+ "step": "install",
+ "log": [
+  "plans: ['free'] | projects: 3 active: 1 | lumbli: ACTIVE_HEALTHY",
+  "database rules: ok",
+  "server function: ok",
+  "sign in: ok | email sender: RESEND_API_KEY is missing, codes cannot be sent yet",
+  "visit test: {'no permission yet': True, 'permission': True, 'check ticket': True, 'hello ticket': True, 'no call for a guest': True, 'save': True, 'delete': True, 'tables are locked': True}"
+ ],
+ "ok": true
+}

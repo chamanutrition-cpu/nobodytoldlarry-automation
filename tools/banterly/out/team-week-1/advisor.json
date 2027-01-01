@@ -1,0 +1,50 @@
+{
+ "product_change": {
+  "title": "Stop marking correct spoken answers as wrong",
+  "why": "The learner test found 2 phrases (a2-15 and b1-26) whose answer patterns do not match their own phrase. The audit found that curly apostrophes from phone dictation break more patterns, so a learner who says the right thing is told they are wrong. Our audience wants feedback they can trust, and the research says 'too kind' or wrong scoring is the biggest complaint about rival apps.",
+  "what": "In docs/english/index.html: (1) Add one function normalizeSaid(text) that makes the text lowercase, changes \u2019 \u2018 \u02bc to a straight ', changes \u201c \u201d to \", removes end punctuation (. , ! ?), and turns repeated spaces into one space. (2) Call normalizeSaid() on every transcript once, before u2Score() and before any phrase-pattern ('k' field) test, and on the learner's text in showSaid() matching. (3) Replace any curly apostrophes inside 'k' patterns with straight ones. This includes b2-24 P[4]/P[5] and c1-16 P[3]/P[5], if those patterns are in the file or in unit data the file builds. (4) Fix the a2-15 phrase 6 pattern so it matches 'The air conditioning isn't working', and fix the b1-26 phrase 7 pattern so it matches 'I still haven't unpacked'. Accept both 'isn't' and 'is not', and 'haven't' and 'have not'. (5) Add a small self-check that runs only when the URL has ?selftest=1. For every loaded phrase, it runs normalizeSaid(phrase text) against its own pattern and prints any failures to the console. Do not change scoring rules beyond this. Do not change the UI.",
+  "done_when": "With ?selftest=1, the console shows 0 phrases that fail their own pattern for every unit. A manual test passes: typing or dictating \u201cI can\u2019t make it\u201d with a curly apostrophe scores the same as the straight-quote version. The fake-learner test shows a2-15 and b1-26 as \u2705 with 0 data problems (180 of 180). No new page errors."
+ },
+ "backup_change": {
+  "title": "Replace the '200 hours' and '285 min' bars with near goals",
+  "why": "All three test learners said '0.0 of 200 hours' and '0 of 285 min' made them feel they would never finish, and two named it as a reason to quit. These were simulated learners, but the audit flags the same issue (F17). Small, reachable goals help new learners come back in the first week.",
+  "what": "In docs/english/index.html, on Home in unit mode: remove the level-hours bar ('X of 200 hours') and the unit-minutes total ('X of 285 min'). In their place, show two lines built from data the app already stores. Line 1: 'Next: Lesson N of 5' (the current lesson in this unit). Line 2: 'This week: X min spoken', from the existing spoken-time or session data for the last 7 days. Show '\u2014' if there is no data. Leave the daily XP goal ring as it is. Make no other layout changes.",
+  "done_when": "On a fresh install, Home shows no '200 hours' or '285 min' text anywhere. It shows 'Next: Lesson 1 of 5' and 'This week: 0 min spoken'. After finishing one lesson and reloading, it shows 'Next: Lesson 2 of 5', and the spoken minutes are 0 or higher. There are no console errors."
+ },
+ "growth_actions": [
+  {
+   "action": "Draft 5 helpful answers to the question 'I understand English but freeze when I speak'. Each answer gives practical tips: learn chunks like 'I'm not sure, but I think\u2026' and 'Can I call you back?', start with short phone phrases, and use shadowing. Each answer ends with a clear line: 'I'm from Banterly, an app we are building for this problem.' Also list which subreddits (r/EnglishLearning, r/learnEnglish, r/languagelearning) and Quora spaces allow this, after reading each one's rules. Post nothing yet.",
+   "who": "agent (founder approves before anything is posted)",
+   "why": "The research shows this exact question keeps coming up, and it matches our audience. Helpful, labelled answers build trust without spending money."
+  },
+  {
+   "action": "Write scripts for 3 short videos (under 30 seconds) in the 'Banty fixes a common mistake' format. Example: 'I wait for the bus' \u2192 'I'm waiting for the bus'. Use real phrases and real screens from the current app. Each video has a 'From Banterly' label on screen and in the caption. Use no fake learners and no made-up results.",
+   "who": "agent",
+   "why": "The research says mistake-correction and mascot-with-personality videos work now. A few simple, honest posts beat flooding feeds."
+  },
+  {
+   "action": "Write a short, clearly labelled invite to find 5 to 10 real adult testers at A2\u2013B1 who 'freeze when speaking', especially newcomers to Canada and the US. Include a simple feedback form with 5 questions: Did it help you speak? Where did you get stuck? Would you keep going? What job do you do? What would make you stay? Ask for no personal data beyond an email they choose to give.",
+   "who": "agent drafts; founder approves where and whether to share",
+   "why": "So far only simulated learners have tested the app. We need real people to confirm the main issues before we build more: locked calls, repetitive lessons and topics that do not fit their jobs."
+  },
+  {
+   "action": "Check the main research claims (Speak's speech-recognition complaints, Praktika's refund complaints) against the original App Store, Google Play and Trustpilot pages. Mark each claim as 'confirmed' or 'not confirmed'.",
+   "who": "agent",
+   "why": "Most sources were blogs from rival apps (marked \u26a0\ufe0f). We must not use unchecked claims in any marketing."
+  }
+ ],
+ "content_theme": "'I understand, but I freeze': phone phrases that save you. Show short, real chunks ('Can I call you back?', 'I'm on my way', 'Sorry, I'm just leaving'), with Banty kindly fixing one common mistake per video. Every video is labelled as from Banterly, and dating content is not shown.",
+ "founder_todo": [
+  "Decide on one English style: North American, as the app promises, or British, as the audit suggests. Right now the app mixes both, and the content agents need one clear rule.",
+  "Read and approve (or reject) the 5 forum answer drafts and the 3 video scripts. Nothing gets posted without your OK.",
+  "Decide if you want to find real testers this month and where to share the invite. Use the app's channels, not your personal accounts."
+ ],
+ "risks": [
+  "The fake-learner feedback is from simulated people, not real users. Do not quote it in marketing, and confirm it with real testers.",
+  "Many research sources are rival-app blogs that may be biased. Do not use their numbers or claims in public until they are checked.",
+  "Many subreddits ban self-promotion. Posting without reading the rules can get the Banterly account banned.",
+  "Dating mode has no safety rules, age gate or report button yet (audit F5). Keep it out of all videos and posts until that is fixed.",
+  "Speaking still does not work in the native app builds (audit F1), and live voice is expensive (F4, F7). Do not promise speaking features in store-style marketing yet.",
+  "Testers want calls unlocked from day one. That would raise voice costs before the cost fixes are done, so do not unlock calls this week."
+ ]
+}

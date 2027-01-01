@@ -1,0 +1,50 @@
+{
+ "product_change": {
+  "title": "Respect the level the learner picks, and say so honestly (audit F9, part 1)",
+  "why": "Today an A2 learner picks A2 but silently lands in B1 'Work & Business' while the header still says A2. A2 is our core buyer, and two test learners were confused by this on day 1. A wrong first lesson is the fastest way to lose a new learner.",
+  "what": "In docs/english/index.html, change cStart() only. 1) Remove the silent fallback ('...sort()[0]||null'). 2) Take the level the learner chose in onboarding (for example 'a2'). Filter AVAIL to unit ids that start with that level, sort them, and start the learner at the first one (A2 \u2192 a2-01, B1 \u2192 b1-01, C1 \u2192 c1-01). 3) If the chosen level has no available unit, do not move the learner silently. Open a small sheet: 'A2 units are coming soon. We can start you at B1 Unit 1, the easiest one that is ready.' Show two buttons: 'Start there' and 'Choose another level'. Move the learner only after a tap. 4) Build the level shown in the Home header and on the unit card from the real current unit id (S.cu, for example 'a2-01' \u2192 'A2'), not from the onboarding answer. 5) Run cStart() only for a new learner or when the learner changes level. Never re-run it for someone who already has saved progress. 6) Extend the existing ?selftest=1 console check so it prints any unit that is in the course map but not in AVAIL. Do not add a placement test in this pull request. It is a separate, larger change.",
+  "done_when": "Use a private window or clear localStorage. Pick A2 in onboarding: Home shows an A2 unit (a2-01) and the header says A2. Repeat with B1 (b1-01) and with C1 (c1-01). In the console, remove all A2 ids from AVAIL and pick A2 again: the 'coming soon' sheet appears, and nothing changes until you tap a button. On a profile that already has progress, reload: the learner stays on the same unit with the same progress. ?selftest=1 prints the map vs AVAIL check and still shows 'done: 0' for phrase checks."
+ },
+ "backup_change": {
+  "title": "Microphone check in onboarding, with quiet mode if the learner says no (audit F2, web part)",
+  "why": "There is no mic step today. The first time the browser asks for the mic is in the middle of a lesson or call, and a 'no' there has no clear way back. A short, friendly mic test helps learners who freeze speak once in their first minute.",
+  "what": "In docs/english/index.html, add one onboarding screen before the first lesson. Text: 'Banty needs your microphone to hear you. Audio is used only to check your speaking and for calls.' Show two buttons: 'Turn on mic' and 'Not now'. 'Turn on mic' calls getUserMedia({audio:true}). On success, show 'Say: Hi Banty!' and listen for up to 3 seconds with the existing speech recognition function. If any speech is heard, play the success animation. If no speech is heard, show 'We didn't hear you. That's OK, you can try in the lesson.' and continue. On deny or 'Not now', set quiet mode on and continue. Add a 'Turn on mic' row in the Me tab that runs the same test again. Stop the audio tracks after the test. Native permission strings (Info.plist, AndroidManifest) are out of scope because this pull request is web only.",
+  "done_when": "With a fresh profile in Chrome: allowing the mic and saying 'Hi Banty' shows success. Blocking the mic turns on quiet mode, and the first lesson starts without errors. 'Turn on mic' in Me runs the test again. No mic light stays on after the test. Existing users with saved progress do not see the new screen."
+ },
+ "growth_actions": [
+  {
+   "action": "Draft polite messages to the moderators of r/EnglishLearning and r/learningenglish, and to the 'English Speaking Practice' Discord. Each message asks if Banterly may share helpful 'I understand but freeze' tips that say clearly they are from Banterly. Send nothing.",
+   "who": "agent (founder approves before anything is sent)",
+   "why": "The rules ban self-promotion without permission, and a ban would close our best channel. Last week's forum answers cannot be posted until we have this permission."
+  },
+  {
+   "action": "Research the gaps from last week. Read the rules of 5 Quora spaces and 5 Facebook groups for adult English learners. Note for each one whether it allows posts from a brand and how big it is. Mark each fact as 'checked' or 'not sure'.",
+   "who": "agent",
+   "why": "The research did not check Quora or Facebook, so we do not know where our audience can be reached honestly."
+  },
+  {
+   "action": "Write 3 more short video scripts (under 30 seconds) on the theme 'phrases that buy you time when you freeze': 'Can I call you back?', 'That's a good question, let me think', and 'Sorry, could you say that again?'. Put the hook in the first 3 seconds and text on screen. Use real app screens. Show a 'From Banterly' label. Use no fake learners and no results.",
+   "who": "agent",
+   "why": "Short, honest, simple videos fit what works now. These phrases come straight from our course, and they fit the 'I freeze on the phone' problem."
+  },
+  {
+   "action": "Turn last week's tester invite into a ready-to-use form with the 5 questions, plus one line saying that Banterly is an early app and testers are real volunteers. Ask for an email only if the tester wants to give one.",
+   "who": "agent drafts; founder approves where to share it",
+   "why": "Simulated learners are not proof. We need 5 to 10 real A2-B1 testers to confirm the level fix and the speaking problems."
+  }
+ ],
+ "content_theme": "Phrases that buy you time when you freeze: short, honest 'From Banterly' tips for phone calls and interviews",
+ "founder_todo": [
+  "Review and merge last week's branch (team/week-1, the fix for speaking scores). GitHub did not let the bot open the pull request, so please open it yourself from the link in the report.",
+  "Choose one English style for all content: North American (as the app promises) or British. The content agents are still waiting for this decision.",
+  "Approve or reject last week's forum answers and video scripts, and say where (if anywhere) to share the tester invite. Use Banterly accounts only."
+ ],
+ "risks": [
+  "The level fix must not reset or move learners who already have progress. Test on an old profile before merging.",
+  "A2 has only 20 units. A2 learners will reach the end sooner, and the 'next unit coming soon' screen (F22) is not built yet.",
+  "Two P0 issues with calls are still open: Banty corrected right English, and Banty's hello was cut off. Do not show calls in videos until they are fixed.",
+  "Dating mode still has no safety rules, age gate or report button (F5). Keep it out of all posts, videos and tester invites.",
+  "Speaking still does not work in native builds (F1), and voice is expensive (F4, F7). Do not promise speaking in store-style marketing or unlock calls earlier.",
+  "Research numbers from rival-app blogs and the feedback from simulated learners must not be used in public posts."
+ ]
+}

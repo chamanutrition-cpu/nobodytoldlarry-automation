@@ -1,0 +1,1577 @@
+{
+ "run": "turn-all-1",
+ "request": {
+  "run": "turn-all-1",
+  "steps": [
+   "turn"
+  ],
+  "max_usd": 34,
+  "parallel": 10,
+  "model": "claude-opus-5-6"
+ },
+ "started": 1798749369.5601006,
+ "steps": {
+  "turn": {
+   "a1-02": "has",
+   "a1-01": "has",
+   "a1-06": "ok",
+   "a1-07": "ok",
+   "a1-03": "ok",
+   "a1-08": "ok",
+   "a1-12": "ok",
+   "a1-04": "ok",
+   "a1-11": "ok",
+   "a1-09": "ok",
+   "a1-05": "ok",
+   "a1-10": "ok",
+   "a1-17": "ok",
+   "a1-13": "ok",
+   "a1-14": "ok",
+   "a1-20": "ok",
+   "a1-19": "ok",
+   "a2-07": "has",
+   "a1-16": "ok",
+   "a1-18": "ok",
+   "a1-15": "ok",
+   "a2-01": "ok",
+   "a2-02": "ok",
+   "a2-04": "ok",
+   "a2-06": "ok",
+   "a2-10": "ok",
+   "a2-05": "ok",
+   "a2-09": "ok",
+   "a2-03": "ok",
+   "a2-11": "ok",
+   "a2-08": "ok",
+   "a2-12": "ok",
+   "a2-13": "ok",
+   "a2-15": "ok",
+   "a2-16": "ok",
+   "a2-14": "ok",
+   "a2-18": "ok",
+   "a2-17": "ok",
+   "b1-01": "ok",
+   "a2-19": "ok",
+   "a2-20": "ok",
+   "b1-02": "ok",
+   "b1-12": "has",
+   "b1-03": "ok",
+   "b1-04": "ok",
+   "b1-05": "ok",
+   "b1-10": "ok",
+   "b1-07": "ok",
+   "b1-08": "ok",
+   "b1-11": "ok",
+   "b1-06": "ok",
+   "b1-09": "ok",
+   "b1-14": "ok",
+   "b1-13": "ok",
+   "b1-15": "ok",
+   "b1-17": "ok",
+   "b1-16": "ok",
+   "b1-18": "ok",
+   "b1-20": "ok",
+   "b1-19": "ok",
+   "b1-21": "ok",
+   "b1-22": "ok",
+   "b1-24": "ok",
+   "b1-23": "ok",
+   "b1-25": "ok",
+   "b1-26": "ok",
+   "b1-27": "ok",
+   "b1-28": "ok",
+   "b1-29": "ok",
+   "b1-31": "ok",
+   "b1-30": "ok",
+   "b1-32": "ok",
+   "b1-33": "ok",
+   "b1-34": "ok",
+   "b1-36": "ok",
+   "b1-39": "ok",
+   "b1-37": "ok",
+   "b1-35": "ok",
+   "b1-38": "ok",
+   "b1-40": "ok",
+   "b2-10": "has",
+   "b2-01": "ok",
+   "b2-02": "ok",
+   "b2-03": "ok",
+   "b2-04": "ok",
+   "b2-07": "ok",
+   "b2-12": "ok",
+   "b2-11": "ok",
+   "b2-05": "ok",
+   "b2-09": "ok",
+   "b2-06": "ok",
+   "b2-08": "ok",
+   "b2-13": "ok",
+   "b2-14": "ok",
+   "b2-15": "ok",
+   "b2-17": "ok",
+   "b2-16": "ok",
+   "b2-18": "ok",
+   "b2-21": "ok",
+   "b2-20": "ok",
+   "b2-22": "ok",
+   "b2-19": "ok",
+   "b2-23": "ok",
+   "b2-24": "ok",
+   "b2-25": "ok",
+   "b2-27": "ok",
+   "b2-28": "ok",
+   "b2-32": "ok",
+   "b2-26": "ok",
+   "b2-29": "ok",
+   "b2-30": "ok",
+   "b2-31": "ok",
+   "b2-33": "ok",
+   "b2-34": "ok",
+   "b2-35": "ok",
+   "b2-39": "ok",
+   "b2-38": "ok",
+   "b2-36": "ok",
+   "c1-01": "ok",
+   "b2-37": "ok",
+   "b2-40": "ok",
+   "c1-03": "ok",
+   "c1-02": "ok",
+   "c1-04": "ok",
+   "c1-06": "ok",
+   "c1-15": "has",
+   "c1-05": "ok",
+   "c1-09": "ok",
+   "c1-11": "ok",
+   "c1-07": "ok",
+   "c1-12": "ok",
+   "c1-08": "ok",
+   "c1-10": "ok",
+   "c1-14": "ok",
+   "c1-16": "ok",
+   "c1-13": "ok",
+   "c1-19": "ok",
+   "c1-17": "ok",
+   "c1-20": "ok",
+   "c1-22": "ok",
+   "c1-21": "ok",
+   "c1-24": "ok",
+   "c1-23": "ok",
+   "c1-18": "ok",
+   "c1-26": "ok",
+   "c1-28": "ok",
+   "c1-29": "ok",
+   "c1-25": "ok",
+   "c1-27": "ok",
+   "c1-31": "ok",
+   "c1-30": "ok",
+   "c1-34": "ok",
+   "c1-33": "ok",
+   "c1-32": "ok",
+   "c1-35": "ok",
+   "c1-36": "ok",
+   "c1-37": "ok",
+   "c1-38": "ok",
+   "c1-40": "ok",
+   "c2-01": "ok",
+   "c1-39": "ok",
+   "c2-02": "ok",
+   "c2-04": "ok",
+   "c2-03": "ok",
+   "c2-07": "ok",
+   "c2-05": "ok",
+   "c2-08": "ok",
+   "c2-06": "ok",
+   "c2-09": "ok",
+   "c2-11": "ok",
+   "c2-20": "has",
+   "c2-13": "ok",
+   "c2-10": "ok",
+   "c2-12": "ok",
+   "c2-15": "ok",
+   "c2-14": "ok",
+   "c2-16": "ok",
+   "c2-21": "ok",
+   "c2-19": "ok",
+   "c2-18": "ok",
+   "c2-17": "ok",
+   "c2-22": "ok",
+   "c2-24": "ok",
+   "c2-23": "ok",
+   "c2-25": "ok",
+   "c2-26": "ok",
+   "c2-27": "ok",
+   "c2-31": "ok",
+   "c2-30": "ok",
+   "c2-28": "ok",
+   "c2-29": "ok",
+   "c2-34": "ok",
+   "c2-33": "ok",
+   "c2-32": "ok",
+   "c2-35": "ok",
+   "c2-36": "ok",
+   "c2-37": "ok",
+   "c2-39": "ok",
+   "c2-40": "ok",
+   "c2-38": "ok"
+  },
+  "turn_notes": {
+   "a1-06": {
+    "changed": {},
+    "left": []
+   },
+   "a1-07": {
+    "changed": {
+     "0.2": "Gave the learner a nurse role and bus so both phrases fit; ex now uses \"I work in a hospital\""
+    },
+    "left": []
+   },
+   "a1-03": {
+    "changed": {
+     "0.0": "Removed the dots; the worker now asks for the number of chairs, and the missed room number is clear",
+     "0.2": "Added a reason to share phone numbers; made point 2 more natural; matched the day in the answer"
+    },
+    "left": []
+   },
+   "a1-08": {
+    "changed": {
+     "0.1": "\"A good time\" was unclear; now the learner simply picks a time, and the answer matches",
+     "0.2": "Point 3 was vague; now it leads naturally to asking about a garden"
+    },
+    "left": []
+   },
+   "a1-12": {
+    "changed": {
+     "0.0": "\"Big dog toys\" was unclear: big dogs or big toys",
+     "0.2": "\"How many potatoes\" asks for a number, not a kilo",
+     "0.4": "Food was not ready yet, so the learner could not hand it over; first point now has something to say"
+    },
+    "left": []
+   },
+   "a1-04": {
+    "changed": {
+     "0.2": "\"What's her number?\" can sound like asking for a phone number"
+    },
+    "left": []
+   },
+   "a1-11": {
+    "changed": {
+     "0.1": "Going to a caf\u00e9 but asking for a coffee made at work was strange; new clear situation",
+     "0.3": "Friend's sex was not given; removed 'she/her' and matched 'some shoes'",
+     "0.4": "Neighbor now asks about the time, so point 3 fits; removed 'him/he'"
+    },
+    "left": []
+   },
+   "a1-09": {
+    "changed": {
+     "0.0": "\"What food do you have at home?\" was unclear on moving day; now asks about everyday food, and point 3 and ex match",
+     "0.2": "The reason for saying no was missing; now the situation says you never have these things",
+     "0.4": "\"One more hour here\" went against leaving for a cafe; now the shop needs the hour"
+    },
+    "left": []
+   },
+   "a1-05": {
+    "changed": {
+     "0.0": "\"Strange fruit\" has a bad association; simpler question that fits \"It's a...\"",
+     "0.1": "Point 3 was vague; now it clearly asks for the name",
+     "0.3": "Situation now says the things aren't yours; \"It's blue\" was unnatural in the answer"
+    },
+    "left": []
+   },
+   "a1-10": {
+    "changed": {
+     "0.0": "Nurse's sport question was unnatural; point 2 gave away too much of the phrase",
+     "0.1": "Staff would not tell an unhappy customer that a co-worker is at the gym; new situation",
+     "0.2": "\"Free dinner\" was unclear; now the dinner is from the sister's restaurant",
+     "0.3": "Eva and Max were in the room, so the neighbor would ask them; now they are coming soon"
+    },
+    "left": []
+   },
+   "a1-17": {
+    "changed": {
+     "0.3": "Coworker already said she feels unwell, so asking how she feels made no sense"
+    },
+    "left": []
+   },
+   "a1-13": {
+    "changed": {
+     "0.1": "\"How far to go\" was unclear; points now follow the order of the directions, and the turn is clear",
+     "0.2": "\"A bank at its side\" was not natural English",
+     "0.4": "Added a street name so the worker can know where the home is"
+    },
+    "left": []
+   },
+   "a1-14": {
+    "changed": {
+     "0.4": "airport changed to train station, so ex uses the exact lesson phrase"
+    },
+    "left": []
+   },
+   "a1-20": {
+    "changed": {
+     "0.1": "Point 3 was unnatural and did not lead to the party phrase",
+     "0.3": "\"His date\" was unclear and could mean a romantic date"
+    },
+    "left": []
+   },
+   "a1-19": {
+    "changed": {
+     "0.2": "Gave a clear reason to ask him to slow down, put points in a natural order, and fixed the awkward 'with less speed'",
+     "0.4": "Point 1 said 'her' but the clerk's sex was not given; made the point shorter and clearer"
+    },
+    "left": []
+   },
+   "a1-16": {
+    "changed": {
+     "0.0": "Asking a caller \"do you speak English?\" was unnatural; now there is a clear reason to talk about English, and point 2 is clearer",
+     "0.1": "\"Problem with the car\" sounded like a broken car; removed the hard word \"license\" and the idea that the learner has a car",
+     "0.2": "\"Makes food\" was unclear; the point now asks about ability, so it leads to the phrase"
+    },
+    "left": []
+   },
+   "a1-18": {
+    "changed": {
+     "0.3": "Point 1 now asks for how often; point 3 was too vague",
+     "0.4": "Point 1 was awkward to say out loud"
+    },
+    "left": []
+   },
+   "a1-15": {
+    "changed": {
+     "0.1": "35 degrees is hot in Celsius, so now it says a winter day",
+     "0.2": "\"Which one is yours?\" did not lead naturally to the jacket phrase",
+     "0.4": "95 degrees is unclear for Celsius users, so now it says very hot"
+    },
+    "left": []
+   },
+   "a2-01": {
+    "changed": {
+     "0.2": "The invitation didn't say where; on moving day it was unclear, so now it says to work",
+     "0.3": "\"Tell her\" didn't match \"a player\", so the point no longer uses \"her\"",
+     "0.4": "A gym near home didn't fit a question about a long trip; made the questions more natural and point 1 clearer"
+    },
+    "left": []
+   },
+   "a2-02": {
+    "changed": {
+     "0.1": "Clearer that you work at home today; point 1 now leads to the phrase; asking what the coworker is doing now has a reason",
+     "0.2": "Neighbor at the door already sees the rain, so now she calls; weather point is now a reason",
+     "0.3": "Tag question too hard for A2; eating together at the restaurant is more natural than inviting someone to a friend's home; point 1 is clearer"
+    },
+    "left": []
+   },
+   "a2-04": {
+    "changed": {
+     "0.0": "Not seeing inside the fridge was strange; made the situation simpler and more natural"
+    },
+    "left": []
+   },
+   "a2-06": {
+    "changed": {
+     "0.2": "Point 2 could lead to \"What size is it?\"; now it clearly leads to trying the shirt on",
+     "0.3": "ex said \"I can't see my hands\", but the learner is not wearing the jacket in the situation",
+     "0.4": "Needing a receipt for your own medicine \"for work\" was odd; gave a more natural reason"
+    },
+    "left": []
+   },
+   "a2-10": {
+    "changed": {
+     "0.0": "\"Plans for these days\" was unclear and unnatural; \"this Saturday\" now fits \"this weekend\"",
+     "0.1": "\"Have a problem\" sounded like a fight and went against point 1",
+     "0.4": "Point 3 was unclear; the place now leads to the phrase"
+    },
+    "left": []
+   },
+   "a2-05": {
+    "changed": {
+     "0.0": "Point 1 was too open; a learner could say lines are fine and miss the phrase"
+    },
+    "left": []
+   },
+   "a2-09": {
+    "changed": {
+     "0.1": "\"I also like the fish\" was unnatural before tasting it; made the answer smoother",
+     "0.3": "Point 1 was vague; now it leads to saying the food was good",
+     "0.4": "Made it clear you know the price and have the cash ready; clearer tip point; removed a question that needs a reply"
+    },
+    "left": []
+   },
+   "a2-03": {
+    "changed": {
+     "0.0": "Too similar to task 2 (renting, can't meet today); new situation with a friend's apology",
+     "0.1": "Table location was missing; now given, point 3 clearer, example directions more natural",
+     "0.2": "\"Now I share\" sounded unnatural; changed to \"Right now, I share\"",
+     "0.4": "\"Is it a dark room?\" was a strange question from a guest; now she has a reason to ask about light"
+    },
+    "left": []
+   },
+   "a2-11": {
+    "changed": {
+     "0.0": "\"The same question\" led to the mechanic's words, not the lesson phrase",
+     "0.3": "The yes/no question didn't fit \"Nothing special\"; now the nurse asks what you did"
+    },
+    "left": []
+   },
+   "a2-08": {
+    "changed": {
+     "0.1": "Customer only had a back problem, so comparing size made no sense; now the chair is also too big",
+     "0.2": "Example said \"so it's the same\" with no clear reason; time comparison is now clear",
+     "0.4": "Learner already knew which mail was cheaper, so \"it depends on the price\" did not fit; new situation with an unknown truck price"
+    },
+    "left": []
+   },
+   "a2-12": {
+    "changed": {
+     "0.0": "The teacher's question now fits the points about where you're from",
+     "0.3": "Rosa is sitting there, so \"my friend Rosa\" sounded unnatural",
+     "0.4": "Point 3 was awkward and assumed the learner has children"
+    },
+    "left": []
+   },
+   "a2-13": {
+    "changed": {
+     "0.0": "ex now says \"I think\" to match the situation, where the learner is not sure",
+     "0.2": "\"what a person did\" was unnatural and unclear in point 2"
+    },
+    "left": []
+   },
+   "a2-15": {
+    "changed": {
+     "0.1": "\"price covers\" was too hard for A2",
+     "0.2": "ex now uses the beach phrase; situation and last point changed to fit it"
+    },
+    "left": []
+   },
+   "a2-16": {
+    "changed": {
+     "0.0": "\"Your training is now at 2:00\" was confusing; made the reason for waiting clear",
+     "0.2": "Point 3 \"ask you for more later\" was unclear",
+     "0.4": "Point 2 \"something in the building\" was too vague; named the place"
+    },
+    "left": []
+   },
+   "a2-14": {
+    "changed": {
+     "0.2": "\"You maybe want\" was unnatural; points now clearer, and the situation fits being unsure",
+     "0.4": "A stranger asking about a big dream was odd, and \"or\" asked for only one answer; now a friend shares both"
+    },
+    "left": []
+   },
+   "a2-18": {
+    "changed": {
+     "0.0": "\"a good day\" was unclear; now the learner knows to choose a day",
+     "0.4": "\"Apologize for the time\" was unnatural and unclear"
+    },
+    "left": []
+   },
+   "a2-17": {
+    "changed": {
+     "0.2": "Point 3 was vague; now it says what the help is for",
+     "0.4": "Point 2 was unclear; 'what kind of help' could mean a ride or help at work"
+    },
+    "left": []
+   },
+   "b1-01": {
+    "changed": {},
+    "left": []
+   },
+   "a2-19": {
+    "changed": {
+     "0.4": "Point 3 was unclear: \"leave your home safe\" can be read two ways"
+    },
+    "left": []
+   },
+   "a2-20": {
+    "changed": {
+     "0.0": "Too close to lesson 3 (phone call with a store about a bad online order); new situation",
+     "0.2": "You were already at the party when the door opened; \"I have a gift, but it's not here\" sounded odd",
+     "0.3": "\"Bought one but paid for two\" was confusing; third point was hard to understand"
+    },
+    "left": []
+   },
+   "b1-02": {
+    "changed": {
+     "0.0": "\"When did you move\" led to the past simple, not \"I've been here since\"",
+     "0.1": "Situation now makes the big cake new for every learner",
+     "0.3": "End of example didn't follow from speaking slowly, smiling and listening"
+    },
+    "left": []
+   },
+   "b1-03": {
+    "changed": {
+     "0.0": "Too similar to lesson 1 (store, stock, deadline); moved to a school. Also removed the confusing 'call' and 'on the phone'.",
+     "0.3": "'Could you do something?' sounded unnatural; the new question fits the answer. Point 2 is clearer.",
+     "0.4": "'Soon' clashed with 'this summer' in the example; made it flow more naturally."
+    },
+    "left": []
+   },
+   "b1-04": {
+    "changed": {
+     "0.0": "removed the dots from the teacher's words; made point 3 clearer and matched the answer to it",
+     "0.1": "made the fair point sentence sound more natural"
+    },
+    "left": []
+   },
+   "b1-05": {
+    "changed": {
+     "0.1": "'didn't get home before nine once' was awkward; now natural and matches the situation",
+     "0.3": "'the last day' was unclear; now says Friday"
+    },
+    "left": []
+   },
+   "b1-10": {
+    "changed": {
+     "0.2": "\"in future\" is British; now \"in the future\", kept to 9 words"
+    },
+    "left": []
+   },
+   "b1-07": {
+    "changed": {
+     "0.1": "situation now comes before the question; people's reaction is given; first point is clearer",
+     "0.2": "first point was awkward; now asks what happened, not only how quickly",
+     "0.3": "last point was unnatural (\"problem finally finished\") and is now clearer"
+    },
+    "left": []
+   },
+   "b1-08": {
+    "changed": {
+     "0.0": "The get-together was missing from the situation; now it is given, and the parent's question leads to it"
+    },
+    "left": []
+   },
+   "b1-11": {
+    "changed": {
+     "0.1": "Agent already seemed to know the problem; now asks what happened, and the board shows the late flight",
+     "0.3": "Situation and first point now lead naturally to being stuck at the airport overnight"
+    },
+    "left": []
+   },
+   "b1-06": {
+    "changed": {
+     "0.0": "Point 2 was unclear: 'since you met' could mean the first meeting",
+     "0.1": "Point 1 sounded like a question about his job, not his recent news",
+     "0.3": "Too similar to task 1 (old neighbor who moved, 'remember me?'); new person and opening, ex adjusted",
+     "0.4": "'Catch up over a long walk' sounded unnatural in ex"
+    },
+    "left": []
+   },
+   "b1-09": {
+    "changed": {
+     "0.0": "\"At that age\" was unclear because no age was given",
+     "0.1": "Friend now mentions the neighbor, so the neighbor points fit the question",
+     "0.3": "Confusing message: cousin seemed to be sitting next to the friend already"
+    },
+    "left": []
+   },
+   "b1-14": {
+    "changed": {
+     "0.0": "Point 1 needed a clearer cause; situation now shows the mistake and is shorter",
+     "0.4": "Trainer had no reason to offer help; now sees you leaving"
+    },
+    "left": []
+   },
+   "b1-13": {
+    "changed": {
+     "0.0": "Moved from a hotel, the same place as the story, to a vacation apartment; made 'ex' match",
+     "0.2": "'Building work' is British; changed to 'construction'",
+     "0.3": "Point 3 was over 9 words; beginners are now next door, so asking to change rooms is natural",
+     "0.4": "Situation was long and the worker said nothing to answer; now the worker calls back and asks"
+    },
+    "left": []
+   },
+   "b1-15": {
+    "changed": {
+     "0.1": "Late food repeated task 0, so the first problem is now the table; clearer reason the wrong order was bad",
+     "0.2": "Point 3 was over 9 words and unclear about whether they arrived"
+    },
+    "left": []
+   },
+   "b1-17": {
+    "changed": {
+     "0.1": "Point 3 was vague; now it leads to the fitness phrase",
+     "0.3": "Learner hasn't seen the donuts, so \"look\" became \"sound\"",
+     "0.4": "Situation was too long; shortened it and matched the example"
+    },
+    "left": []
+   },
+   "b1-16": {
+    "changed": {
+     "0.0": "Situation now shows the cough is getting stronger; point 1 is about the cough, not being sick in general",
+     "0.1": "Point 1 now leads to 'It hurts when'; small fix to the time phrase in ex",
+     "0.2": "'Did you take' led to a past answer; the question and point 2 now lead to the present phrase",
+     "0.3": "Point 2 now asks for a length of time, to fit 'How long'",
+     "0.4": "Doctor's request was unnatural and too close to task 3; point 3 now fits stomach pain and the pills"
+    },
+    "left": []
+   },
+   "b1-18": {
+    "changed": {
+     "0.0": "made it clear class hasn't started, so point 3 works",
+     "0.2": "shortened the situation to three sentences",
+     "0.3": "shortened the situation and removed unclear \"his room\"",
+     "0.4": "added \"and says\" to introduce Rosa's words"
+    },
+    "left": []
+   },
+   "b1-20": {
+    "changed": {
+     "0.2": "The manager asked about sleep with no way to know about the problem; now the situation says the manager knows"
+    },
+    "left": []
+   },
+   "b1-19": {
+    "changed": {
+     "0.1": "Situation didn't say how the foot looks, so point 2 lacked a fact; room request in the answer was odd for a guest already staying there",
+     "0.3": "Point 2 was too general to lead to the second phrase"
+    },
+    "left": []
+   },
+   "b1-21": {
+    "changed": {
+     "0.1": "Steak for the whole team was odd; q now says the price is too high for you; removed repeated 'just' in ex",
+     "0.3": "'Admit the problem' was vague; now clear what to admit"
+    },
+    "left": []
+   },
+   "b1-22": {
+    "changed": {
+     "0.2": "Point 2 was too vague to lead to asking for a freeze",
+     "0.4": "Point 2 was unclear; the end of ex sounded like cash would be sent by email"
+    },
+    "left": []
+   },
+   "b1-24": {
+    "changed": {
+     "0.0": "\"I'm watching all day\" was unnatural; now \"I've been watching\"",
+     "0.3": "Five thousand dollars was too little to make moving away a sensible question; raised the prize and matched the example"
+    },
+    "left": []
+   },
+   "b1-23": {
+    "changed": {
+     "0.3": "The parking math was too hard to do while speaking; simpler costs now lead naturally to both phrases"
+    },
+    "left": []
+   },
+   "b1-25": {
+    "changed": {
+     "0.0": "A desk doesn't \"work\"; the example answered a question the friend didn't ask",
+     "0.1": "\"It was bought\" sounds odd about your own purchase, so the guitar is now a friend's",
+     "0.4": "The washer was staying in the apartment, so paying on pickup made no sense"
+    },
+    "left": []
+   },
+   "b1-26": {
+    "changed": {
+     "0.0": "Point 2 was vague; now it leads naturally to the unpacking phrase",
+     "0.2": "\"Anything else\" wrongly suggested the learner had already taken something",
+     "0.3": "Point 2 wording was unnatural; made it clearer and easier"
+    },
+    "left": []
+   },
+   "b1-27": {
+    "changed": {
+     "0.0": "The situation didn't say the problem was noise, so the learner had to guess",
+     "0.4": "Added that Rosa stayed calm, so the thank-you in point 3 has a clear reason"
+    },
+    "left": []
+   },
+   "b1-28": {
+    "changed": {},
+    "left": []
+   },
+   "b1-29": {
+    "changed": {
+     "0.1": "Point 2 was vague and asked for two things; 'so don't take it the wrong way' did not connect naturally",
+     "0.2": "'Defended himself' was too hard and unclear for B1"
+    },
+    "left": []
+   },
+   "b1-31": {
+    "changed": {
+     "0.1": "The situation gave no reason for forgetting anything, so point 2 was unclear; added one and matched the example",
+     "0.3": "\"We're on in twenty minutes\" is a hard idiom; made it plain"
+    },
+    "left": []
+   },
+   "b1-30": {
+    "changed": {
+     "0.3": "ex: removed the awkward repeat of \"work\" and \"works\"",
+     "0.4": "third point was vague; ex repeated \"now\""
+    },
+    "left": []
+   },
+   "b1-32": {
+    "changed": {
+     "0.1": "q never mentioned a link, but the answer and phrase need one",
+     "0.4": "fixed uneven grammar in ex: \"You should delete..., and don't give\""
+    },
+    "left": []
+   },
+   "b1-33": {
+    "changed": {
+     "0.2": "Point 1 said \"him\", but the situation doesn't say the trainer is a man"
+    },
+    "left": []
+   },
+   "b1-34": {
+    "changed": {
+     "0.1": "Point 1 was unclear about which words; the example told her to read aloud, which needed a reply in the middle"
+    },
+    "left": []
+   },
+   "b1-36": {
+    "changed": {
+     "0.0": "\"Move up a grade\" could mean the normal yearly change; \"skip a grade\" makes the choice clear",
+     "0.3": "Friend already gave advice (\"You should sign up\"), so asking for it made no sense; now the friend asks a question"
+    },
+    "left": []
+   },
+   "b1-39": {
+    "changed": {
+     "0.1": "\"How did you get so good\" fits the points better than \"When\"; smoother target sentence in ex",
+     "0.4": "Said it is an English study group, so the learner knows what to suggest and \"ten new words\" makes sense"
+    },
+    "left": []
+   },
+   "b1-37": {
+    "changed": {
+     "0.1": "Point 2 was over 9 words; now shorter and clearer, using facts from the message"
+    },
+    "left": []
+   },
+   "b1-35": {
+    "changed": {
+     "0.1": "The text was too clear for Kim to be confused; made it less clear and the Kim point more direct",
+     "0.2": "\"Dinner is off\" replaced with easier words",
+     "0.3": "A ride to the next game didn't fit his complaint; now the learner asks him to play today",
+     "0.4": "Added a reason not to explain face to face right now; made point 2 clearer"
+    },
+    "left": []
+   },
+   "b1-38": {
+    "changed": {
+     "0.0": "Facts about the hotel and interview were missing; added them to the situation and matched the points and answer",
+     "0.2": "Point 2 was unclear; now it asks why the learner stayed quiet, and the answer fits it",
+     "0.3": "\"Ask about the source\" was hard to understand; used easier words"
+    },
+    "left": []
+   },
+   "b1-40": {
+    "changed": {
+     "0.2": "Point 1 gave away 'honest'; point 3 was awkward",
+     "0.4": "Gave the tip so no special knowledge is needed; added time left so inviting questions makes sense"
+    },
+    "left": []
+   },
+   "b2-01": {
+    "changed": {
+     "0.0": "\"new dad\" could mean he just had a baby",
+     "0.3": "situation was too long; cut to 2 sentences"
+    },
+    "left": []
+   },
+   "b2-02": {
+    "changed": {
+     "0.1": "The learner had to guess what was said in the argument, so the situation now gives it; point 1 adjusted to match",
+     "0.3": "Point 2 only asked for a reason, so it now also leads to the second regret phrase"
+    },
+    "left": []
+   },
+   "b2-03": {
+    "changed": {
+     "0.0": "\"calling him again\" implied an earlier call that the situation doesn't mention"
+    },
+    "left": []
+   },
+   "b2-04": {
+    "changed": {
+     "0.1": "Made clear why the cousin needs the key and that you're not home yet, so the answer fits"
+    },
+    "left": []
+   },
+   "b2-07": {
+    "changed": {
+     "0.1": "Unclear whose family recipe it was; now it's the learner's own, and points 1 and 3 are clearer",
+     "0.2": "\"Offer a tradition\" was unnatural, and \"how old people believe\" was easy to misread"
+    },
+    "left": []
+   },
+   "b2-12": {
+    "changed": {
+     "0.0": "Made clear the coworker is starting a shift, so the example's ending fits",
+     "0.3": "Made the impossible date clearly part of the free phone offer",
+     "0.4": "Point 1 gave away 'take' from the phrase and was less clear"
+    },
+    "left": []
+   },
+   "b2-11": {
+    "changed": {
+     "0.0": "ex: \"last night's\" was not in the situation; \"closed too\" sounded wrong",
+     "0.3": "\"gate staff are\" is not North American usage; now \"gate agents are\"",
+     "0.4": "parent asked \"Where are you?\" but no location was given and no point answered it"
+    },
+    "left": []
+   },
+   "b2-05": {
+    "changed": {
+     "0.1": "Point 2 was unclear: 'all along' sounded unnatural",
+     "0.3": "Point 2 nearly gave away the phrase; fixed 'fix something you don't need' in ex"
+    },
+    "left": []
+   },
+   "b2-09": {
+    "changed": {
+     "0.0": "coworker is now also a learner, so his confusion about the horse is believable",
+     "0.4": "q now gives the word-for-word meaning, which was a missing fact; point 1 no longer gives away the phrase"
+    },
+    "left": []
+   },
+   "b2-06": {
+    "changed": {
+     "0.0": "Reminder set last night didn't fit with missing yesterday's voicemails",
+     "0.2": "Custom about empty plates was missing from the situation; point 3 was vague; smoother question in the example",
+     "0.4": "Point 3 now leads more naturally to the second phrase"
+    },
+    "left": []
+   },
+   "b2-08": {
+    "changed": {
+     "0.0": "'New at a hotel' could mean a guest; made the job clear",
+     "0.2": "'Are these for anyone?' was unnatural; fixed the question and matched the answer",
+     "0.3": "Neighbor's 'sorry too' made no sense before an apology; clearer first and third points"
+    },
+    "left": []
+   },
+   "b2-13": {
+    "changed": {
+     "0.2": "First point was vague; now it is clear what to say about the phone",
+     "0.4": "Too close to task 3 (stranger recognizes you), so a neighbor asks instead; fixed wrong past perfect in ex and 'suggest advice'"
+    },
+    "left": []
+   },
+   "b2-14": {
+    "changed": {
+     "0.2": "\"Another parent\" decided the learner is a parent",
+     "0.3": "Used a natural contraction in the example",
+     "0.4": "Point 2 didn't say which film; point 3 was too vague to lead to the phrase"
+    },
+    "left": []
+   },
+   "b2-15": {
+    "changed": {
+     "0.2": "Point 2 was awkward and unclear; reworded it"
+    },
+    "left": []
+   },
+   "b2-17": {
+    "changed": {
+     "0.0": "Made the employer a company so the phrase fits; meeting time now matches weekend classes; ex now covers working hard",
+     "0.4": "Made it clear that 'it' in 'I've earned it' means the raise"
+    },
+    "left": []
+   },
+   "b2-16": {
+    "changed": {
+     "0.3": "q was too long; replaced the voicemail with a direct call and adjusted ex to match"
+    },
+    "left": []
+   },
+   "b2-18": {
+    "changed": {
+     "0.1": "Point 1 led to an open job question; now it leads to checking what you already believe",
+     "0.3": "Made clear Omar and Nina haven't met, so the introduction makes sense; replaced unnatural \"Present Nina\""
+    },
+    "left": []
+   },
+   "b2-21": {
+    "changed": {
+     "0.4": "q was too long; shortened it and kept all the facts"
+    },
+    "left": []
+   },
+   "b2-20": {
+    "changed": {
+     "0.1": "ex never told the customer the new delivery day",
+     "0.2": "q now makes clear that kids were on the hike"
+    },
+    "left": []
+   },
+   "b2-22": {
+    "changed": {
+     "0.2": "'Tap' changed to 'faucet' for North American English",
+     "0.4": "Shortened q; the learner now works out the answer from clues instead of already seeing the lost item"
+    },
+    "left": []
+   },
+   "b2-19": {
+    "changed": {
+     "0.0": "The coworker's reaction was missing from the situation; added it and matched the example",
+     "0.2": "Third point was vague; now it says clearly what to suggest"
+    },
+    "left": []
+   },
+   "b2-23": {
+    "changed": {
+     "0.3": "Painted rocks and a map wouldn't be on hand at the park; new plan works right away, and an awkward sentence is fixed"
+    },
+    "left": []
+   },
+   "b2-24": {
+    "changed": {
+     "0.3": "\"today's experience\" was unclear because the building happened on Saturday",
+     "0.4": "example now follows the order of the points"
+    },
+    "left": []
+   },
+   "b2-25": {
+    "changed": {
+     "0.1": "\"Apologize for the center\" was unclear; now \"on behalf of\""
+    },
+    "left": []
+   },
+   "b2-27": {
+    "changed": {
+     "0.1": "\"Admit\" gave away \"Admittedly\"; made clear the accident wasn't theirs"
+    },
+    "left": []
+   },
+   "b2-28": {
+    "changed": {
+     "0.0": "q had 4 sentences; joined two to fit the 3-sentence limit",
+     "0.2": "q had 4 sentences; joined the mechanic's two sentences",
+     "0.4": "q had 4 sentences; joined the first two"
+    },
+    "left": []
+   },
+   "b2-32": {
+    "changed": {
+     "0.4": "third point was vague; now clear what to say"
+    },
+    "left": []
+   },
+   "b2-26": {
+    "changed": {
+     "0.1": "\"Despite the benefits\" sounds too formal for ordering food from a server; new situation where a friend asks for a balanced opinion",
+     "0.3": "Point 2 asked for a reason that the example didn't give; made it clearer and easier, and fixed a repeated-sounding verb in the example"
+    },
+    "left": []
+   },
+   "b2-29": {
+    "changed": {
+     "0.0": "Made it the classmate's own group, so asking her about the next meeting makes sense",
+     "0.1": "Point 3 was awkward and unclear; made it simpler",
+     "0.2": "Point 2 gave away 'admit' from the phrase",
+     "0.4": "A direct question about driving didn't fit 'Now that you mention it'; the pharmacist now gives a warning, and point 1 and the answer match"
+    },
+    "left": []
+   },
+   "b2-30": {
+    "changed": {
+     "0.1": "Awkward sentence in ex made more natural",
+     "0.3": "Point 2 was too close to the phrase and a bit vague",
+     "0.4": "Point 3 said \"him\", but the organizer's sex isn't given"
+    },
+    "left": []
+   },
+   "b2-31": {
+    "changed": {
+     "0.0": "First point was over 9 words; 'be home by night' sounded unnatural",
+     "0.1": "The shop does the painting, not the customer, so the offer is reworded"
+    },
+    "left": []
+   },
+   "b2-33": {
+    "changed": {
+     "0.3": "\"staff are\" to \"staff is\" for North American English",
+     "0.4": "\"served a lunch for\" to the more natural \"served lunch to\""
+    },
+    "left": []
+   },
+   "b2-34": {
+    "changed": {
+     "0.0": "Point 2 was vague; now it says the topic is reminders",
+     "0.1": "\"Booking a cleaning at the dentist's desk\" was unclear; work schedule made clearer"
+    },
+    "left": []
+   },
+   "b2-35": {
+    "changed": {},
+    "left": []
+   },
+   "b2-39": {
+    "changed": {
+     "0.2": "q was too long; shortened the situation and message, and matched ex to it"
+    },
+    "left": []
+   },
+   "b2-38": {
+    "changed": {
+     "0.0": "First point was over 9 words; 'offer action' in the third was unclear",
+     "0.1": "First point could sound like asking and waiting for a reply; now clearly restates the worry"
+    },
+    "left": []
+   },
+   "b2-36": {
+    "changed": {
+     "0.2": "Growth plans didn't answer her question; now she asks about delivery outside downtown, and the downtown fact is given"
+    },
+    "left": []
+   },
+   "c1-01": {
+    "changed": {
+     "0.3": "removed the dots in the example; comma moved inside the quotes (North American style)"
+    },
+    "left": []
+   },
+   "b2-37": {
+    "changed": {
+     "0.1": "Smoother grammar after \"Turning now to taking orders\" in ex",
+     "0.2": "Made the meeting setting clear; last point no longer switches from one neighbor to everyone",
+     "0.4": "\"A saving of\" is not natural North American English"
+    },
+    "left": []
+   },
+   "b2-40": {
+    "changed": {},
+    "left": []
+   },
+   "c1-03": {
+    "changed": {
+     "0.2": "ex now uses the lesson phrase in its natural form, \"that's not the worst idea\"",
+     "0.4": "\"I've had worse\" fits a drive, not roads (\"I've seen worse\"), so q and ex now say \"drive\""
+    },
+    "left": []
+   },
+   "c1-02": {
+    "changed": {
+     "0.0": "First point was over 9 words; shortened",
+     "0.2": "Second point didn't start with a verb and was unclear about what to say",
+     "0.4": "Third point was over 9 words; shortened"
+    },
+    "left": []
+   },
+   "c1-04": {
+    "changed": {
+     "0.0": "Point 3 said \"her\", but the situation doesn't say the manager is a woman; time also made clear",
+     "0.2": "Point 2 gave away \"chance\" from the phrase",
+     "0.4": "Fixed the unnatural \"at work all day when\" in the example"
+    },
+    "left": []
+   },
+   "c1-06": {
+    "changed": {
+     "0.3": "q was too long: replaced voice message and callback with one direct statement, and matched point 2 and the start of ex"
+    },
+    "left": []
+   },
+   "c1-05": {
+    "changed": {
+     "0.0": "ex used 'insisted that' as a demand; now a firm statement, as taught",
+     "0.3": "q shortened; ex adjusted because the packing detail was removed",
+     "0.4": "'just called' left no time to talk to the nephew"
+    },
+    "left": []
+   },
+   "c1-09": {
+    "changed": {
+     "0.1": "Too close to task 0 (boss asks what happened at work); now a coworker asks, and 'this morning' is clear"
+    },
+    "left": []
+   },
+   "c1-11": {
+    "changed": {
+     "0.4": "q was too long; shortened the situation and the message"
+    },
+    "left": []
+   },
+   "c1-07": {
+    "changed": {
+     "0.0": "\"Never have I seen anyone..., but our teacher does it\" contradicted itself; reworded the example",
+     "0.2": "Point 2 (trying to rest) didn't fit the neighbor's question; replaced it and adjusted the situation and example",
+     "0.4": "Example called the landlord \"him\", which the situation doesn't say"
+    },
+    "left": []
+   },
+   "c1-12": {
+    "changed": {
+     "0.3": "\"a quarter of an hour\" sounds British; now \"fifteen minutes\""
+    },
+    "left": []
+   },
+   "c1-08": {
+    "changed": {
+     "0.1": "\"Viewed\" and \"viewing\" sound British; now \"toured\" and \"apartment tour\"",
+     "0.3": "\"That day\" and \"him\" were unclear; the situation now says how you got the dog, and the answer says whose it is"
+    },
+    "left": []
+   },
+   "c1-10": {
+    "changed": {
+     "0.0": "\"She\" had no clear reference at the start of the answer; now names the neighbor first",
+     "0.1": "Point 3 now fits answering the person who asked, not speaking to Leo",
+     "0.3": "\"It\" was unclear, so the rumor is now named; more natural wording about parking spots",
+     "0.4": "Rain ruining an outdoor plan was too close to task 0; now a lost lunch reservation"
+    },
+    "left": []
+   },
+   "c1-14": {
+    "changed": {
+     "0.0": "Point 2 now asks for made-up gossip, which leads naturally to the rumor phrase",
+     "0.1": "\"Known him all his life\" fixed the learner's age; point 1 wording was unnatural",
+     "0.4": "q was too long; shortened to two sentences with the same key facts"
+    },
+    "left": []
+   },
+   "c1-16": {
+    "changed": {
+     "0.0": "Point 3 said \"someone\", but the learner is speaking to that person",
+     "0.4": "Shortened q; fixed a comma splice in ex"
+    },
+    "left": []
+   },
+   "c1-13": {
+    "changed": {
+     "0.0": "Point 3 was vague (\"ask for something\"); \"nothing's hurt\" sounded unnatural",
+     "1.0": "Third point was over 9 words; shortened it"
+    },
+    "left": []
+   },
+   "c1-19": {
+    "changed": {
+     "0.1": "children were running back in while the paint could still be wet",
+     "0.4": "'end positively' was vague; the point now clearly asks for a final push"
+    },
+    "left": []
+   },
+   "c1-17": {
+    "changed": {
+     "0.0": "Point 3 was awkward and unclear; now a clear instruction about who decides",
+     "0.4": "'Can barely talk' clashed with a long phone call; 'cut it' could mean remove it, so now 'cut it down'"
+    },
+    "left": []
+   },
+   "c1-20": {
+    "changed": {
+     "0.0": "\"complaints\" in point 2 could be confused with the noise complaints",
+     "0.2": "point 2 was odd to say to the volunteer; phrase now follows naturally in ex",
+     "0.3": "ex opening conflicted with the plan for full phone-free Sundays",
+     "0.4": "point 3 wording was awkward"
+    },
+    "left": []
+   },
+   "c1-22": {
+    "changed": {
+     "0.4": "q was too long; shortened it and moved the medium plan into the first point"
+    },
+    "left": []
+   },
+   "c1-21": {
+    "changed": {
+     "0.1": "Point 1 assumed the speaker is a woman; point 3 repeated point 2 and didn't lead to the second phrase",
+     "0.2": "\"I'm keen to\" is British; now \"I'm eager to\"",
+     "0.4": "Point 2 gave away part of the phrase (\"understanding\")",
+     "0.5": "Removed: only 5 lessons were given, and this task had no lesson"
+    },
+    "left": []
+   },
+   "c1-24": {
+    "changed": {
+     "0.1": "q was too long; shortened it and changed one verb in ex to match"
+    },
+    "left": []
+   },
+   "c1-23": {
+    "changed": {
+     "0.1": "\"at home all day\" changed to the more North American \"home all day\"",
+     "0.3": "Third point was vague; now it says what the closing line should do"
+    },
+    "left": []
+   },
+   "c1-18": {
+    "changed": {
+     "0.0": "removed a question in ex that needed a reply",
+     "0.3": "two points were over 9 words",
+     "0.5": "removed: only 5 lessons, no matching lesson",
+     "1.3": "q was too long; shortened the situation and the instructor's words, kept all needed facts"
+    },
+    "left": []
+   },
+   "c1-26": {
+    "changed": {
+     "0.4": "q sounded like Kelly's call was over, but ex waits for it to end; ex now shows the limit in 'up to a point'"
+    },
+    "left": []
+   },
+   "c1-28": {
+    "changed": {
+     "0.4": "Point 1 used \"heard\", which hinted at the phrase \"a fair hearing\"; reworded"
+    },
+    "left": []
+   },
+   "c1-29": {
+    "changed": {
+     "0.0": "Point 1 could be read as speaking to Mrs. Lee; made it clear",
+     "0.1": "Dan was unexplained; point 1 now asks for a moral judgment, not a feeling",
+     "0.3": "Repair wording sounded like the van was already in the shop"
+    },
+    "left": []
+   },
+   "c1-25": {
+    "changed": {
+     "0.3": "\"A quiet word\" and \"get on with your work\" sound British; replaced with natural North American wording",
+     "0.4": "Odd to ask a brand-new member about canceling, with no reason given; now a friend asks, with a clear reason, and the example fits",
+     "1.4": "q was too long; shortened the setup and the voicemail"
+    },
+    "left": []
+   },
+   "c1-27": {
+    "changed": {
+     "0.1": "Point 2 was vague about the problem; ex now names it",
+     "0.2": "Moved the phrase to the start of its sentence so it sounds natural",
+     "0.4": "\"His\" and \"him\" were unclear in the points; now clear who is meant"
+    },
+    "left": []
+   },
+   "c1-31": {
+    "changed": {
+     "0.3": "q was too long; shortened the voicemail and cut the call-back instructions"
+    },
+    "left": []
+   },
+   "c1-30": {
+    "changed": {
+     "0.3": "Point 1 was unclear about who must answer, and the example didn't match it"
+    },
+    "left": []
+   },
+   "c1-34": {
+    "changed": {
+     "0.0": "Point 2 used 'reviewed', which gave away the phrase"
+    },
+    "left": []
+   },
+   "c1-33": {
+    "changed": {
+     "0.3": "q was too long; shortened it but kept the facts needed"
+    },
+    "left": []
+   },
+   "c1-32": {
+    "changed": {
+     "0.0": "First point was vague; now it clearly asks about people's information",
+     "0.2": "Form is now online, so clicking 'accept' makes sense",
+     "0.4": "Tickets are for next week, since they're already on the train; first point's wording made simpler"
+    },
+    "left": []
+   },
+   "c1-35": {
+    "changed": {
+     "0.1": "The organizer asks for a decision, but no point told the learner to give one; point 3 was also too abstract",
+     "0.3": "In ex, \"that's a leap in logic\" had no clear reference; now it names the jump from soup to cake"
+    },
+    "left": []
+   },
+   "c1-36": {
+    "changed": {},
+    "left": []
+   },
+   "c1-37": {
+    "changed": {
+     "0.0": "Third point was over 9 words",
+     "0.1": "\"Warn what will happen\" was unnatural; now \"Explain\"",
+     "0.2": "\"My company\" could mean employer; now \"my phone company\"",
+     "0.3": "Two points were over 9 words; second now leads better to the phrase"
+    },
+    "left": []
+   },
+   "c1-38": {
+    "changed": {
+     "0.3": "A hotel desk you're already working at doesn't 'open'; now the morning team takes over, and the quiet night shift matches the example"
+    },
+    "left": []
+   },
+   "c1-40": {
+    "changed": {
+     "0.4": "Point 3 was vague; now it clearly asks for hope about the future"
+    },
+    "left": []
+   },
+   "c2-01": {
+    "changed": {
+     "0.1": "Point 2 didn't say whose mistake to correct"
+    },
+    "left": []
+   },
+   "c1-39": {
+    "changed": {
+     "0.1": "First two points asked for almost the same thing; made them distinct",
+     "0.4": "Too similar to task 0 (meeting, off-topic interruption), and the learner's own view was missing; new situation with a friend"
+    },
+    "left": []
+   },
+   "c2-02": {
+    "changed": {
+     "0.1": "\"would do me fine\" sounds British; now \"would be perfect\"",
+     "0.2": "\"straight exchange\" is not usual in North America; now \"an exchange\""
+    },
+    "left": []
+   },
+   "c2-04": {
+    "changed": {
+     "0.2": "ex now uses 'he goes' for the clerk's words; removed the repetitive 'Seriously? You can't be serious'"
+    },
+    "left": []
+   },
+   "c2-03": {
+    "changed": {
+     "0.0": "third point was vague; now clearly asks for a question",
+     "0.1": "third point now asks how the friendship started, which fits the phrase",
+     "0.4": "q was too long; shortened the situation"
+    },
+    "left": []
+   },
+   "c2-07": {
+    "changed": {
+     "0.3": "q was too long; shortened it and kept every fact the answer needs"
+    },
+    "left": []
+   },
+   "c2-05": {
+    "changed": {
+     "0.0": "\"She\" was unclear to the friend; now \"My coworker\"",
+     "0.1": "She already has the house, so \"getting the keys\" didn't fit",
+     "0.3": "A few days' pills wouldn't last the week; now \"enough to get by\""
+    },
+    "left": []
+   },
+   "c2-08": {
+    "changed": {
+     "0.4": "q was too long; shortened it and adjusted the start of ex to fit the new question"
+    },
+    "left": []
+   },
+   "c2-06": {
+    "changed": {
+     "0.2": "q was too long; shortened, same facts kept",
+     "0.3": "q was too long; shortened, same facts kept"
+    },
+    "left": []
+   },
+   "c2-09": {
+    "changed": {
+     "0.3": "q too long; one baker bringing both bakers' cakes was confusing, so ex adjusted to match",
+     "0.4": "q too long; shortened, same situation"
+    },
+    "left": []
+   },
+   "c2-11": {
+    "changed": {
+     "0.1": "q was too long; shortened the message and setup, kept all needed facts"
+    },
+    "left": []
+   },
+   "c2-13": {
+    "changed": {
+     "0.1": "ex filed a complaint the manager already had; also removed a claim that clashed with the two notes",
+     "0.4": "q was too long; shortened, same situation"
+    },
+    "left": []
+   },
+   "c2-10": {
+    "changed": {
+     "0.3": "Only one person drafts, so 'fix each other's sentences' didn't make sense",
+     "0.4": "Ship image repeated the lesson story's boat metaphor and other tasks; new airport image, 'Starting tomorrow' is more natural"
+    },
+    "left": []
+   },
+   "c2-12": {
+    "changed": {
+     "0.1": "ex: the suggested fix now includes a break, which was the main criticism",
+     "0.2": "ex: 'it' in 'I'm not sure it quite holds together' had no clear reference; now it means her plan",
+     "0.4": "ex: removed a reference to 'nice things I said', which appear nowhere in the situation"
+    },
+    "left": []
+   },
+   "c2-15": {
+    "changed": {},
+    "left": []
+   },
+   "c2-14": {
+    "changed": {
+     "0.1": "\"worried\" was the wrong feeling; the text would sound \"annoyed\"",
+     "0.2": "third point was awkward and vague (\"one favor from now on\")",
+     "0.4": "\"ex\" implied repeated back excuses, which the situation doesn't say"
+    },
+    "left": []
+   },
+   "c2-16": {
+    "changed": {
+     "0.0": "\"staff are\" changed to North American \"staff is\"",
+     "0.1": "Clerk's words now supply photo words to pun on; point 3 was unclear",
+     "0.2": "Point 2 now leads naturally to the second phrase",
+     "0.5": "Not returned: only 5 lessons and 5 tasks were provided"
+    },
+    "left": []
+   },
+   "c2-21": {
+    "changed": {
+     "0.3": "q was too long; shortened it and kept the facts needed"
+    },
+    "left": []
+   },
+   "c2-19": {
+    "changed": {
+     "0.1": "\"Go on\" changed to the more North American \"Go ahead\"",
+     "0.3": "Unclear \"the end of the company\" and \"that place\" fixed; \"worrying months\" made more natural",
+     "0.4": "Repeating the pool joke he disliked was tactless; the joke is now on the speaker"
+    },
+    "left": []
+   },
+   "c2-18": {
+    "changed": {
+     "0.1": "\"but\" after the ironic boast weakened the joke; replaced with a semicolon",
+     "0.3": "\"your appointment\" should be \"my appointment\"; \"under tomorrow\" made clearer"
+    },
+    "left": []
+   },
+   "c2-17": {
+    "changed": {
+     "0.0": "A late-running meeting is a bad time for a story, so now they're waiting to start; last sentence of ex now stays in the historic present",
+     "0.5": "No sixth lesson or task was supplied, so only 5 are returned"
+    },
+    "left": []
+   },
+   "c2-22": {
+    "changed": {
+     "0.2": "Point 2 was neutral, so a learner could criticize the shot and never need the phrase; now it asks for a defense",
+     "0.3": "Too close to task 1 (someone disliked a film, urge a second try); the stylist now asks if it's worth watching, with point 3 and the example adjusted"
+    },
+    "left": []
+   },
+   "c2-24": {
+    "changed": {
+     "0.1": "q too long; cut the picnic detail and tightened the situation",
+     "0.4": "q too long; merged the facts into fewer sentences and added a direct question"
+    },
+    "left": []
+   },
+   "c2-23": {
+    "changed": {
+     "0.0": "First point was awkward; friend has just started the show, so watching the finale made no sense; \"Mind you\" sounded British",
+     "0.4": "Made clear what \"that's a stretch\" refers to"
+    },
+    "left": []
+   },
+   "c2-25": {
+    "changed": {
+     "0.2": "Situation gave no reason for point 2, so added one and matched ex; voicemail suits a spoken reply"
+    },
+    "left": []
+   },
+   "c2-26": {
+    "changed": {
+     "0.2": "q was too long; cut to three shorter sentences, same facts"
+    },
+    "left": []
+   },
+   "c2-27": {
+    "changed": {
+     "0.3": "q was too long; shortened to three sentences, same facts kept"
+    },
+    "left": []
+   },
+   "c2-31": {
+    "changed": {},
+    "left": []
+   },
+   "c2-30": {
+    "changed": {
+     "0.1": "Point 2 now leads to a second disagreement, so both phrases come naturally",
+     "0.4": "Trainer's message sounded unnatural; leaving a message makes it clearly one answer in one go"
+    },
+    "left": []
+   },
+   "c2-28": {
+    "changed": {
+     "0.0": "\"because\" didn't follow logically; now states how credit and gift cards differ"
+    },
+    "left": []
+   },
+   "c2-29": {
+    "changed": {
+     "0.1": "\"at which point\" now follows a clear moment in the process",
+     "0.2": "fixed awkward grammar in point 2; removed a sleep detail not given in the message"
+    },
+    "left": []
+   },
+   "c2-34": {
+    "changed": {
+     "0.0": "\"keen on\" sounds British; now \"excited about\"",
+     "0.2": "removed the dots; friend's words are now a complete sentence"
+    },
+    "left": []
+   },
+   "c2-33": {
+    "changed": {
+     "0.2": "Good service was not given in the situation; added it, and made \"staff has\" North American",
+     "0.4": "Answer switched from the boss to the team; now all spoken to the boss"
+    },
+    "left": []
+   },
+   "c2-32": {
+    "changed": {
+     "0.1": "Point 2 sounded like it needed training knowledge; now it asks for a view and leads to the phrase",
+     "0.2": "Point 3 asked for one rule, but the example gives two suggestions",
+     "0.3": "Point 3 was vague and now prompts a comparison; fixed unclear 'some of them' in the example",
+     "0.4": "The trainer's claim was not believable; made it realistic and matched the example to it"
+    },
+    "left": []
+   },
+   "c2-35": {
+    "changed": {
+     "0.4": "q was too long; shortened it and moved the learner's relaxed view of time into point 2"
+    },
+    "left": []
+   },
+   "c2-36": {
+    "changed": {
+     "0.1": "third point was over 9 words, so shortened"
+    },
+    "left": []
+   },
+   "c2-37": {
+    "changed": {
+     "0.0": "First point was awkward and hard to follow; reworded clearly"
+    },
+    "left": []
+   },
+   "c2-39": {
+    "changed": {
+     "0.0": "q too long; cut extra details and shortened the question",
+     "0.3": "q too long; shortened the setup and the voicemail",
+     "0.4": "q too long; shortened the setup and the receptionist's words"
+    },
+    "left": []
+   },
+   "c2-40": {
+    "changed": {
+     "0.0": "made clear the offer was already made; third point was vague",
+     "0.1": "shortened q; adjusted ex to match it and sound more natural"
+    },
+    "left": []
+   },
+   "c2-38": {
+    "changed": {
+     "0.0": "\"Coach your team\" was unclear; now it says he or she would teach basic Spanish",
+     "0.1": "Too similar to lesson 2 (both party planning with food, music, guests); new family situation",
+     "0.4": "\"Keen\" sounds British; changed to \"excited\""
+    },
+    "left": []
+   }
+  }
+ },
+ "errors": [],
+ "usd": 25.292,
+ "el_chars": 0,
+ "updated": 1798750297.8959394,
+ "finished": 1798750297.8959315
+}

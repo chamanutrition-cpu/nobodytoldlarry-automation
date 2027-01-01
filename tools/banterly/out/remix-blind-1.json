@@ -1,0 +1,23 @@
+{
+ "run": "remix-blind-1",
+ "request": {
+  "run": "remix-blind-1",
+  "steps": [
+   "blind"
+  ],
+  "max_usd": 8,
+  "batch_ids": {
+   "blind": "msgbatch_01N5tPFxGP5ZYbkPqMbL8YW2"
+  }
+ },
+ "started": 1798175362.412395,
+ "steps": {
+  "batches": {
+   "blind": "msgbatch_01N5tPFxGP5ZYbkPqMbL8YW2"
+  }
+ },
+ "errors": [],
+ "usd": 0.0,
+ "el_chars": 0,
+ "updated": 1798175364.1877747
+}

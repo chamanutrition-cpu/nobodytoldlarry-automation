@@ -1,0 +1,22 @@
+name: banterly-report-fix
+on:
+  issues:
+    types: [opened]
+permissions: {contents: write, pull-requests: write, issues: write}
+concurrency: {group: banterly-report-fix, cancel-in-progress: false}
+jobs:
+  fix:
+    # only reports opened by the repo owner (spam-safe on a public repo)
+    if: startsWith(github.event.issue.title, '[App report]') && github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install anthropic playwright && python -m playwright install --with-deps chromium
+      - run: python tools/banterly/fix_report.py
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}

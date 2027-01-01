@@ -1,0 +1,26 @@
+[
+ {
+  "id": "conv_1101mb6g1qmxfs08w4mmwkkrswsh",
+  "title": "English Class Role-Play",
+  "dur": 118,
+  "issues": []
+ },
+ {
+  "id": "conv_7201mb6g0ma7eazb125hdwmafpem",
+  "title": "First Class Role-play",
+  "dur": 17,
+  "issues": [
+   [
+    "medium",
+    "very short call",
+    "17s with 2 learner turn(s): learner may have given up"
+   ]
+  ]
+ },
+ {
+  "id": "conv_4201mb6fvt7ve91876nfnx7xvaj3",
+  "title": "First English Class Role-play",
+  "dur": 94,
+  "issues": []
+ }
+]

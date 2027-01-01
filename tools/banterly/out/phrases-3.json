@@ -1,0 +1,25 @@
+{
+ "run": "phrases-3",
+ "request": {
+  "run": "phrases-3",
+  "steps": [
+   "phrases"
+  ],
+  "ids": [
+   "a1-16",
+   "a2-06"
+  ]
+ },
+ "started": 1798246760.4452903,
+ "steps": {
+  "phrases": {
+   "a1-16": 1,
+   "a2-06": 1
+  }
+ },
+ "errors": [],
+ "usd": 0.0,
+ "el_chars": 56,
+ "updated": 1798246761.0048192,
+ "finished": 1798246761.0048103
+}

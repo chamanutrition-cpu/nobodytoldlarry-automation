@@ -1,0 +1,55 @@
+{
+ "run": "a1-1",
+ "request": {
+  "run": "a1-1",
+  "steps": [
+   "map",
+   "units"
+  ],
+  "levels": [
+   "A1"
+  ],
+  "all_levels": [
+   "A1"
+  ],
+  "parallel": 5,
+  "audio_after": true,
+  "checkpoint": true,
+  "max_minutes": 240,
+  "tts_model": "eleven_v4_turbo",
+  "tts_parallel": 6
+ },
+ "started": 1797428838.68284,
+ "steps": {
+  "map": [
+   "A1"
+  ],
+  "units": {
+   "a1-02": "ok audio 159",
+   "a1-03": "ok audio 156",
+   "a1-04": "ok audio 150",
+   "a1-01": "ok audio 165",
+   "a1-05": "ok audio 166",
+   "a1-06": "ok audio 160",
+   "a1-08": "ok audio 159",
+   "a1-09": "ok audio 159",
+   "a1-10": "ok audio 157",
+   "a1-07": "ok audio 162",
+   "a1-11": "ok audio 158",
+   "a1-13": "ok audio 158",
+   "a1-12": "ok audio 160",
+   "a1-15": "ok audio 159",
+   "a1-14": "ok audio 163",
+   "a1-16": "ok audio 154",
+   "a1-18": "ok audio 168",
+   "a1-17": "ok audio 164",
+   "a1-20": "ok audio 162",
+   "a1-19": "ok audio 159"
+  }
+ },
+ "errors": [],
+ "usd": 17.836,
+ "el_chars": 102350,
+ "updated": 1797430393.8779573,
+ "finished": 1797430393.877948
+}

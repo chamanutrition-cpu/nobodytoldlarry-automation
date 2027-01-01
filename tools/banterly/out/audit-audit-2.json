@@ -1,0 +1,1587 @@
+{
+ "run": "audit-2",
+ "usd": 5.047636000000001,
+ "errors": [],
+ "parts": {
+  "market": {
+   "summary": "Banterly is aimed at the right gap: adults at A2-B1 who can read English but freeze when they have to speak. But the gap is filling fast. Speak already markets to people who freeze, and Duolingo launched Video Call with Falstaff, a call it describes as made for learners who freeze. Duolingo is also ending Max and giving unlimited Video Call to all Super subscribers after cutting the cost of a call from about $0.30 to under $0.01. That means AI voice calls alone will not win customers, and Banterly's ElevenLabs agent costs about $0.08 per minute before model costs. Compared with what users now expect, Banterly lacks pronunciation scoring, a feedback report after each call, review of phrases from calls, a placement test, and a voice coach that waits for learners who need time to think. No source code was provided, so every issue below names a screen or step and uses market evidence instead of code snippets.",
+   "scores": {
+    "feature_parity": {
+     "score": 5,
+     "why": "Banterly matches Speak's learn-drill-talk lesson shape, but it is missing pronunciation scoring, feedback after calls, spaced review of call phrases and a placement test, which Speak, ELSA and Busuu already ship."
+    },
+    "differentiation": {
+     "score": 5,
+     "why": "The humour, dating and small-talk modes and the no-guilt streaks are unusual, but the 'for people who freeze' message is already used by Speak and Duolingo, so Banterly needs something it can measure and prove."
+    },
+    "pricing_position": {
+     "score": 3,
+     "why": "No price exists yet, and live calls cost about $0.08 per minute plus the language model, while Duolingo now bundles unlimited calls into Super at under a cent per call, so a low price is not yet affordable."
+    }
+   },
+   "strengths": [
+    "Every lesson includes speaking and builds up to a live role-play. That copies the approach reviewers like most in Speak, which never drops learners into open conversation before they can form sentences.",
+    "The healthy-streak rule is a real selling point. Duolingo's energy system drains energy even on perfect lessons, and one analysis linked 45% of negative Play Store sentiment to it.",
+    "Banty is voice-only. Praktika has no voice-only mode, and some of its users call the avatars creepy, so this is a clear contrast to advertise.",
+    "Topics like humour, dating and workplace small talk are adult social speaking that course apps (Babbel, Busuu, Duolingo) do not teach, and they match the target learner's real fear.",
+    "The 'You can now...' statements after each lesson give a sense of progress tied to real tasks, while reviewers fault Duolingo streaks for rewarding minimum effort."
+   ],
+   "issues": [
+    {
+     "id": "C1",
+     "priority": "P0",
+     "area": "differentiation",
+     "where": "Talk tab > mode picker > 'Dating conversations' and 'Humour' modes; ElevenLabs agent system prompt and agent settings",
+     "problem": "An open-ended AI voice in dating and humour modes, with no age check, no content limits and no way to report a reply, risks store rejection or an 18+ age rating. It is also a safety risk if a minor installs the app.",
+     "fix": "Add an 18+ check before dating mode opens. Write firm content rules into the agent prompt (no sexual content, no harassment, respond to self-harm safely) and add a moderation check on transcripts. Add a 'Report this reply' button on the call screen and a transcript log on the server. Answer the App Store and Play Store age-rating questions about AI chat honestly. Launch dating mode as 'first-date small talk' with tight boundaries.",
+     "effort": "M",
+     "evidence": "No code supplied; the risk comes from the mode list in the product brief."
+    },
+    {
+     "id": "C2",
+     "priority": "P0",
+     "area": "feature_parity",
+     "where": "Lesson step 'Say it aloud' (speech recognition) in every lesson; same step inside the Capacitor wrapper",
+     "problem": "If the speaking step uses the browser's built-in speech recognition, it does not work in Firefox and is unreliable in installed iOS web apps and in Capacitor's iOS view. A learner could get stuck on a step that is required in every lesson.",
+     "fix": "Check whether speech recognition exists before showing the step. When it does not, show a 'Tap if you said it' self-check and replay the model audio so the lesson continues. In the native wrapper, switch to a native speech plugin or server-side transcription. Run a QA test on iOS Safari (installed), Android Chrome and Firefox.",
+     "effort": "M",
+     "evidence": "No code supplied; please confirm which speech recognition API the step uses."
+    },
+    {
+     "id": "C3",
+     "priority": "P1",
+     "area": "differentiation",
+     "where": "Talk tab > live call screen (ElevenLabs agent turn-taking and silence settings)",
+     "problem": "Learners who freeze need time to think. Praktika users complain the app does not give them enough time to finish sentences, and Banterly's target learners will pause even longer. Default voice-agent settings cut in quickly.",
+     "fix": "Make the agent wait about 3-4 seconds of silence before replying, and longer in a 'slow mode'. Show a 'Banty is waiting...' indicator. Add a 'Help me say it' button that suggests 2 starter phrases, and an optional push-to-talk mode. Log how often learners use these helps; this feeds C11.",
+     "effort": "M",
+     "evidence": "Market evidence: Praktika user review on Trustpilot (see competitors)."
+    },
+    {
+     "id": "C4",
+     "priority": "P1",
+     "area": "feature_parity",
+     "where": "End of a Talk call and end of the live role-play step in lessons (no summary screen exists)",
+     "problem": "Busuu Conversations gives a detailed breakdown after each chat, and Speak rewrites the learner's turn after they speak. Praktika's 1-star reviews complain that mistakes go uncorrected. Without a report, a call feels like chatting, not learning.",
+     "fix": "After each call, show a screen with the 3 best sentences the learner said, 3 corrections (what you said vs. a more natural way), 1 new phrase to steal, and talk-time stats. Generate it from the transcript with one model call. Add a 'Save to Review' button for each correction.",
+     "effort": "M",
+     "evidence": "Market evidence: Busuu Conversations and Speak's rewrite after each turn."
+    },
+    {
+     "id": "C5",
+     "priority": "P1",
+     "area": "feature_parity",
+     "where": "Lesson step 'Say it aloud' and the 'Make it mine' step",
+     "problem": "ELSA scores each sound, Speak has a Pronunciation Coach, and Busuu Premium Plus adds pronunciation feedback. A simple pass/fail on recognised words tells a learner nothing about why they were misunderstood.",
+     "fix": "Add word-level pronunciation scoring through a pronunciation-assessment API (Azure or a comparable service, run on the server) to 'Say it aloud'. Highlight words in green, amber or red, and let the learner tap a word to hear it slowly. Keep phoneme-level detail for a later release.",
+     "effort": "M",
+     "evidence": "Market evidence: ELSA green/yellow/red sound marking."
+    },
+    {
+     "id": "C6",
+     "priority": "P1",
+     "area": "feature_parity",
+     "where": "Review tab and the lesson 'Review' step",
+     "problem": "Reviewers say Praktika's biggest gap is review: words from a great call are gone a week later. Babbel and Busuu now schedule review with spaced repetition. If Banterly's Review tab only re-runs lesson items, it repeats Praktika's weakness.",
+     "fix": "Store each phrase card with an easiness score, interval and due date, using a standard spaced-repetition schedule. Fill the Review tab from lesson phrases and from corrections saved in call reports (C4). Make review mostly spoken: show the prompt, the learner says the phrase, the app checks it. Show the number of cards due on the Review tab.",
+     "effort": "M",
+     "evidence": "Market evidence: Praktika review (getslova) and Babbel's spaced-repetition review."
+    },
+    {
+     "id": "C7",
+     "priority": "P1",
+     "area": "feature_parity",
+     "where": "Onboarding, before the first Learn path screen",
+     "problem": "The course covers A2 to C2 but has no placement test, so a B1 learner starts at A2 and gets bored, which is the churn risk in Speak's 'too easy, then repetitive' reviews.",
+     "fix": "Add a 3-minute spoken placement: 3 prompts of rising difficulty, scored on speaking speed, vocabulary range and grammar by one model call. Start the learner at the matching unit, unlock earlier units as optional, and add a 'Too easy? Jump ahead' checkpoint test on each unit.",
+     "effort": "M",
+     "evidence": "No code supplied; based on the course structure in the brief."
+    },
+    {
+     "id": "C8",
+     "priority": "P1",
+     "area": "differentiation",
+     "where": "Lesson template (the 9 step types: listening, noticing, say aloud, choose reply, fix/build, review, role-play read, live role-play, make it mine)",
+     "problem": "Nine step types in a 5-8 minute lesson leaves under a minute per step. A live role-play alone needs 2-3 minutes, so lessons will run over and break the 5-8 minute rule in the design plan. A live call in every lesson also multiplies voice costs.",
+     "fix": "Make each lesson 5-6 steps that rotate by lesson number. Lessons 1-2 focus on noticing and drills, lesson 3 adds a live role-play, lesson 4 focuses on building sentences, and lesson 5 plus the checkpoint end with a live role-play. Time lessons in testing and keep 90% under 8 minutes.",
+     "effort": "S",
+     "evidence": "No code supplied; the step list comes from the product brief."
+    },
+    {
+     "id": "C9",
+     "priority": "P1",
+     "area": "pricing_position",
+     "where": "Talk tab and the live role-play step (ElevenLabs agent for every live turn)",
+     "problem": "ElevenLabs Agents costs $0.08 per minute plus the language model, about $0.10-0.15 per minute in total. A learner doing 10 minutes a day costs about $30-45 a month, while Speak sells a year for $83.99 and Duolingo now includes unlimited calls in Super. Banterly cannot sell at a competitive price on this setup.",
+     "fix": "Split the voice setup. Use cached ElevenLabs audio for scripted lesson lines and Banty's set phrases. Run live calls on a cheaper real-time setup, aiming for $0.02 or less per minute, and keep ElevenLabs for premium voices. Track cost per active user per day from day one and set a target such as voice cost under 25% of net revenue per user.",
+     "effort": "L",
+     "evidence": "Market evidence: ElevenLabs Agents at $0.08/min; Duolingo at under $0.01 per call."
+    },
+    {
+     "id": "C10",
+     "priority": "P1",
+     "area": "differentiation",
+     "where": "Learn tab > level selector (A2-C2)",
+     "problem": "Covering C2 at launch spreads content thin. Speak is already criticised for getting repetitive past intermediate, and the target users are A2-B1. Thin C1/C2 units will hurt reviews more than leaving them out.",
+     "fix": "Launch with A2-B2 done in depth, with at least 8 units per level, and mark C1/C2 as 'coming soon'. Spend the saved effort on more B1-B2 scenarios: workplace, healthcare appointments, landlords, social small talk.",
+     "effort": "S",
+     "evidence": "No code supplied; based on the course scope in the brief."
+    },
+    {
+     "id": "C11",
+     "priority": "P1",
+     "area": "differentiation",
+     "where": "Me tab (progress) and the call report from C4",
+     "problem": "No competitor measures the 'freezing' it claims to fix. Duolingo counts XP, ELSA predicts exam scores and Speak counts lessons. Without a number that shows less freezing, Banterly's message is just a slogan.",
+     "fix": "Build a 'Freeze meter' from call transcripts: longest pause, number of pauses over 3 seconds, average words per turn, speaking speed and share of talk time. Show the trend each week on the Me tab ('Your longest pause dropped from 7s to 3s') and add a shareable card. Use it as the main App Store screenshot.",
+     "effort": "M",
+     "evidence": "No code supplied; this is a proposed differentiator."
+    },
+    {
+     "id": "C12",
+     "priority": "P2",
+     "area": "differentiation",
+     "where": "Me tab > settings > Banty voice",
+     "problem": "Reviewers criticise Speak for teaching English with an American accent only, while ELSA offers several accents. Banterly's Canadian base is an advantage it is not using.",
+     "fix": "Offer 3 Banty voices (Canadian/US, British, Australian) through ElevenLabs voice IDs. Add 'Life in Canada' units for newcomers (banking, landlord, doctor, job interview) and a CELPIP/IELTS speaking practice mode later.",
+     "effort": "S",
+     "evidence": "Market evidence: Speak accent criticism (litmustools, speakshark)."
+    },
+    {
+     "id": "C13",
+     "priority": "P2",
+     "area": "differentiation",
+     "where": "Me tab streak module and reminder settings",
+     "problem": "Saying the streaks are 'healthy' is not a feature unless the rules are different. Without reminders and a gentler streak model, retention will lag Duolingo, whose streak keeps many users opening the app every day.",
+     "fix": "Use a weekly goal instead of a daily streak (e.g. 3 speaking days a week) and add automatic rest days. Offer a reminder at a time the learner chooses, plus one supportive message after 3 inactive days and nothing after that. Never use guilt wording and never charge to repair a streak.",
+     "effort": "S",
+     "evidence": "Market evidence: Duolingo energy and streak-anxiety backlash."
+    },
+    {
+     "id": "C14",
+     "priority": "P2",
+     "area": "pricing_position",
+     "where": "Call report screen (C4) and Me tab",
+     "problem": "Learners compare AI apps with Cambly and other human tutors on price per hour, and Busuu's selling point is human corrections. Banterly gives learners no way to bring their AI practice to a human teacher.",
+     "fix": "Add 'Share report' (PDF or a link) so learners can send a call transcript and corrections to a tutor or teacher. Later, test a partner offer with a tutoring marketplace for B2+ learners.",
+     "effort": "S",
+     "evidence": "Market evidence: Cambly plans start at $17/month and Busuu offers community corrections."
+    }
+   ],
+   "competitors": [
+    {
+     "name": "Duolingo",
+     "price": "Super about US$84-120/yr. Max stopped selling to new users in Nov 2026; unlimited Video Call is moving into Super for all subscribers by the end of 2026.",
+     "speaking": "Video Call with Lily, plus Falstaff, a gentler call for learners who freeze. Speech exercises inside lessons.",
+     "weak_spot": "Backlash over the energy system and streak anxiety. Independent reviews say Video Calls are short and have no pronunciation scoring."
+    },
+    {
+     "name": "Speak",
+     "price": "US$17.99/mo or $83.99/yr (Premium); $39.99/mo or $164.99/yr (Premium Plus). Canada roughly CAD 19.99/mo or CAD 119.99/yr. 7-day trial.",
+     "speaking": "Learn-drill-apply method, AI role-plays and free talk, Speak Tutor, and a Pronunciation Coach for English.",
+     "weak_spot": "No real free plan, a confusing split between tiers, American accent only, and lessons that get repetitive past intermediate."
+    },
+    {
+     "name": "Praktika",
+     "price": "About US$9.99/mo Premium; small free tier.",
+     "speaking": "Animated avatar tutors for role-play and free talk in 14 languages.",
+     "weak_spot": "Billing complaints (trial conversions, charges after cancelling, refunds), unreliable speech recognition, cutting learners off mid-sentence, and almost no word review."
+    },
+    {
+     "name": "ELSA Speak",
+     "price": "US web Pro $89.99/yr, Premium $99.99/yr; US App Store $19.99/mo. Canada App Store about CAD 14.49/mo, CAD 185.99/yr Premium.",
+     "speaking": "Scores individual sounds, stress and intonation; AI role-plays; free speech analyser.",
+     "weak_spot": "A strong pronunciation coach but a limited general course; pricing is unclear and differs by store and channel."
+    },
+    {
+     "name": "Babbel",
+     "price": "US$17.95/mo, $107.40/yr, lifetime $299.99 ($199 on sale). Canada App Store CAD 23.99/mo.",
+     "speaking": "Speech recognition drills plus Babbel Speak, an AI conversation partner.",
+     "weak_spot": "Reviewers say it is less focused on conversation than competitors."
+    },
+    {
+     "name": "Busuu",
+     "price": "Free tier with full courses; Premium Plus about US$87.90/yr for AI features.",
+     "speaking": "AI Conversations with a breakdown after each chat, plus native-speaker community corrections.",
+     "weak_spot": "AI and pronunciation features are limited to Premium Plus and to some languages, levels and devices."
+    },
+    {
+     "name": "Memrise",
+     "price": "Free plan with limits; PRO about US$62/yr (one 2026 price check).",
+     "speaking": "MemBot AI conversations and native-speaker video clips; one free speaking session a day.",
+     "weak_spot": "Reviewers say its AI conversation feels lightweight next to Speak."
+    },
+    {
+     "name": "Cambly",
+     "price": "Small Groups $17/mo, Private+ $39/mo, Pro $56/mo; $1 trial lesson.",
+     "speaking": "Live human tutors, available on demand, with recorded lessons.",
+     "weak_spot": "Unused group minutes expire weekly and tutor quality varies; costs far more per month than an AI app."
+    }
+   ],
+   "positioning": "Recommended position: 'The speaking app that proves you are freezing less.' Aim at intermediate adults (A2-B2), especially newcomers to Canada and the US, practising real social and work conversations (small talk, humour, dating, interviews). Make the measurable Freeze meter (C11), a voice coach that waits for you (C3), a choice of accents (C12) and honest billing the core message. Suggested price to test: about CAD 12.99/mo or CAD 79.99/yr, below Speak at about CAD 119.99/yr and ELSA at CAD 185.99/yr. A free tier would include lesson 1 of every unit and a few live minutes a day. This only works after the voice-cost fix in C9.",
+   "launch_checklist": [
+    "Already planned: user accounts and cloud sync",
+    "Already planned: privacy policy, consent and data deletion (also state that voice recordings go to ElevenLabs and any speech-recognition provider)",
+    "Already planned: price, free tier and in-app purchases (show the price before onboarding, send a reminder 48h before a trial ends, add a one-tap cancel link; Praktika's billing complaints show the reputational cost of getting this wrong)",
+    "Already planned: server that issues short-lived voice-call tokens and enforces minute limits",
+    "Already planned: native iOS/Android wrapper with Capacitor (native speech recognition and push notifications)",
+    "C1: age check and content safety for dating and humour modes before store submission",
+    "C2: speech recognition fallback tested on iOS, Android and Firefox",
+    "C9: voice cost per user measured and under target before setting the price",
+    "C3, C4, C6, C7: patient turn-taking, call report, spaced-repetition review and spoken placement test as the minimum launch feature set"
+   ]
+  },
+  "design": {
+   "summary": "Banterly has a clear promise and warm illustrations, and its lesson flow (gist, noticing, say it, feedback, can-do) shows more learning design than most new apps. It is not launch-ready. The screens contradict each other: 5-minute promise vs 7-minute lessons vs a 30 XP goal, 'Work & Business' vs 'Work Life', and '0 of 8 steps' vs '0/5'. Several core moments break the 'one clear next step' rule: the wrong-answer sheet's only button looks disabled, the 'You can now' line is hidden behind Continue, and the Talk card advertises a locked mission but its button starts a different chat. The live call, the feature that should beat Duolingo and match Speak/Praktika, is currently a truncated header and a blank white screen with no goal, mic state or scenario. The biggest technical launch risk is speech recognition inside the planned iOS wrapper.",
+   "scores": {
+    "first_impression": {
+     "score": 7,
+     "why": "01-onboarding-welcome has a strong headline, a clear audience line and an attractive hero, but the name field is the only interaction and nothing previews speaking with Banty."
+    },
+    "onboarding": {
+     "score": 5,
+     "why": "02 and 03 have no progress indicator, no back button, no placement test, no skip and no reminder or notification step, so the habit 'promise' has no mechanism behind it."
+    },
+    "lesson_ux": {
+     "score": 6,
+     "why": "The sequence in 06-10 is pedagogically sound, but showing the transcript before listening, the scroll cut-offs and a manual Check on a speaking step weaken it compared with Duolingo and Busuu."
+    },
+    "feedback_and_delight": {
+     "score": 5,
+     "why": "'Perfect!' after a wrong first try, a disabled-looking retry button, no 'why' explanation and a clipped can-do line undercut otherwise friendly feedback."
+    },
+    "progress_and_motivation": {
+     "score": 5,
+     "why": "Home and Me show too many overlapping counters (XP, %, days, steps, minutes, hours), and '0.0 of 200 hours' is discouraging on day one."
+    },
+    "talk_experience": {
+     "score": 4,
+     "why": "12-talk misdirects the main CTA, and 13-call gives a frozen speaker no goal, no visible listening state and truncated status text, well below Speak and Praktika."
+    },
+    "visual_consistency": {
+     "score": 5,
+     "why": "Brand coral and Nunito are applied well, but realistic emoji, 3D icons, outline icons and flat-mascot art are mixed, and titles and chips repeat on every tab."
+    }
+   },
+   "strengths": [
+    "01-onboarding-welcome: the headline 'Speak English like you live here.' and the subline name the target user (stuck A2-B1) more precisely than Duolingo's generic onboarding.",
+    "03-onboarding-step4: the implementation-intention habit prompt ('If it's... then I do 5 minutes') is evidence-based and more thoughtful than a plain daily-goal picker.",
+    "09-lesson-q2-notice: highlighting 'follow up' inside the dialogue before asking its meaning is real noticing pedagogy that Busuu and Babbel do less well.",
+    "10-lesson-say: 'Can't speak right now? Do it at the end' is a respectful, non-blocking alternative to Duolingo's 'disable speaking for 15 minutes'.",
+    "11-lesson-complete: a 'You can now...' can-do statement plus a non-guilt streak pill is the right reward framing for adults.",
+    "05-home-full: 'Already know these phrases? Take a 3-minute test and skip to the Banty calls' respects learners who are under-placed.",
+    "13-call: 'Help me answer' is the right safety net for learners who freeze, and it sits in the thumb zone.",
+    "Brand coral #FF6B4A, Nunito and the rounded-card language are applied consistently on CTAs across 04, 06, 11 and 12."
+   ],
+   "issues": [
+    {
+     "id": "X1",
+     "priority": "P0",
+     "area": "lesson_ux",
+     "where": "10-lesson-say (speech recognition), 13-call (mic) - native wrapper path",
+     "problem": "The 'Say it out loud' step appears to rely on the browser's Web Speech API. In an iOS WKWebView (what Capacitor uses), webkitSpeechRecognition is not reliably available, so the core speaking step can silently fail after wrapping. Missing NSMicrophoneUsageDescription or NSSpeechRecognitionUsageDescription strings cause a crash or store rejection. On Android, Chrome's engine sends audio to Google, which must be disclosed.",
+     "fix": "Abstract recognition behind one interface. In the native build use @capacitor-community/speech-recognition, or stream audio to a server-side ASR or pronunciation API (Azure Pronunciation Assessment, Speechace). Add both iOS usage strings with user-facing reasons. Feature-detect at runtime and fall back to 'Do it at the end' with a visible explanation instead of failing silently. Test on a real iPhone inside the wrapper before any other polish.",
+     "effort": "M",
+     "evidence": "10-lesson-say: 'Tap the mic and say the sentence.'"
+    },
+    {
+     "id": "X2",
+     "priority": "P1",
+     "area": "feedback_and_delight",
+     "where": "07-lesson-wrong-feedback, bottom sheet",
+     "problem": "After a wrong answer the only button, 'Pick another answer', is rendered as a faded, disabled pink bar with white text that fails contrast. It looks broken, and the learner must guess to scroll up and tap an option. The feedback also never explains why the answer is wrong.",
+     "fix": "Do not render the action as a disabled primary button. Either dismiss the sheet on any option tap and re-enable Check, or make the sheet text-only with a 'Try again' outline button that closes it. Add a one-line hint tied to the transcript, e.g. 'Maya says: Can you send it by Wednesday?', and auto-scroll to the key line.",
+     "effort": "S",
+     "evidence": "07-lesson-wrong-feedback: 'Pick another answer' (disabled style)"
+    },
+    {
+     "id": "X3",
+     "priority": "P1",
+     "area": "feedback_and_delight",
+     "where": "08-lesson-right-feedback",
+     "problem": "The learner answered wrong first ('A new job' is still red), yet the sheet says 'Perfect!'. This is dishonest praise that adults notice, and it hides a weak item from the spaced-review system.",
+     "fix": "Use tiered copy: 'Perfect!' only on a first-try correct answer, otherwise 'Got it on the second try'. Log second-try items as 'missed' so they enter Review > Fixes. Add a short 'why' line under the title quoting the evidence sentence.",
+     "effort": "S",
+     "evidence": "08-lesson-right-feedback: 'Perfect!' with 'A new job' still marked red"
+    },
+    {
+     "id": "X4",
+     "priority": "P1",
+     "area": "lesson_ux",
+     "where": "06-lesson-q1-gist, 'Show the text' button",
+     "problem": "The transcript button sits directly under the Play button and is active before the audio has played, so the 'listening for gist' question becomes a reading question. Answer options are also answerable without listening. Duolingo and Busuu lock text until at least one listen.",
+     "fix": "Disable 'Show the text' until the clip has played once, or show it only after a wrong answer. Add a 'Slow' (0.75x) replay button next to Play. Once text is visible, toggle the label to 'Hide the text' (it still reads 'Show the text' in 07 and 08 while text is shown).",
+     "effort": "S",
+     "evidence": "06-lesson-q1-gist: 'Show the text' shown before playback"
+    },
+    {
+     "id": "X5",
+     "priority": "P1",
+     "area": "feedback_and_delight",
+     "where": "11-lesson-complete, 'You can now' card",
+     "problem": "The can-do statement, a core design rule and the most motivating line on the screen, is clipped under the fixed Continue button ('is late.' is cut off). Confetti pieces also render on top of the button.",
+     "fix": "Reorder so the can-do card sits directly under 'Lesson complete!' and above the XP/accuracy/time stats. Give the scroll container bottom padding of at least the button height plus the safe-area inset. Set the confetti z-index below the CTA or confine it to the hero area.",
+     "effort": "S",
+     "evidence": "11-lesson-complete: 'Follow up politely when something / is late.' clipped by Continue"
+    },
+    {
+     "id": "X6",
+     "priority": "P1",
+     "area": "progress_and_motivation",
+     "where": "11-lesson-complete TIME card vs 04-home-top 'about 7 min'",
+     "problem": "The lesson is advertised as 'about 7 min' but the summary shows 'TIME 0:25'. Either the timer measures something other than lesson duration, or the estimate is wrong. The summary also shows no speaking stat, even though speaking is the product's core.",
+     "fix": "Measure from lesson open to the summary, excluding time backgrounded via the visibilitychange event, and verify on a manual run. Base the home estimate on the median real duration from logs. Replace or add a stat card for 'Sentences spoken' or 'Seconds spoken', which also feeds the home '0 min spoken' chip.",
+     "effort": "S",
+     "evidence": "11-lesson-complete: 'TIME 0:25' vs 04-home-top 'about 7 min'"
+    },
+    {
+     "id": "X7",
+     "priority": "P1",
+     "area": "progress_and_motivation",
+     "where": "03-onboarding-step4 vs 04-home-top Daily goal vs 11-lesson-complete XP",
+     "problem": "Onboarding asks for a promise of '5 minutes'. Lessons take about 7 minutes. The daily goal is 30 XP, but a lesson awards +15 XP, so meeting the goal takes 2 lessons (about 14 min). The learner breaks their 'small promise' on day one.",
+     "fix": "Make one lesson equal one daily goal for new users: set the default goal to 15 XP, or to '1 lesson', and let users raise it in Me. Change the onboarding copy to '...then I do one short lesson (5-8 min)'.",
+     "effort": "S",
+     "evidence": "04-home-top: '0 / 30 XP today'; 11: '+15'"
+    },
+    {
+     "id": "X8",
+     "priority": "P1",
+     "area": "onboarding",
+     "where": "03-onboarding-step4 (after selection)",
+     "problem": "The habit promise has no follow-through. The flow never asks for a reminder time or notification permission, so the cue the user picked does nothing. Duolingo asks for notifications immediately after goal setting, and this is their top retention lever.",
+     "fix": "After a cue is chosen, show a priming screen: 'Want Banty to nudge you after your morning coffee?' with a suggested time derived from the cue (e.g. 08:00) and an editable time picker, then the OS permission prompt. Store the cue and time locally now and in the profile later. Add a 'Not now' option.",
+     "effort": "M",
+     "evidence": "03-onboarding-step4: '...then I do 5 minutes of Banterly'"
+    },
+    {
+     "id": "X9",
+     "priority": "P1",
+     "area": "onboarding",
+     "where": "02-onboarding-step2 'Where are you now?'",
+     "problem": "Placement is self-report only. There is no 'Not sure? Take a 2-minute check' option here, even though a 3-minute test exists on home and a level test in Me. There is also no option for learners below A2 (they will be over-placed and churn) and no C2 option, although the course includes C2.",
+     "fix": "Add a fifth card 'Not sure - find my level (2 min)' that runs the existing level test. Add 'I'm a beginner', which explains that A1 is coming and starts A2 Unit 1 with extra support. Optionally add C2, or rename C1 to 'C1+'.",
+     "effort": "M",
+     "evidence": "02-onboarding-step2: options A2, B1, B2, C1 only"
+    },
+    {
+     "id": "X10",
+     "priority": "P1",
+     "area": "onboarding",
+     "where": "02-onboarding-step2, 03-onboarding-step4 (header)",
+     "problem": "There is no step indicator and no back button. The screenshots are 'step2' and 'step4', so users go through at least 4 steps with no idea how many remain and cannot correct a mis-tapped level. Duolingo, Busuu and Speak all show a top progress bar with a back arrow.",
+     "fix": "Add a top bar with a back chevron and a segmented progress indicator (e.g. 4 segments, coral fill). Persist answers so going back keeps prior choices.",
+     "effort": "S",
+     "evidence": "02-onboarding-step2 / 03-onboarding-step4: no back or progress UI"
+    },
+    {
+     "id": "X11",
+     "priority": "P1",
+     "area": "progress_and_motivation",
+     "where": "04-home-top, 05-home-full, 16-all-levels (naming and counters)",
+     "problem": "Structure labels contradict each other. Unit 1 and Chapter 1 are both called 'Work & Business', but All levels calls Chapter 1 'Work Life'. The chapter header shows '0 of 8 steps done', while All levels shows the same chapter as '0/5'. A new user cannot tell what a unit, chapter or step is.",
+     "fix": "Pick one hierarchy and show it the same way everywhere. Give the unit its own title, e.g. 'Unit 1 · Follow up'. Name the chapter identically on every screen. Show 'Chapter 1: 0/5 units' in the path header and 'Unit 1: 0/8 steps' in the unit card. Generate all labels from one data source rather than hard-coded strings.",
+     "effort": "S",
+     "evidence": "05: 'Work & Business · 0 of 8 steps done'; 16: 'Chapter 1 · Work Life 0/5'"
+    },
+    {
+     "id": "X12",
+     "priority": "P1",
+     "area": "progress_and_motivation",
+     "where": "05-home-full 'Unit steps' card",
+     "problem": "Day-one users see 'Unit study time: 0 of 285 min' and 'B1 level: 0.0 of 200 hours' with an empty bar. This advertises how far away the goal is, which is demotivating for the anxious A2-B1 audience. Duolingo shows the next small win, not total hours.",
+     "fix": "Collapse the Unit steps card behind a 'See all unit steps' link. Replace the hours bar with a near-term goal, e.g. 'Finish 2 more lessons to unlock Maya's story'. Move the level-hours metric to Me, show it only after about 5 hours of practice, and phrase it as accumulation ('3.5 h of B1 practice').",
+     "effort": "S",
+     "evidence": "05-home-full: 'B1 level: 0.0 of 200 hours'"
+    },
+    {
+     "id": "X13",
+     "priority": "P1",
+     "area": "talk_experience",
+     "where": "12-talk 'TODAY'S CALL · UNIT 1' card",
+     "problem": "The card's headline is 'Mission: Friday check-in', which is locked, but its big CTA launches 'Quick daily chat', a different activity. The same chat is also the first tile below. Users tap expecting the mission and get something else.",
+     "fix": "When the mission is locked, title the card 'Warm-up: Quick daily chat (3 min)' and show the mission as a locked sub-row ('Mission unlocks after Maya's story - 2 steps left' with a mini progress bar). When it is unlocked, the CTA should start the mission. Remove 'Daily Chat' from the grid while it is the featured card.",
+     "effort": "S",
+     "evidence": "12-talk: 'Mission: Friday check-in' / button 'Quick daily chat'"
+    },
+    {
+     "id": "X14",
+     "priority": "P1",
+     "area": "talk_experience",
+     "where": "13-call, entire screen",
+     "problem": "The header truncates the two most important pieces of state ('Banty · D...', 'Your turn — ...'). The mic and speaker controls are emoji with no on/off state. Nothing shows that Banty is listening, and about 80% of the screen is white space. For learners who freeze, there is no scenario goal or starter phrase. Speak and Praktika show the task, a live waveform and suggested replies.",
+     "fix": "Move status out of the header into a large centre state area: Banty avatar, animated waveform, and a 'Listening... / Banty is speaking' label. Collapse the header to mode name, timer and End. Show a pinned goal chip ('Goal: tell Banty about your week · use follow up'). Render the user's live transcript as bubbles. Give the mic toggle visible muted/unmuted states with aria-labels.",
+     "effort": "M",
+     "evidence": "13-call: 'Banty · D...' and 'Your turn — ...' truncated"
+    },
+    {
+     "id": "X15",
+     "priority": "P1",
+     "area": "talk_experience",
+     "where": "12-talk modes, including dating and humour (per product brief)",
+     "problem": "Open-ended AI voice in dating and flirting modes with no visible guardrails, age gate or report option is a store-review and trust risk. Apple and Google expect an honest age rating and a way to report objectionable AI output.",
+     "fix": "Set the store age rating to match the dating content (likely 17+ on iOS, or gate the mode behind an age confirmation). Add explicit content limits to the ElevenLabs agent system prompt. Add a 'Report this reply' long-press on Banty bubbles that logs the transcript ID. Label the mode tile '18+ / Dating talk'.",
+     "effort": "M",
+     "evidence": "Brief: 'modes like small talk, job interview, humour, dating conversations'"
+    },
+    {
+     "id": "X16",
+     "priority": "P1",
+     "area": "lesson_ux",
+     "where": "14-review 'Practise' card",
+     "problem": "Review is a self-graded flashcard ('Show answer') with no mic, in an app whose promise is speaking. The phrase is truncated ('I wanted to follow up on' with no ellipsis or object), and the prompt mixes two tasks ('Say it out loud. Do you know what it means?').",
+     "fix": "Make each review card a speak-then-reveal: a mic button scores the user's attempt, then reveals the meaning and an example. Show the phrase with an ellipsis ('I wanted to follow up on...') or as a full example sentence. Split it into two steps: 1) say it, 2) self-rate meaning (Again / Good / Easy) to feed spaced repetition.",
+     "effort": "M",
+     "evidence": "14-review: 'I wanted to follow up on' + 'Show answer'"
+    },
+    {
+     "id": "X17",
+     "priority": "P2",
+     "area": "lesson_ux",
+     "where": "10-lesson-say, 'Check' button",
+     "problem": "A speaking step requires a separate Check tap after recording. This adds friction and an extra decision. Duolingo and Speak evaluate automatically when the user stops speaking.",
+     "fix": "Auto-evaluate on end of speech, or on a second mic tap. Show a per-word colour result inline, then show Continue. Hide Check on speaking steps.",
+     "effort": "S",
+     "evidence": "10-lesson-say: disabled 'Check' under mic"
+    },
+    {
+     "id": "X18",
+     "priority": "P2",
+     "area": "lesson_ux",
+     "where": "07, 08, 09 lesson scroll position",
+     "problem": "The auto-scroll places the key evidence line off the top. In 07 Maya's first line, which contains the answer, is hidden. In 08 it is cut under the header. In 09 the Banty instruction bubble is scrolled away.",
+     "fix": "Pin the instruction bubble as a sticky subheader. After revealing the transcript, scrollIntoView the highlighted line with block:'center' instead of scrolling to the question.",
+     "effort": "S",
+     "evidence": "08-lesson-right-feedback: top line cut '...from last week.'"
+    },
+    {
+     "id": "X19",
+     "priority": "P2",
+     "area": "visual_consistency",
+     "where": "04-home-top header and Daily goal card; 12, 14, 15 headers",
+     "problem": "Streak and level appear twice on home ('🔥0' and 'B1' chips plus '🔥 0 days' and '🎓 B1' inside the goal card). Every tab stacks the 'Banterly' wordmark above the page title, and Talk repeats 'Talk with Banty' twice. This wastes about 80px of prime space.",
+     "fix": "Keep streak and level only in the top-right chips. Use the goal card's chip row for 'min spoken' and today's XP only. Drop the 'Banterly' wordmark from tab headers (keep the mascot icon) and use one large title per tab. Remove the duplicate hero title on Talk.",
+     "effort": "S",
+     "evidence": "04-home-top: '🔥 0' chip and '🔥 0 days' chip"
+    },
+    {
+     "id": "X20",
+     "priority": "P2",
+     "area": "lesson_ux",
+     "where": "05-home-full path, lessons 2-5",
+     "problem": "Lessons 2-5 show grey number circles without a lock, while story, practice and checkpoint show locks. Users cannot tell whether lesson 3 is tappable. The 'Lesson 1 · NOW' row also overlaps the path and appears to cover lesson 2.",
+     "fix": "Use three explicit node states: current (coral, play icon, pulse), available (white with coral ring), locked (grey with lock). Make the NOW row part of the path, not a floating overlay. Verify z-index and sticky positioning so it never covers other nodes.",
+     "effort": "S",
+     "evidence": "05-home-full: '3 Yes, or not yet' with no lock icon"
+    },
+    {
+     "id": "X21",
+     "priority": "P2",
+     "area": "visual_consistency",
+     "where": "03 (coffee icon), 10 (mic and speaker), 13 (call controls), 05 (lock emoji)",
+     "problem": "Icons mix realistic system emoji (🎙, 🔊, 🔒), outline vector icons (tab bar, path locks) and 3D illustrations (Talk tiles, Review). The coffee emoji on the first habit option is nearly invisible on its light-blue tile. Emoji also render differently on Android.",
+     "fix": "Replace all functional emoji with one SVG icon set (e.g. Phosphor Rounded or Lucide) in coral or ink, at a 2px stroke. Keep illustrations only for hero and decorative spots. Check contrast of every icon tile at least 3:1.",
+     "effort": "M",
+     "evidence": "03-onboarding-step4: blank-looking tile for 'After my morning coffee'"
+    },
+    {
+     "id": "X22",
+     "priority": "P2",
+     "area": "feedback_and_delight",
+     "where": "11-lesson-complete",
+     "problem": "Three actions compete: the top-left close X, a 'Bonus: 30-second speed round' button styled as a primary-sized card, and Continue. The title uses a dark brick red instead of brand coral or ink, and the Banty overlay looks pasted onto the office scene.",
+     "fix": "Remove the X on the completion screen. Move the bonus round below the stats as a small text link, or offer it after Continue. Use ink (#1F1F1F) or coral for the title. Use a dedicated Banty celebration pose with an animated entrance (Lottie or Rive).",
+     "effort": "S",
+     "evidence": "11-lesson-complete: '⚡ Bonus: 30-second speed round'"
+    },
+    {
+     "id": "X23",
+     "priority": "P2",
+     "area": "visual_consistency",
+     "where": "15-me",
+     "problem": "A tab screen contains a '← Learn' back link, which breaks tab navigation. Empty states are bare 'Nothing yet.' text with no action. 'Reading speed (words per minute)' is off-mission for a speaking app. The 'Level test' and 'Speaking test with Banty' buttons differ in style and height. No settings (reminder, goal, sounds) are visible.",
+     "fix": "Remove the back link. Turn each empty state into a CTA ('Do your first Banty call to get a speaking score →'). Move reading speed below the speaking metrics or into the story screen. Make both test buttons equal-width secondary buttons. Add a Settings row with reminder time, daily goal, sound effects and microphone test.",
+     "effort": "S",
+     "evidence": "15-me: '← Learn' and 'Nothing yet.'"
+    },
+    {
+     "id": "X24",
+     "priority": "P2",
+     "area": "visual_consistency",
+     "where": "12-talk mode grid",
+     "problem": "The tiles are misaligned: 'Daily Chat' sits lower than 'Job Interview' because one description is a single line and the other wraps. The tiles show no duration, level or lock or minute cost, so users cannot choose sensibly.",
+     "fix": "Use a fixed tile height with top-aligned icon, title and description. Add a meta line per tile ('3-5 min · B1'). Mark premium or locked modes now, so adding the subscription later does not need a redesign.",
+     "effort": "S",
+     "evidence": "12-talk: 'Daily Chat' title baseline lower than 'Job Interview'"
+    },
+    {
+     "id": "X25",
+     "priority": "P2",
+     "area": "talk_experience",
+     "where": "13-call 'End' button",
+     "problem": "The destructive End action uses the same coral fill as every primary 'Start/Continue' CTA, so it is the most prominent element on the call screen and easy to hit by mistake.",
+     "fix": "Style End as an outline or neutral button in the header, or put a red phone icon in the bottom control bar. Confirm with 'End call? You'll get feedback on 2 turns' if the call is shorter than 30s.",
+     "effort": "S",
+     "evidence": "13-call: coral 'End' button"
+    },
+    {
+     "id": "X26",
+     "priority": "P2",
+     "area": "lesson_ux",
+     "where": "09-lesson-q2-notice options",
+     "problem": "The correct option is noticeably the longest ('I'm checking on something from before'), a classic test-wise cue that lets learners guess without understanding.",
+     "fix": "Write distractors of similar length and structure (e.g. 'I'm asking about something new I need'). Add a content lint that flags any item where the correct option is more than 30% longer than the others.",
+     "effort": "S",
+     "evidence": "09: 'I'm checking on something from before'"
+    },
+    {
+     "id": "X27",
+     "priority": "P2",
+     "area": "first_impression",
+     "where": "01-onboarding-welcome",
+     "problem": "The first screen asks for a name before showing any value. The headline promises speaking, but nothing shows or plays Banty's voice. Speak and Praktika hook with a voice demo in the first 10 seconds. The name is also not used on 04-home-top ('Good evening' only).",
+     "fix": "Add a 'Hear Banty' play chip under the mascot with a 5-second friendly greeting. Move the name field to a later step, or let Banty ask for it by voice. Use the name on home ('Good evening, Ana').",
+     "effort": "S",
+     "evidence": "01: 'What should Banty call you? (optional)'"
+    },
+    {
+     "id": "X28",
+     "priority": "P2",
+     "area": "visual_consistency",
+     "where": "16-all-levels",
+     "problem": "Chapter rows have no chevrons, no lock or availability state and no can-do description, so they do not look tappable. Level chips show nothing about progress or which levels are locked.",
+     "fix": "Add a chevron and a one-line can-do per chapter ('Handle money talk at the bank'). Show a lock or 'Test out' option on future chapters. Put a small progress ring on each level chip.",
+     "effort": "S",
+     "evidence": "16-all-levels: 'Chapter 1 · Work Life 0/5'"
+    }
+   ]
+  },
+  "content": {
+   "summary": "Banterly's syllabus is coherent and adult-relevant, and its speaking density is genuinely strong: each lesson has five or more speaking turns, plus shadowing, quick replies, tasks and three AI calls per unit. The A2–B2 content is mostly well pitched, and answer keys are largely correct. The main problems are structural. b1-01, the unit that introduces the present perfect, is mapped but not written. A2 is half the size of the other levels and skips core A2 grammar. Several C1/C2 units teach B2-level chunks or repeat earlier goals almost word for word. There are also smaller quality issues: the speech-recognition keys accept the same errors the quizzes mark wrong, every lesson and unit uses one identical template, and British and American English are mixed inside single units. None of these are fatal, but the size, CEFR-stretch and duplicate-goal issues need fixing before the course can claim a real A2–C2 path against Busuu or Babbel.",
+   "scores": {
+    "cefr_fit": {
+     "score": 6,
+     "why": "A2–B2 phrase banks fit their bands, but A2 omits core A2 grammar (superlatives, present perfect, will), b2-40 teaches C1 inversion, and C1/C2 units such as c2-29 and c2-40 teach mostly B2 chunks with B2 grammar labels."
+    },
+    "progression": {
+     "score": 6,
+     "why": "Difficulty rises well within units, but there are ordering errors (mixed conditionals in b2-16 before third conditional in b2-21, have to in both a2-16 and a2-19) and C2 repeats C1 goals almost verbatim."
+    },
+    "accuracy": {
+     "score": 7,
+     "why": "Keys and options are almost always correct, but speech regexes accept taught errors, at least one distractor is defensible, BrE/AmE spelling is mixed, and some story and call timelines disagree."
+    },
+    "variety": {
+     "score": 5,
+     "why": "Topics vary well, but every lesson uses the same 12-step sequence, the same notice stem, a Monday–Friday frame, a voicemail plus announcement listening, recycled cast names and the same image."
+    },
+    "speaking_focus": {
+     "score": 8,
+     "why": "Speaking volume beats Duolingo and Babbel, but there is no pronunciation, stress or intonation assessment, even in units whose target skill is intonation."
+    },
+    "course_size": {
+     "score": 6,
+     "why": "At roughly 2 hours per unit, B1–C2 give about 80–100 hours each, but A2 (the core audience) gives only about 45 hours, A1 is missing, and B1 has a hole at unit 1."
+    }
+   },
+   "strengths": [
+    "Every unit has a clear can-do goal, 10 target phrases with plain-English glosses, and a lesson-level 'You can now...' statement, matching the redesign plan.",
+    "Speaking is built into every lesson (2 say items, role-read, live role-play, make-it-mine), plus 15 shadowing lines, 12 quick-reply prompts, 8 speaking tasks and 3 differentiated AI calls (mission, retell, free talk).",
+    "The AI call briefs are well designed: 5 staged moments, a ban on the coach saying target phrases before the learner, one praise and at most one correction, and privacy reminders in the free-talk briefs.",
+    "At A2–B1, the fix and best-reply distractors target real learner errors (e.g. 'What you do?', 'There is two bedrooms', 'I'm hooked in my phone', 'As far as I concerned').",
+    "Stories, scenes, voicemails and checkpoints recycle the same 10 phrases across contexts, so repeated exposure is built in.",
+    "Adult, practical scenarios (landlord calls, pay rises, saying no to a director, ethics debates) suit the stuck-at-A2/B1 adult audience far better than Duolingo-style sentences.",
+    "C1-level ethics content (c1-29) is balanced and models nuanced reasoning without pushing one view."
+   ],
+   "issues": [
+    {
+     "id": "X1",
+     "priority": "P0",
+     "area": "course_size",
+     "where": "Course map B1 chapter 1, unit b1-01 'Work & Business' (listed in map, absent from the 179 written units)",
+     "problem": "B1 starts at a unit that does not exist. b1-01 is also the only unit that introduces the present perfect (just/already/yet). b1-02 to b1-06 all assume it is known, and A2 never teaches it. A learner finishing A2 or placed at B1 hits a missing unit or a broken path.",
+     "fix": "Write b1-01 in the full unit format before launch. Rewrite its description as a full sentence, switch skills to imperative style, and replace jargon ('touch base', 'loop you in', 'I'm swamped') with B1-appropriate phrases ('I've just sent it', 'Have you finished it yet?', 'I've already checked'). Add a build-time check that fails if any map id has no unit file.",
+     "effort": "M",
+     "evidence": "\"id\": \"b1-01\", \"t\": \"Work & Business\", \"d\": \"Maya's first week on a new team\""
+    },
+    {
+     "id": "X2",
+     "priority": "P1",
+     "area": "course_size",
+     "where": "A2 level (a2-01 to a2-20)",
+     "problem": "A2 has 20 units (about 45 hours) while B1–C2 have 40 each, yet A2–B1 is the core audience. A2 also skips English Profile A2 core: superlatives (a2-08 is comparatives only), present perfect with ever/never/just, will for offers and promises, adverbs of manner, and object pronouns. These are then assumed at B1.",
+     "fix": "Add a2-21 to a2-40 in two chapters. Suggested topics: 'Best and worst' (superlatives), 'Have you ever...?' (present perfect intro), 'I'll help you' (will for offers and promises), describing people, weather and small talk, phone messages, banks and post office, emergencies, and 'If it rains, we'll...' (first conditional intro). Keep the same unit template.",
+     "effort": "L"
+    },
+    {
+     "id": "X3",
+     "priority": "P1",
+     "area": "progression",
+     "where": "B2 chapter 4: b2-16 'The Career Change' (mixed conditionals) vs b2-21 'The Power Cut' (third conditional)",
+     "problem": "Mixed conditionals are taught five units before the third conditional they are built on ('If I'd stayed, I'd still be miserable' needs the third-conditional if-clause).",
+     "fix": "Swap the grammar focus: move the third conditional to b2-16 (Nadia reflecting on past choices) and mixed conditionals to b2-21's reflection lesson, or move b2-21 before b2-16. Update both units' rev items and checkpoints.",
+     "effort": "M",
+     "evidence": "\"grammar\": \"Mixed conditionals\""
+    },
+    {
+     "id": "X4",
+     "priority": "P1",
+     "area": "progression",
+     "where": "C1 vs C2 unit goals: c1-23/c2-13, c1-33/c2-26, c1-22/c2-39, c1-11/c2-19, c1-13/c2-18, c1-37/c2-33, b2-31..35/c2-36..40",
+     "problem": "C2 repeats C1 goals almost verbatim, so learners pay for no new skill. Examples: 'switch register between formal and informal when communicating the same message' vs 'move smoothly between formal and informal registers for the same message'; 'explain a complex scientific idea clearly to a non-expert audience' vs 'explain a complex technical idea clearly to a non-expert audience'.",
+     "fix": "Give each C2 twin a harder, distinct can-do. c2-13: shift register live when the audience changes mid-talk. c2-26: field hostile or expert follow-ups to a lay explanation. c2-39: mediate with emotional disclosure and impasse. c2-33: analyse and deconstruct someone else's rhetoric. Or replace duplicates with C2 gaps: fast natural speech and accents, academic seminars, giving evidence-based opinions on radio or podcasts.",
+     "effort": "L"
+    },
+    {
+     "id": "X5",
+     "priority": "P1",
+     "area": "cefr_fit",
+     "where": "c2-29 'Walking Through Process', c2-40 'The Final Deal', c1-21 'Saying No Nicely', c1-31 (grammar labels)",
+     "problem": "Many C2 target phrases are B1–B2 chunks ('The first stage involves', 'In parallel', 'The trick is to', 'The end result is', 'This is our final offer', 'take it or leave it'). Grammar labels recycle B2 structures as C-level focus (future perfect in c1-31 and c2-40, second conditional in c1-21). C2 learners will not feel stretched.",
+     "fix": "Keep at most 3 B2 anchors per C unit and replace the rest with C2-band items. c2-40: 'subject to contract', 'without prejudice', 'we'd be prepared to entertain', 'that's contingent on', 'I'm not in a position to sign off on that'. c2-29: 'prior to which', 'whereupon', 'having first ensured that', 'the operative word being'. Relabel recycled grammar as 'Review:' and add one genuinely C-level structure per unit.",
+     "effort": "L",
+     "evidence": "\"grammar\":\"Will and shall for formal commitments; future perfect for deadlines\""
+    },
+    {
+     "id": "X6",
+     "priority": "P2",
+     "area": "cefr_fit",
+     "where": "b2-40 'The Closing Keynote' (grammar, lesson 2, shadow lines 12–13)",
+     "problem": "b2-40 teaches inversion ('Little did I know', 'Had I stayed silent', 'Not once did I imagine'), which English Profile places at C1 and which c1-07 then teaches as new. This blurs the B2/C1 line.",
+     "fix": "Keep 'Little did I know' as a lexical chunk but relabel the grammar 'B2 review'. Remove the 'Had I stayed silent' and 'Not once did I imagine' shadow and qr lines from b2-40, and use them as warm-up review items in c1-07.",
+     "effort": "S",
+     "evidence": "\"grammar\": \"B2 review, including inversion for effect (Little did I know...)\""
+    },
+    {
+     "id": "X7",
+     "priority": "P1",
+     "area": "accuracy",
+     "where": "Phrase keys 'k': a2-03 P[1] and P[7], b1-33 P[1], b1-37 P[8]",
+     "problem": "The speech-recognition regexes accept the exact errors the quizzes mark wrong. a2-03 accepts 'There are two bedroom' and 'The heating isn't work' (the lesson 5 rev marks 'isn't work' wrong). b1-33 accepts 'I'm always check my phone' (the check marks it wrong). b1-37 accepts 'It's a matter of tastes' (the fix item marks it wrong). The learner gets a green tick for a taught error.",
+     "fix": "Add word boundaries and negative patterns per phrase, e.g. 'bed ?rooms\\b' after numbers above 1, '(doesn['’]t|does not) work' only, 'always checking', and 'matter of taste\\b'. Generate a 'known error' list from each unit's fix and best distractors, run it against every key in CI, and fail the build on any match.",
+     "effort": "M",
+     "evidence": "\"k\":\"(doesn['’]t|does not|isn['’]t|is not) work(ing)?\""
+    },
+    {
+     "id": "X8",
+     "priority": "P2",
+     "area": "accuracy",
+     "where": "Phrase keys: b1-37 P[2], c2-29 P[3] and P[4], b1-37 P[3]",
+     "problem": "Some keys match a single word anywhere ('although', 'in parallel', 'painstaking', 'pros and cons'). A learner passes the role-play with any sentence containing the word, so the 'say' and 'play' steps do not check the taught structure.",
+     "fix": "Require the frame: 'although [a-z ]+, (it|they|we|i)' for b1-37, and 'this is the painstaking (part|bit|stage)' for c2-29. For free role-play, pair the regex with a lightweight LLM check that the phrase is used in a grammatical, on-task sentence.",
+     "effort": "S",
+     "evidence": "\"k\":\"although\""
+    },
+    {
+     "id": "X9",
+     "priority": "P1",
+     "area": "accuracy",
+     "where": "All units, every 'o' array (e.g. a2-16 lesson 1 gist)",
+     "problem": "In every item the correct answer is option 0. If the runtime does not shuffle, learners learn to always tap the first option (this would be P0). Even with shuffling, at B2+ the correct answer is often the only polite or complete one ('Whatever, you're always wrong.', 'Okay, that's all, bye.'), so items do not discriminate.",
+     "fix": "Confirm a per-render shuffle and add a unit test. Rewrite B2–C2 best-reply distractors as plausible near-misses: the right phrase in the wrong situation, an over-blunt register, or a collocation slip.",
+     "effort": "M",
+     "evidence": "\"o\":[\"Meeting for the first time\",\"Having a meeting with a client\",\"Saying goodbye\"]"
+    },
+    {
+     "id": "X10",
+     "priority": "P1",
+     "area": "accuracy",
+     "where": "c1-29 lesson 2 'best' item (swim with dolphins)",
+     "problem": "Distractor 2 ('Honestly, it raises serious questions about why the tickets are so cheap.') is grammatical, uses the target phrase and expresses serious doubt, which is exactly what the prompt asks for. A strong learner can fairly defend it.",
+     "fix": "Make the prompt specific ('you're worried about the dolphins' welfare') or replace the distractor with a clearly off-function line such as 'Honestly, it's morally questionable how cheap the tickets are, so let's book.'",
+     "effort": "S",
+     "evidence": "\"Honestly, it raises serious questions about why the tickets are so cheap.\""
+    },
+    {
+     "id": "X11",
+     "priority": "P1",
+     "area": "accuracy",
+     "where": "Spelling across units: a2-16 ('vacation', 'favorite', 'neighbor', 'restroom'), b2-30 ('emphasise' vs 'favor', 'practicing'), b2-40 ('honour' vs 'neighborhood', 'organizers'), c1-21 ('honor'), c2-29 ('color')",
+     "problem": "British and American spelling and vocabulary are mixed within single units, and the map is British ('colour', 'flat', 'holiday'). Learners see 'flat' in a2-03 and 'vacation' in a2-16, and teachers or reviewers will read this as careless.",
+     "fix": "Pick one standard (the map is BrE, matching most EU/Asia adult markets). Run a spell-check pass with an en-GB dictionary over all units. Add a vocabulary map (vacation→holiday, restroom→toilet, downtown→city centre) to the content linter, with matching TTS voices.",
+     "effort": "M",
+     "evidence": "\"Who should I ask about vacation days?\""
+    },
+    {
+     "id": "X12",
+     "priority": "P2",
+     "area": "accuracy",
+     "where": "b1-33 story 2104 vs lesson 4 and the retell call brief",
+     "problem": "The story has Noah check his six-hour screen time 'that night' and start the detox 'the next week', but lesson 4 and the retell brief place it on Thursday of the same week. The AI may 'correct' a learner who retells the story accurately.",
+     "fix": "Align all three to one timeline: move the screen-time discovery in story 2104 to Thursday, or update the retell brief. Add an automated check that compares day-by-day facts in the stories and the retell brief.",
+     "effort": "S",
+     "evidence": "\"That night, Noah opened his settings and checked his screen time.\""
+    },
+    {
+     "id": "X13",
+     "priority": "P2",
+     "area": "progression",
+     "where": "a2-16 (grammar 'have to / don't have to') vs a2-19 (grammar 'must / mustn't / have to / don't have to'); a2-03 listening uses 'going to' and 'I'll'; a2-03 and a2-16 stories use the past simple",
+     "problem": "have to / don't have to is taught twice in A2. Early A2 units also feed going to (a2-14), will and the past simple (a2-11) in listening and stories before those units, without glossing.",
+     "fix": "Give a2-16 a different focus (can/could for ability and requests; drop have to). In a2-03, rewrite Rosa's voicemail and the building notice in the present ('A man comes tomorrow at nine'). Keep the A2 stories before a2-11 in the present tense, or add hard-word glosses for 'moved' and 'gave'.",
+     "effort": "S",
+     "evidence": "\"grammar\": \"can / can't for ability + have to / don't have to\""
+    },
+    {
+     "id": "X14",
+     "priority": "P1",
+     "area": "variety",
+     "where": "All units: lesson 'q' sequence, notice stems, story frame, 'listen' set, cast, 'img'",
+     "problem": "Every lesson in every unit runs the same 12 steps. The notice stem is always '\"X\" means:', with the correct option copied from the 'm' gloss. Every unit runs Monday–Friday, every listening set is voicemail + dialogue + announcement, Priya and Kenji reappear as different people in a2-03, a2-16, b1-33, c1-21, c2-29 and c2-40, and every unit uses image u3. After 10 units it feels mechanical.",
+     "fix": "Build 3–4 lesson templates and rotate them (e.g. listening-first, problem-first, story-led). Write 5+ notice stems ('Why does X say...?', 'Which reply sounds friendlier?') and paraphrase rather than copy the 'm' gloss. Vary unit frames (one evening, one trip, a month). Rotate listening genres (podcast, interview, group chat, radio ad). Keep a cast bible so names are not reused with new identities. Commission unit-specific art.",
+     "effort": "L",
+     "evidence": "\"img\":\"u3\""
+    },
+    {
+     "id": "X15",
+     "priority": "P2",
+     "area": "variety",
+     "where": "Course map phrase banks (e.g. 'That works for me' in a2-18 and b1-01; 'It's not black and white' b2-26 / 'It's a grey area' c1-26 / 'It's not a clear-cut issue' c1-29; 'Let's agree to disagree' b2-27 and the b1-37 shadow)",
+     "problem": "Identical phrases, or the same function, are taught as new at several levels, inflating 'new phrase' counts without new learning.",
+     "fix": "Run a dedupe script over all phrase banks (exact and fuzzy match). Keep a phrase new in only one unit and tag later uses as 'review'. Replace C1 duplicates with higher-band alternatives ('it's a moot point', 'there's no easy answer to that').",
+     "effort": "S"
+    },
+    {
+     "id": "X16",
+     "priority": "P1",
+     "area": "speaking_focus",
+     "where": "c1-12 'Oh, Brilliant' (intonation), c2-11 'Damning with Praise' (pausing, stress), c2-15 'Between the Lines' (intonation); all 'say' and 'shadow' steps",
+     "problem": "Speech checks are transcript plus regex only. Units whose core skill is intonation, stress or pausing cannot be assessed, and there is no pronunciation feedback at all, while ELSA and Speak score sounds and prosody.",
+     "fix": "Add a pronunciation-assessment API (e.g. Azure Pronunciation Assessment, or an ELSA/Speechace API) to the shadow and say steps, giving word-level scores and a stress/intonation contour. Add a 'hear the difference' listening task (sincere vs sarcastic 'Great') in tone units. Add one pronunciation focus per A2/B1 unit (e.g. weak forms in 'I've got', /θ/ in 'three').",
+     "effort": "L"
+    },
+    {
+     "id": "X17",
+     "priority": "P1",
+     "area": "course_size",
+     "where": "Lesson structure (every lesson has 12 steps, e.g. a2-16 lesson 1)",
+     "problem": "A lesson with a scene, 2 notice items, 2 spoken items, best reply, fix, 2 reviews, a role-read, a live role-play and make-it-mine realistically takes 10–15 minutes for an A2 speaker. That breaks the 5–8 minute design rule and will hurt daily completion.",
+     "fix": "Time 20 testers per level. Split each lesson into a core path (scene, 1 notice, 2 say, best/fix, play, about 7 minutes) and an optional 'extra' (second notice, rev/revl, mine). Or move rev/revl into the Review tab's spaced-repetition queue.",
+     "effort": "M"
+    },
+    {
+     "id": "X18",
+     "priority": "P1",
+     "area": "cefr_fit",
+     "where": "Call briefs for b1-05 (burnout), b1-16 (doctor), b1-18 (stressed friend), b1-20 (sleep), c1-29 (euthanasia/hunting), b2-12 (fake news)",
+     "problem": "Free-talk calls invite real-life disclosure about health, stress and misinformation, but only b2-30 has topic guardrails ('no politics, no religion'). The live agent may give medical advice, debate conspiracy content, or mishandle a learner who discloses distress. This is a trust risk and an App Store risk for AI-generated content.",
+     "fix": "Add a shared guardrail block to every brief: no medical, legal or financial advice; no politics or religion; if the learner discloses distress, respond kindly, suggest local professional help, and offer to switch topic. In health units, frame role-plays as fictional characters ('Imagine you are Samuel').",
+     "effort": "S",
+     "evidence": "\"Keep it respectful and general; do not ask for private details.\""
+    },
+    {
+     "id": "X19",
+     "priority": "P2",
+     "area": "cefr_fit",
+     "where": "Personal 'mine' prompts, e.g. a2-03 lesson 3 'Do you live alone, or with other people?'; a2-03 free call 'what rooms there are'",
+     "problem": "Some speaking prompts ask for living situation or home layout, which is safety-relevant personal data, and the recordings are sent to a third-party speech engine.",
+     "fix": "Add an 'or imagine...' option to every personal prompt (e.g. 'Talk about your home or a dream home'). Avoid asking whether the learner lives alone, and rephrase to 'Do people often share flats in your country?'",
+     "effort": "S",
+     "evidence": "\"q\":\"Do you live alone, or with other people? Say it in one or two sentences.\""
+    },
+    {
+     "id": "X20",
+     "priority": "P2",
+     "area": "progression",
+     "where": "Lesson 1 'Warm-up review' items (e.g. a2-16: '___ is your name?', 'Hi, I'm Elena...')",
+     "problem": "Warm-up items in lesson 1 are generic A1 questions rather than spiralled content from the previous unit or chapter, so long-term recycling between units is weak.",
+     "fix": "Generate lesson-1 rev/revl items from the previous 2–3 units' phrase banks (e.g. a2-16 warm-up uses a2-15 'Is breakfast included?') and from items the learner got wrong in the Review tab.",
+     "effort": "S",
+     "evidence": "\"q\":\"___ is your name? — It's Sam.\""
+    },
+    {
+     "id": "X21",
+     "priority": "P2",
+     "area": "accuracy",
+     "where": "Unit metadata: 'd' fields in b1-33, b2-30, b2-40, c1-21, c2-29, c2-40; c1-21 'goal'",
+     "problem": "Formatting is inconsistent: descriptions lack final full stops in some units, and c1-21's goal is a long colon-separated list while other goals are single can-do sentences. It will look uneven on the path and unit cards.",
+     "fix": "Add schema lint rules: 'd' ends with punctuation, 'goal' starts with 'I can', is a single sentence and is 110 characters or fewer.",
+     "effort": "S",
+     "evidence": "\"goal\":\"I can turn down a request from someone senior diplomatically: decline warmly, explain my capacity,"
+    }
+   ],
+   "sampled": [
+    "a2-16",
+    "a2-03",
+    "b1-37",
+    "b1-33",
+    "b2-40",
+    "b2-30",
+    "c1-21",
+    "c1-29",
+    "c2-29",
+    "c2-40"
+   ],
+   "written": 179
+  },
+  "code": {
+   "summary": "Banterly's teaching design is ahead of most new entrants: scene, notice, say, role-play, 'make it mine' and a 'You can now…' statement. The engineering is not launch-ready. The code is a single ~300 KB file that still carries Claude-artifact leftovers, a legacy course engine running beside the new one, four stacked CSS themes, and a TTS workaround that opens one ElevenLabs agent WebSocket per phrase. Speaking is the core feature, but it depends on the Web Speech API, which does not exist inside an iOS WKWebView. That means the planned Capacitor build would silently turn every speaking step into a self-graded 'I said it' button. Data reliability is fragile: a migration branch can wipe state, call notes are lost unless the learner says 'wrap up', progress cannot move from the GitHub Pages PWA to the store app, and the service worker never cleans up or precaches. Store blockers beyond the owner's planned items: no reporting of AI-generated content (needed for the Dating/Flirting mode), Add-to-Home-Screen and vendor-billing text, broken file downloads in WKWebView, no Android back-button handling, and missing microphone and speech permission strings.",
+   "scores": {
+    "code_quality": {
+     "score": 3,
+     "why": "One giant block with dead Claude/MCP code, two parallel course engines (UNITS vs U2), four CSS layers overriding each other with !important, and debug globals on window."
+    },
+    "reliability": {
+     "score": 4,
+     "why": "Core flows work in mobile Chrome, but state can be wiped by the fresh2 branch, call results depend on the agent calling a client tool, lessons don't survive a reload, and speech recognition breaks in a wrapper."
+    },
+    "accessibility": {
+     "score": 4,
+     "why": "Reduced motion, safe areas and some aria-labels are present, but the core mic and play buttons are unlabeled emoji, lesson feedback is not announced, dialogs have no focus management, and some white-on-coral text fails AA."
+    },
+    "performance": {
+     "score": 5,
+     "why": "Rendering is light, but lessons open up to ~20 parallel ElevenLabs WebSockets, a word miss downloads every word pack, 3 font families load for 1 used, and the voice cache grows without limit."
+    },
+    "privacy_security": {
+     "score": 3,
+     "why": "Public agent IDs drive billable sessions from the client, the learner's name and goal go to ElevenLabs, voice goes to Apple/Google STT and IPs go to Google Fonts and CloudFront with no inventory, and there is no CSP."
+    },
+    "store_readiness": {
+     "score": 2,
+     "why": "As a wrapped app it would lose speech recognition, downloads and back navigation, show 'Add to Home Screen' and 'ElevenLabs credits' text, and lack the AI-content reporting Google Play requires."
+    }
+   },
+   "strengths": [
+    "Strong lesson design in U2: gist listening, noticing in context, say-aloud with a word-level green/red transcript, best reply, fix-the-sentence, role-read where the app plays the other part, open role-play, 'make it mine', and a 'You can now…' can-do card at the end.",
+    "Missed items are re-queued at the end and speaking can be deferred ('Can't speak right now? Do it at the end'). This is kinder than Duolingo's 'no microphone for 15 minutes'.",
+    "Quick Reply measures response latency and word count and teaches fillers ('Well…', 'Let me think…'). This targets the 'freeze when speaking' problem better than most competitors.",
+    "Escaping is applied consistently through esc() before innerHTML, and the learner's name is sanitized in onboarding.",
+    "Careful iOS audio handling: a silent-audio unlock, audioSession switching to push sound to the loudspeaker, wake lock during calls, and a speechSynthesis fallback with a timeout.",
+    "The voice diary stays on the device in IndexedDB, there is a backup/restore with an optional voice export, and navigator.storage.persist() is requested.",
+    "A global prefers-reduced-motion rule, safe-area insets throughout, aria-live on the call transcript, and aria-current on tabs.",
+    "The live call has a 'Help me answer' panel with rescue phrases, a nervousness meter before and after, and a session summary with fixes. This is close to Speak/Praktika quality."
+   ],
+   "issues": [
+    {
+     "id": "X1",
+     "priority": "P0",
+     "area": "reliability",
+     "where": "index.html state init, `if(!S.fresh2){...}` right after loading ec_state; also #bkFile restore",
+     "problem": "Any stored or restored state without the fresh2 flag is replaced by an empty state on the next load. This covers older backups, older devices and future cloud payloads. The old data is only copied to an untracked ec_state_backup_DATE key the user never sees, so restoring a pre-v2 backup appears to succeed and then wipes everything after the reload.",
+     "fix": "Replace the destructive reset with a versioned migration (S.v → migrate(S)) that maps old fields forward and never discards data. In bkFile.onchange, run migrate(d.state) before saving and refuse files whose version is newer than the app. Delete the ec_state_backup_* keys after a successful migration.",
+     "effort": "M",
+     "evidence": "if(!S.fresh2){try{const j=localStorage.getItem('ec_state');",
+     "verified": true
+    },
+    {
+     "id": "X2",
+     "priority": "P0",
+     "area": "reliability",
+     "where": "listenSay(), quickListen(), u2Hear(): all speaking steps",
+     "problem": "Every speaking step uses window.SpeechRecognition/webkitSpeechRecognition. This API is not exposed in iOS WKWebView (Capacitor) and is missing or flaky in several Android WebViews. In the store build every 'Say it', role-read, role-play, Quick Reply and checkpoint speaking item falls back to an unscored 'I said it ✓', so the app's core promise ('speaking in every lesson, instant feedback') disappears.",
+     "fix": "Wrap speech recognition behind one interface (startListening/stop/onPartial/onFinal). In native builds, implement it with @capacitor-community/speech-recognition (SFSpeechRecognizer / Android SpeechRecognizer), or stream to a server STT such as Deepgram, Whisper or ElevenLabs Scribe for pronunciation scoring. Keep the Web Speech path only for the PWA. Add a startup capability check and tell the user once if scoring is unavailable.",
+     "effort": "L",
+     "evidence": "const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return false;u2Stop();",
+     "verified": true
+    },
+    {
+     "id": "X3",
+     "priority": "P0",
+     "area": "performance",
+     "where": "fetchSpeech()/speechBlob(); startLesson(), startReview(), startCheck(), startQuick() prefetch",
+     "problem": "TTS is done by opening a full ConvAI agent session per phrase over WebSocket. Each lesson start fires speechBlob for every unique text at once (~15-25 parallel sessions). This hits agent concurrency limits, burns conversation minutes (each session has a minimum bill), drains battery on mid-range phones, and fails offline. Failures silently drop to robotic speechSynthesis.",
+     "fix": "Pre-render all course audio at build time into the existing audio packs (they already exist for U2; extend them to the legacy UNITS, QB and SHADOW). For user-generated phrases, call a server endpoint that uses the ElevenLabs TTS API (not ConvAI) with a queue limited to 2 concurrent requests and caches results as MP3, not 16 kHz WAV. Remove the READER agent.",
+     "effort": "M",
+     "evidence": "[...new Set(LS.q.flatMap(q=>[q.it.p,q.it.good,q.it.ex]))].forEach(t=>speechBlob(t,true));",
+     "verified": true
+    },
+    {
+     "id": "X4",
+     "priority": "P0",
+     "area": "store_readiness",
+     "where": "MODES (Talk tab: Dating & Flirting, Humour Lab, Texting), call screen #call",
+     "problem": "The app ships open-ended generative AI voice chat, including dating and flirting role-play, with no way to report or flag offensive AI output and no content filter shown to the user. Google Play's AI-Generated Content policy requires in-app reporting. Apple will set the age rating from this content (likely 12+/17+), and reviewers test dating modes for sexual content.",
+     "fix": "Add a 'Report this reply' long-press on AI bubbles and a 'Report' item in the call header that sends the conversation_id and the selected text to your server. Add strict content guardrails in the agent prompts (no sexual content, no real-person data). Gate Dating & Flirting behind an 18+ self-confirmation, and answer the age-rating questionnaires accordingly.",
+     "effort": "M",
+     "evidence": "['💛','Dating & Flirting','Start naturally, read signals','Dating practice at a friend\\'s party']",
+     "verified": true
+    },
+    {
+     "id": "X5",
+     "priority": "P0",
+     "area": "store_readiness",
+     "where": "Native wrapper config (not yet present): startCall getUserMedia, recVoice, speech recognition",
+     "problem": "The app records the microphone in calls, shadowing and the diary, and uses speech recognition. A wrapped build without NSMicrophoneUsageDescription and NSSpeechRecognitionUsageDescription crashes or is rejected. Android needs RECORD_AUDIO plus a runtime-permission rationale. Generic strings like 'needs microphone' are rejected under guideline 5.1.1.",
+     "fix": "In Info.plist, set NSMicrophoneUsageDescription to 'Banterly uses your microphone so you can speak English in lessons and calls with Banty, and record your voice diary.' Set NSSpeechRecognitionUsageDescription to 'Banterly turns your speech into text to check your pronunciation and answers.' In AndroidManifest, add RECORD_AUDIO and MODIFY_AUDIO_SETTINGS and show an in-app explainer card before the first system prompt.",
+     "effort": "S",
+     "evidence": "try{gumHold=await navigator.mediaDevices.getUserMedia({audio:true})}",
+     "verified": true
+    },
+    {
+     "id": "X6",
+     "priority": "P1",
+     "area": "privacy_security",
+     "where": "startCall() contextual updates; Web Speech API; Google Fonts <link>; CloudFront image hotlinks",
+     "problem": "Personal data leaves the device with no inventory, which you need for App Privacy labels and the Play Data Safety form. The learner's first name and goal are sent to ElevenLabs, and ElevenLabs may store the conversation audio and transcripts. Voice goes to Apple/Google speech servers. The IP goes to Google Fonts (ruled a GDPR violation in Germany) and to a CloudFront bucket whose URL contains the creator's user ID.",
+     "fix": "Write a data-flow table: ElevenLabs (audio, transcript, first name, goal: 'Audio Data' and 'Name', linked to the user once accounts exist), STT provider, and hosting. Turn on zero-retention or a short retention period for the ElevenLabs agents. Self-host fonts and images in the bundle. Send only what the agent needs; drop the first name unless the user opts in.",
+     "effort": "M",
+     "evidence": "conv.sendContextualUpdate('APP: The learner\\'s first name is '+S.name+'.')",
+     "verified": true
+    },
+    {
+     "id": "X7",
+     "priority": "P1",
+     "area": "reliability",
+     "where": "startCall() clientTools.save_session_notes; finishCall(); syncNow()",
+     "problem": "Fixes, new phrases, fluency score and level from a call are only saved if the agent calls the save_session_notes client tool while the app is still connected, which in practice means the learner said 'wrap up'. If the call drops, the app is backgrounded or the learner taps End, the analysis is lost. The MCP sync fallback only works inside Claude, so in the real app it never runs. Paid minutes then produce nothing in Review.",
+     "fix": "Use an ElevenLabs post-call webhook (data_collection_results) sent to your server. Store the results by conversation_id and have the app pull them on next launch, with conversation_id saved locally at call start. Keep the client tool only as a fast path, and deduplicate by conversation_id.",
+     "effort": "M",
+     "evidence": "clientTools:{save_session_notes:p=>{if(me.applied)return 'Already saved.';",
+     "verified": true
+    },
+    {
+     "id": "X8",
+     "priority": "P1",
+     "area": "code_quality",
+     "where": "Capabilities block: use('db'), use('user'), use('mcp'), use('sample'), use('dictation'); syncNow(); #genBox",
+     "problem": "About 120 lines of Claude-artifact code (window.claude.use, Firestore-like docRef, MCP ElevenLabs sync, Claude 'sample' text generation) are dead outside Claude. Some of it still surfaces user text like 'Ask Claude in your chat' and 'claude.ai Settings → Connectors'. Reviewers and users will see references to another product, and every future state change has to reason about a phantom sync path.",
+     "fix": "Delete use(), db/docRef/flush, syncNow and all [data-sync] code, the dictation/rCopy/rSay hidden elements and genBox. Replace text generation with a server endpoint later if you still want it.",
+     "effort": "S",
+     "evidence": "const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);",
+     "verified": true
+    },
+    {
+     "id": "X9",
+     "priority": "P1",
+     "area": "store_readiness",
+     "where": "startCall() onError; syncNow() notes; installCard()",
+     "problem": "Learners see vendor and billing internals: 'your ElevenLabs credits are used up', raw connection error strings, and Safari/Chrome 'Add to Home Screen' instructions. Inside a store app, the install card and browser references are confusing and can trigger guideline 2.3.10 and 4.2 rejections. The credits message also exposes your cost model.",
+     "fix": "Map errors to friendly copy ('Banty is busy right now. Try again in a minute.'), log raw errors to telemetry, and when minutes run out show your own quota/upgrade screen. Skip installCard() and the beforeinstallprompt listener when Capacitor.isNativePlatform() is true.",
+     "effort": "S",
+     "evidence": "\" can't answer right now: your ElevenLabs credits are used up.",
+     "verified": true
+    },
+    {
+     "id": "X10",
+     "priority": "P1",
+     "area": "store_readiness",
+     "where": "calReminder() .ics download; #bkSave backup download",
+     "problem": "Both features rely on <a download> with a blob URL. WKWebView ignores this (nothing happens) and Android WebView needs a DownloadListener. In the store build, 'Daily reminder' and 'Save backup' both silently fail, and those are the only retention reminder and the only way to keep data before accounts exist.",
+     "fix": "In native builds, use @capacitor/local-notifications for the daily promise reminder (this also counts as native functionality under guideline 4.2). Use @capacitor/filesystem with @capacitor/share for the backup file. Keep the .ics and download path for the PWA only.",
+     "effort": "M",
+     "evidence": "a.download='banterly-reminder.ics'",
+     "verified": true
+    },
+    {
+     "id": "X11",
+     "priority": "P1",
+     "area": "reliability",
+     "where": "route(), #lesson/#onb/#call/#done overlays, hashchange listener",
+     "problem": "Overlays are not part of history. On Android, the hardware back button in the wrapper will exit the app mid-lesson or mid-call. In the PWA, browser back changes the hash under an open lesson, which stays on top while the view underneath re-renders and stopAll() cuts the audio.",
+     "fix": "Push a history state when opening a lesson, sheet, call or onboarding and close the overlay on popstate. In Capacitor, register App.addListener('backButton') to close the top overlay first, with confirmation for lessons and calls, and only exit from Home.",
+     "effort": "M",
+     "evidence": "function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';stopAll();",
+     "verified": true
+    },
+    {
+     "id": "X12",
+     "priority": "P1",
+     "area": "reliability",
+     "where": "save() / localStorage ec_state; VDB IndexedDB; GitHub Pages origin",
+     "problem": "All progress lives in origin-scoped WebView storage. Moving from the github.io PWA to the store app (capacitor://localhost / https://localhost) starts users from zero. iOS can also evict WKWebView storage under disk pressure, and storage.persist() is not honoured there. This needs handling before accounts ship.",
+     "fix": "Store state with @capacitor/preferences or SQLite in native builds. Add a one-tap 'Move my progress to the app' flow: export the backup from the PWA and import it on first native launch, or use a short code once the server exists.",
+     "effort": "M",
+     "evidence": "function save(){try{localStorage.setItem('ec_state',JSON.stringify(S))}catch(e){};dirty=true;clearTimeout(saveT);",
+     "verified": true
+    },
+    {
+     "id": "X13",
+     "priority": "P1",
+     "area": "reliability",
+     "where": "sw.js fetch handler",
+     "problem": "Same-origin requests are network-first with no timeout, so on a weak mobile signal the app waits for the full TCP timeout before showing the cached copy. Nothing is precached on install, so a first launch offline shows a blank page. CDN responses are cached even when they are errors (no res.ok or opaque check). The cache name never changes and old audio/JSON entries are never deleted.",
+     "fix": "Precache the app shell (index.html, elevenlabs-client.js, manifest, icons, current unit JSON and audio) in install. Use stale-while-revalidate for the shell with a 3-second network timeout. Check res.ok || res.type==='opaque' before caching. In activate, delete caches not matching the current version. Disable the service worker in native builds where assets are bundled.",
+     "effort": "M",
+     "evidence": "e.respondWith(fetch(r).then(res=>{if(res.ok){const c=res.clone();caches.open(CACHE).then(k=>k.put(r,c))}return res})",
+     "verified": false
+    },
+    {
+     "id": "X14",
+     "priority": "P1",
+     "area": "reliability",
+     "where": "u2Hear() onresult (also quickListen)",
+     "problem": "With continuous=true, Android Chrome returns overlapping cumulative transcripts across results. Joining every result duplicates words ('I wanted I wanted to follow up…'). This inflates word counts for the 'aim for 8+ words' checks and Quick Reply 'full answer', and makes u2Score lenient, so learners pass speaking tasks they did not complete.",
+     "fix": "Build the transcript from final results only (accumulate e.results[i] where isFinal, from e.resultIndex) and show the interim text separately. On Android, use continuous=false and restart on onend while the mic is still active. Deduplicate repeated n-grams before scoring.",
+     "effort": "S",
+     "evidence": "r._end=end;r.onresult=e=>{heard=[...e.results].map(x=>x[0].transcript).join(' ');",
+     "verified": true
+    },
+    {
+     "id": "X15",
+     "priority": "P1",
+     "area": "ux",
+     "where": "cStart() from onboarding step 4; level test #testSubmit",
+     "problem": "The course is sold as A2-C2, but only b1-01 is in AVAIL by default. A learner who picks 'I know the basics' (A2) or C1 is silently put into the B1 Work & Business unit. The level test result (A2-C1) never changes the unit either. A2 learners will churn on day 1.",
+     "fix": "Ship at least one unit per advertised level before launch, or limit onboarding choices to the levels that exist and show 'A2 coming soon: start at B1 Unit 1?' with consent. After the level test, offer 'Move me to Unit X' and call cSwitch().",
+     "effort": "M",
+     "evidence": "want=Object.keys(AVAIL).filter(i=>i.startsWith(pre)).sort()[0]||null",
+     "verified": true
+    },
+    {
+     "id": "X16",
+     "priority": "P1",
+     "area": "ux",
+     "where": "U2PB practice block, u2Home() #unitCheck, U2MIN",
+     "problem": "Unlocking a unit checkpoint requires 3 live Banty calls (each ≥3 min, the mission needing 4 unit phrases detected by regex), 8 speaking tasks, 3 shadowing, 3 Quick Reply, 3 listening, 3 review and 3 writing sets. That is about 285 minutes per unit. Free-tier users without call minutes, or anyone whose speech recognition fails, are hard-blocked. Competitors gate with one short checkpoint and keep extra practice optional.",
+     "fix": "Make the checkpoint require the 5 lessons, the story and 1 call or a 'speaking task alternative'. Turn the rest into optional 'Practice' with XP. Show the estimate as 'about 60 min' instead of 285. Make the call requirement configurable per plan so free users can progress.",
+     "effort": "M",
+     "evidence": "let U2PB=[['call_mission','🎙','Banty call: Friday check-in (mission)',1,8],",
+     "verified": true
+    },
+    {
+     "id": "X17",
+     "priority": "P1",
+     "area": "ux",
+     "where": "Home (#v-home) when u2Home() runs",
+     "problem": "The 'one clear next step' rule is broken. Home stacks the goal ring, a hero with Continue, an 8-step path, an 11-row 'Unit steps' list with two progress bars ('285 min', 'B1 level: x of 200 hours'), an All-levels course browser, a Quick Reply banner, 6 practice tiles, an install card and stats. The '200 hours' bar sits near 0% for months, which demotivates.",
+     "fix": "Keep only goal ring, unit hero with Continue, and path above the fold. Move Unit steps behind a 'Unit details' sheet and the course browser to a 'Change unit' button. Move tiles to a Practice section under the Review tab. Remove the 200-hours bar or replace it with 'phrases you can use: 23'.",
+     "effort": "M",
+     "evidence": "B1 level: <b>${hrs<1?hrs.toFixed(1):Math.round(hrs)} of 200 hours</b>",
+     "verified": true
+    },
+    {
+     "id": "X18",
+     "priority": "P1",
+     "area": "code_quality",
+     "where": "u2On()/renderHome() legacy UNITS path; u2Home() hiding cards",
+     "problem": "Two course engines coexist. Once the last available U2 unit is passed, u2On() returns false and Home falls back to the old 12-unit UNITS path with a different design, a separate S.path progress and a different checkpoint. u2Home has permanently added .hide to planCard, futCard and missionCard and moved statsCard into the Progress tab, so the fallback Home is half-broken. Legacy uDone() is also called from U2 drills and writes into the wrong progress.",
+     "fix": "Delete the legacy UNITS/startLesson/renderUnitCheck/planItems path, or convert those units to the U2 JSON format. Have a single renderHome() that decides layout from course state, with no DOM-moving side effects. Show a 'More units coming' screen after the last unit.",
+     "effort": "L",
+     "evidence": "['planCard','futCard','missionCard'].forEach(id=>{const e=$('#'+id);if(e)e.classList.add('hide')})",
+     "verified": true
+    },
+    {
+     "id": "X19",
+     "priority": "P1",
+     "area": "accessibility",
+     "where": "u2Render say/read/play templates (#u2Mic, #u2H, #u2Play), lesson .mic, #dRec, data-u2 hear buttons",
+     "problem": "The most important controls are emoji-only buttons with no accessible name. Screen readers announce 'microphone emoji button' or just 'button', and the play/hear buttons in ph-row list items have no label. VoiceOver/TalkBack users cannot tell 'record' from 'play native'.",
+     "fix": "Add aria-label (\"Start recording\" / \"Stop recording\", toggled with aria-pressed), \"Play the sentence\", \"Play the scene\" and \"Hear this phrase\". Mark the decorative emoji spans aria-hidden=\"true\".",
+     "effort": "S",
+     "evidence": "<button class=\"mic\" id=\"u2Mic\">🎙️</button>",
+     "verified": true
+    },
+    {
+     "id": "X20",
+     "priority": "P1",
+     "area": "accessibility",
+     "where": "#lesson / #onb / #done dialogs and the #lFb feedback area",
+     "problem": "'Correct/Not quite' feedback is injected into #lFb without aria-live, so screen-reader users get no result after Check. The lesson, onboarding and done overlays are role=dialog without aria-modal, initial focus or a focus trap, so focus stays on the hidden Home content behind them.",
+     "fix": "Add role=\"status\" aria-live=\"polite\" to #lFb. On open, set aria-modal=\"true\", move focus to the question heading (tabindex=-1) and inert the <main>/<nav> behind the overlay. Restore focus on close.",
+     "effort": "S",
+     "evidence": "<div class=\"lfoot\" id=\"lFoot\"><div class=\"col\"><div id=\"lFb\"></div>",
+     "verified": true
+    },
+    {
+     "id": "X21",
+     "priority": "P1",
+     "area": "performance",
+     "where": "sayWord()",
+     "problem": "When a tapped word is not in its guessed pack (wordPack uses a substring match, so 'art' matches 'start'), the function sequentially downloads every passage word pack (w1…w24 plus unit packs, base64 JSON). That can be megabytes on cellular before falling back to TTS, and the tap feels dead for seconds.",
+     "fix": "Generate one word→pack index (words.json, a few KB) at build time and look the word up directly. If it is missing, go straight to TTS. Use whole-word matching.",
+     "effort": "S",
+     "evidence": "for(const q of PASSAGES.concat(u2Lib())){const pp=await pack('w'+q.n);if(pp[w])return playData(pp[w],0.95)}",
+     "verified": true
+    },
+    {
+     "id": "X22",
+     "priority": "P2",
+     "area": "performance",
+     "where": "<head> Google Fonts link; b4 style block",
+     "problem": "Three font families (11 weights) are loaded from Google, but a later rule forces Nunito everywhere, so Outfit and Atkinson Hyperlegible are wasted downloads that block first render. The Atkinson Hyperlegible readability benefit is lost too.",
+     "fix": "Self-host Nunito 700/800/900 (and optionally Atkinson for reading passages) as woff2 with font-display:swap. Drop Outfit and the !important override.",
+     "effort": "S",
+     "evidence": "family=Nunito:wght@500;700;800;900&family=Outfit:wght@500;600;700;800&family=Atkinson+Hyperlegible",
+     "verified": true
+    },
+    {
+     "id": "X23",
+     "priority": "P2",
+     "area": "performance",
+     "where": "speechBlob() banterly-voice cache; playBlob()",
+     "problem": "Every synthesized phrase is cached forever as uncompressed 16 kHz WAV (~32 KB/s) with no cap. playBlob creates a new object URL per play and never revokes it, so blobs leak in memory during long review sessions on 3-4 GB phones.",
+     "fix": "Cap the voice cache (LRU, e.g. 300 entries) and store MP3/Opus from a real TTS endpoint. Keep one current object URL and call URL.revokeObjectURL on the previous one in playBlob and on ended.",
+     "effort": "S",
+     "evidence": "AUD.src=URL.createObjectURL(b);AUD.playbackRate=rate;",
+     "verified": true
+    },
+    {
+     "id": "X24",
+     "priority": "P2",
+     "area": "reliability",
+     "where": "finishCall() U2 branch",
+     "problem": "The warning toast fires only when the call was under 1 minute, but the call is not counted until 3 minutes. Calls of 1-3 minutes are silently not counted, and learners will think the unit step is broken.",
+     "fix": "Use the same threshold as okc: if(!okc) show a reason ('Talk for 3+ minutes' or 'Use 4 unit phrases, you used 2'). The done screen already has u2ResHtml, so make sure it is always shown for unit calls.",
+     "effort": "S",
+     "evidence": "if(!(mins>=1))toast('Unit call not counted yet: talk for at least 3 minutes.',5000)",
+     "verified": true
+    },
+    {
+     "id": "X25",
+     "priority": "P2",
+     "area": "reliability",
+     "where": "u2Render clip step (#u2Play)",
+     "problem": "Each replay of a listening clip increments LS.done again, so accuracy in u2Finish can exceed 100% and stats are wrong.",
+     "fix": "Guard with if(!q.res){LS.done++;q.res=1} and call u2Go() only once.",
+     "effort": "S",
+     "evidence": "if(ok){$('#u2CT').textContent='Done. You can play it again or continue.';LS.done++;q.res=1;u2Go()}",
+     "verified": true
+    },
+    {
+     "id": "X26",
+     "priority": "P2",
+     "area": "reliability",
+     "where": "LS lesson state; closeLesson()",
+     "problem": "Lesson progress lives only in memory. If iOS kills the app when the learner checks a message mid-lesson, the 7-minute lesson restarts from step 1. Duolingo and Busuu resume.",
+     "fix": "Persist {kind, unit, lesson, i, q results} to localStorage on each Continue. On launch, offer 'Resume Lesson 3 (step 7/12)?'. Clear it on finish or quit.",
+     "effort": "M",
+     "evidence": "let LS=null;window.__ls=()=>LS;",
+     "verified": true
+    },
+    {
+     "id": "X27",
+     "priority": "P2",
+     "area": "ux",
+     "where": "u2Render play/mine fallback; u2Finish u2c spOk",
+     "problem": "When speech recognition is unavailable, the checkpoint's speaking items pass with 'I said it' (res .5 meets spOk ≥ .5). The checkpoint does not verify speaking, so 'You can now…' claims are unproven.",
+     "fix": "For checkpoint speaking, record audio via recVoice and require playback self-review, or score server-side. At minimum, mark the result as 'unverified' and don't award the unit badge until a verified attempt exists.",
+     "effort": "M",
+     "evidence": "if(!ok){T.textContent='Answer out loud, then tap \"I said it\".';setBtn('I said it ✓',false,()=>{q.res=.5;LS.done++;u2Go()})}",
+     "verified": true
+    },
+    {
+     "id": "X28",
+     "priority": "P2",
+     "area": "ux",
+     "where": "mark(); readFrom(), dPlay(), pPlay(); streak()",
+     "problem": "A streak day is created by just tapping ▶ in Listen or Read, while the header shows '🔥 0' with no freeze or rest day. This rewards passive taps and conflicts with the 'healthy streaks, no guilt' rule. mark() also re-renders the whole Home on every first-of-day tap, even when Home is hidden.",
+     "fix": "Count a streak day only for a finished lesson, drill or call of ≥2 min. Add one free 'rest day' per week and gentle copy instead of a reset. Defer renderHome() until Home is visible.",
+     "effort": "S",
+     "evidence": "addXP(kind==='read'?10:5);save();renderHome()}",
+     "verified": true
+    },
+    {
+     "id": "X29",
+     "priority": "P2",
+     "area": "accessibility",
+     "where": "b4 CSS .chip.on; #toastX; #helpX",
+     "problem": "Selected chips are white 15px semibold text on #EF5A3C (~3.4:1, below AA 4.5:1 for that size). The toast OK button (38px) and help close button (40px) are below the 44pt minimum.",
+     "fix": "Use #C2401F (var(--prid)) for .chip.on backgrounds, which gives ≥4.5:1. Set min-height:44px; min-width:44px on #toastX, #helpX and #shX.",
+     "effort": "S",
+     "evidence": ".chip.on{background:#EF5A3C;color:#fff}",
+     "verified": true
+    },
+    {
+     "id": "X30",
+     "priority": "P2",
+     "area": "accessibility",
+     "where": "confetti(), xpfloat, many scrollIntoView({behavior:'smooth'})",
+     "problem": "The reduced-motion CSS stops animations, but JS still spawns 60 confetti nodes (frozen at the top) and the XP float, and forces smooth scrolling through the behavior option, which CSS cannot override.",
+     "fix": "Add const RM=matchMedia('(prefers-reduced-motion: reduce)').matches. Skip confetti and xpfloat (show a static '+15 XP' instead) and pass behavior:RM?'auto':'smooth'.",
+     "effort": "S",
+     "evidence": "function confetti(){const c=document.createElement('div');c.className='confetti';",
+     "verified": true
+    },
+    {
+     "id": "X31",
+     "priority": "P2",
+     "area": "privacy_security",
+     "where": "end of main script; no Content-Security-Policy meta",
+     "problem": "Debug handles (__call, __ls, __rq, __cmap, __u2, cStart) are on window. The app builds a lot of HTML with innerHTML from fetched unit JSON (e.g. U2.lv is unescaped) with no CSP, so one compromised CDN or unit file becomes full XSS with microphone access.",
+     "fix": "Remove the window.__* exports from production builds. Add a CSP (default-src 'self'; connect-src 'self' wss://api.elevenlabs.io https://api.elevenlabs.io; img-src 'self' data: blob:; media-src 'self' data: blob:). Escape U2.lv and all fields from unit JSON.",
+     "effort": "S",
+     "evidence": "window.__cmap=()=>CMAP;window.__u2=()=>({U2,U2RE,U2PB});window.cStart=cStart;",
+     "verified": true
+    },
+    {
+     "id": "X32",
+     "priority": "P2",
+     "area": "code_quality",
+     "where": "Four <style> layers (2.0, 3.0, b4, b5) and applyTheme()",
+     "problem": "Dark mode is forced off, yet hundreds of lines of dark/glass CSS remain, overridden later with !important. Theme colour, manifest theme_color (#4B32C3 purple) and the meta theme-color set by applyTheme (#6246EA) contradict the coral brand. Every style fix requires fighting the cascade.",
+     "fix": "Collapse to one token sheet (coral #FF6B4A as brand, #C2401F for text-on-coral), delete the dark/glass layers and the #thBtn code, and set manifest theme_color and meta theme-color to #FFFFFF or coral.",
+     "effort": "M",
+     "evidence": "function applyTheme(){const t='light';document.documentElement.dataset.theme=t;",
+     "verified": true
+    },
+    {
+     "id": "X33",
+     "priority": "P2",
+     "area": "store_readiness",
+     "where": "manifest.webmanifest icons; apple-touch-icon",
+     "problem": "Icons are hotlinked from a third-party CloudFront bucket, and the same 1024px image is declared as both 'any' and 'maskable' without a safe zone, so Android crops Banty. The manifest theme_color is purple, not the coral brand.",
+     "fix": "Bundle icon-192/512 plus a separate maskable icon with 20% padding, add a 180px apple-touch-icon locally, and generate native app icons and splash screens with @capacitor/assets.",
+     "effort": "S",
+     "evidence": "\"theme_color\":\"#4B32C3\",",
+     "verified": false
+    }
+   ],
+   "launch_checklist": [
+    "Planned by owner: user accounts and cloud sync (also fixes X12 migration and eviction).",
+    "Planned by owner: privacy policy, consent and in-app data deletion. Feed it with the X6 data-flow table.",
+    "Planned by owner: price, free tier and subscriptions via Apple/Google in-app purchase. No external payment links in the app.",
+    "Planned by owner: server issuing short-lived ElevenLabs conversation tokens and minute limits. This replaces the public agent IDs (SAM_ID, CHLOE_ID, READER_ID) currently in the client.",
+    "Planned by owner: Capacitor iOS/Android wrapper, plus native STT (X2), permission strings (X5), local notifications and files (X10), back button (X11) and bundled assets (X13, X33).",
+    "Also before submission: AI-content reporting (X4), age rating questionnaire, App Privacy labels and Data Safety form, demo account and reviewer notes explaining the voice-call feature."
+   ],
+   "unverified": [
+    "X13",
+    "X33"
+   ]
+  },
+  "final": {
+   "verdict": "Banterly cannot compete in the stores today. Its lesson design for adults who freeze is better than most rivals, but the product around it is not ready. Speaking breaks inside the planned native app, saved progress can be wiped, and every lesson opens paid AI calls just to read sentences aloud. The course path is broken at the start, and dating mode has no safety rules. If you fix speaking, data safety, voice cost, safety and the course start in the next 2-3 months, then polish feedback, Review and the call screen, a focused A2-B2 launch in about 6 months is realistic.",
+   "overall": 4,
+   "scorecard": [
+    {
+     "area": "Lesson design for speaking",
+     "banterly": 7,
+     "duolingo": 5,
+     "busuu": 6,
+     "speak": 8,
+     "note": "This is Banterly's strongest area. Each lesson goes from listening to noticing to speaking, then a role-play read, a live role-play and 'make it mine', and ends with a 'You can now...' line. The weak parts: each lesson has 12 steps, so it takes 10-15 minutes, not 5-8. All lessons use the same template. 'Show the text' turns listening into reading."
+    },
+    {
+     "area": "Speaking feedback (does the app really hear you?)",
+     "banterly": 3,
+     "duolingo": 5,
+     "busuu": 6,
+     "speak": 8,
+     "note": "The app only checks the speech-to-text result with a word pattern. Some patterns accept the exact mistakes the quizzes mark wrong ('The heating isn't work'). Android repeats words, which makes scoring too easy. There is no pronunciation, stress or intonation score, even in the units about intonation. In the native app, every speaking step falls back to an unchecked 'I said it'."
+    },
+    {
+     "area": "AI conversation (Talk tab)",
+     "banterly": 4,
+     "duolingo": 7,
+     "busuu": 6,
+     "speak": 8,
+     "note": "'Help me answer', the nervousness meter and the session summary are good ideas. But the call screen is mostly white. The status text is cut off, and there is no goal or 'listening' signal. The Talk card promises one mission and starts a different chat. Call results are saved only if the learner says 'wrap up'."
+    },
+    {
+     "area": "First session and onboarding",
+     "banterly": 5,
+     "duolingo": 9,
+     "busuu": 7,
+     "speak": 7,
+     "note": "The welcome headline and the habit promise are excellent. But onboarding has no back button, no progress bar and no voice demo. The level choice does not change the unit, so A2 and C1 learners start in B1 Unit 1. The first wrong answer shows a button that looks disabled."
+    },
+    {
+     "area": "Progress and motivation",
+     "banterly": 5,
+     "duolingo": 9,
+     "busuu": 7,
+     "speak": 6,
+     "note": "The 'You can now...' card is a real strength, and Review now gets phrases after a lesson. But the can-do line is hidden under the Continue button. The daily goal needs 2 lessons. The home screen shows '0.0 of 200 hours'. Tapping play counts as a streak day. There are no reminders, and the checkpoint needs about 285 minutes."
+    },
+    {
+     "area": "Course content",
+     "banterly": 6,
+     "duolingo": 6,
+     "busuu": 7,
+     "speak": 6,
+     "note": "A2-B2 phrases suit adult life and answer keys are mostly correct. But the first B1 unit (b1-01, which teaches the present perfect) is missing from the written units. A2, the core audience, has only 20 units. Several C2 units repeat C1 goals or teach B2 phrases. British and American spelling are mixed inside units."
+    },
+    {
+     "area": "Reliability and data safety",
+     "banterly": 3,
+     "duolingo": 9,
+     "busuu": 8,
+     "speak": 8,
+     "note": "A leftover 'fresh2' check can erase stored or restored progress. Lessons restart from step 1 after the app reloads. Call results are lost when a call drops. The browser back button breaks open lessons. Two course systems run side by side."
+    },
+    {
+     "area": "Privacy and store readiness",
+     "banterly": 2,
+     "duolingo": 9,
+     "busuu": 8,
+     "speak": 8,
+     "note": "Some of this is already planned: accounts, privacy policy, token server and the native wrapper. Not yet planned: a way to report AI replies, an age gate for dating, safety rules in the call briefs, and fixes for vendor error text ('ElevenLabs credits'), the 'Add to Home Screen' card, broken downloads in the native app and Android back-button handling."
+    },
+    {
+     "area": "Accessibility",
+     "banterly": 4,
+     "duolingo": 7,
+     "busuu": 6,
+     "speak": 6,
+     "note": "Better than last time: the active tab is now marked and tiles are readable. Still missing: names for screen readers on the mic and play buttons, spoken lesson feedback and focus handling in dialogs. White text on coral chips fails contrast, and some close buttons are smaller than 44px."
+    },
+    {
+     "area": "Price and business model",
+     "banterly": 2,
+     "duolingo": 8,
+     "busuu": 7,
+     "speak": 6,
+     "note": "Live voice costs about $0.10-0.15 a minute, so 10 minutes a day costs $30-45 a month per user. Speak sells a whole year for $83.99, and Duolingo is putting unlimited video calls into Super. A low price is not possible until voice costs fall."
+    }
+   ],
+   "win_position": "Do not sell 'AI calls for people who freeze'. Speak and Duolingo (with its Falstaff call) already say this, and Duolingo is moving unlimited calls into its normal Super plan. Be 'the English speaking app that proves you are freezing less', for adults stuck at A2-B2, especially newcomers to Canada and the US. Four things can make this yours. (1) The rehearsal ladder rivals do not have: hear it, notice it, say it, read the role, do it live with Banty, then make it yours. (2) A patient Banty that waits 3-4 seconds and offers 'Help me say it', because Praktika users complain about being cut off. (3) A measured Freeze meter: your longest pause, the number of pauses over 3 seconds and your words per turn, shown as a weekly trend and used as the main App Store screenshot. (4) Social and work English as the hero: small talk, humour, workplace chat and adults-only first-date talk, which Babbel, Busuu and Duolingo do not teach. Add a choice of accents (Speak is American-only) and 'Life in Canada' units. Be honest about billing, because billing complaints are Praktika's biggest weakness. A test price of about CAD 12.99 a month or CAD 79.99 a year would sit below Speak and ELSA, but it only works after the voice-cost fix (F4).",
+   "fix_now": [
+    {
+     "id": "F1",
+     "priority": "P0",
+     "title": "Make speaking work in every build, and fail safely",
+     "where": "listenSay(), quickListen(), u2Hear() (window.SpeechRecognition||webkitSpeechRecognition); 10-lesson-say; u2Render play/mine fallback and u2Finish spOk (checkpoint passes on 'I said it ✓' with res .5); u2Hear onresult joining all results",
+     "fix": "Put speech-to-text (STT) behind one function, for example stt.listen({onPartial,onFinal}). In the native app, use @capacitor-community/speech-recognition, or send the audio to a server STT. Keep the browser Web Speech API only for the web app. At startup, check whether speech recognition exists and tell the user once if it does not. The fallback should replay the model audio and offer 'Tap if you said it', but those answers never count as checked speaking for the checkpoint or the unit badge. Build the transcript only from final results (from e.resultIndex where isFinal). On Android, use continuous=false and restart while the mic is on, so words are not repeated. Read e.error and show clear messages: not-allowed → 'Microphone is blocked. Open Settings', network → 'Speech check needs internet', no-speech → a retry hint. Test on a real iPhone inside the wrapper, the installed iOS web app, Android Chrome and Firefox.",
+     "effort": "L"
+    },
+    {
+     "id": "F2",
+     "priority": "P0",
+     "title": "Stop the bug that can erase progress",
+     "where": "State init 'if(!S.fresh2){...}' after loading ec_state; #bkFile restore (bkFile.onchange); hidden ec_state_backup_* keys",
+     "fix": "Replace the reset with a version number (S.v) and a migrate(S) function. It converts old fields and never deletes data. Run migrate() on backup restore as well, and refuse backup files from a newer app version. Delete the ec_state_backup_* keys after a successful migration. Add one automatic test: restore an old backup → reload → progress is still there. This was flagged last time and is still not fixed.",
+     "effort": "M"
+    },
+    {
+     "id": "F3",
+     "priority": "P0",
+     "title": "Stop opening a paid AI call just to read a sentence aloud",
+     "where": "fetchSpeech()/speechBlob(); prefetch '.forEach(t=>speechBlob(t,true))' in startLesson(), startReview(), startCheck(), startQuick(); READER agent",
+     "fix": "Each lesson still opens about 15-25 paid agent sessions at the same time. This wastes money, can block real Talk calls and fails offline. Generate all fixed course audio once with the ElevenLabs text-to-speech (TTS) API in one voice. Ship it as small MP3 or Opus files listed in a manifest (extend the U2 audio packs). For phrases created during calls, use a server /tts endpoint with the TTS API, not the conversation agent. Allow at most 2 requests at once and cache by text. Delete fetchSpeech and the READER agent. This was flagged last time and is still not fixed.",
+     "effort": "M"
+    },
+    {
+     "id": "F4",
+     "priority": "P0",
+     "title": "Make live voice affordable before you set a price",
+     "where": "Talk tab calls (12, 13) and the live role-play step in every lesson (ElevenLabs agent for every live turn)",
+     "fix": "ElevenLabs Agents cost $0.08 a minute plus the language model, about $0.10-0.15 a minute in total. Run the in-lesson role-play as scripted turns: cheap STT, a small language model that checks each turn, and pre-recorded Banty lines. Test a cheaper real-time voice setup for Talk calls, aiming for $0.02 a minute or less, and keep ElevenLabs for premium voices. Log voice cost per active user per day from day one. Set a target, for example voice cost under 25% of net revenue per user. The minute-limit server is already planned. This fix is about the cost of each minute.",
+     "effort": "L"
+    },
+    {
+     "id": "F5",
+     "priority": "P0",
+     "title": "Safety rules for dating, humour and personal topics, plus a way to report AI replies",
+     "where": "MODES ('Dating & Flirting', 'Humour Lab', 'Texting'); agent system prompts; call briefs b1-05, b1-16, b1-18, b1-20, b2-12, c1-29 (only b2-30 has topic limits); Banty bubbles in #callLog",
+     "fix": "Ask the learner to confirm they are 18+ before dating mode opens. For version 1, rename it 'First-date small talk'. Add one shared safety block to every agent prompt and call brief: no sexual content, no harassment, no copying real people, no medical, legal or money advice, no politics or religion. If a learner shares distress, Banty answers kindly, suggests local professional help and offers a new topic. Write health role-plays about fictional characters ('Imagine you are Samuel'). Add 'Report this reply' (long-press on a Banty bubble, and a Report item in the call header) that sends the conversation_id and the text to your server. Google Play requires this for AI content. Answer the store age-rating questions honestly; with dating mode, iOS will likely be 17+. Keep dating out of store screenshots.",
+     "effort": "M"
+    },
+    {
+     "id": "F6",
+     "priority": "P0",
+     "title": "Fix the start of the course and place learners at the right level",
+     "where": "Course map b1-01 (missing from the 179 written units); AVAIL (only b1-01 by default); cStart() 'want=...||null'; level test #testSubmit; 02-onboarding-step2 (A2, B1, B2, C1 only)",
+     "fix": "Write b1-01 in the full new unit format. It must teach the present perfect (just/already/yet) with B1 phrases ('I've just sent it', 'Have you finished it yet?') instead of 'touch base' or 'loop you in'. Add every written unit to AVAIL. Add a build check that fails if any unit in the map has no file. Make onboarding choices real: A2 → a2-01, C1 → c1-01. Add a card 'Not sure? Find my level (3 min)': 3 spoken prompts of rising difficulty, scored by one model call. Add 'I'm a beginner', which explains that A1 is coming and starts A2 Unit 1 with extra hints. After the level test, offer 'Move me to Unit X' and call cSwitch(). If a level is not ready, say so and ask before you start the learner somewhere else.",
+     "effort": "M"
+    },
+    {
+     "id": "F7",
+     "priority": "P1",
+     "title": "Honest, clear feedback after each answer",
+     "where": "07-lesson-wrong-feedback ('Pick another answer' looks disabled); 08-lesson-right-feedback ('Perfect!' with a red option still visible); u2Render clip step (#u2Play adds LS.done again on each replay)",
+     "fix": "On a wrong answer, never show a button that looks disabled. Close the sheet when the learner taps a new option and turn Check back on, or show an outline 'Try again' button that closes the sheet. Add one hint line that quotes the key sentence, and scroll that line to the centre. Say 'Perfect!' only for a correct first try; otherwise say 'Got it on the second try'. Send second-try items to Review as missed. Calculate accuracy from first attempts only. Guard replays with if(!q.res){LS.done++;q.res=1} so accuracy can never go above 100%.",
+     "effort": "S"
+    },
+    {
+     "id": "F8",
+     "priority": "P1",
+     "title": "Listening steps must test listening",
+     "where": "06-lesson-q1-gist 'Show the text' (active before playback; label never changes); 07, 08, 09 scroll position",
+     "fix": "Disable 'Show the text' until the clip has played once. Change the label to 'Hide the text' while the text is visible. Add a 'Slow' (0.75x) button next to Play. Pin Banty's instruction as a sticky subheader. After the text opens, scroll the highlighted line to the centre (scrollIntoView with block:'center').",
+     "effort": "S"
+    },
+    {
+     "id": "F9",
+     "priority": "P1",
+     "title": "Show the 'You can now...' line and keep one action on Lesson complete",
+     "where": "11-lesson-complete (can-do line clipped by Continue, confetti over the button, 'TIME 0:25' vs 'about 7 min' on home, close X plus bonus card plus Continue, dark red title)",
+     "fix": "Move the can-do card directly under 'Lesson complete!' and above the stats. Give the scroll area bottom padding equal to the button height plus the safe area. Put the confetti behind the button. Remove the X. Make the bonus speed round a small link below the stats. Use ink #1F1F1F or coral for the title. Measure time from lesson start to this screen, and do not count time when the app is in the background (use the visibilitychange event). Add a 'Sentences spoken' stat.",
+     "effort": "S"
+    },
+    {
+     "id": "F10",
+     "priority": "P1",
+     "title": "Make lessons really 5-8 minutes, and make one lesson equal today's goal",
+     "where": "Lesson template (12 steps, e.g. a2-16 lesson 1); 03-onboarding-step4 '5 minutes'; 04-home-top '0 / 30 XP' and 'about 7 min'; 11 '+15'",
+     "fix": "Make a core path of about 6 steps: scene, 1 noticing step, 2 say-aloud steps, best reply or fix, and role-play. Make the rest an optional 'Extra', or move the review items into the Review tab. Put a live role-play in lessons 3 and 5 and in the checkpoint, not in every lesson. This also cuts voice cost. Time 20 testers per level and keep 90% of lessons under 8 minutes. Set the default daily goal to 1 lesson (15 XP), and change the onboarding promise to 'one short lesson (5-8 min)'. Base the home time estimate on the real median time.",
+     "effort": "M"
+    },
+    {
+     "id": "F11",
+     "priority": "P1",
+     "title": "Speech answer keys must not accept the mistakes you teach",
+     "where": "Phrase keys 'k': a2-03 P[1] and P[7], b1-33 P[1], b1-37 P[8] (accept taught errors); b1-37 P[2], P[3] and c2-29 P[3], P[4] (one word anywhere passes)",
+     "fix": "Tighten each pattern. Accept only '(doesn't|does not) work', the plural 'bedrooms' after numbers above one, 'always checking', and 'matter of taste' as whole words. For one-word keys, require the full frame, for example 'although ..., it/they/we/I' and 'this is the painstaking part'. In CI, test every unit's wrong quiz options against every key, and fail the build on any match. For open role-plays, add a light language-model check that the phrase is used correctly and on topic.",
+     "effort": "M"
+    },
+    {
+     "id": "F12",
+     "priority": "P1",
+     "title": "Shuffle quiz answers and write fair wrong options",
+     "where": "Every 'o' array (the correct answer is always option 0); c1-29 lesson 2 dolphin item; 09-lesson-q2-notice (the correct option is the longest)",
+     "fix": "Confirm that options are shuffled on every render and add a unit test. If they are not shuffled, this becomes P0. Rewrite B2-C2 wrong options as near misses: the right phrase in the wrong situation, a tone that is too blunt, or a word-pairing slip. Replace the c1-29 distractor that is also a fair answer. Add a lint rule that flags any item where the correct option is more than 30% longer than the others.",
+     "effort": "M"
+    },
+    {
+     "id": "F13",
+     "priority": "P1",
+     "title": "One clear next step on Home, and a fair checkpoint",
+     "where": "#v-home and u2Home(); U2PB and U2MIN (285 minutes); 05 'B1 level: 0.0 of 200 hours'; 05 path (lessons 2-5 have no lock, the 'NOW' row covers lesson 2); 04 streak and level shown twice",
+     "fix": "Above the fold, show only the goal ring, one unit card with Continue, and the path. Put 'Unit steps' in a sheet, the course browser behind 'Change unit', and the practice tiles in the Talk and Review tabs. Remove the 200-hour bar and the 285-minute figure. Show the next small win instead ('2 more lessons to unlock Maya's story'). Unlock the checkpoint after the 5 lessons, the story, 1 call OR a speaking-task alternative, and 1 review. Make everything else an optional 'Boost'. Make the call requirement configurable per plan, so free users can progress. Use 3 path states: current (coral, pulse), open (coral ring) and locked (grey with lock). Keep the 'NOW' row inside the path. Show streak and level only in the top chips.",
+     "effort": "M"
+    },
+    {
+     "id": "F14",
+     "priority": "P1",
+     "title": "A call screen and Talk tab that help a learner who freezes",
+     "where": "12-talk 'TODAY'S CALL' card ('Mission: Friday check-in' title but the 'Quick daily chat' button) and mode grid; 13-call (cut-off header, emoji mic, coral End button, white screen); ElevenLabs turn-taking settings",
+     "fix": "Before the call, show a short brief: goal, 2-3 phrases from today's lesson, a 3-minute target and Start. In the centre of the screen, show Banty, a moving waveform and 'Listening...' or 'Banty is speaking'. Keep only the mode name, the timer and End in the header. Add a pinned goal chip and live transcript bubbles. Give the mic button a clear muted state and an aria-label. Make Banty wait 3-4 seconds of silence before replying (longer in a 'Slow mode'), show 'Banty is waiting...' and offer optional push-to-talk. Make End a neutral or red phone icon at the bottom, and ask to confirm if the call is under 30 seconds. When the mission is locked, title the card 'Warm-up: Quick daily chat (3 min)' and show the mission as a locked row with its progress. Give grid tiles a fixed height and a line like '3-5 min · B1', and mark locked modes.",
+     "effort": "M"
+    },
+    {
+     "id": "F15",
+     "priority": "P1",
+     "title": "Never lose a call's results, and show one short report",
+     "where": "startCall() clientTools.save_session_notes; finishCall() (warns under 1 minute but counts calls only after 3); syncNow() MCP fallback (works only inside Claude)",
+     "fix": "Use an ElevenLabs post-call webhook (data_collection_results) that sends results to your server. Store them by conversation_id, save that ID on the device when the call starts, and fetch the results on the next launch. Keep the client tool only as a fast path, and remove duplicates by conversation_id. Use the same rule for the warning and for counting: 'Talk for 3+ minutes' or 'Use 4 unit phrases, you used 2'. Turn the summary into one screen: 3 good sentences, up to 3 fixes (your sentence vs a more natural one, with play), 1 phrase to steal, your talk time vs Banty's, and 'Save to Review' on each fix.",
+     "effort": "M"
+    },
+    {
+     "id": "F16",
+     "priority": "P1",
+     "title": "Review that makes you speak, on a real schedule",
+     "where": "14-review 'Practise' card (self-graded 'Show answer', no mic, cut-off 'I wanted to follow up on'); lesson-1 warm-up items (generic A1 questions)",
+     "fix": "Store an ease score, an interval and a due date on each card, using a standard spaced-repetition schedule (SM-2 style). Fill the queue from lesson phrases, second-try misses (F7) and call fixes (F15). Card flow: prompt → the learner says the phrase → speech check → show the meaning and an example → Again / Good / Easy. Show phrases with an ellipsis ('I wanted to follow up on...'). Show the number of due cards on the Review tab. Build lesson-1 warm-ups from the previous 2-3 units and from the learner's missed items.",
+     "effort": "M"
+    },
+    {
+     "id": "F17",
+     "priority": "P1",
+     "title": "Make the habit promise real: reminders and gentle streaks",
+     "where": "03-onboarding-step4 (no reminder step); mark()/streak() (tapping play counts as a day); calReminder() .ics download",
+     "fix": "After the learner picks a cue, ask 'Remind me at', with a time based on the cue (coffee 08:00, lunch 12:30, bed 22:00). Show a Banty explainer, then the system permission prompt, with a 'Not now' option. In the native app, use @capacitor/local-notifications; keep the .ics file only for the web app. Count a streak day only for a finished lesson, drill or call of 2+ minutes. Offer a weekly goal (for example 3 speaking days) with automatic rest days. Send one kind message after 3 inactive days, then nothing. Never use guilt words, and never charge to repair a streak. Show a day-1 streak moment after the first lesson. Do not redraw Home on every tap.",
+     "effort": "M"
+    },
+    {
+     "id": "F18",
+     "priority": "P1",
+     "title": "Onboarding: back button, progress bar and a voice hello",
+     "where": "01-onboarding-welcome (asks for a name first, no voice); 02 and 03 (no back or progress); 04 ('Good evening' without the name)",
+     "fix": "Add a back chevron and a 4-part coral progress bar, and keep the answers when the learner goes back. Add a 'Hear Banty' chip that plays a 5-second greeting. Ask for the name later, or let Banty ask by voice. Use the name on Home ('Good evening, Ana').",
+     "effort": "S"
+    },
+    {
+     "id": "F19",
+     "priority": "P1",
+     "title": "One course system and one set of names",
+     "where": "u2On()/renderHome() old UNITS path; uDone() called from U2 drills; u2Home() hiding planCard, futCard and missionCard; labels on 05 ('Work & Business · 0 of 8 steps') vs 16 ('Chapter 1 · Work Life 0/5')",
+     "fix": "Delete the old UNITS, startLesson, renderUnitCheck and planItems code, or convert those units to the new JSON format. Use one renderHome() that does not move screen elements around. After the last unit, show 'More units coming soon'. Build every label from the course data in one pattern: 'B1 · Chapter 1: Work Life · Unit 1: Follow up'. Always put a noun after a number ('0/5 units', '0/8 steps').",
+     "effort": "L"
+    },
+    {
+     "id": "F20",
+     "priority": "P1",
+     "title": "Remove prototype leftovers and protect the page",
+     "where": "use()/window.claude, db/docRef, syncNow, [data-sync], #genBox and Claude text; four style layers with !important; applyTheme() #6246EA and manifest theme_color #4B32C3; window.__call/__ls/__cmap/__u2/cStart; no Content-Security-Policy; U2.lv inserted without esc()",
+     "fix": "Delete all Claude and MCP code and any text that mentions Claude. Keep one style file with variables: coral #FF6B4A, and #C2401F for white text on coral. Remove the dark and glass styles. Set the theme colours to coral or white. Remove the debug globals from production. Add a CSP (a security rule that lists the only servers the page may load from): default-src 'self'; connect-src 'self' wss://api.elevenlabs.io https://api.elevenlabs.io; img-src/media-src 'self' data: blob:. Escape every field from unit JSON. Add ESLint and one Playwright test: onboard → lesson 1 → reload → progress kept.",
+     "effort": "M"
+    },
+    {
+     "id": "F21",
+     "priority": "P1",
+     "title": "Back button and messages that are safe for the stores",
+     "where": "route() and hashchange (overlays are not in history); startCall() onError ('your ElevenLabs credits are used up'); installCard() and the beforeinstallprompt listener",
+     "fix": "When a lesson, sheet, call or onboarding opens, add a history entry, and close the overlay on popstate. In the native app, add App.addListener('backButton') so it closes the top overlay first (with a confirmation for lessons and calls) and only exits from Home. Replace vendor errors with 'Banty is busy right now. Try again in a minute', and log the real error. When minutes run out, show your own screen. Skip the install card when Capacitor.isNativePlatform() is true.",
+     "effort": "M"
+    },
+    {
+     "id": "F22",
+     "priority": "P1",
+     "title": "Resume a lesson after the app reloads",
+     "where": "LS lesson state (memory only); closeLesson()",
+     "fix": "Save {kind, unit, lesson, step, results} to localStorage on each Continue. If the saved lesson is less than 24 hours old, make 'Resume Lesson 3 (step 7/12)' the main Home button. Clear it when the lesson ends or the learner quits.",
+     "effort": "M"
+    },
+    {
+     "id": "F23",
+     "priority": "P1",
+     "title": "Basic accessibility",
+     "where": "#u2Mic, #u2H, #u2Play, .mic, #dRec and hear buttons (emoji only); #lFb feedback; #lesson, #onb, #done dialogs; .chip.on (#EF5A3C, about 3.4:1); #toastX, #helpX, #shX (38-40px); confetti(), xpfloat and smooth scrolling",
+     "fix": "Add aria-labels: 'Start recording' / 'Stop recording' (with aria-pressed), 'Play the sentence', 'Hear this phrase'. Hide decorative emoji from screen readers. Give #lFb role=status and aria-live=polite. For dialogs, set aria-modal=true, move focus to the question, make the background inert, and return focus on close. Use #C2401F for selected chips. Make every close button at least 44x44px. If prefers-reduced-motion is on, skip the confetti and the XP float and scroll without animation.",
+     "effort": "S"
+    },
+    {
+     "id": "F24",
+     "priority": "P1",
+     "title": "Faster word audio and fonts",
+     "where": "sayWord() (downloads every word pack in turn; 'art' matches 'start'); Google Fonts link (3 families, only Nunito used); speechBlob() voice cache (WAV, no limit); playBlob() (object URLs never freed)",
+     "fix": "Build a small words.json index at build time and look up whole words only. If a word is missing, go straight to TTS. Host Nunito 700/800/900 yourself as woff2 with font-display:swap, and remove Outfit and Atkinson. Limit the voice cache to about 300 entries, keeping the most recently used, and store MP3 or Opus. Call URL.revokeObjectURL on the previous audio.",
+     "effort": "S"
+    },
+    {
+     "id": "F25",
+     "priority": "P1",
+     "title": "Course size: grow A2, and hold back thin C1/C2",
+     "where": "A2 (a2-01 to a2-20, about 45 hours); C1/C2 twins (c1-23/c2-13, c1-33/c2-26, c1-22/c2-39, c1-11/c2-19, c1-13/c2-18, c1-37/c2-33); c2-29 and c2-40 (B2 phrases); c1-31 and c2-40 (B2 grammar labels)",
+     "fix": "Launch with A2-B2 done in depth, and mark C1/C2 'coming soon' or 'beta'. Add a2-21 to a2-40: superlatives, 'Have you ever...?', 'will' for offers and promises, describing people, phone messages, the bank and post office, emergencies, and the first conditional. Before C2 goes live, give each C2 twin its own harder can-do goal (for example 'shift register when the audience changes mid-talk'). Use at most 3 B2 phrases per C unit, label reused grammar 'Review:', and add one real C-level structure per unit.",
+     "effort": "L"
+    },
+    {
+     "id": "F26",
+     "priority": "P1",
+     "title": "Course order and consistency fixes",
+     "where": "b2-16 (mixed conditionals) before b2-21 (third conditional); a2-16 and a2-19 (both teach have to); a2-03 voicemail and early A2 stories (future and past tenses used too early); b2-40 (C1 inversion); BrE/AmE mix in a2-16, b2-30, b2-40, c1-21, c2-29; b1-33 story vs lesson 4 timeline; repeated phrases ('That works for me', 'Let's agree to disagree', grey-area phrases)",
+     "fix": "Teach the third conditional before mixed conditionals. Change a2-16's focus to can/could. Write early A2 listening and stories in the present tense, or add glosses for hard words. Move 'Had I stayed silent' and 'Not once did I imagine' to c1-07. Use British English everywhere: run an en-GB spell check and add a word map (vacation → holiday, restroom → toilet) to the content linter. Align the b1-33 timeline. Run a script that finds repeated phrases, and mark later uses as review.",
+     "effort": "M"
+    }
+   ],
+   "fix_later": [
+    {
+     "id": "L1",
+     "priority": "P1",
+     "title": "Pronunciation score for each word",
+     "fix": "Add Azure Pronunciation Assessment or Speechace through your server on the say-aloud and shadowing steps. Colour each word green, amber or red, and let the learner tap a word to hear it slowly. Be generous at A2: judge whether the phrase is easy to understand, not whether it sounds native. Add 'hear the difference' tasks (a sincere vs a sarcastic 'Great') to the tone units c1-12, c2-11 and c2-15. Add one pronunciation focus per A2/B1 unit (for example /θ/ in 'three')."
+    },
+    {
+     "id": "L2",
+     "priority": "P1",
+     "title": "Freeze meter: your main selling point",
+     "fix": "From call transcripts, measure the longest pause, the number of pauses over 3 seconds, the average words per turn, speaking speed and the learner's share of talk time. Also log how often 'Help me say it' is used. Show the weekly trend on the Me tab ('Your longest pause dropped from 7s to 3s'). Add a shareable card, and use the meter as the main store screenshot."
+    },
+    {
+     "id": "L3",
+     "priority": "P1",
+     "title": "More variety in lessons and units",
+     "fix": "Build 3-4 lesson templates (listening-first, problem-first, story-led) and rotate them. Write 5 or more question types for noticing, instead of always '\"X\" means:', and do not copy the gloss into the answer. Vary the unit timeframes (one evening, a trip, a month) and the listening types (podcast, group chat, radio ad). Keep a list of characters so names are not reused for different people. Commission art for each unit; every unit uses 'u3' today."
+    },
+    {
+     "id": "L4",
+     "priority": "P1",
+     "title": "Banty remembers you",
+     "fix": "Store a short learner profile on the server: level, goals, interests, the last 5 call summaries, weak grammar points and 'make it mine' phrases. Send it to the agent at the start of each call. Show an editable 'Banty remembers' card on the Me tab."
+    },
+    {
+     "id": "L5",
+     "priority": "P1",
+     "title": "Measure retention and cost before launch",
+     "fix": "Add privacy-friendly analytics (with consent) and crash reporting. Track day 1, day 7 and day 30 retention, lesson completion, speaking steps skipped, real lesson length and AI cost per active user."
+    },
+    {
+     "id": "L6",
+     "priority": "P1",
+     "title": "'Rehearse for real' plan",
+     "fix": "Let the learner enter 'I have an interview, date or meeting on [date]'. Banterly creates a 3-day plan: script, then a guided call, then a free call."
+    },
+    {
+     "id": "L7",
+     "priority": "P2",
+     "title": "Several accents and Canada-life content",
+     "fix": "Offer 3 Banty voices (Canadian/US, British, Australian) through ElevenLabs voice IDs, and mix accents in listening from B1 up. Add 'Life in Canada' units (bank, landlord, doctor, job interview), and later a CELPIP/IELTS speaking mode."
+    },
+    {
+     "id": "L8",
+     "priority": "P2",
+     "title": "Share a report with a tutor",
+     "fix": "Add 'Share report' (PDF or link) with the transcript, corrections and Freeze meter trend. Say clearly that it is not an official test score. Later, test a partner offer with a tutoring marketplace for B2+ learners."
+    },
+    {
+     "id": "L9",
+     "priority": "P2",
+     "title": "Me tab as the home for progress and settings",
+     "fix": "Remove the '← Learn' link. Turn 'Nothing yet.' into actions ('Do your first Banty call to get a speaking score →')."
+    }
+   ]
+  }
+ }
+}
