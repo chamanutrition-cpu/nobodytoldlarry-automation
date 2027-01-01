@@ -9,7 +9,7 @@ const J = (x, s = 200) => new Response(x === undefined ? '' : JSON.stringify(x),
 async function fake(u, o = {}) {
   u = new URL(u); const m = o.method || 'GET', body = o.body ? JSON.parse(o.body) : null, P = u.pathname;
   if (u.host === 'api.elevenlabs.io') { if (o.headers['xi-api-key'] !== 'EL') throw new Error('no key'); if (elDown) return J({}, 500);
-    if (P.endsWith('/token') || P.endsWith('/get-signed-url')) { const id = 'conv_' + ++n; convs[id] = null; return J(P.endsWith('/token') ? { token: 'tok' + n, conversation_id: id } : { signed_url: 'wss://x/' + n, conversation_id: id }) }
+    if (P.endsWith('/token') || P.endsWith('/get-signed-url')) { const id = 'conv_' + ++n; convs[id] = null; return J(P.endsWith('/token') ? { token: 'tok' + n, conversation_id: id } : { signed_url: 'wss://x/?agent_id=a&conversation_signature=s&conversation_id=' + id }) }
     const id = decodeURIComponent(P.split('/').pop()); if (m === 'DELETE') { deleted.push(id); return J({}) } return convs[id] ? J(convs[id]) : J({}, 404) }
   if (P === '/auth/v1/user') { const x = users[o.headers.authorization.slice(7)]; return x ? J(x) : J({}, 401) }
   if (o.headers.apikey !== 'KEY') throw new Error('no service key');

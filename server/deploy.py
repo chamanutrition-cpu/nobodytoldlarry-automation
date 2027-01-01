@@ -43,10 +43,6 @@ def main():
     h = {'apikey': pub, 'content-type': 'application/json'}; time.sleep(5); s = requests.post(url + '/auth/v1/signup', headers=h, json={'data': {}}, timeout=60).json()
     if not s.get('access_token'): say('guest sign in failed:', str(s)[:200]); return False
     f = lambda b: requests.post(url + '/functions/v1/api', headers={**h, 'authorization': 'Bearer ' + s['access_token'], 'origin': 'https://lumbli.com'}, json=b, timeout=60)
-    from urllib.parse import urlparse, parse_qs
-    for q in ('include_conversation_id=true&', ''):   # names only, never values
-        e = requests.get('https://api.elevenlabs.io/v1/convai/conversation/get-signed-url?' + q + 'agent_id=agent_1501mam7ybhdfhyscm7vbg29wde5', headers={'xi-api-key': os.environ['ELEVENLABS_API_KEY']}, timeout=60); ej = e.json() if e.ok else {}
-        say('signed url', q or 'plain', e.status_code, sorted(ej), sorted(parse_qs(urlparse(ej.get('signed_url') or '').query)), '' if e.ok else e.text[:200])
     steps = {'no permission yet': f({'a': 'start', 'kind': 'hello'}).json().get('no') == 'consent', 'permission': f({'a': 'consent', 'v': 1}).json().get('ok') == 1, 'check ticket': str(f({'a': 'start', 'kind': 'check'}).json().get('url', '')).startswith('wss://'),
       'hello ticket': bool(f({'a': 'start', 'kind': 'hello'}).json().get('token')), 'no call for a guest': f({'a': 'start', 'kind': 'coach'}).json().get('no') == 'account', 'save': f({'a': 'push', 'base': 0, 'state': {'x': 1}}).json().get('rev') == 1, 'delete': f({'a': 'delete', 'sure': 'DELETE'}).json().get('ok') == 1,
       'tables are locked': requests.get(url + '/rest/v1/progress?select=*', headers={**h, 'authorization': 'Bearer ' + s['access_token']}, timeout=60).status_code in (401, 403, 404)}

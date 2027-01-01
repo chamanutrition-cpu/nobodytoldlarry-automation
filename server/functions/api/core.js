@@ -45,8 +45,8 @@ export function make({ url, key, el, fetch }) {
       const voice = b.kind === 'coach' || b.kind === 'hello', drop = () => sb('/rest/v1/talks?id=eq.' + c.id, { method: 'DELETE' });
       try {
         const r = await eleven(voice ? 'conversation/token?agent_id=' + AGENTS[b.kind] : 'conversation/get-signed-url?include_conversation_id=true&agent_id=' + AGENTS[b.kind]);
-        if (!r.ok) throw new Error('ticket ' + r.status); const j = await r.json(); if (!(voice ? j.token : j.signed_url) || !j.conversation_id) throw new Error('ticket empty');
-        await sb('/rest/v1/talks?id=eq.' + c.id, { method: 'PATCH', body: JSON.stringify({ conv: j.conversation_id }) });
+        if (!r.ok) throw new Error('ticket ' + r.status); const j = await r.json(), conv = j.conversation_id || (j.signed_url && new URL(j.signed_url).searchParams.get('conversation_id')); if (!(voice ? j.token : j.signed_url) || !conv) throw new Error('ticket empty');
+        await sb('/rest/v1/talks?id=eq.' + c.id, { method: 'PATCH', body: JSON.stringify({ conv }) });
         return voice ? { id: c.id, sec: c.sec, token: j.token } : { id: c.id, url: j.signed_url };
       } catch (e) { await drop(); console.error(String(e)); return { no: 'voice' } }
     },
