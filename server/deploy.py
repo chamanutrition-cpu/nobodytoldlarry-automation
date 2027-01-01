@@ -1,5 +1,5 @@
 """Builds or updates the Lumbli server on Supabase. Runs only in GitHub Actions, where the keys live. Prints no keys.
-server/request.json: {"run":"name","step":"check"|"install"|"live","max_plan":"free"}"""
+server/request.json: {"run":"name","step":"check"|"install"|"live"|"owner","max_plan":"free"}"""
 import json, os, re, secrets, subprocess, sys, time, requests
 R = json.load(open('server/request.json')); API = 'https://api.supabase.com/v1/'; T = os.environ.get('SUPABASE_ACCESS_TOKEN', ''); OUT = {'run': R['run'], 'step': R['step'], 'log': []}
 def say(*a): t = ' '.join(map(str, a)); print(t, flush=True); OUT['log'].append(t)
@@ -25,6 +25,10 @@ def main():
         time.sleep(15)
     else: say('The project did not wake up in 10 minutes.'); return False
     url = f'https://{ref}.supabase.co'
+    if R['step'] == 'owner':  # the founder's own account gets the owner plan. Works only while there is exactly one account with an email.
+        q = lambda t: api('POST', f'projects/{ref}/database/query', json={'query': t}); n = q("select count(*)::int n from auth.users where email is not null and email <> '' and not is_anonymous")[0]['n']
+        if n != 1: say('accounts with an email:', n, '- I change the plan only when there is exactly one'); return False
+        q("insert into public.people(id,plan) select id,'owner' from auth.users where email is not null and email <> '' and not is_anonymous on conflict (id) do update set plan='owner'"); say('owner plan: ok'); return True
     api('POST', f'projects/{ref}/database/query', json={'query': open('server/schema.sql').read()}); say('database rules: ok')
     api('POST', f'projects/{ref}/secrets', json=[{'name': 'ELEVENLABS_API_KEY', 'value': os.environ['ELEVENLABS_API_KEY']}])
     os.makedirs('/tmp/sb/supabase/functions', exist_ok=True); subprocess.run('cp -r server/functions/api /tmp/sb/supabase/functions/ && printf \'project_id = "lumbli"\n\' > /tmp/sb/supabase/config.toml', shell=True, check=True)
