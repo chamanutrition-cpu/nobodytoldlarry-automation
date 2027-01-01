@@ -87,13 +87,31 @@ def step_turn(G):
             try: res[i] = fu.result()
             except Exception as x: res[i] = 'error'; G.err(f'turn {i}: {x!r}'[:300])
             print('turn', i, res[i], f"usd={G.LOG['usd']:.2f}", flush=True); G.LOG['steps']['turn'] = res; G.save_log()
+FEM = r"she|her|woman|mom|mother|sister|aunt|daughter|grandmother|grandma|wife|niece|girl|lady|ms|mrs|ana|anna|nina|dana|maya|mia|sara|sarah|lena|lisa|maria|rosa|tess|emma|kim|amy|julia|laura|nora|eva|lucy|grace|sofia|linda|jen|jenny|kate|ella|zoe|priya|mei|fatima|leila|layla|rita|carla|tina|olga|ruth|alice|claire|diane|helen|irene|joan|karen|megan|paula|rachel|susan|wendy"
+MAL = r"he|his|him|man|dad|father|brother|uncle|son|grandfather|grandpa|husband|nephew|boy|mr|sam|ben|tom|dave|david|mark|paul|ray|carl|leo|max|omar|ali|luis|carlos|marco|john|mike|dan|nick|joe|jack|james|peter|steve|tim|victor|ivan|hassan|raj|diego|pedro|henry|eric|frank|george|kevin|martin|oscar|theo|noah|liam|adam"
+def line(q):
+    """what the other person says: the last words in quotes, at the end. And the voice: f, m or any"""
+    m = re.search(r'^(.*?)\s*"([^"]+)"$', q.strip(), re.S)
+    if not m: return None
+    ctx = m.group(1); ctx = ctx[ctx.rfind('"') + 1:]
+    last = re.split(r'[.!?]\s+', ctx.strip())[-1].lower(); w = [x for x in re.findall(r"[a-z]+", last)]
+    me = re.search(r"\b(?:I'm|This is|this is|My name is|it's) ([A-Z][a-z]+)\b", m.group(2))
+    if me: w.append(me.group(1).lower())
+    for x in reversed(w):
+        if re.fullmatch(FEM, x): return m.group(2), 'f'
+        if re.fullmatch(MAL, x): return m.group(2), 'm'
+    return m.group(2), ''
 def step_turn_audio(G):
     D0 = os.path.join(G.ROOT, 'lumbli-audio'); os.makedirs(D0, exist_ok=True); F, M = G.voices(); res = {}
     for n, uid in enumerate(G.REQ.get('ids') or G.all_ids()):
         try:
             u = json.load(open(os.path.join(G.UNITS, uid + '.json'))); p = os.path.join(D0, uid + '.json'); old = G._old(p)
             want = [(l['turn']['ex'], (F if i % 2 == 0 else M)[(G.unit_index(uid) + i) % len(F if i % 2 == 0 else M)]) for i, l in enumerate(u['lessons']) if 'turn' in l]
-            if uid == 'a1-01': continue
+            if uid == 'a1-01': want = []
+            for i, l in enumerate(u['lessons']):
+                x = line(l['turn']['q']) if 'turn' in l else None
+                if x:
+                    V = F if x[1] == 'f' else M if x[1] == 'm' else (F + M); want.append((x[0], V[(G.unit_index(uid) * 3 + i * 7 + 2) % len(V)]))
             D = {t: old[t] for t, _ in want if old.get(t)}; todo = [x for x in want if x[0] not in D]
             with cf.ThreadPoolExecutor(6) as ex:
                 for (t, _), b in zip(todo, ex.map(lambda x: G.tts(*x), todo)): D[t] = b
