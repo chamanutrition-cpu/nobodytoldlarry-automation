@@ -195,3 +195,9 @@ header.top{padding-top:calc(22px + env(safe-area-inset-top))!important}
 .fin .fstats{display:flex!important}.fin .fstats div{flex:1!important;min-width:0}
 .cb.r{background:#F6E9DF!important}.mood{background:#FFE9DF!important;color:#7E2912!important}.mood *{color:#7E2912!important}
 .lfoot .main.quiet:not(:disabled){background:#fff!important;color:var(--ink)!important;border:2px solid var(--line)!important}
+
+/* account windows */
+.acl{padding-left:20px;margin:12px 0;line-height:1.5}.acl li{margin:8px 0}
+#acF label{display:block;font-weight:700;margin:14px 0 6px}#acF input{width:100%;min-height:54px;font-size:18px;padding:12px 16px;border-radius:16px;border:2px solid var(--line);background:#fff;color:var(--ink);margin-bottom:14px}#acF input:focus{outline:3px solid #FFC3B0;border-color:#CF3A10}#acC{letter-spacing:8px;font-weight:800;font-size:24px!important;text-align:center}
+#acSh .in{background:#FFF7F0}#acSh p{line-height:1.5}#acSh .linkbtn{min-height:44px}#acCard .main,#acCard .ghost,#acCard .linkbtn{margin-top:8px;min-height:44px}
+#acSh{z-index:9990}#acSh h2{line-height:1.2}

@@ -6,7 +6,7 @@
 <script>if(location.protocol==='http:'&&/(^|\.)lumbli\.com$/.test(location.hostname))location.replace('https://lumbli.com'+location.pathname+location.search+location.hash)</script>
 <title>Lumbli</title>
 <meta name="robots" content="noindex">
-<meta name="app-version" content="v75">
+<meta name="app-version" content="v76">
 <meta name="theme-color" content="#FFF4F0">
 <script>document.documentElement.dataset.theme="light";
 /* Tabs. In an iPhone Home Screen app a change of #address makes iOS forget the microphone permission and ask again
@@ -1428,6 +1428,12 @@ header.top{padding-top:calc(22px + env(safe-area-inset-top))!important}
 .fin .fstats{display:flex!important}.fin .fstats div{flex:1!important;min-width:0}
 .cb.r{background:#F6E9DF!important}.mood{background:#FFE9DF!important;color:#7E2912!important}.mood *{color:#7E2912!important}
 .lfoot .main.quiet:not(:disabled){background:#fff!important;color:var(--ink)!important;border:2px solid var(--line)!important}
+
+/* account windows */
+.acl{padding-left:20px;margin:12px 0;line-height:1.5}.acl li{margin:8px 0}
+#acF label{display:block;font-weight:700;margin:14px 0 6px}#acF input{width:100%;min-height:54px;font-size:18px;padding:12px 16px;border-radius:16px;border:2px solid var(--line);background:#fff;color:var(--ink);margin-bottom:14px}#acF input:focus{outline:3px solid #FFC3B0;border-color:#CF3A10}#acC{letter-spacing:8px;font-weight:800;font-size:24px!important;text-align:center}
+#acSh .in{background:#FFF7F0}#acSh p{line-height:1.5}#acSh .linkbtn{min-height:44px}#acCard .main,#acCard .ghost,#acCard .linkbtn{margin-top:8px;min-height:44px}
+#acSh{z-index:9990}#acSh h2{line-height:1.2}
 </style>
 </head>
 <body>
@@ -1924,7 +1930,8 @@ function applyNotes(dc,agent,date){let added=0,fixes=0;const ph=[],fx=[];
 function summary(r){bubble('sum',`✅ Saved <b>${r.fixes}</b> fix${r.fixes===1?'':'es'} and <b>${r.added}</b> new phrase${r.added===1?'':'s'}. You'll see them when the call ends, and in <a href="#words" data-close>Words</a>.`)}
 function liveMark(txt){if(!cur)return;const {ok}=lcs(cur.text,txt);let last=-1;ok.forEach((v,i)=>{if(v)last=i});let k=0;
  $$('#rText .w').forEach(sp=>{if(!norm(sp.textContent)[0])return;sp.classList.toggle('hit',k<=last&&ok[k]);sp.classList.toggle('miss',k<=last&&!ok[k]);if(k===last){const r=sp.getBoundingClientRect(),bottom=innerHeight-callEl.offsetHeight-40;if(r.bottom>bottom||r.top<100)scrollBy({top:r.top-130,behavior:'smooth'})}k++})}
-async function startCall(who,opt={}){window.blog&&blog('call','start '+(opt.title||opt.u2||''));who='sam';if(call&&!call.done)return;stopReading();stopAll();
+let callGo=false;
+async function startCall(who,opt={}){window.blog&&blog('call','start '+(opt.title||opt.u2||''));who='sam';if((call&&!call.done)||callGo)return;callGo=true;let tk=null;try{tk=await acTicket(opt.first?'hello':'coach')}finally{callGo=false}if(!tk){acNoSheet(acWhy);return}const {sec:tkSec,...tkS}=tk;stopReading();stopAll();
  if(!window.ElevenLabsClient&&window.loadEL)await loadEL();
  const c=COACH[who],C=window.ElevenLabsClient&&window.ElevenLabsClient.Conversation;call={who,opt,t0:0,notes:null,heard:'',done:false,warm:opt.warm||warmFor(opt.title||'')};$('#u2Ph')&&$('#u2Ph').remove();if(opt.u2){call.u2set=new Set();const d=document.createElement('div');d.id='u2Ph';$('#callLog').before(d);u2PhBar(call)}$('#helpP').classList.add('hide');
  avatar($('#callAv'),who);$('#callName').textContent=c.n+(opt.reading?' · Reading':opt.title?' · '+opt.title.replace(/^Mission: /,''):'');$('#callLog').innerHTML='';
@@ -1933,10 +1940,10 @@ async function startCall(who,opt={}){window.blog&&blog('call','start '+(opt.titl
  if(!C){callStatus('Voice could not load. Check your internet and try again.');setEnd('Close');call.done=true;return}
  callStatus('Connecting… allow the microphone if asked');
  aSess('play-and-record');try{gumHold=await navigator.mediaDevices.getUserMedia({audio:true})}
- catch(e){callStatus('The microphone is blocked. Allow it for Lumbli in your phone settings, then try again.');setEnd('Close');call.done=true;return}
+ catch(e){callStatus('The microphone is blocked. Allow it for Lumbli in your phone settings, then try again.');setEnd('Close');call.done=true;if(acOn())acCall('end');return}
  const ctx=opt.u2?u2Ctx(opt.u2):opt.reading?`READING ROOM. The learner can see this text on their screen in the app and will now read it out loud. Do not read it to them unless they ask. Title: ${opt.reading.title}. Text: ${opt.reading.text}`:opt.title&&!opt.first?`APP: The learner tapped "${opt.title}" in the app (the same as saying "${opt.say}"). Start it right away.`:'';
  const me=call;me.pending=opt.reading?"I'm ready. I'll read the text on my screen out loud now.":opt.say||'';const sendPending=()=>{if(!me.pending||me.done||!conv)return;const s=me.pending;me.pending='';me.sent=s;try{conv.sendUserMessage(s)}catch(e){}};
- try{conv=await C.startSession({agentId:opt.first?HELLO_AGENT:c.id,connectionType:'webrtc',...(opt.first?{dynamicVariables:{comma_name:S.name?', '+S.name:'',level:S.lvk||'B1'}}:{}),
+ try{conv=await C.startSession({...tkS,...(opt.first?{dynamicVariables:{comma_name:S.name?', '+S.name:'',level:S.lvk||'B1'}}:{}),
   clientTools:{save_session_notes:p=>{if(me.applied)return 'Already saved.';me.notes=p;me.closing=true;try{conv&&conv.setMicMuted(true)}catch(e){};me.applied=applyNotes(p,me.who,dkey());save();
    if(call===me){callStatus('Notes saved ✓ · '+c.n+' is finishing up');summary(me.applied)}
    me.capT=setTimeout(()=>autoEnd(me),90000);return 'Saved in the app. Now give your short spoken recap and goodbye, then end the call.'}},
@@ -1944,10 +1951,10 @@ async function startCall(who,opt={}){window.blog&&blog('call','start '+(opt.titl
   onModeChange:({mode})=>{if(call!==me)return;if(mode==='speaking'){clearTimeout(me.pendT);if(!me.kicked){me.kicked=1;setTimeout(spkKick,150)}me.spoke=true;if(me.closing){me.saidBye=true;clearTimeout(me.idleT)}}else{if(me.spoke&&me.pending){clearTimeout(me.pendT);me.pendT=setTimeout(sendPending,1800)}if(me.closing){clearTimeout(me.idleT);me.idleT=setTimeout(()=>autoEnd(me),me.saidBye?6000:15000)}}$('#callAv').classList.toggle('playing',mode==='speaking');$('#callAv').classList.toggle('listen',mode!=='speaking'&&!me.closing);callStatus(me.closing?(mode==='speaking'?c.n+' is wrapping up…':'Notes saved ✓'):mode==='speaking'?c.n+' is talking…':'Your turn — go ahead')},
   onDisconnect:()=>finishCall(me),
   onError:(msg)=>{if(call!==me)return;const s=String(msg||'');callStatus(/not available|quota|credit|limit/i.test(s)?c.n+" can't answer right now: your Lumbli is busy right now. Please try again a little later.":'Connection problem'+(s?': '+s.slice(0,120):'')+'. Tap End and try again.')}});
-  me.t0=Date.now();if(opt.first)helloClock(me);setTimeout(()=>{try{gumHold&&gumHold.getTracks().forEach(t=>t.stop())}catch(e){}gumHold=null;spkKick()},400);setTimeout(()=>{if(!me.spoke)sendPending()},12000);if(S.name)try{conv.sendContextualUpdate('APP: The learner\'s first name is '+S.name+'.')}catch(e){}if(futOf()&&!opt.first&&!S.need)try{conv.sendContextualUpdate('APP: The learner\'s goal: to '+futOf().g+'. When it fits, choose scenes, topics and examples that help with this goal.')}catch(e){}{const mt=!opt.first&&!opt.reading&&!opt.u2&&!/test|fix my/i.test(opt.title||'')?mxForCall():'';if(mt)try{conv.sendContextualUpdate(mt)}catch(e){}}if(S.need&&!opt.first)try{conv.sendContextualUpdate('APP: The learner said they need English most for: '+S.need+'. When it fits, use situations like this.')}catch(e){}if(ctx)try{conv.sendContextualUpdate(ctx)}catch(e){}
+  me.t0=Date.now();if(opt.first)helloClock(me);else acClock(me,tkSec);setTimeout(()=>{try{gumHold&&gumHold.getTracks().forEach(t=>t.stop())}catch(e){}gumHold=null;spkKick()},400);setTimeout(()=>{if(!me.spoke)sendPending()},12000);if(S.name)try{conv.sendContextualUpdate('APP: The learner\'s first name is '+S.name+'.')}catch(e){}if(futOf()&&!opt.first&&!S.need)try{conv.sendContextualUpdate('APP: The learner\'s goal: to '+futOf().g+'. When it fits, choose scenes, topics and examples that help with this goal.')}catch(e){}{const mt=!opt.first&&!opt.reading&&!opt.u2&&!/test|fix my/i.test(opt.title||'')?mxForCall():'';if(mt)try{conv.sendContextualUpdate(mt)}catch(e){}}if(S.need&&!opt.first)try{conv.sendContextualUpdate('APP: The learner said they need English most for: '+S.need+'. When it fits, use situations like this.')}catch(e){}if(ctx)try{conv.sendContextualUpdate(ctx)}catch(e){}
   try{wake=await navigator.wakeLock?.request('screen')}catch(e){}
   if(me.done){try{conv.endSession()}catch(e){}}
- }catch(e){try{gumHold&&gumHold.getTracks().forEach(t=>t.stop())}catch(_){}gumHold=null;spkReset();conv=null;callStatus('Could not connect. Check your internet and try again.');setEnd('Close');me.done=true}}
+ }catch(e){try{gumHold&&gumHold.getTracks().forEach(t=>t.stop())}catch(_){}gumHold=null;spkReset();conv=null;callStatus('Could not connect. Check your internet and try again.');setEnd('Close');me.done=true;if(acOn())acCall('end')}}
 function finishCall(me){window.blog&&blog('call','end');me=me||call;if(!me||me.done)return;me.done=true;try{gumHold&&gumHold.getTracks().forEach(t=>t.stop())}catch(e){}gumHold=null;setTimeout(spkReset,300);if(call===me)conv=null;try{wake&&wake.release()}catch(e){}wake=null;
  const mins=me.t0?(Date.now()-me.t0)/60000:0,date=dkey();
  addSpeak((me.words||0)/2.2);if(me.opt.u2){const c=U2.calls.find(x=>x.k===me.opt.u2),okc=u2CallOk(me,mins),pt=u2P();pt.tried=pt.tried||{};pt.tried[c.k]=(pt.tried[c.k]||0)+1;me.u2res={ok:okc,n:me.u2set.size,need:c.need,mins,used:[...me.u2set]};u2Time(mins*60);if(okc)u2Done('call_'+c.k);if(!okc&&!(mins>=1))toast('That call was very short, so it is not counted yet. Talk until Lumbli says goodbye.',5000)}if(mins>=0.5&&typeof addXP==='function')addXP(Math.min(60,Math.round((me.words||0)/10))+(me.applied||me.notes?5:0),false);
@@ -2994,8 +3001,8 @@ let chkS=null,chkP=null,chkN=0,chkId=0,chkIdle=null;const chkWait={};
 function chkDrop(){Object.keys(chkWait).forEach(k=>{chkWait[k](null);delete chkWait[k]})}
 function chkClose(){clearTimeout(chkIdle);const s=chkS;chkS=null;chkN=0;if(s)try{const r=s.endSession();r&&r.catch&&r.catch(()=>{})}catch(e){}}
 function chkOpen(){if(chkS&&chkN<20)return Promise.resolve(chkS);if(chkP)return chkP;chkClose();
- chkP=(async()=>{if(!window.ElevenLabsClient&&window.loadEL)await loadEL();const C=window.ElevenLabsClient&&window.ElevenLabsClient.Conversation;if(!C)return null;let s=null;
-  s=await C.startSession({agentId:CHK_AGENT,textOnly:true,connectionType:'websocket',
+ chkP=(async()=>{if(!window.ElevenLabsClient&&window.loadEL)await loadEL();const C=window.ElevenLabsClient&&window.ElevenLabsClient.Conversation;if(!C)return null;let s=null;const tk=await acTicket('check');if(!tk){if(['account','day'].includes(acWhy)&&S.chkNo!==dkey()){S.chkNo=dkey();save();toast(acWhy==='account'?'Make a free account in the Me tab to get more AI checks today.':'The AI checks for today are finished. They come back tomorrow.',6000)}return null}
+  s=await C.startSession({...tk,textOnly:true,
    onMessage:m=>{if(!m||!m.message||(m.role||m.source)==='user')return;let o=null;try{o=JSON.parse(String(m.message).match(/\{[\s\S]*\}/)[0])}catch(e){}if(!o)return chkDrop();const f=chkWait[o.id];if(f){delete chkWait[o.id];f(o)}},
    onDisconnect:()=>{if(chkS===s||!s)chkS=null;chkDrop()},onError:()=>{}});
   chkS=s;chkN=0;return s})().catch(()=>null).finally(()=>{chkP=null});return chkP}
@@ -3191,7 +3198,7 @@ function tpListen({onText,onLive,onFail}){const SR=window.SpeechRecognition||win
 function tpLeft(){const k=dkey();return TP_DAY-(S.tpDay&&S.tpDay.d===k?S.tpDay.n:0)}
 let tpId=0;
 async function tpAsk(q,said){if(navigator.onLine===false||tpLeft()<=0)return null;const k=dkey();S.tpDay={d:k,n:(S.tpDay&&S.tpDay.d===k?S.tpDay.n:0)+1};save();let s=null;const id=++tpId;
- const job=(async()=>{if(!window.ElevenLabsClient&&window.loadEL)await loadEL();const C=window.ElevenLabsClient&&window.ElevenLabsClient.Conversation;if(!C)return null;return await new Promise(async res=>{try{s=await C.startSession({agentId:TP_AGENT,textOnly:true,connectionType:'websocket',onMessage:m=>{if(!m||!m.message||(m.role||m.source)==='user')return;try{res(JSON.parse(String(m.message).match(/\{[\s\S]*\}/)[0]))}catch(e){res(null)}},onDisconnect:()=>res(null),onError:()=>{}});
+ const job=(async()=>{if(!window.ElevenLabsClient&&window.loadEL)await loadEL();const C=window.ElevenLabsClient&&window.ElevenLabsClient.Conversation;if(!C)return null;const tk=await acTicket('test');if(!tk)return null;return await new Promise(async res=>{try{s=await C.startSession({...tk,textOnly:true,onMessage:m=>{if(!m||!m.message||(m.role||m.source)==='user')return;try{res(JSON.parse(String(m.message).match(/\{[\s\S]*\}/)[0]))}catch(e){res(null)}},onDisconnect:()=>res(null),onError:()=>{}});
    s.sendUserMessage(JSON.stringify({id,type:q.name,task:q.q+(q.q2?' '+q.q2:'')+(q.choice!=null?' They chose: '+q.opt[q.choice].join(', ')+'. The other option: '+q.opt[1-q.choice].join(', ')+'.':''),parts:q.p,picture:q.pic!=null?TPIC[q.pic].d:q.d||undefined,seconds:q.sec,said:said.slice(0,2200)}))}catch(e){res(null)}})})().catch(()=>null);
  const r=await Promise.race([job,new Promise(r=>setTimeout(()=>r(null),25000))]);try{const x=s&&s.endSession();x&&x.catch&&x.catch(()=>{})}catch(e){}
  if(!r||!Array.isArray(r.parts)||typeof r.stronger!=='string')return null;r.fixes=(Array.isArray(r.fixes)?r.fixes:[]).filter(f=>f&&f.said&&f.better&&u2Can(f.said)!==u2Can(f.better)&&(' '+u2Can(said)+' ').includes(' '+u2Can(f.said)+' ')).slice(0,3);return r}
@@ -3515,6 +3522,84 @@ function u2CallBack(){const p=u2P(),c=(U2.calls||[]).find(x=>x.k==='mission');if
  if((S.sessions||[]).some(s=>s.date>='2026-12-20'&&s.date<='2026-12-31'&&s.dur>=1.4&&w.every(x=>String(s.topic||'').toLowerCase().includes(x)))){p.tasks=p.tasks||{};p.tasks.call_mission=1;p.tried=Object.assign({mission:1},p.tried)}}
 function u2PhBar(me){const el=$('#u2Ph');if(!el)return;const c=U2.calls.find(x=>x.k===me.opt.u2),n=me.u2set.size;el.innerHTML=`🎯 Unit phrases used: <b>${n}</b>`+(n?`<div class="small" style="font-weight:500;margin-top:2px">${[...me.u2set].map(i=>esc(U2.P[i].p)).join(' · ')}</div>`:'')}
 function u2ResHtml(me){const r=me.u2res,c=U2.calls.find(x=>x.k===me.opt.u2);return `<div class="card u2can" style="border-left-color:${r.ok?'#10B981':'#F97316'}"><b>${r.ok?'Unit call done':'This call is not counted yet'}</b><p class="small muted" style="margin:4px 0 0">${r.ok?(me.opt.u2==='mission'&&!u2P().check?'Next on Learn: the checkpoint. Pass it to open the next unit.<br>':''):'Talk until Lumbli says goodbye. Then it counts.<br>'}${r.used.length?'You used: '+r.used.map(i=>esc(U2.P[i].p)).join(' · '):''}</p></div>`}
+/* ---------- accounts, call tickets, saved progress. Sleeps until server.json exists: then ACC.url is set and everything here wakes up ---------- */
+const ACC={url:'',key:'',s:null,left:null,rev:0,busy:null,ready:null};window.ACC=ACC;
+const acOn=()=>!!ACC.url,acIn=()=>!!(ACC.s&&!ACC.s.guest);
+try{ACC.s=JSON.parse(localStorage.lb_s||'null');ACC.rev=+localStorage.lb_rev||0}catch(e){}
+const acKeep=()=>{try{ACC.s?localStorage.lb_s=JSON.stringify(ACC.s):localStorage.removeItem('lb_s');localStorage.lb_rev=ACC.rev}catch(e){}};
+async function acAuth(path,body){const r=await fetch(ACC.url+'/auth/v1/'+path,{method:'POST',headers:{apikey:ACC.key,'content-type':'application/json'},body:JSON.stringify(body||{})});let j={};try{j=await r.json()}catch(e){}return {ok:r.ok,status:r.status,j}}
+function acTake(j){if(!j||!j.access_token||!j.user)return false;ACC.s={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,id:j.user.id,email:j.user.email||'',guest:!!j.user.is_anonymous};acKeep();return true}
+/* a fresh key for this person. Only one refresh at a time */
+function acToken(guestOk){if(ACC.s&&ACC.s.exp-Date.now()>6e4)return Promise.resolve(ACC.s.at);if(ACC.busy)return ACC.busy;
+ ACC.busy=(async()=>{if(ACC.s){const r=await acAuth('token?grant_type=refresh_token',{refresh_token:ACC.s.rt});if(r.ok&&acTake(r.j))return ACC.s.at;if(r.status>=500||r.status===429)return null;const was=ACC.s;ACC.s=null;acKeep();if(!was.guest){acCard();return null}}
+  if(!guestOk)return null;const r=await acAuth('signup',{data:{}});return r.ok&&acTake(r.j)?ACC.s.at:null})().catch(()=>null).finally(()=>{ACC.busy=null});return ACC.busy}
+async function acCall(a,b={},guestOk=false){try{const t=await acToken(guestOk);if(!t)return {no:ACC.s?'net':'login'};const r=await fetch(ACC.url+'/functions/v1/api',{method:'POST',headers:{apikey:ACC.key,authorization:'Bearer '+t,'content-type':'application/json'},body:JSON.stringify(Object.assign({a},b))});const j=await r.json();if(j.left)ACC.left=j.left;return j}catch(e){return {no:'net'}}}
+/* ---- one small window for everything here ---- */
+function acSheet(title,html){$('#toast').classList.add('hide');$('#acSh')&&$('#acSh').remove();const s=document.createElement('div');s.id='acSh';s.className='sheet';s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');s.setAttribute('aria-labelledby','acT');
+ s.innerHTML=`<div class="in"><div class="row" style="justify-content:space-between;flex-wrap:nowrap;align-items:flex-start"><h2 id="acT" style="margin:0">${title}</h2><button class="ghost" id="acX" aria-label="Close" style="min-height:44px;padding:8px 12px">✕</button></div>${html}</div>`;document.body.appendChild(s);
+ const back=document.activeElement;s.close=()=>{if(!s.isConnected)return;s.remove();try{back&&back.focus()}catch(e){}s.onclose&&s.onclose()};s.onclick=e=>{if(e.target===s)s.close()};s.onkeydown=e=>{if(e.key==='Escape')s.close()};$('#acX').onclick=s.close;return s}
+/* ---- permission for the voice: asked once, before anything goes to the AI ---- */
+let acAsk=null;
+function acConsent(forCall){if(S.vok)return Promise.resolve(true);if(acAsk)return acAsk;if(!forCall&&S.vno===dkey())return Promise.resolve(false);
+ acAsk=new Promise(res=>{const s=acSheet('Can Lumbli listen to you?',`<p>To talk with you and check your sentences, Lumbli uses an AI service from a company called <b>ElevenLabs</b>.</p><ul class="acl"><li><b>In a call:</b> your voice and your words go to ElevenLabs.</li><li><b>In a lesson:</b> only the words of your answer go there. Your phone turns your voice into words first, often with help from Apple or Google.</li><li>We never sell your data. You can delete everything in the <b>Me</b> tab.</li></ul><p class="small"><a href="privacy.html" target="_blank" rel="noopener">Read the privacy page</a></p><button class="main wide" id="acYes">Yes, I agree</button><button class="linkbtn wide" id="acNo">Not now</button>`);
+  let yes=false;s.onclose=()=>{acAsk=null;if(!yes){S.vno=dkey();save()}res(yes)};$('#acNo').onclick=s.close;$('#acYes').onclick=()=>{yes=true;S.vok=dkey();save();s.close()};$('#acYes').focus()});return acAsk}
+async function acConsentSent(){if(S.vokS===(ACC.s&&ACC.s.id))return true;const r=await acCall('consent',{v:1},true);if(r.ok){S.vokS=ACC.s.id;save()}return !!r.ok}
+/* ---- tickets. Returns what the voice library needs, or null (then acWhy says why) ---- */
+let acWhy='';
+const AGOF={coach:()=>SAM_ID,hello:()=>HELLO_AGENT,check:()=>CHK_AGENT,test:()=>TP_AGENT};
+async function acTicket(kind){acWhy='';await ACC.ready;const voice=kind==='coach'||kind==='hello',type=voice?'webrtc':'websocket';if(!acOn())return {agentId:AGOF[kind](),connectionType:type};
+ if(kind==='coach'&&!acIn()){acWhy='account';return null}
+ if(!await acConsent(voice)){acWhy='consent';return null}if(!await acConsentSent()){acWhy='net';return null}
+ const r=await acCall('start',{kind},true);if(r.no){acWhy=r.no;return null}
+ return voice?{conversationToken:r.token,connectionType:type,sec:r.sec}:{signedUrl:r.url,connectionType:type}}
+const ACNO={account:['Make a free account to call Lumbli','It takes one minute. You get up to 10 minutes of calls a day, and your progress is safe if you lose your phone.'],day:['That is all the talking for today','Your minutes come back tomorrow. Lessons and review are still open.'],month:['You used all your call minutes this month','They come back on the 1st. Lessons and review are still open.'],busy:['Lumbli is busy right now','Many people are talking. Please try again later.'],closed:['Calls are closed for a short time','We are fixing something. Lessons and review are still open.'],wait:['Please wait a few minutes','Some calls did not connect. Try again in 20 minutes.'],voice:['Lumbli cannot answer right now','Please try again in a few minutes. You did not lose any minutes.'],net:['No connection','Check your internet and try again.'],login:['Please sign in again','Then you can call Lumbli.']};
+function acNoSheet(why){if(why==='consent')return;const t=ACNO[why]||ACNO.voice,acc=why==='account'||why==='login';const s=acSheet(t[0],`<p>${t[1]}</p><button class="main wide" id="acGo">${acc?'Continue with email':'OK'}</button>`);$('#acGo').onclick=()=>{s.close();if(acc)acLogin()}}
+/* the call ends by itself when the minutes are over, and Lumbli is told one minute before */
+function acClock(me,sec){if(!sec)return;const live=()=>call===me&&!me.done&&conv,at=(s,f)=>setTimeout(()=>{if(live())f()},Math.max(0,s)*1000);me.acT=[at(sec-60,()=>{if(me.closing)return;toast('One minute left in this call.',5000);try{conv.sendContextualUpdate('APP: One minute is left in this call. Finish the current idea, then wrap up: save the notes, give a short recap and say goodbye.')}catch(e){}}),at(sec,()=>autoEnd(me))]}
+const finishCall0=finishCall;finishCall=function(me){me=me||call;const open=me&&!me.done;(me&&me.acT||[]).forEach(clearTimeout);finishCall0(me);if(open&&acOn()&&ACC.s)setTimeout(()=>acCall('end').then(acCard),4000)};
+window.finishCall=finishCall;
+/* ---- sign in with a code by email: no password to forget ---- */
+function acLogin(done){const s=acSheet('Your free account',`<p>We send you a 6-digit code. No password.</p><form id="acF" novalidate><label for="acE">Your email</label><input id="acE" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="200"><button class="main wide" id="acSend">Send me the code</button></form><p class="small" id="acM" role="status"></p><p class="small muted">You must be 16 or older. <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></p>`);
+ const M=t=>{const m=$('#acM');if(m)m.textContent=t};$('#acE').focus();let email='';
+ const send=async()=>{const r=await acAuth('otp',{email,create_user:true}).catch(()=>null);if(!r)return 'No connection. Try again.';if(r.ok)return '';return r.status===429?'Please wait one minute, then try again.':'We could not send the code. Check your email address.'};
+ const step2=()=>{$('#acF').outerHTML=`<form id="acF" novalidate><label for="acC">The code we sent to <b>${esc(email)}</b></label><input id="acC" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*"><button class="main wide" id="acOk">Sign in</button><button type="button" class="linkbtn wide" id="acAgain">Send a new code</button></form>`;M('It can take a minute. Look in your spam folder too.');$('#acC').focus();
+  $('#acAgain').onclick=async()=>{$('#acAgain').disabled=true;M(await send()||'A new code is on the way.');setTimeout(()=>{const a=$('#acAgain');if(a)a.disabled=false},60000)};
+  $('#acF').onsubmit=async e=>{e.preventDefault();const token=$('#acC').value.replace(/\D/g,'');if(token.length!==6)return M('The code has 6 numbers.');const b=$('#acOk');b.disabled=true;M('Checking…');const old=ACC.s,r=await acAuth('verify',{type:'email',email,token}).catch(()=>null);
+   if(!r||!r.ok){b.disabled=false;return M(!r?'No connection. Try again.':'That code is not right, or it is too old.')}
+   if(old&&old.guest)fetch(ACC.url+'/functions/v1/api',{method:'POST',headers:{apikey:ACC.key,authorization:'Bearer '+old.at,'content-type':'application/json'},body:'{"a":"delete","sure":"DELETE"}'}).catch(()=>{});
+   ACC.rev=0;if(!acTake(r.j)){b.disabled=false;return M('Something went wrong. Try again.')}M('Getting your progress…');await acPull();await acCall('me');acCard();s.close();toast('You are signed in. Your progress is saved.',4000);done&&done()}};
+ $('#acF').onsubmit=async e=>{e.preventDefault();email=$('#acE').value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email))return M('Please write your full email address.');const b=$('#acSend');b.disabled=true;M('Sending…');const er=await send();if(er){b.disabled=false;return M(er)}step2()}}
+/* ---- progress: two phones are joined, nothing is thrown away ---- */
+function acMerge(a,b,newer){/* a = this phone, b = the account, newer = true when this phone saved last */
+ if(a===undefined||a===null)return b;if(b===undefined||b===null)return a;const A=Array.isArray(a),B=Array.isArray(b);
+ if(A&&B){const k=x=>x&&typeof x==='object'?String(x.id||(x.p&&x.p.toLowerCase())||(x.w&&x.w.toLowerCase())||JSON.stringify(x)):'='+x,m=new Map();b.forEach(x=>m.set(k(x),x));a.forEach(x=>{const y=k(x);m.set(y,m.has(y)&&x&&typeof x==='object'?acMerge(x,m.get(y),newer):x)});return [...m.values()]}
+ if(A||B||typeof a!==typeof b)return newer?a:b;if(typeof a==='number')return Math.max(a,b);
+ if(typeof a==='object'){const o={};new Set([...Object.keys(b),...Object.keys(a)]).forEach(k=>{if(k!=='__proto__')o[k]=acMerge(a[k],b[k],newer)});return o}return newer?a:b}
+function acApply(st,replace){const mine=JSON.parse(JSON.stringify(S)),n=replace||!S.onb?st:acMerge(mine,st,(mine.sv||0)>=(st.sv||0));Object.keys(S).forEach(k=>{if(!(k in n))delete S[k]});Object.assign(S,n);if(S.us&&S.cu&&S.us[S.cu])S.u2=S.us[S.cu];S.own=ACC.s.id;try{localStorage.setItem('ec_state',JSON.stringify(S))}catch(e){}
+ if(acLes())return;try{const go=()=>{renderAll();renderHome()};if(CMAP&&S.cu&&U2.id!==S.cu)cLoad(S.cu).then(go);else go()}catch(e){window.blog&&blog('sync',String(e))}}
+const acLes=()=>{const b=$('#lBody');return !!(b&&b.offsetParent)};
+async function acPull(){if(!acIn())return;const r=await acCall('pull',{rev:ACC.rev});if(r.no)return;if(r.state){acApply(r.state,!!(S.own&&S.own!==ACC.s.id))}else if(S.own&&S.own!==ACC.s.id){/* another person's progress is on this phone: start clean */acApply({v:2,days:{},sessions:[],syncedIds:[],phrases:[],words:[],mistakes:[],reads:[],tests:[],listen:{done:0,ok:0},mp:{done:0,ok:0},missions:{},opened:{},fresh2:1},true)}
+ S.own=ACC.s.id;ACC.rev=r.rev;acKeep();if(r.state||!r.rev)await acPush(true)}
+let acDirty=false,acTm=null,acUp=null;
+function acPush(now){if(!acIn())return Promise.resolve();if(acUp)return acUp.then(()=>acDirty?acPush(now):0);clearTimeout(acTm);acDirty=false;
+ acUp=(async()=>{for(let i=0;i<3;i++){const r=await acCall('push',{base:ACC.rev,state:JSON.parse(JSON.stringify(S))});if(r.rev&&!r.no){ACC.rev=r.rev;ACC.at=Date.now();acKeep();return}if(r.no==='newer'){acApply(r.state);ACC.rev=r.rev;acKeep();continue}acDirty=true;return}})().finally(()=>{acUp=null});return acUp}
+const save0=save;save=function(){S.sv=Date.now();save0();if(!acIn()||!acOn())return;acDirty=true;clearTimeout(acTm);acTm=setTimeout(()=>acPush(),20000)};
+document.addEventListener('visibilitychange',()=>{if(!acOn()||!acIn())return;if(document.visibilityState==='hidden'){if(acDirty)acPush(true)}else if((!call||call.done)&&!acLes())acPull()});
+addEventListener('online',()=>{if(acOn()&&acDirty)acPush(true)});
+/* ---- the card in Me ---- */
+const acMin=s=>Math.floor((s||0)/60);
+function acCard(){if(!acOn())return;let c=$('#acCard');const bk=$('#backupCard');if(!bk)return;if(!c){c=document.createElement('div');c.id='acCard';c.className='card';bk.parentElement.prepend(c)}bk.classList.toggle('hide',acIn());const L=ACC.left;
+ if(!acIn()){c.innerHTML=`<h3>Your account</h3><p class="small muted">Free. Call Lumbli, and keep your progress if you lose your phone.</p><button class="main wide" id="acIn1">Make an account or sign in</button>${ACC.s?'<button class="linkbtn wide" id="acDel">Delete my data</button>':''}`;$('#acIn1').onclick=()=>acLogin();if($('#acDel'))$('#acDel').onclick=acDelete;return}
+ c.innerHTML=`<h3>Your account</h3><p class="small muted" style="overflow-wrap:anywhere">${esc(ACC.s.email)}</p>${L?`<p><b>${acMin(L.call)} call minute${acMin(L.call)===1?'':'s'} left today</b><br><span class="small muted">${acMin(L.month_left)} left this month</span></p>`:''}<button class="ghost wide" id="acOut">Sign out</button><button class="linkbtn wide" id="acDel">Delete my account</button>`;
+ $('#acOut').onclick=acOut;$('#acDel').onclick=acDelete}
+function acWipe(voice){const end=()=>{Object.keys(localStorage).filter(k=>/^(ec_|lb_|bl_)/.test(k)).forEach(k=>localStorage.removeItem(k));dirty=false;clearTimeout(saveT);clearTimeout(acTm);save=()=>{};location.reload()};if(!voice)return end();try{const d=indexedDB.deleteDatabase('banterly');d.onsuccess=d.onerror=d.onblocked=end}catch(e){end()}setTimeout(end,3000)}
+window.acPushT=()=>acPush(true);window.acApplyT=acApply;
+function acOut(){const s=acSheet('Sign out?','<p>Your progress is saved in your account. This phone starts clean. Sign in again any time to get it back.</p><button class="main wide" id="acGo">Sign out</button><p class="small" id="acM" role="status"></p>');$('#acGo').onclick=async()=>{$('#acGo').disabled=true;$('#acM').textContent='Saving your progress…';acDirty=true;await acPush(true);if(acDirty){$('#acGo').disabled=false;$('#acM').textContent='We could not save your progress. Check your internet and try again.';return}acWipe(false)}}
+function acDelete(){const s=acSheet('Delete everything?','<p>This deletes your account, your progress, your calls with Lumbli and the recordings on this phone. <b>Nobody can bring them back.</b></p><button class="main wide" id="acGo">Delete everything</button><button class="linkbtn wide" id="acNo">Keep my account</button><p class="small" id="acM" role="status"></p>');$('#acNo').onclick=s.close;$('#acNo').focus();
+ $('#acGo').onclick=async()=>{$('#acGo').disabled=true;$('#acM').textContent='Deleting…';const r=await acCall('delete',{sure:'DELETE'});if(r.ok)return acWipe(true);$('#acGo').disabled=false;$('#acM').textContent='It did not work. Check your internet and try again.'}}
+/* first screen: people with an account sign in here */
+const bringUI0=bringUI;bringUI=function(){bringUI0();const m=$('#onbBring');if(!m)return;const put=()=>{if(!acOn()||!m.isConnected||$('#acHave'))return;m.insertAdjacentHTML('afterbegin','<button class="ghost wide" id="acHave">I have an account</button>');const old=$('#brGo');if(old)old.classList.add('hide');$('#acHave').onclick=()=>acLogin(()=>{if(S.onb){const O=$('#onb');O.classList.add('hide','done');document.body.style.overflow='';renderHome();renderHeader()}})};put();ACC.ready.then(put)};
+ACC.ready=Promise.race([fetch('server.json',{cache:'no-cache'}),new Promise((_,n)=>setTimeout(n,4000))]).then(r=>r.ok?r.json():null).then(j=>{if(!j||!/^https:\/\//.test(j.url||'')||!j.key)return;ACC.url=j.url;ACC.key=j.key;acCard();if(ACC.s)acCall('me').then(acCard);if(acIn())acPull()}).catch(()=>{});
 /* ---------- onboarding ---------- */
 const LV=[{k:'A1',u:0,c:'#EF4444',t:'I am a beginner',s:'I know a few words'},{k:'A2',u:0,c:'#F59E0B',t:'I know the basics',s:'Speaking is slow and hard'},{k:'B1',u:1,c:'#10B981',t:'I can talk, but I feel stuck',s:'I use the same simple words'},{k:'B2',u:4,c:'#3B82F6',t:'I use English every day',s:'I want to sound more natural'},{k:'C1',u:4,c:'#E53B0D',t:'I am fluent',s:'I want to sound like a local'}];
 /* First visit: pick a level, say one sentence, hear it back. Name, goal and reminder are asked later (31b-learn.js) */

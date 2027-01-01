@@ -4,8 +4,8 @@ let chkS=null,chkP=null,chkN=0,chkId=0,chkIdle=null;const chkWait={};
 function chkDrop(){Object.keys(chkWait).forEach(k=>{chkWait[k](null);delete chkWait[k]})}
 function chkClose(){clearTimeout(chkIdle);const s=chkS;chkS=null;chkN=0;if(s)try{const r=s.endSession();r&&r.catch&&r.catch(()=>{})}catch(e){}}
 function chkOpen(){if(chkS&&chkN<20)return Promise.resolve(chkS);if(chkP)return chkP;chkClose();
- chkP=(async()=>{if(!window.ElevenLabsClient&&window.loadEL)await loadEL();const C=window.ElevenLabsClient&&window.ElevenLabsClient.Conversation;if(!C)return null;let s=null;
-  s=await C.startSession({agentId:CHK_AGENT,textOnly:true,connectionType:'websocket',
+ chkP=(async()=>{if(!window.ElevenLabsClient&&window.loadEL)await loadEL();const C=window.ElevenLabsClient&&window.ElevenLabsClient.Conversation;if(!C)return null;let s=null;const tk=await acTicket('check');if(!tk){if(['account','day'].includes(acWhy)&&S.chkNo!==dkey()){S.chkNo=dkey();save();toast(acWhy==='account'?'Make a free account in the Me tab to get more AI checks today.':'The AI checks for today are finished. They come back tomorrow.',6000)}return null}
+  s=await C.startSession({...tk,textOnly:true,
    onMessage:m=>{if(!m||!m.message||(m.role||m.source)==='user')return;let o=null;try{o=JSON.parse(String(m.message).match(/\{[\s\S]*\}/)[0])}catch(e){}if(!o)return chkDrop();const f=chkWait[o.id];if(f){delete chkWait[o.id];f(o)}},
    onDisconnect:()=>{if(chkS===s||!s)chkS=null;chkDrop()},onError:()=>{}});
   chkS=s;chkN=0;return s})().catch(()=>null).finally(()=>{chkP=null});return chkP}
