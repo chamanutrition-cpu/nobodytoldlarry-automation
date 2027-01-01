@@ -1,0 +1,13 @@
+{
+ "run": "live-1",
+ "step": "live",
+ "log": [
+  "plans: ['free'] | projects: 3 active: 1 | lumbli: ACTIVE_HEALTHY",
+  "database rules: ok",
+  "server function: ok",
+  "sign in: ok | email sender: ok",
+  "visit test: {'no permission yet': True, 'permission': True, 'check ticket': True, 'hello ticket': True, 'no call for a guest': True, 'save': True, 'delete': True, 'tables are locked': True}",
+  "server.json written: the app uses accounts after the next publish"
+ ],
+ "ok": true
+}
