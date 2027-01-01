@@ -6,7 +6,7 @@
 <script>if(location.protocol==='http:'&&/(^|\.)lumbli\.com$/.test(location.hostname))location.replace('https://lumbli.com'+location.pathname+location.search+location.hash)</script>
 <title>Lumbli</title>
 <meta name="robots" content="noindex">
-<meta name="app-version" content="v76">
+<meta name="app-version" content="v77">
 <meta name="theme-color" content="#FFF4F0">
 <script>document.documentElement.dataset.theme="light";
 /* Tabs. In an iPhone Home Screen app a change of #address makes iOS forget the microphone permission and ask again
@@ -1434,6 +1434,11 @@ header.top{padding-top:calc(22px + env(safe-area-inset-top))!important}
 #acF label{display:block;font-weight:700;margin:14px 0 6px}#acF input{width:100%;min-height:54px;font-size:18px;padding:12px 16px;border-radius:16px;border:2px solid var(--line);background:#fff;color:var(--ink);margin-bottom:14px}#acF input:focus{outline:3px solid #FFC3B0;border-color:#CF3A10}#acC{letter-spacing:8px;font-weight:800;font-size:24px!important;text-align:center}
 #acSh .in{background:#FFF7F0}#acSh p{line-height:1.5}#acSh .linkbtn{min-height:44px}#acCard .main,#acCard .ghost,#acCard .linkbtn{margin-top:8px;min-height:44px}
 #acSh{z-index:9990}#acSh h2{line-height:1.2}
+
+/* the other person speaks */
+.u2sit.tl>p{margin:0 0 12px}.tlb{background:#FFF1E8;border-radius:16px;padding:12px 14px}.tlb small{display:block;font-weight:700;color:#7E2912;margin-bottom:6px}.tlp{display:inline-flex;gap:8px;align-items:center;min-height:46px;padding:8px 18px;border-radius:999px;border:0;background:#CF3A10;color:#fff;font-weight:700;font-size:17px}.tl.call .tlp:not(.on){background:#1C7C54}.tlp.on{background:#17142B}#tlTx{margin:10px 0 0;font-weight:600}.tlb .linkbtn{min-height:44px;margin-left:6px}
+@media (prefers-reduced-motion:no-preference){.tl.call .tlp:not(.on){animation:tlring 1.4s ease-in-out 3}@keyframes tlring{0%,60%,100%{transform:none}10%,30%{transform:rotate(-3deg)}20%,40%{transform:rotate(3deg)}}}
+.tlb{display:flex;flex-wrap:wrap;align-items:center;column-gap:12px}.tlb small,#tlTx{flex:0 0 100%}.tlb .linkbtn{display:inline-flex!important;width:auto!important;margin:0!important;padding:0 6px!important;align-items:center}
 </style>
 </head>
 <body>
@@ -1833,7 +1838,12 @@ function route(){const v=VIEWS.includes(tabNow().slice(1))?tabNow().slice(1):'ho
 addEventListener('hashchange',route);
 
 /* ---------- home ---------- */
-function due(){const k=dkey();return S.phrases.filter(p=>(p.due||k)<=k).sort((a,b)=>(a.seen||0)-(b.seen||0))}
+/* review: new things wait until the next day, and one day brings at most 10 cards (mistakes and phrases together). The rest waits; nothing is lost */
+const RVDAY=10;
+function rvDone(){const k=dkey();return S.revToday&&S.revToday.d===k?S.revToday.n:0}
+function rvRoom(){const k=dkey();return Math.max(0,RVDAY+(S.rvMore&&S.rvMore.d===k?S.rvMore.n:0)-rvDone())}
+function dueEvery(){const k=dkey();return S.phrases.filter(p=>(p.due||k)<=k)}
+function due(){return dueEvery().sort((a,b)=>(a.box||0)-(b.box||0)||(a.seen||0)-(b.seen||0)).slice(0,Math.max(0,rvRoom()-mDue().length))}
 /* ---------- talk ---------- */
 let coach='sam';
 const MICON={sam:['m_daily','m_test','m_scene','m_phone','m_deep','m_debate','m_listen','m_accent','m_fix','m_story','m_fluency','m_mission','m_test'],chloe:['m_small','m_humour','m_date','m_phone','m_daily','m_scene']};
@@ -1867,7 +1877,7 @@ async function syncNow(quiet){if(syncing)return;if(!mcp){if(!quiet)setNote('Sync
    const dur=Math.round((c.call_duration_secs||0)/6)/10,date=dkey(new Date(started||Date.now()));S.syncedIds.push(cid);if(dur<0.5)continue;
    S.sessions.push({id:cid,agent,date,dur,mode:String(val(dc,'mode')),topic:String(val(dc,'topic')||c.call_summary_title||''),fluency:+val(dc,'fluency_score')||null,level:String(val(dc,'level_estimate')).trim()});sess++;
    S.days[date]=S.days[date]||{};S.days[date].talk=(S.days[date].talk||0)+1;
-   String(val(dc,'new_phrases')).split('\n').forEach(l=>{const [p,m,e]=l.split('||').map(x=>(x||'').trim());const pp=p.replace(/[.]$/,'');if(pp&&pp.length<90&&!S.phrases.some(x=>x.p.toLowerCase()===pp.toLowerCase())){S.phrases.push({id:Math.random().toString(36).slice(2),p:pp,m,ex:e,box:0,due:dkey(),src:'Lumbli'});added++}});
+   String(val(dc,'new_phrases')).split('\n').forEach(l=>{const [p,m,e]=l.split('||').map(x=>(x||'').trim());const pp=p.replace(/[.]$/,'');if(pp&&pp.length<90&&!S.phrases.some(x=>x.p.toLowerCase()===pp.toLowerCase())){S.phrases.push({id:Math.random().toString(36).slice(2),p:pp,m,ex:e,box:0,due:addDays(dkey(),1),src:'Lumbli'});added++}});
    String(val(dc,'corrections')).split('\n').forEach(l=>{const mt=l.match(/said:\s*(.+?)\s*=>\s*better:\s*(.+?)\s*(?:\|\s*type:\s*(.+))?$/i);if(mt)S.mistakes.push({said:mt[1],better:mt[2],type:(mt[3]||'other').trim().toLowerCase(),date})});
    String(val(dc,'mispronounced_words')).split(/,(?![^()]*\))/).forEach(w=>{const mt=w.trim().match(/^([A-Za-z'’-]+)\s*(?:\(([^)]*)\))?/);if(mt)addWord(mt[1],mt[2]||'')});}}
   S.syncedIds=S.syncedIds.slice(-500);S.mistakes=S.mistakes.slice(-300);S.syncOK=Date.now();save();
@@ -1923,7 +1933,7 @@ return `<svg class="banty${z>=56?' bmove':''}" width="${z}" height="${h}" viewBo
 +(oops?'<path d="M186 238 Q198 228 210 238 Q222 248 234 238" fill="none" stroke="#1B1B1F" stroke-width="9" stroke-linecap="round"/><path d="M336 96 Q350 120 342 132 Q330 140 324 128 Q322 116 336 96 Z" fill="#6FB6FF"/>':`<path d="${mo}" fill="#1B1B1F"/><path d="${tg}" fill="#F47C80"/>`)+'</svg>'}
 function avatar(el,who){el.setAttribute('style','');el.innerHTML=bantySvg(58,'talk')}
 function applyNotes(dc,agent,date){let added=0,fixes=0;const ph=[],fx=[];
- String(val(dc,'new_phrases')).split('\n').forEach(l=>{const [p,m,e]=l.split('||').map(x=>(x||'').trim());const pp=p.replace(/[.]$/,'');if(pp&&pp.length<90&&!S.phrases.some(x=>x.p.toLowerCase()===pp.toLowerCase())){const o={id:Math.random().toString(36).slice(2),p:pp,m,ex:e,box:0,due:dkey(),src:'Lumbli'};S.phrases.push(o);ph.push(o);added++}});
+ String(val(dc,'new_phrases')).split('\n').forEach(l=>{const [p,m,e]=l.split('||').map(x=>(x||'').trim());const pp=p.replace(/[.]$/,'');if(pp&&pp.length<90&&!S.phrases.some(x=>x.p.toLowerCase()===pp.toLowerCase())){const o={id:Math.random().toString(36).slice(2),p:pp,m,ex:e,box:0,due:addDays(dkey(),1),src:'Lumbli'};S.phrases.push(o);ph.push(o);added++}});
  String(val(dc,'corrections')).split('\n').forEach(l=>{const mt=l.match(/said:\s*(.+?)\s*=>\s*better:\s*(.+?)\s*(?:\|\s*type:\s*(.+))?$/i);if(mt){const o={said:mt[1],better:mt[2],type:(mt[3]||'other').trim().toLowerCase(),date,src:'Lumbli'};S.mistakes.push(o);fx.push(o);fixes++}});
  String(val(dc,'mispronounced_words')).split(/,(?![^()]*\))/).forEach(w=>{const mt=w.trim().match(/^([A-Za-z'’-]+)\s*(?:\(([^)]*)\))?/);if(mt)addWord(mt[1],mt[2]||'')});
  S.mistakes=S.mistakes.slice(-300);return {added,fixes,ph,fx}}
@@ -1980,7 +1990,7 @@ function showDone(me,r,mins){const c=COACH[me.who],m=Math.max(1,Math.round(mins)
  ${r?'':`<div class="card">💡 Next time say <b>"wrap up"</b> before you end. ${esc(c.n)} will save your fixes and new phrases here.</div>`}`;
  if(me.opt.first)helloDone(me,r,mins);$('#dPrac').textContent=me.opt.first?'Start lesson 1':'Practice new phrases';$('#dClose').textContent=me.opt.first?'Later':'Done';
  if(me.u2res)$('#doneBody').firstElementChild.insertAdjacentHTML('afterend',u2ResHtml(me));nervWire('dNerv',n=>{const b=me.opt.nb||null;S.nerves=S.nerves||[];const k=me.t0||Date.now(),x=S.nerves.find(v=>v.id===k);if(x)x.a=n;else S.nerves.push({id:k,d:dkey(),b,a:n});save();$('#dNerveMsg').textContent=b&&n<b?'Calmer by '+(b-n)+' 😌 Speaking is how nerves go down.':b&&n>b?'That\'s okay. Hard talks get easier each time you repeat them.':(nervTrend()||'Saved. Watch this number go down over the weeks.')});
- $('#dPrac').classList.toggle('hide',!me.opt.first&&!(r&&r.added));callEl.className='hide';document.body.classList.remove('calling','docked');$('#done').classList.remove('hide');$('#done').scrollTop=0}
+ $('#dPrac').classList.toggle('hide',!me.opt.first);$('#dClose').className=(me.opt.first?'ghost':'main')+' wide';if(!me.opt.first&&r&&(r.added||r.fixes))$('#doneBody').insertAdjacentHTML('beforeend','<p class="small muted center" id="dTom">You will practice these tomorrow, in a short review.</p>');callEl.className='hide';document.body.classList.remove('calling','docked');$('#done').classList.remove('hide');$('#done').scrollTop=0}
 $('#dClose').onclick=()=>{closeCall()};
 $('#dPrac').onclick=()=>{const f=call&&call.opt.first;closeCall();if(f){setTab('#home');S.warmDay=dkey();$('#goLesson').click();return}wTab='rev';if(tabNow()==='#words')renderWords();else setTab('#words')};
 function autoEnd(me){if(me.done||call!==me||!conv)return;const c=conv;try{c.endSession()}catch(e){}finishCall(me)}
@@ -2104,12 +2114,12 @@ function fixCard(m,tag){return `<div class="fix">${tag===true?mxTag(m):''}<span 
 function renderWords(){$$('#wTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===wTab));$$('#v-words [data-w]').forEach(p=>p.classList.toggle('hide',p.dataset.w!==wTab));
  const q=due(),mx=mxNext(),p=mx?null:q[0],k0=dkey(),doneN=S.revToday&&S.revToday.d===k0?S.revToday.n:0,total=doneN+dueAll();if(!mx)MX=null;$('#v-words').classList.toggle('busy',wTab==='rev'&&!!(mx||p));
  const wb=WUP&&(p||mx)?`<div class="warmb"><b>Warm-up · ${WUP.k+1} of ${WUP.n}</b><span>A quick review first, then your lesson.</span></div>`:'';
- $('#flash').innerHTML=wb+(mx?'':!p?`<div class="card center pop" style="padding:30px 18px"><div style="font-size:56px">${S.phrases.length?'🎉':'💬'}</div><h2>${S.phrases.length?(doneN?'Practice done!':'All caught up'):'No phrases yet'}</h2><p class="muted">${S.phrases.length?(doneN?'You practiced '+doneN+' card'+(doneN===1?'':'s')+' today. New ones come back tomorrow.':'Nothing to practice right now. Come back tomorrow.'):'Talk to Lumbli. When you say "wrap up", your new phrases land here.'}</p><a class="btn main wide" href="#talk" style="margin-top:8px">Talk to Lumbli</a></div>`:
+ $('#flash').innerHTML=wb+(mx?'':!p?`<div class="card center pop" style="padding:30px 18px"><div style="font-size:56px">${S.phrases.length?'🎉':'💬'}</div><h2>${S.phrases.length?(doneN?'Practice done!':'All caught up'):'No phrases yet'}</h2><p class="muted">${S.phrases.length?(doneN?'You practiced '+doneN+' card'+(doneN===1?'':'s')+' today. That is enough: your brain keeps them better with a night of sleep.':'Nothing to practice right now. New phrases and mistakes come back the next day.'):'Talk to Lumbli. When you say "wrap up", your new phrases land here.'}</p><a class="btn main wide" href="#talk" style="margin-top:8px">Talk to Lumbli</a>${doneN&&dueEvery().length?'<button class="linkbtn wide" id="rvMore">Practice 5 more</button>':''}</div>`:
   `<div class="card"><div class="pbar"><i style="width:${Math.round(doneN/Math.max(1,total)*100)}%"></i></div><p class="small muted center" style="margin:8px 0 0">${doneN+1} of ${total}</p>
   <div class="fcard pop" id="fCard"><div class="ph">${esc(p.p)}</div><button class="hear" id="fHear" aria-label="Hear it">🔊</button><div id="fBack" class="hide">${p.m?`<p class="mean">${esc(p.m)}</p>`:''}${p.ex?`<p class="ex">"${esc(p.ex)}"</p>`:''}</div></div>
   <p class="small muted center" id="fHint">Say it out loud. Do you know what it means?</p>
   <button class="main wide" id="fShow">Show answer</button><div class="grade2 hide" id="fGrade"><button class="again" id="gA">Not yet</button><button class="got" id="gG">I knew it ✓</button></div></div>`);
- if(mx)mxRender(mx,doneN,total);
+ if(mx)mxRender(mx,doneN,total);if($('#rvMore'))$('#rvMore').onclick=()=>{const k=dkey();S.rvMore={d:k,n:(S.rvMore&&S.rvMore.d===k?S.rvMore.n:0)+5};save();renderWords()};
  if(p){$('#fHear').onclick=async()=>{stopAll();let ok=await fallbackSay(p.p,0.9);if(ok&&p.ex&&anorm(p.ex)!==anorm(p.p))ok=await fallbackSay(p.ex,0.9);if(!ok)toast('Could not play the phrase. Check your internet and the volume, then tap again.')};
   $('#fShow').onclick=()=>{$('#fBack').classList.remove('hide');$('#fHint').classList.add('hide');$('#fShow').classList.add('hide');$('#fGrade').classList.remove('hide')};
   const k=dkey(),gr=g=>{p.box=g==='A'?0:Math.min(6,(p.box||0)+1);p.due=g==='A'?k:addDays(k,Math.max(1,GAP[p.box]));p.seen=Date.now();S.revToday=S.revToday&&S.revToday.d===k?S.revToday:{d:k,n:0};if(g!=='A'){S.revToday.n++;addXP(2,false)}if(!dueAll())mark('review');save();
@@ -2804,7 +2814,7 @@ function check(){const q=LS.q[LS.i];let ok;if(q.t==='say'){stopRec();$$('#lBody 
 function addCmp(id,label,nat){['#lMic','#lMicT'].forEach(k=>{const e=$(k);e&&e.remove()});$$('#lBody > .ghost.wide').forEach(e=>e.remove());$('#lBody').insertAdjacentHTML('beforeend',cmpHtml(id,label));cmpWire(id,nat);const el=document.getElementById(id);el&&setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'center'}),150)}
 function finishLesson(){const s=Math.round((Date.now()-LS.t0)/1000),acc=Math.round(LS.done/(LS.done+LS.errs+(LS.tries||0)*.5)*100),xp=15+(LS.errs||LS.tries?0:5),u=UNITS[LS.ui];LS.fin=1;
  if(LS.ui===S.path.u&&LS.li===S.path.l){S.path.l=Math.min(5,S.path.l+1)}
- const its=u.items.slice(LS.li*2,LS.li*2+2);its.forEach(it=>{const p=core(it.p);if(!S.phrases.some(x=>x.p.toLowerCase()===p.toLowerCase()))S.phrases.push({id:Math.random().toString(36).slice(2),p,m:it.m,ex:it.ex,box:1,due:dkey(),src:'Lesson'})});
+ const its=u.items.slice(LS.li*2,LS.li*2+2);its.forEach(it=>{const p=core(it.p);if(!S.phrases.some(x=>x.p.toLowerCase()===p.toLowerCase()))S.phrases.push({id:Math.random().toString(36).slice(2),p,m:it.m,ex:it.ex,box:1,due:addDays(dkey(),1),src:'Lesson'})});
  mark('lesson');addXP(xp,false);save();sfx.win();confetti();$('#lPbar').style.width='100%';
  $('#lBody').innerHTML=`<div class="fin pop"><div class="sq" style="${sq('trophy')}"></div><h1>Lesson complete!</h1><p class="muted">${esc(u.t)} · lesson ${LS.li+1} of 5</p>
  <div class="fstats"><div style="background:linear-gradient(135deg,#F5B700,#F59E0B)">TOTAL XP<b>+${xp}</b></div><div style="background:linear-gradient(135deg,#10B981,#059669)">ACCURACY<b>${acc}%</b></div><div style="background:linear-gradient(135deg,#B73815,#E53B0D)">TIME<b>${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}</b></div></div>
@@ -2978,13 +2988,13 @@ function u2Start(k){const p=u2P();if(k==='lesson')return p.l>=5?toast('All 5 les
 function u2Finish(){const s=Math.round((Date.now()-LS.t0)/1000);LS.fin=1;u2Time(s);const acc=Math.round(Math.max(0,LS.done-LS.tries)/Math.max(1,LS.done+LS.errs)*100),p=u2P();
  const ST=(l,v,g)=>[l,v,g],XPg='linear-gradient(135deg,#F5B700,#F59E0B)',ACg='linear-gradient(135deg,#10B981,#059669)',TMg='linear-gradient(135deg,#B73815,#E53B0D)',tm=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
  if(LS.kind!=='u2c'){sfx.win();confetti()}
- if(LS.kind==='u2l'){const L=LS.L,first=p.l===LS.li;if(first)p.l=LS.li+1;L.ph.forEach(i=>{const P=U2.P[i],c=core(P.p),ln=L.scene.find(l=>U2RE[i].test(l[1]));if(!S.phrases.some(x=>x.p.toLowerCase()===c.toLowerCase()))S.phrases.push({id:Math.random().toString(36).slice(2),p:c,m:P.m,ex:ln?ln[1]:'',box:1,due:dkey(),src:'Lesson'})});
+ if(LS.kind==='u2l'){const L=LS.L,first=p.l===LS.li;if(first)p.l=LS.li+1;L.ph.forEach(i=>{const P=U2.P[i],c=core(P.p),ln=L.scene.find(l=>U2RE[i].test(l[1]));if(!S.phrases.some(x=>x.p.toLowerCase()===c.toLowerCase()))S.phrases.push({id:Math.random().toString(36).slice(2),p:c,m:P.m,ex:ln?ln[1]:'',box:1,due:addDays(dkey(),1),src:'Lesson'})});
   S.lastL={cu:S.cu,li:LS.li,d:dkey()};mark('lesson');addXP(15,false);save();
   return finCard('trophy','Lesson complete!',`Lesson ${LS.li+1} of 5`,[ST('Total XP','+15',XPg),ST('Accuracy',acc+'%',ACg),ST('Time',tm,TMg)],`<div class="cando"><span>You can now</span><b>${esc(L.end.replace(/^You can now /i,'').replace(/^./,c=>c.toUpperCase()))}</b></div><div class="card" style="text-align:left"><b>New phrases</b>${L.ph.map(i=>{const t=L.q.find(x=>x.t==='say'&&U2RE[i].test(x.text));return `<div class="ph-row"><button class="hear sm" data-u2="${esc(t?t.text:U2.P[i].p)}">🔊</button><div style="flex:1"><b>${esc(U2.P[i].p)}</b><div class="small muted">${esc(U2.P[i].m)}</div></div></div>`}).join('')}</div>${p.l===5&&first?'<p class="small muted center">📖 The unit story is now open.</p>':''}`)}
  if(LS.kind==='u2s'){const first=!p.story;p.story=1;mark('read');addXP(15,false);save();return finCard('trophy','Story done!','Both stories are now in your Read library.',[ST('Total XP','+15',XPg),ST('Accuracy',acc+'%',ACg),ST('Time',tm,TMg)],first?'<div class="card u2can"><b>Next: call Lumbli</b><p class="small muted" style="margin:4px 0 0">Use your new phrases in a short call. Then the checkpoint opens the next unit.</p></div>':'')}
  if(LS.kind==='u2e'){addXP(10,false);save();return finCard('trophy','Extra practice done!',`Lesson ${LS.li+1} · ${acc}% correct`,[ST('Total XP','+10',XPg),ST('Accuracy',acc+'%',ACg),ST('Time',tm,TMg)],'')}
  if(LS.kind==='u2sp'){const sec=Math.round((Date.now()-LS.t0)/1000),best=S.spBest||0,nb=acc===100&&(!best||sec<best);if(nb)S.spBest=sec;addXP(5,false);save();return finCard('trophy',nb?'New best time!':'Speed round done',`${sec} seconds · ${acc}% correct${best&&!nb?' · your best: '+best+'s':''}`,[ST('Accuracy',acc+'%',ACg),ST('Time',sec+'s',TMg)],'<button class="ghost wide" id="spAgain" style="margin-top:10px">⚡ Try again</button>')}
- if(LS.kind==='u2x'){p.outTry=1;if(acc>=80){p.l=5;p.story=1;p.out=1;U2.P.forEach(P=>{const c=core(P.p);if(!S.phrases.some(x=>x.p.toLowerCase()===c.toLowerCase()))S.phrases.push({id:Math.random().toString(36).slice(2),p:c,m:P.m,ex:'',box:1,due:dkey(),src:'Lesson'})});addXP(20,false);save();return finCard('trophy','You tested out!',`${acc}% correct · ${esc(U2.t)}`,[ST('Total XP','+20',XPg),ST('Accuracy',acc+'%',ACg),ST('Time',tm,TMg)],'<div class="card u2can"><b>🎙 The Lumbli calls are open.</b><p class="small muted" style="margin:4px 0 0">Do the mission call, then take the checkpoint to finish the unit. Lessons and the story stay open if you want them.</p></div>')}save();return finCard('trophy','Good try!',`${acc}% correct. You need 80% to skip.`,[ST('Accuracy',acc+'%',ACg),ST('Time',tm,TMg)],'<div class="card u2can"><b>Start with Lesson '+(p.l+1)+'.</b><p class="small muted" style="margin:4px 0 0">You already know a lot, so it will go fast.</p></div>')}
+ if(LS.kind==='u2x'){p.outTry=1;if(acc>=80){p.l=5;p.story=1;p.out=1;U2.P.forEach(P=>{const c=core(P.p);if(!S.phrases.some(x=>x.p.toLowerCase()===c.toLowerCase()))S.phrases.push({id:Math.random().toString(36).slice(2),p:c,m:P.m,ex:'',box:1,due:addDays(dkey(),1),src:'Lesson'})});addXP(20,false);save();return finCard('trophy','You tested out!',`${acc}% correct · ${esc(U2.t)}`,[ST('Total XP','+20',XPg),ST('Accuracy',acc+'%',ACg),ST('Time',tm,TMg)],'<div class="card u2can"><b>🎙 The Lumbli calls are open.</b><p class="small muted" style="margin:4px 0 0">Do the mission call, then take the checkpoint to finish the unit. Lessons and the story stay open if you want them.</p></div>')}save();return finCard('trophy','Good try!',`${acc}% correct. You need 80% to skip.`,[ST('Accuracy',acc+'%',ACg),ST('Time',tm,TMg)],'<div class="card u2can"><b>Start with Lesson '+(p.l+1)+'.</b><p class="small muted" style="margin:4px 0 0">You already know a lot, so it will go fast.</p></div>')}
  if(LS.kind==='u2r'){u2Done('review');mark('review');addXP(8,false);save();return finCard('trophy','Review done!','Phrases you review on time stay in your memory.',[ST('Total XP','+8',XPg),ST('Accuracy',acc+'%',ACg)])}
  if(LS.kind==='u2t'){const n=LS.q.filter(q=>q.pass).length;if(n)u2Done('tasks',n);addXP(n*3+4,false);save();return finCard('trophy','Speaking tasks done!',`${n} of ${LS.q.length} tasks passed. Tasks you did not pass come back next time.`,[ST('Total XP','+'+(n*3+4),XPg),ST('Passed',n+'/'+LS.q.length,ACg),ST('Time',tm,TMg)])}
  if(LS.kind==='u2w'){const n=LS.q.filter(q=>q.pass).length;if(n)u2Done('write',n);addXP(n*3+2,false);save();return finCard('trophy','Writing done!',`${n} of ${LS.q.length} messages passed.`,[ST('Total XP','+'+(n*3+2),XPg),ST('Passed',n+'/'+LS.q.length,ACg)])}
@@ -3121,12 +3131,12 @@ function helloDone(me,r,mins){const fx=(r&&r.fx||[]).slice(0,3),ok=!!S.hello,ph=
  ${S.need?`<div class="card"><b>Lumbli will remember where you need English most:</b><br>${esc(S.need.charAt(0).toUpperCase()+S.need.slice(1))}</div>`:''}
  <div class="card" id="dNerve"><b>How nervous do you feel now?</b>${me.opt.nb?`<span class="small muted"> · before the talk: ${me.opt.nb}/5</span>`:''}${nervHtml('dNerv')}<p class="small muted" id="dNerveMsg" style="margin:4px 0 0"></p></div>`}
 /* ---------- my mistakes come back: say the right sentence out loud, a few days apart, until it is yours ---------- */
-const MXDAY=5,MXDONE=4; /* at most 5 a day; 4 good days in a row of practice = fixed */
+const MXDAY=3,MXDONE=4; /* at most 3 a day, never on the day of the mistake; 4 good days in a row of practice = fixed */
 let MX=null,mxOff=false;
 function mxOk(m){const b=String(m.better||''),n=wcount(b);return n>=2&&n<=22&&!/[()=|]/.test(b)&&(m.type||'')!=='pronunciation'&&u2Can(m.said||'')!==u2Can(b)&&u2Can(b)!==''}
 function mxAll(){const seen=new Set();return S.mistakes.slice().reverse().filter(m=>{if(!mxOk(m))return false;const k=u2Can(m.better);if(seen.has(k))return false;seen.add(k);return true})}
 function mxDid(){const k=dkey();return S.mxToday&&S.mxToday.d===k?S.mxToday.n:0}
-function mDue(){const k=dkey(),left=Math.max(0,MXDAY-mxDid());return mxAll().filter(m=>(m.box||0)<MXDONE&&(m.due||m.date||k)<=k).sort((a,b)=>(a.seen||0)-(b.seen||0)).slice(0,left)}
+function mDue(){const k=dkey(),left=Math.max(0,MXDAY-mxDid());return mxAll().filter(m=>(m.box||0)<MXDONE&&(m.due||addDays(m.date||k,1))<=k).sort((a,b)=>(a.seen||0)-(b.seen||0)).slice(0,Math.min(left,rvRoom()))}
 function mxNext(){if(WUP&&(WUP.mk||0)>=2)return null;return mDue()[0]||null}
 const dueAll=()=>mDue().length+due().length;
 /* which words changed, and did the learner fix them? */
@@ -3291,14 +3301,31 @@ function warmQ(i){const pick=[],add=o=>{if(o&&pick.length<2&&!pick.some(x=>x.p==
  if(i>0)add(mine(i-1)[0]);if(old.length)add({p:old[0].p,m:old[0].m});for(let n=Math.max(0,i-2);n>=0&&pick.length<2&&i>1;n--)add(mine(n)[0]);if(old.length>1)add({p:old[1].p,m:old[1].m});if(i>0)add(mine(i-1)[1]);
  return pick.map((x,k)=>Object.assign({t:'warm',k,n:pick.length},x))}
 const u2Plan0=u2Plan;
-u2Plan=function(i){const L=U2.lessons[i];if(!L||!L.turn)return u2Plan0(i);const K=i%3,all=t=>L.q.filter(x=>x.t===t),used=new Set(),cp=(x,o)=>{if(!x)return null;used.add(x);return Object.assign({},x,o)},step=(name,a)=>a.filter(Boolean).map(q=>Object.assign(q,{st:name}));
- const gap=k=>u2Gap(L,k)||cp(all('notice')[k]),prac=K===0?[gap(0),u2X(L,'lie')||gap(1)]:K===1?[gap(1),cp(all('best')[0])]:[gap(0),/^A/.test(U2.lv)?{t:'order',lines:L.scene.slice(0,4)}:cp(all('fix')[0])];
- const turn={t:'turn',sit:L.turn.q,pts:L.turn.pts,ex:L.turn.ex,ph:L.ph,L},parts=[step('Warm up',warmQ(i)),step('Learn',L.ph.map((p,k)=>({t:'new',ph:p,k,n:L.ph.length,L}))),step('Listen',[cp(all('gist')[0])]),step('Practice',prac),step('Act',[cp(all('roleread')[0])||{t:'roleread'}]),step('Your turn',[turn]),step('Again, faster',[{t:'again',from:turn,sit:turn.sit,ph:L.ph,ex:turn.ex,L}])].filter(a=>a.length);
- parts.forEach((a,n)=>a.forEach(q=>{q.sn=n+1;q.sN=parts.length;q.intro=1}));
- return {q:parts.flat(),T:10+K,rest:L.q.filter(x=>!used.has(x)&&!['gist','notice'].includes(x.t))}};
-const u2Type0=u2Type;u2Type=function(i){return U2.lessons[i]&&U2.lessons[i].turn?10+i%3:u2Type0(i)};
+u2Plan=function(i){const L=U2.lessons[i];if(!L||!L.turn)return u2Plan0(i);const T=u2Type(i),all=t=>L.q.filter(x=>x.t===t),used=new Set(),cp=(x,o)=>{if(!x)return null;used.add(x);return Object.assign({},x,o)};
+ /* the start (learn, listen) and the end (your turn) are always there, because they teach. The middle is one of ten kinds, so no two lessons in a row feel the same */
+ const un=(+String(S.cu||U2.id||'').split('-')[1]||1)*3+i,gap=k=>u2Gap(L,k)||cp(all('notice')[k]),say=(k,o)=>cp(all('say')[k],o),best=o=>cp(all('best')[0],o),fix=()=>cp(all('fix')[0]||all('build')[0]),act=()=>cp(all('roleread')[0])||{t:'roleread'},X=k=>u2X(L,k),sp=L.scene.map((l,n)=>u2Spot(l,n+i)).filter(Boolean).sort((a,b)=>b.show.length-a.show.length),J=u2Judges(L,i);
+ const mid=[()=>[gap(0),gap(1),act()],
+  ()=>[sp[0]||gap(0),X('lie')||gap(1),best()],
+  ()=>[{t:'order',lines:L.scene.slice(0,4)},best({chat:1}),act()],
+  ()=>[u2Pairs(L,i),act(),say(0,{mood:1})],
+  ()=>[...J.slice(0,3),say(1)],
+  ()=>[u2Quick(un),gap(0),u2Quick(un+4)],
+  ()=>[{t:'type',text:(all('say')[0]||{}).text},fix(),say(1)],
+  ()=>[u2Who(L,0),u2Half(L,0),X('where')||u2Half(L,1)],
+  ()=>[gap(1),X('lie')||gap(0),u2Tale(L,'retell')],
+  ()=>[u2Pairs(L,i),say(0,{mem:1,van:1}),say(1,{mem:1,van:1})]][T]().filter(Boolean);while(mid.length<2)mid.push(gap(mid.length));
+ const turn={t:'turn',sit:L.turn.q,pts:L.turn.pts,ex:L.turn.ex,ph:L.ph,L},own=cp(all('mine')[0]),step=(name,a)=>a.filter(Boolean).map(q=>Object.assign(q,{st:name})),faster=[0,2,4,5,7,8].includes(T)||!own;
+ const parts=[step('Warm up',warmQ(i).slice(0,T===5?0:T%2?1:2)),step('Learn',L.ph.map((p,k)=>({t:'new',ph:p,k,n:L.ph.length,L}))),step('Listen',[cp(all('gist')[0])]),step(LTYPE[T][1],mid),step('Your turn',[turn]),faster?step('Again, faster',[{t:'again',from:turn,sit:turn.sit,ph:L.ph,ex:turn.ex,L}]):step('About you',[own])].filter(a=>a.length);
+ parts.forEach((a,n)=>a.forEach(q=>{q.sn=n+1;q.sN=parts.length;if(n<parts.length-3)q.intro=1}));
+ return {q:parts.flat(),T,rest:L.q.filter(x=>!used.has(x)&&!['gist','notice'].includes(x.t))}};
+/* the other person in "Your turn" is a voice, not a text: face to face, on the phone, or a voice message */
+function turnLine(t){const k=String(t).lastIndexOf('"'),j=k>0?String(t).lastIndexOf('"',k-1):-1;if(j<0||k<t.length-2)return null;const ctx=t.slice(0,j).trim(),say=t.slice(j+1,k),last=ctx.split(/[.!?]\s+/).pop();return {ctx,say,how:/voicemail|voice message|recorded/i.test(last)?'msg':/\b(calls( you| from|[,:])|phone rings|on the phone|phone call)/i.test(last)&&!/calls out/i.test(last)?'call':'face'}}
 /* "Step 3 of 7 · Listen" on top of every screen of the lesson */
 const btyW0=btyW;btyW=function(h,q){return (q&&q.st?`<div class="stepn"><b>${q.sn} of ${q.sN}</b> ${esc(q.st)}</div>`:'')+btyW0(h,q)};
+const TLN={call:['Phone call','Answer'],msg:['Voice message','Play it'],face:['','Hear it']};
+function turnSay(q){const l=turnLine(q.sit);if(!l)return `<div class="u2sit">${esc(q.sit)}</div>`;const easy=/^A/.test(U2.lv);return `<div class="u2sit tl ${l.how}"><p>${esc(l.ctx)}</p><div class="tlb">${TLN[l.how][0]?`<small>${TLN[l.how][0]}</small>`:''}<button class="tlp" id="tlPlay"><span aria-hidden="true">${l.how==='call'?'📞':'🔊'}</span> ${TLN[l.how][1]}</button><p id="tlTx" class="${easy&&l.how==='face'?'':'hide'}">“${esc(l.say)}”</p>${easy&&l.how==='face'?'':'<button class="linkbtn" id="tlShow">Show the words</button>'}</div></div>`}
+function turnHear(q){const l=turnLine(q.sit),b=$('#tlPlay');if(!l||!b)return;const sh=$('#tlShow'),words=()=>{$('#tlTx')&&$('#tlTx').classList.remove('hide');sh&&sh.remove()};if(sh)sh.onclick=words;
+ const go=()=>{if(u2rec)return;b.classList.add('on');b.innerHTML='<span aria-hidden="true">🔊</span> Hear it again';Promise.resolve(sayU(l.say)).then(()=>{b.isConnected&&b.classList.remove('on');if(/^A|^B1/.test(U2.lv))words()})};b.onclick=go;if(l.how==='face')setTimeout(()=>{if(LS&&LS.q[LS.i]===q&&b.isConnected&&!b.classList.contains('on')&&!u2rec)go()},500)}
 /* a tick on every idea the learner said, an empty circle on the ones that are missing */
 function turnTicks(ms){document.querySelectorAll('.tpts li').forEach((e,i)=>{e.className=!ms?'':ms.includes(i)?'miss':'done';e.setAttribute('aria-label',e.textContent+(!ms?'':ms.includes(i)?': missing':': done'))})}
 const wpm=r=>r&&r.sec>0?Math.round(r.w/r.sec*60):0;
@@ -3319,8 +3346,8 @@ u2RenderX=function(q,B){
    q.att=(q.att||0)+1;sfx.bad();if(!q.gr){q.gr=1;grade(false)}show();sayU(q.p);if(q.att>1)return end(.25,'note','Keep this one',`It will come back soon: <b>${esc(q.p)}</b>`);T.textContent='Listen, then say it.';foot('note','Not this one. Listen and say it once',`<b>${esc(q.p)}</b>`)}});
   u2QuietBtn(q);return true}
  if(q.t==='turn'){const [aim,need,max]=turnT();
-  B.innerHTML=btyW(`<p class="lq">Your turn</p><div class="u2sit">${esc(q.sit)}</div><ul class="tpts">${q.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="small muted" style="margin:8px 0 4px">Try to use: ${q.ph.map(i=>`<span class="u2chip">${esc(U2.P[i].p.replace(/(name is) [A-Z]\w+\.?$/,"$1..."))}</span>`).join(' ')}</p>${micH}<div id="u2Fb"></div><button class="ghost sm" id="u2Ex" style="display:block;margin:8px auto 0">Hear an example</button><div class="hide card" id="u2ExT" style="margin-top:8px"><div class="ph-row"><button class="hear sm" id="u2ExP" aria-label="Hear it">🔊</button><div style="flex:1">“${esc(q.ex)}”</div></div></div>`,q);
-  const M=$('#u2Mic'),T=$('#u2MicT'),say0=`Talk for about ${aim} seconds. Mistakes are fine.`;T.textContent=say0;setBtn('Check',true,()=>{});chkSoon();u2QuietBtn(q);
+  B.innerHTML=btyW(`<p class="lq">Your turn</p>${turnSay(q)}<ul class="tpts">${q.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="small muted" style="margin:8px 0 4px">Try to use: ${q.ph.map(i=>`<span class="u2chip">${esc(U2.P[i].p.replace(/(name is) [A-Z]\w+\.?$/,"$1..."))}</span>`).join(' ')}</p>${micH}<div id="u2Fb"></div><button class="ghost sm" id="u2Ex" style="display:block;margin:8px auto 0">Hear an example</button><div class="hide card" id="u2ExT" style="margin-top:8px"><div class="ph-row"><button class="hear sm" id="u2ExP" aria-label="Hear it">🔊</button><div style="flex:1">“${esc(q.ex)}”</div></div></div>`,q);
+  const M=$('#u2Mic'),T=$('#u2MicT'),say0=`Talk for about ${aim} seconds. Mistakes are fine.`;T.textContent=say0;setBtn('Check',true,()=>{});chkSoon();u2QuietBtn(q);turnHear(q);
   $('#u2Ex').onclick=()=>{$('#u2ExT').classList.remove('hide');$('#u2Ex').remove();q.peek=1;sayU(q.ex)};$('#u2ExP').onclick=()=>sayU(q.ex);
   const end=(res,k,a,b)=>{q.res=res;LS.done++;M.remove();T.remove();['u2Quiet','u2Ex','u2ExT'].forEach(i=>{const e=document.getElementById(i);e&&e.remove()});foot(k,a,b);u2Go()};
   u2Talk(q,M,T,{max,silence:3500,onEnd:async(h,r)=>{if(!h)return u2NoHear(q,T);addSpeak(r.sec);
@@ -3452,7 +3479,7 @@ u2Home=function(){u2Home0();const V=$('#v-home'),p=u2P(),un=$('#unitCard'),go=$(
  const isL=nx[0]==='lesson'&&p.l<5,L=isL?LT[p.l]:null,last=S.lastL&&S.lastL.cu===S.cu?LT[S.lastL.li]:null,talk=!!(d.lesson&&!d.talk&&last&&S.lastL.d===dkey()&&S.noTalk!==dkey());
  const say=L=>{const t=String((U2.P[L.ph[0]]||{}).p||'').replace(/\.{3}/g,'…');return t.length<=26?t:''},P=U2PB.find(r=>r[0]===nx[0]);let pic,eye,h,txt;
  if(talk){pic=placeHtml('cafe','Hi! Can you talk?');eye='Next, 2 minutes';h='Now talk to Lumbli';txt=helloLeft()?'Say hello and tell Lumbli who you are. Mistakes are fine.':'Use your new phrases in a short call.'}
- else if(L){pic=placeHtml(lessonPlace(L),say(L));eye=(d.lesson?'Next lesson':'Today')+', about '+(d.lesson?0:2)+(L.turn?8:5)+' minutes';eye=(d.lesson?'Next lesson, about ':'Today, about ')+((L.turn?8:5)+(d.lesson?0:2))+' minutes';h=L.t;txt=String(L.end||'').replace(/^You can now /i,'By the end, you can ')||'A short talk from real life.'}
+ else if(L){pic=placeHtml(lessonPlace(L),say(L));eye=(d.lesson?'Next lesson':'Today')+', about '+(d.lesson?0:2)+(L.turn?8:5)+' minutes';eye=(d.lesson?'Next: ':'Today: ')+LTYPE[u2Type(p.l)][1]+', about '+((L.turn?8:5)+(d.lesson?0:2))+' minutes';h=L.t;txt=String(L.end||'').replace(/^You can now /i,'By the end, you can ')||'A short talk from real life.'}
  else if(nx[0]==='story'){pic=placeHtml('park','Story time!','read');eye='Today, about 8 minutes';h=U2.story[0].title;txt='Listen to two short stories, then read them aloud.'}
  else if(nx[0]==='check'){pic=placeHtml('plain','You are ready!','trophy');const k=p.ck?ckLeft().length:0;eye=k?'Almost there':'Last step of the unit';h=k?(k===1?'One step left':k+' steps left'):'Unit checkpoint';txt=k?'Finish the checkpoint to open the next unit.':'Show what you can say. Pass it to open the next unit.'}
  else{const c=/^call_/.test(nx[0]);pic=c?placeHtml('cafe','Hi! Can you talk?'):placeHtml('plain','','teach');eye='Practice, about '+(P?P[4]:5)+' minutes';h=nx[1].replace(/^[^A-Za-z]+/,'').replace(/ \(mission\)$/,'').replace(/^Lumbli call: /,'').replace(/^Mission: /,'Call: ');txt=c?'Use the phrases of this unit in a real conversation.':'A short part of the unit practice.'}

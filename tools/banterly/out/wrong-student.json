@@ -3,9 +3,83 @@
   "a2-01"
  ],
  "praised_wrong": 0,
- "tries": 2,
- "sameness": 30,
+ "tries": 10,
+ "sameness": 10,
  "results": [
+  {
+   "unit": "a2-01",
+   "lesson": 2,
+   "step": "mine",
+   "kind": "wrong",
+   "said": "I always have breakfast at home because she go yesterday and he don't has no informations",
+   "app": "Almost! Look at the better sentence\n\nThen say it out loud.",
+   "fail": false
+  },
+  {
+   "unit": "a2-01",
+   "lesson": 2,
+   "step": "mine",
+   "kind": "nonsense",
+   "said": "I always have breakfast at home banana window seven quickly the under blue yes",
+   "app": "Almost! Look at the better sentence\n\nThen say it out loud.",
+   "fail": false
+  },
+  {
+   "unit": "a2-01",
+   "lesson": 2,
+   "step": "mine",
+   "kind": "silent",
+   "said": "",
+   "app": "",
+   "fail": false
+  },
+  {
+   "unit": "a2-01",
+   "lesson": 4,
+   "step": "say",
+   "kind": "swapped",
+   "said": "On weekdays, I build rooms out snow.",
+   "target": "On weekdays, I build rooms out of snow.",
+   "app": "Close! I did not hear: \u201cof\u201d\n\nSay it again with every word, or continue.",
+   "fail": false
+  },
+  {
+   "unit": "a2-01",
+   "lesson": 4,
+   "step": "mine",
+   "kind": "wrong",
+   "said": "Once or twice a week because she go yesterday and he don't has no informations",
+   "app": "Almost! Look at the better sentence\n\nThen say it out loud.",
+   "fail": false
+  },
+  {
+   "unit": "a2-01",
+   "lesson": 4,
+   "step": "mine",
+   "kind": "nonsense",
+   "said": "Once or twice a week banana window seven quickly the under blue yes",
+   "app": "Almost! Look at the better sentence\n\nThen say it out loud.",
+   "fail": false
+  },
+  {
+   "unit": "a2-01",
+   "lesson": 4,
+   "step": "mine",
+   "kind": "silent",
+   "said": "",
+   "app": "",
+   "fail": false
+  },
+  {
+   "unit": "a2-01",
+   "lesson": 5,
+   "step": "say",
+   "kind": "swapped",
+   "said": "After work, I usually cook with kids.",
+   "target": "After work, I usually cook with my kids.",
+   "app": "Close! I did not hear: \u201cmy\u201d\n\nSay it again with every word, or continue.",
+   "fail": false
+  },
   {
    "unit": "a2-01",
    "step": "write",

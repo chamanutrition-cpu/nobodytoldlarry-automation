@@ -1,10 +1,10 @@
 /* ---------- my mistakes come back: say the right sentence out loud, a few days apart, until it is yours ---------- */
-const MXDAY=5,MXDONE=4; /* at most 5 a day; 4 good days in a row of practice = fixed */
+const MXDAY=3,MXDONE=4; /* at most 3 a day, never on the day of the mistake; 4 good days in a row of practice = fixed */
 let MX=null,mxOff=false;
 function mxOk(m){const b=String(m.better||''),n=wcount(b);return n>=2&&n<=22&&!/[()=|]/.test(b)&&(m.type||'')!=='pronunciation'&&u2Can(m.said||'')!==u2Can(b)&&u2Can(b)!==''}
 function mxAll(){const seen=new Set();return S.mistakes.slice().reverse().filter(m=>{if(!mxOk(m))return false;const k=u2Can(m.better);if(seen.has(k))return false;seen.add(k);return true})}
 function mxDid(){const k=dkey();return S.mxToday&&S.mxToday.d===k?S.mxToday.n:0}
-function mDue(){const k=dkey(),left=Math.max(0,MXDAY-mxDid());return mxAll().filter(m=>(m.box||0)<MXDONE&&(m.due||m.date||k)<=k).sort((a,b)=>(a.seen||0)-(b.seen||0)).slice(0,left)}
+function mDue(){const k=dkey(),left=Math.max(0,MXDAY-mxDid());return mxAll().filter(m=>(m.box||0)<MXDONE&&(m.due||addDays(m.date||k,1))<=k).sort((a,b)=>(a.seen||0)-(b.seen||0)).slice(0,Math.min(left,rvRoom()))}
 function mxNext(){if(WUP&&(WUP.mk||0)>=2)return null;return mDue()[0]||null}
 const dueAll=()=>mDue().length+due().length;
 /* which words changed, and did the learner fix them? */

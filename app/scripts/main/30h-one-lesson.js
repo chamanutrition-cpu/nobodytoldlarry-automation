@@ -8,14 +8,31 @@ function warmQ(i){const pick=[],add=o=>{if(o&&pick.length<2&&!pick.some(x=>x.p==
  if(i>0)add(mine(i-1)[0]);if(old.length)add({p:old[0].p,m:old[0].m});for(let n=Math.max(0,i-2);n>=0&&pick.length<2&&i>1;n--)add(mine(n)[0]);if(old.length>1)add({p:old[1].p,m:old[1].m});if(i>0)add(mine(i-1)[1]);
  return pick.map((x,k)=>Object.assign({t:'warm',k,n:pick.length},x))}
 const u2Plan0=u2Plan;
-u2Plan=function(i){const L=U2.lessons[i];if(!L||!L.turn)return u2Plan0(i);const K=i%3,all=t=>L.q.filter(x=>x.t===t),used=new Set(),cp=(x,o)=>{if(!x)return null;used.add(x);return Object.assign({},x,o)},step=(name,a)=>a.filter(Boolean).map(q=>Object.assign(q,{st:name}));
- const gap=k=>u2Gap(L,k)||cp(all('notice')[k]),prac=K===0?[gap(0),u2X(L,'lie')||gap(1)]:K===1?[gap(1),cp(all('best')[0])]:[gap(0),/^A/.test(U2.lv)?{t:'order',lines:L.scene.slice(0,4)}:cp(all('fix')[0])];
- const turn={t:'turn',sit:L.turn.q,pts:L.turn.pts,ex:L.turn.ex,ph:L.ph,L},parts=[step('Warm up',warmQ(i)),step('Learn',L.ph.map((p,k)=>({t:'new',ph:p,k,n:L.ph.length,L}))),step('Listen',[cp(all('gist')[0])]),step('Practice',prac),step('Act',[cp(all('roleread')[0])||{t:'roleread'}]),step('Your turn',[turn]),step('Again, faster',[{t:'again',from:turn,sit:turn.sit,ph:L.ph,ex:turn.ex,L}])].filter(a=>a.length);
- parts.forEach((a,n)=>a.forEach(q=>{q.sn=n+1;q.sN=parts.length;q.intro=1}));
- return {q:parts.flat(),T:10+K,rest:L.q.filter(x=>!used.has(x)&&!['gist','notice'].includes(x.t))}};
-const u2Type0=u2Type;u2Type=function(i){return U2.lessons[i]&&U2.lessons[i].turn?10+i%3:u2Type0(i)};
+u2Plan=function(i){const L=U2.lessons[i];if(!L||!L.turn)return u2Plan0(i);const T=u2Type(i),all=t=>L.q.filter(x=>x.t===t),used=new Set(),cp=(x,o)=>{if(!x)return null;used.add(x);return Object.assign({},x,o)};
+ /* the start (learn, listen) and the end (your turn) are always there, because they teach. The middle is one of ten kinds, so no two lessons in a row feel the same */
+ const un=(+String(S.cu||U2.id||'').split('-')[1]||1)*3+i,gap=k=>u2Gap(L,k)||cp(all('notice')[k]),say=(k,o)=>cp(all('say')[k],o),best=o=>cp(all('best')[0],o),fix=()=>cp(all('fix')[0]||all('build')[0]),act=()=>cp(all('roleread')[0])||{t:'roleread'},X=k=>u2X(L,k),sp=L.scene.map((l,n)=>u2Spot(l,n+i)).filter(Boolean).sort((a,b)=>b.show.length-a.show.length),J=u2Judges(L,i);
+ const mid=[()=>[gap(0),gap(1),act()],
+  ()=>[sp[0]||gap(0),X('lie')||gap(1),best()],
+  ()=>[{t:'order',lines:L.scene.slice(0,4)},best({chat:1}),act()],
+  ()=>[u2Pairs(L,i),act(),say(0,{mood:1})],
+  ()=>[...J.slice(0,3),say(1)],
+  ()=>[u2Quick(un),gap(0),u2Quick(un+4)],
+  ()=>[{t:'type',text:(all('say')[0]||{}).text},fix(),say(1)],
+  ()=>[u2Who(L,0),u2Half(L,0),X('where')||u2Half(L,1)],
+  ()=>[gap(1),X('lie')||gap(0),u2Tale(L,'retell')],
+  ()=>[u2Pairs(L,i),say(0,{mem:1,van:1}),say(1,{mem:1,van:1})]][T]().filter(Boolean);while(mid.length<2)mid.push(gap(mid.length));
+ const turn={t:'turn',sit:L.turn.q,pts:L.turn.pts,ex:L.turn.ex,ph:L.ph,L},own=cp(all('mine')[0]),step=(name,a)=>a.filter(Boolean).map(q=>Object.assign(q,{st:name})),faster=[0,2,4,5,7,8].includes(T)||!own;
+ const parts=[step('Warm up',warmQ(i).slice(0,T===5?0:T%2?1:2)),step('Learn',L.ph.map((p,k)=>({t:'new',ph:p,k,n:L.ph.length,L}))),step('Listen',[cp(all('gist')[0])]),step(LTYPE[T][1],mid),step('Your turn',[turn]),faster?step('Again, faster',[{t:'again',from:turn,sit:turn.sit,ph:L.ph,ex:turn.ex,L}]):step('About you',[own])].filter(a=>a.length);
+ parts.forEach((a,n)=>a.forEach(q=>{q.sn=n+1;q.sN=parts.length;if(n<parts.length-3)q.intro=1}));
+ return {q:parts.flat(),T,rest:L.q.filter(x=>!used.has(x)&&!['gist','notice'].includes(x.t))}};
+/* the other person in "Your turn" is a voice, not a text: face to face, on the phone, or a voice message */
+function turnLine(t){const k=String(t).lastIndexOf('"'),j=k>0?String(t).lastIndexOf('"',k-1):-1;if(j<0||k<t.length-2)return null;const ctx=t.slice(0,j).trim(),say=t.slice(j+1,k),last=ctx.split(/[.!?]\s+/).pop();return {ctx,say,how:/voicemail|voice message|recorded/i.test(last)?'msg':/\b(calls( you| from|[,:])|phone rings|on the phone|phone call)/i.test(last)&&!/calls out/i.test(last)?'call':'face'}}
 /* "Step 3 of 7 · Listen" on top of every screen of the lesson */
 const btyW0=btyW;btyW=function(h,q){return (q&&q.st?`<div class="stepn"><b>${q.sn} of ${q.sN}</b> ${esc(q.st)}</div>`:'')+btyW0(h,q)};
+const TLN={call:['Phone call','Answer'],msg:['Voice message','Play it'],face:['','Hear it']};
+function turnSay(q){const l=turnLine(q.sit);if(!l)return `<div class="u2sit">${esc(q.sit)}</div>`;const easy=/^A/.test(U2.lv);return `<div class="u2sit tl ${l.how}"><p>${esc(l.ctx)}</p><div class="tlb">${TLN[l.how][0]?`<small>${TLN[l.how][0]}</small>`:''}<button class="tlp" id="tlPlay"><span aria-hidden="true">${l.how==='call'?'📞':'🔊'}</span> ${TLN[l.how][1]}</button><p id="tlTx" class="${easy&&l.how==='face'?'':'hide'}">“${esc(l.say)}”</p>${easy&&l.how==='face'?'':'<button class="linkbtn" id="tlShow">Show the words</button>'}</div></div>`}
+function turnHear(q){const l=turnLine(q.sit),b=$('#tlPlay');if(!l||!b)return;const sh=$('#tlShow'),words=()=>{$('#tlTx')&&$('#tlTx').classList.remove('hide');sh&&sh.remove()};if(sh)sh.onclick=words;
+ const go=()=>{if(u2rec)return;b.classList.add('on');b.innerHTML='<span aria-hidden="true">🔊</span> Hear it again';Promise.resolve(sayU(l.say)).then(()=>{b.isConnected&&b.classList.remove('on');if(/^A|^B1/.test(U2.lv))words()})};b.onclick=go;if(l.how==='face')setTimeout(()=>{if(LS&&LS.q[LS.i]===q&&b.isConnected&&!b.classList.contains('on')&&!u2rec)go()},500)}
 /* a tick on every idea the learner said, an empty circle on the ones that are missing */
 function turnTicks(ms){document.querySelectorAll('.tpts li').forEach((e,i)=>{e.className=!ms?'':ms.includes(i)?'miss':'done';e.setAttribute('aria-label',e.textContent+(!ms?'':ms.includes(i)?': missing':': done'))})}
 const wpm=r=>r&&r.sec>0?Math.round(r.w/r.sec*60):0;
@@ -36,8 +53,8 @@ u2RenderX=function(q,B){
    q.att=(q.att||0)+1;sfx.bad();if(!q.gr){q.gr=1;grade(false)}show();sayU(q.p);if(q.att>1)return end(.25,'note','Keep this one',`It will come back soon: <b>${esc(q.p)}</b>`);T.textContent='Listen, then say it.';foot('note','Not this one. Listen and say it once',`<b>${esc(q.p)}</b>`)}});
   u2QuietBtn(q);return true}
  if(q.t==='turn'){const [aim,need,max]=turnT();
-  B.innerHTML=btyW(`<p class="lq">Your turn</p><div class="u2sit">${esc(q.sit)}</div><ul class="tpts">${q.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="small muted" style="margin:8px 0 4px">Try to use: ${q.ph.map(i=>`<span class="u2chip">${esc(U2.P[i].p.replace(/(name is) [A-Z]\w+\.?$/,"$1..."))}</span>`).join(' ')}</p>${micH}<div id="u2Fb"></div><button class="ghost sm" id="u2Ex" style="display:block;margin:8px auto 0">Hear an example</button><div class="hide card" id="u2ExT" style="margin-top:8px"><div class="ph-row"><button class="hear sm" id="u2ExP" aria-label="Hear it">🔊</button><div style="flex:1">“${esc(q.ex)}”</div></div></div>`,q);
-  const M=$('#u2Mic'),T=$('#u2MicT'),say0=`Talk for about ${aim} seconds. Mistakes are fine.`;T.textContent=say0;setBtn('Check',true,()=>{});chkSoon();u2QuietBtn(q);
+  B.innerHTML=btyW(`<p class="lq">Your turn</p>${turnSay(q)}<ul class="tpts">${q.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="small muted" style="margin:8px 0 4px">Try to use: ${q.ph.map(i=>`<span class="u2chip">${esc(U2.P[i].p.replace(/(name is) [A-Z]\w+\.?$/,"$1..."))}</span>`).join(' ')}</p>${micH}<div id="u2Fb"></div><button class="ghost sm" id="u2Ex" style="display:block;margin:8px auto 0">Hear an example</button><div class="hide card" id="u2ExT" style="margin-top:8px"><div class="ph-row"><button class="hear sm" id="u2ExP" aria-label="Hear it">🔊</button><div style="flex:1">“${esc(q.ex)}”</div></div></div>`,q);
+  const M=$('#u2Mic'),T=$('#u2MicT'),say0=`Talk for about ${aim} seconds. Mistakes are fine.`;T.textContent=say0;setBtn('Check',true,()=>{});chkSoon();u2QuietBtn(q);turnHear(q);
   $('#u2Ex').onclick=()=>{$('#u2ExT').classList.remove('hide');$('#u2Ex').remove();q.peek=1;sayU(q.ex)};$('#u2ExP').onclick=()=>sayU(q.ex);
   const end=(res,k,a,b)=>{q.res=res;LS.done++;M.remove();T.remove();['u2Quiet','u2Ex','u2ExT'].forEach(i=>{const e=document.getElementById(i);e&&e.remove()});foot(k,a,b);u2Go()};
   u2Talk(q,M,T,{max,silence:3500,onEnd:async(h,r)=>{if(!h)return u2NoHear(q,T);addSpeak(r.sec);
