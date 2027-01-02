@@ -145,7 +145,7 @@
      "units": [
       {
        "id": "a2-06",
-       "t": "At the Shops",
+       "t": "At the Stores",
        "d": "Save an old vest, find your size in a busy store, get a dress for tomorrow, grab shirts before closing, and pay the bill when your friend shows up late again.",
        "goal": "I can buy clothes and ask about sizes, prices and payment.",
        "skills": [
@@ -385,7 +385,7 @@
       },
       {
        "id": "a2-15",
-       "t": "Holiday Time",
+       "t": "Vacation Time",
        "d": "From a taxi ride and a surprise hotel night to a sale price, a hot road trip and a dance rehearsal, practice the English you need when you travel.",
        "goal": "I can check in at a hotel and ask for information and help.",
        "skills": [
@@ -443,7 +443,7 @@
       },
       {
        "id": "a2-17",
-       "t": "Feeling Unwell",
+       "t": "Feeling Sick",
        "d": "A scared puppy at the vet, a long shift on the ambulance, a cold night of camping, a call to the clinic and a fall on the ice: learn to say what hurts, give good advice and wish people well.",
        "goal": "I can say how I feel, describe simple symptoms and give health advice.",
        "skills": [
@@ -610,7 +610,7 @@
       },
       {
        "id": "b1-03",
-       "t": "Deadlines and Favours",
+       "t": "Deadlines and Favors",
        "d": "A missing photographer, a lost suitcase, a huge phone bill and a burned pizza: learn how real people ask for help, cover for each other and say thanks.",
        "goal": "I can ask colleagues for help and offer help in return.",
        "skills": [
@@ -934,7 +934,7 @@
       },
       {
        "id": "b1-15",
-       "t": "Holiday Disasters",
+       "t": "Vacation Disasters",
        "d": "A bad home haircut, a trip that cost too much, a lost tourist, a cold night bus and forgotten laundry: learn to tell your worst stories well.",
        "goal": "I can tell a longer story about a bad trip and react to it.",
        "skills": [
@@ -1238,7 +1238,7 @@
      "units": [
       {
        "id": "b1-26",
-       "t": "Moving House",
+       "t": "Moving Day",
        "d": "Borrow a drill, beat a broken elevator, find a gift in a give-away box, pick a paint color and finally sleep well: real English for your next move.",
        "goal": "I can organize a move and talk about settling into a new home.",
        "skills": [
@@ -2195,7 +2195,7 @@
      "units": [
       {
        "id": "b2-21",
-       "t": "The Power Cut",
+       "t": "The Power Outage",
        "d": "A soaked groom at a car wash, a tattoo typo, a lost walking stick, a sandwich at the planetarium and a diner with a broken grill: learn to stay calm, find plan B and laugh about it later.",
        "goal": "I can react calmly to an unexpected problem, organize quick solutions and reflect afterwards.",
        "skills": [
