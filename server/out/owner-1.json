@@ -1,0 +1,9 @@
+{
+ "run": "owner-1",
+ "step": "owner",
+ "log": [
+  "plans: ['free'] | projects: 3 active: 1 | lumbli: ACTIVE_HEALTHY",
+  "owner plan: ok"
+ ],
+ "ok": true
+}
