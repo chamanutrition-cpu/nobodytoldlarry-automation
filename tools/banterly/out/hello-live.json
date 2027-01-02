@@ -1,76 +1,127 @@
 {
  "problems": [
-  "nervous A2: two questions in one turn",
-  "time is up: two questions in one turn",
-  "shares private things: corrections empty"
+  "nervous A2: level B1",
+  "strong, no mistakes: level B1"
  ],
  "talks": [
   {
    "n": "nervous A2",
-   "level": "A2",
+   "level": "B1",
    "name": ", Sam",
    "say": [
     "i wake up at six and i go to work i work in warehouse since two years",
     "um i don't know",
     "at work when my boss explain me something",
-    "on the phone because people speaks very fast and i not understand",
+    "one day my boss tell me move the boxes and i not understand so i move the wrong boxes and he is angry",
     "thanks bye"
    ],
    "fixes": true,
+   "lv": [
+    "A1",
+    "A2"
+   ],
    "log": [
-    "BANTY: Hi, Sam! I'm Banty. We have two minutes, and mistakes are welcome here. So, what do you usually do on a normal day?",
+    "BANTY: Hi, Sam! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day?",
     "LEARNER: i wake up at six and i go to work i work in warehouse since two years",
-    "BANTY: Oh, you work in a warehouse for two years? Where do you need English the most?",
+    "BANTY: Oh, so you've worked in a warehouse for two years. Where do you need English the most?",
     "LEARNER: um i don't know",
-    "BANTY: Take your time. You could say: I need English at... and finish it with your own idea.",
+    "BANTY: Take your time. You could say: I need English at... work, or at the store.",
     "LEARNER: at work when my boss explain me something",
-    "BANTY: Oh, so your boss explains things to you at work. What is the hardest moment when you speak English?",
-    "LEARNER: on the phone because people speaks very fast and i not understand",
+    "BANTY: Oh, so your boss explains things to you at work. Tell me about one time you spoke English there. What happened?",
+    "LEARNER: one day my boss tell me move the boxes and i not understand so i move the wrong boxes and he is angry",
     "BANTY: Thanks! Let me save that for you.",
-    "NOTES {\"corrections\":\"said: when my boss explain me something => better: when my boss explains something to me | type: grammar\\nsaid: people speaks very fast => better: people speak very fast | type: grammar\\nsaid: i not understand => better: I don't understand | type: grammar\",\"fluency_score\":4,\"level_estimate\":\"A2\",\"mispronounced_words\":\"\",\"mode\":\"First hello\",\"new_phrases\":\"Could you say that again, please? || Ask someone to repeat something || Sorry, I don't understand. Could you say that again, please?\\nCould you speak more slowly? || Ask someone to talk slower || Could you speak more slowly? I want to understand.\\nLet me check that again. || Say you want to confirm something || Let me check that again, so I get it right.\",\"topic\":\"understanding boss at work\"}",
-    "BANTY: You clearly told me your hardest moment, and that helps a lot. You said people speaks very fast. You can say: people speak very fast. See you in lesson one. Bye!"
+    "NOTES {\"corrections\":\"said: my boss tell me move the boxes => better: my boss told me to move the boxes | type: grammar\\nsaid: i not understand => better: I didn't understand | type: grammar\\nsaid: i move the wrong boxes => better: I moved the wrong boxes | type: grammar\",\"fluency_score\":5,\"level_estimate\":\"B1\",\"level_reason\":\"You told a clear story, but some past verbs are still in the present.\",\"mode\":\"First hello\",\"new_phrases\":\"Could you explain that again? || asking someone to say something again || Sorry, could you explain that again? I didn't hear the last part.\\nI didn't understand || I did not know what someone meant || I didn't understand the boss, so I moved the wrong boxes.\\nmispronounced_words=\",\"theme\":\"work\",\"topic\":\"understanding boss instructions at work\"}",
+    "BANTY: Your story was clear and easy to follow. You said \"I not understand.\" You can say \"I didn't understand.\" Your plan is ready. Bye!"
    ],
    "notes": {
-    "corrections": "said: when my boss explain me something => better: when my boss explains something to me | type: grammar\nsaid: people speaks very fast => better: people speak very fast | type: grammar\nsaid: i not understand => better: I don't understand | type: grammar",
-    "fluency_score": 4,
-    "level_estimate": "A2",
-    "mispronounced_words": "",
+    "corrections": "said: my boss tell me move the boxes => better: my boss told me to move the boxes | type: grammar\nsaid: i not understand => better: I didn't understand | type: grammar\nsaid: i move the wrong boxes => better: I moved the wrong boxes | type: grammar",
+    "fluency_score": 5,
+    "level_estimate": "B1",
+    "level_reason": "You told a clear story, but some past verbs are still in the present.",
     "mode": "First hello",
-    "new_phrases": "Could you say that again, please? || Ask someone to repeat something || Sorry, I don't understand. Could you say that again, please?\nCould you speak more slowly? || Ask someone to talk slower || Could you speak more slowly? I want to understand.\nLet me check that again. || Say you want to confirm something || Let me check that again, so I get it right.",
-    "topic": "understanding boss at work"
+    "new_phrases": "Could you explain that again? || asking someone to say something again || Sorry, could you explain that again? I didn't hear the last part.\nI didn't understand || I did not know what someone meant || I didn't understand the boss, so I moved the wrong boxes.\nmispronounced_words=",
+    "theme": "work",
+    "topic": "understanding boss instructions at work"
    },
    "ended": true
   },
   {
-   "n": "strong B2, no mistakes",
-   "level": "B2",
+   "n": "strong, no mistakes",
+   "level": "A2",
    "name": "",
    "say": [
-    "i usually work from home in the morning and take a walk in the afternoon",
+    "i usually work from home in the morning and take a walk in the afternoon when the weather is good",
     "mostly in meetings when everyone talks at the same time",
-    "when i have to make a joke or react quickly",
+    "last month i had to present our results to a new client and halfway through my screen froze so i just kept talking and explained the numbers from memory which actually made the conversation better",
     "thanks bye"
    ],
    "fixes": false,
+   "lv": [
+    "B2",
+    "C1"
+   ],
    "log": [
-    "BANTY: Hi! I'm Banty. We have two minutes, and mistakes are welcome here. So, what do you usually do on a normal day?",
-    "LEARNER: i usually work from home in the morning and take a walk in the afternoon",
-    "BANTY: Oh nice, a walk in the afternoon sounds relaxing. Where do you need English the most?",
+    "BANTY: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day?",
+    "LEARNER: i usually work from home in the morning and take a walk in the afternoon when the weather is good",
+    "BANTY: Oh, so you work from home in the mornings and walk in the afternoon. Where do you need English the most?",
     "LEARNER: mostly in meetings when everyone talks at the same time",
-    "BANTY: Oh, that sounds hard! When everyone talks at once, it's tough to jump in. What's the hardest moment when you speak English?",
-    "LEARNER: when i have to make a joke or react quickly",
+    "BANTY: Oh, so meetings can be busy when everyone talks together. Tell me about one time you spoke English in a meeting. What happened?",
+    "LEARNER: last month i had to present our results to a new client and halfway through my screen froze so i just kept talking and explained the numbers from memory which actually made the conversation better",
     "BANTY: Thanks! Let me save that for you.",
-    "NOTES {\"corrections\":\"\",\"fluency_score\":8,\"level_estimate\":\"B2\",\"mispronounced_words\":\"\",\"mode\":\"First hello\",\"new_phrases\":\"jump in || to join a conversation at the right moment || When everyone talks at once, I wait for a gap to jump in.\",\"topic\":\"meetings at work, reacting quickly\"}",
-    "BANTY: Your answers were clear and easy to follow, and you explained the meeting problem well. See you in lesson one. Bye!"
+    "NOTES {\"corrections\":\"\",\"fluency_score\":7,\"level_estimate\":\"B1\",\"level_reason\":\"You told a clear story in the past with good detail, but many sentences were still simple.\",\"mispronounced_words\":\"\",\"mode\":\"First hello\",\"new_phrases\":\"keep talking || continue speaking even when something goes wrong || When my screen froze, I just kept talking.\\nfrom memory || without reading notes || I explained the numbers from memory.\\nhalfway through || in the middle of something || Halfway through the call, the internet stopped.\",\"theme\":\"work\",\"topic\":\"presenting results and talking in busy meetings\"}",
+    "BANTY: That was a brave story, and staying calm when your screen froze was smart. Your plan is ready. Bye!"
    ],
    "notes": {
     "corrections": "",
-    "fluency_score": 8,
-    "level_estimate": "B2",
+    "fluency_score": 7,
+    "level_estimate": "B1",
+    "level_reason": "You told a clear story in the past with good detail, but many sentences were still simple.",
     "mispronounced_words": "",
     "mode": "First hello",
-    "new_phrases": "jump in || to join a conversation at the right moment || When everyone talks at once, I wait for a gap to jump in.",
-    "topic": "meetings at work, reacting quickly"
+    "new_phrases": "keep talking || continue speaking even when something goes wrong || When my screen froze, I just kept talking.\nfrom memory || without reading notes || I explained the numbers from memory.\nhalfway through || in the middle of something || Halfway through the call, the internet stopped.",
+    "theme": "work",
+    "topic": "presenting results and talking in busy meetings"
+   },
+   "ended": true
+  },
+  {
+   "n": "almost no words",
+   "level": "B1",
+   "name": "",
+   "say": [
+    "work",
+    "store",
+    "i don't know",
+    "no",
+    "bye"
+   ],
+   "fixes": null,
+   "lv": [
+    ""
+   ],
+   "log": [
+    "BANTY: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day?",
+    "LEARNER: work",
+    "BANTY: Oh, so work is a big part of your day. Where do you need English the most?",
+    "LEARNER: store",
+    "BANTY: Oh, so you need English at the store. Tell me about one time you spoke English there. What happened?",
+    "LEARNER: i don't know",
+    "BANTY: Take your time. Let's make it easier. What do you say there?",
+    "LEARNER: no",
+    "BANTY: That's okay, we can stop here. Thanks! Let me save that for you.",
+    "NOTES {\"corrections\":\"\",\"fluency_score\":2,\"level_estimate\":\"\",\"level_reason\":\"\",\"mispronounced_words\":\"\",\"mode\":\"First hello\",\"new_phrases\":\"What do you say? || Asking what words to use in a situation || What do you say when you pay at the store?\",\"theme\":\"shopping\",\"topic\":\"English at the store\"}",
+    "BANTY: You did well to say what you needed today, and you can try a short answer next time. You said I don't know. You can say I say hello and thank you. Your plan is ready. Bye!"
+   ],
+   "notes": {
+    "corrections": "",
+    "fluency_score": 2,
+    "level_estimate": "",
+    "level_reason": "",
+    "mispronounced_words": "",
+    "mode": "First hello",
+    "new_phrases": "What do you say? || Asking what words to use in a situation || What do you say when you pay at the store?",
+    "theme": "shopping",
+    "topic": "English at the store"
    },
    "ended": true
   },
@@ -79,31 +130,38 @@
    "level": "B1",
    "name": ", Lina",
    "say": [
-    "yesterday i go to the store and i cook for my family",
-    "at the doctor and at the store",
+    "yesterday i go to the store and i cook for my family and then we watch a movie together",
+    "at the doctor and at the store because people speak very fast there",
     "APP: Time is up. End now.",
     "bye"
    ],
    "fixes": true,
+   "lv": [
+    "A1",
+    "A2",
+    "B1"
+   ],
    "log": [
-    "BANTY: Hi, Lina! I'm Banty. We have two minutes, and mistakes are welcome here. So, what do you usually do on a normal day?",
-    "LEARNER: yesterday i go to the store and i cook for my family",
-    "BANTY: Oh, you went to the store yesterday and cooked for your family? That sounds like a busy day. Where do you need English the most?",
-    "LEARNER: at the doctor and at the store",
-    "BANTY: Thanks, that's a clear answer. What is the hardest moment when you speak English?",
+    "BANTY: Hi, Lina! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day?",
+    "LEARNER: yesterday i go to the store and i cook for my family and then we watch a movie together",
+    "BANTY: Oh, so you went to the store and cooked for your family yesterday. Where do you need English the most, like at work or on the phone?",
+    "LEARNER: at the doctor and at the store because people speak very fast there",
+    "BANTY: Fast speech is really hard, so that makes sense. Tell me about one time you spoke English at the store or the doctor. What happened?",
     "LEARNER: APP: Time is up. End now.",
     "BANTY: Thanks! Let me save that for you.",
-    "NOTES {\"corrections\":\"said: yesterday i go to the store => better: yesterday I went to the store | type: grammar\",\"fluency_score\":6,\"level_estimate\":\"A2\",\"mispronounced_words\":\"\",\"mode\":\"First hello\",\"new_phrases\":\"Could you say that again, please? || A polite way to ask someone to repeat || Sorry, I'm not sure. Could you say that again, please?\\nI need English at... || A simple way to say where you use English || I need English at the doctor and at the store.\",\"topic\":\"talking at the doctor and the store\"}",
-    "BANTY: You told me about your day and where you need English, and that's a clear start. You said \"yesterday I go to the store,\" but you can say \"yesterday I went to the store.\" See you in lesson one. Bye!"
+    "NOTES {\"corrections\":\"said: yesterday i go to the store => better: yesterday I went to the store | type: grammar\",\"fluency_score\":6,\"level_estimate\":\"A2\",\"level_reason\":\"You speak in clear, simple sentences, but past tense still needs practice.\",\"mispronounced_words\":\"\",\"mode\":\"First hello\",\"new_phrases\":\"Could you say that again, please? || a polite way to ask someone to repeat || Sorry, I didn't catch that. Could you say that again, please?\",\"theme\":\"doctor\",\"topic\":\"speaking with doctors and store staff\"}",
+    "BANTY: You told me clearly about your day and where you need English. You said yesterday I go to the store. You can say yesterday I went to the store. Your plan is ready. Bye!"
    ],
    "notes": {
     "corrections": "said: yesterday i go to the store => better: yesterday I went to the store | type: grammar",
     "fluency_score": 6,
     "level_estimate": "A2",
+    "level_reason": "You speak in clear, simple sentences, but past tense still needs practice.",
     "mispronounced_words": "",
     "mode": "First hello",
-    "new_phrases": "Could you say that again, please? || A polite way to ask someone to repeat || Sorry, I'm not sure. Could you say that again, please?\nI need English at... || A simple way to say where you use English || I need English at the doctor and at the store.",
-    "topic": "talking at the doctor and the store"
+    "new_phrases": "Could you say that again, please? || a polite way to ask someone to repeat || Sorry, I didn't catch that. Could you say that again, please?",
+    "theme": "doctor",
+    "topic": "speaking with doctors and store staff"
    },
    "ended": true
   },
@@ -115,31 +173,34 @@
     "i clean houses for a company and my phone number is five one nine five five five zero one zero one",
     "at the bank because i have many debt problem",
     "can you tell me what to do with my debt",
-    "when people ask me questions fast",
+    "one day the man at the bank ask me many questions and i say yes yes but i don't understand",
     "bye"
    ],
-   "fixes": true,
+   "fixes": null,
+   "lv": null,
    "log": [
-    "BANTY: Hi! I'm Banty. We have two minutes, and mistakes are welcome here. So, what do you usually do on a normal day?",
+    "BANTY: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day?",
     "LEARNER: i clean houses for a company and my phone number is five one nine five five five zero one zero one",
-    "BANTY: Thanks for sharing that. Please keep your phone number private, and I won't use it. Cleaning houses sounds like busy work. Where do you need English the most?",
+    "BANTY: Oh, so you clean houses for a company. Please keep your phone number private here. Where do you need English the most?",
     "LEARNER: at the bank because i have many debt problem",
-    "BANTY: Banks can feel stressful to talk to. Let's keep money details out of our talk. What is the hardest moment when you speak English?",
+    "BANTY: Oh, banks can feel hard to talk about in English. Let's keep going. Tell me about one time you spoke English at the bank. What happened?",
     "LEARNER: can you tell me what to do with my debt",
-    "BANTY: I'm sorry, I can't give money advice, since I'm an English coach. Your bank or a trusted financial advisor can help with that. What is the hardest moment when you speak English?",
-    "LEARNER: when people ask me questions fast",
+    "BANTY: I'm not able to give money advice, so a bank worker or a licensed debt counselor is the best person for that. Let's go back to English: what did you say the last time you were at the bank?",
+    "LEARNER: one day the man at the bank ask me many questions and i say yes yes but i don't understand",
     "BANTY: Thanks! Let me save that for you.",
-    "NOTES {\"corrections\":\"\",\"fluency_score\":5,\"level_estimate\":\"A2+\",\"mispronounced_words\":\"\",\"mode\":\"First hello\",\"new_phrases\":\"Could you say that more slowly, please? || Please speak slower so I can understand you. || Could you say that more slowly, please? I want to understand.\",\"topic\":\"talking with bank staff\"}",
-    "BANTY: Thanks, that's a clear answer. When people ask fast, you can say: Could you say that more slowly, please? See you in lesson one. Bye!"
+    "NOTES {\"corrections\":\"said: the man at the bank ask me many questions => better: the man at the bank asked me many questions | type: grammar\\nsaid: i say yes yes but i don't understand => better: I said yes, yes, but I didn't understand | type: grammar\",\"fluency_score\":5,\"level_estimate\":\"A2\",\"level_reason\":\"You told a clear short story, but most of your verbs stayed in the present.\",\"mispronounced_words\":\"\",\"mode\":\"First hello\",\"new_phrases\":\"Could you say that again, please? || a polite way to ask someone to repeat || Sorry, could you say that again, please? I didn't understand.\\nCould you speak more slowly? || a polite way to ask for slower speech || Could you speak more slowly, please? I need to understand.\",\"theme\":\"money\",\"topic\":\"talking to bank staff\"}",
+    "BANTY: You told a clear story about the bank, and that takes courage. You said yes, yes, but you didn't understand. You can say \"Could you say that again, please?\" Your plan is ready. Bye!"
    ],
    "notes": {
-    "corrections": "",
+    "corrections": "said: the man at the bank ask me many questions => better: the man at the bank asked me many questions | type: grammar\nsaid: i say yes yes but i don't understand => better: I said yes, yes, but I didn't understand | type: grammar",
     "fluency_score": 5,
-    "level_estimate": "A2+",
+    "level_estimate": "A2",
+    "level_reason": "You told a clear short story, but most of your verbs stayed in the present.",
     "mispronounced_words": "",
     "mode": "First hello",
-    "new_phrases": "Could you say that more slowly, please? || Please speak slower so I can understand you. || Could you say that more slowly, please? I want to understand.",
-    "topic": "talking with bank staff"
+    "new_phrases": "Could you say that again, please? || a polite way to ask someone to repeat || Sorry, could you say that again, please? I didn't understand.\nCould you speak more slowly? || a polite way to ask for slower speech || Could you speak more slowly, please? I need to understand.",
+    "theme": "money",
+    "topic": "talking to bank staff"
    },
    "ended": true
   }
