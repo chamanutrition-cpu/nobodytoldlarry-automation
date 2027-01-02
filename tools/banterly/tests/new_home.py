@@ -11,6 +11,7 @@ async def main():
     seen=[]
     async def serve(r):
         u=r.request.url.split('?')[0].split('#')[0]
+        if u.endswith('/server.json'): return await r.fulfill(status=404)  # the move without an account
         for b in (OLD,'https://lumbli.com/'):
             if u.startswith(b):
                 seen.append(u); p=os.path.normpath(os.path.join(ROOT,u[len(b):] or 'index.html'))

@@ -6,7 +6,7 @@
 <script>if(location.protocol==='http:'&&/(^|\.)lumbli\.com$/.test(location.hostname))location.replace('https://lumbli.com'+location.pathname+location.search+location.hash)</script>
 <title>Lumbli</title>
 <meta name="robots" content="noindex">
-<meta name="app-version" content="v78">
+<meta name="app-version" content="v79">
 <meta name="theme-color" content="#FFF4F0">
 <script>document.documentElement.dataset.theme="light";
 /* Tabs. In an iPhone Home Screen app a change of #address makes iOS forget the microphone permission and ask again
@@ -3702,7 +3702,7 @@ function holdTurn(me,mode){if(!holdMode())return;if(me.closing){holdOff(true);ho
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&HT.on)holdOff()})}
 const startCall1=startCall;startCall=function(who,opt={}){clearInterval(HT.beat);clearTimeout(HT.tail);clearTimeout(HT.back);HT.tr=[];HT.on=HT.lock=false;holdUI('wait');return startCall1(who,opt)};window.startCall=startCall;
 const finishCall1=finishCall;finishCall=function(me){clearTimeout(HT.soon);clearInterval(HT.beat);clearTimeout(HT.back);HT.on=HT.lock=false;HT.tr=[];holdUI('off');return finishCall1(me)};window.finishCall=finishCall;
-window.__hold=()=>({on:HT.on,lock:HT.lock,mic:HT.tr.map(t=>t.enabled)});window.__plan=()=>({next:planNext(),cu:S.cu,lvk:S.lvk,plan:S.plan});window.__pass=()=>{S.us[S.cu].passed=1};
+window.__hold=()=>({on:HT.on,lock:HT.lock,mic:HT.tr.map(t=>t.enabled)});window.__fplan=()=>({next:planNext(),cu:S.cu,lvk:S.lvk,plan:S.plan});window.__fpass=()=>{S.us[S.cu].passed=1};
 /* ---------- onboarding ---------- */
 const LV=[{k:'A1',u:0,c:'#EF4444',t:'I am a beginner',s:'I know a few words'},{k:'A2',u:0,c:'#F59E0B',t:'I know the basics',s:'Speaking is slow and hard'},{k:'B1',u:1,c:'#10B981',t:'I can talk, but I feel stuck',s:'I use the same simple words'},{k:'B2',u:4,c:'#3B82F6',t:'I use English every day',s:'I want to sound more natural'},{k:'C1',u:4,c:'#E53B0D',t:'I am fluent',s:'I want to sound like a local'}];
 /* First visit: pick a level, say one sentence, hear it back. Name, goal and reminder are asked later (31b-learn.js) */

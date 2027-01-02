@@ -28,4 +28,4 @@ function holdTurn(me,mode){if(!holdMode())return;if(me.closing){holdOff(true);ho
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&HT.on)holdOff()})}
 const startCall1=startCall;startCall=function(who,opt={}){clearInterval(HT.beat);clearTimeout(HT.tail);clearTimeout(HT.back);HT.tr=[];HT.on=HT.lock=false;holdUI('wait');return startCall1(who,opt)};window.startCall=startCall;
 const finishCall1=finishCall;finishCall=function(me){clearTimeout(HT.soon);clearInterval(HT.beat);clearTimeout(HT.back);HT.on=HT.lock=false;HT.tr=[];holdUI('off');return finishCall1(me)};window.finishCall=finishCall;
-window.__hold=()=>({on:HT.on,lock:HT.lock,mic:HT.tr.map(t=>t.enabled)});window.__plan=()=>({next:planNext(),cu:S.cu,lvk:S.lvk,plan:S.plan});window.__pass=()=>{S.us[S.cu].passed=1};
+window.__hold=()=>({on:HT.on,lock:HT.lock,mic:HT.tr.map(t=>t.enabled)});window.__fplan=()=>({next:planNext(),cu:S.cu,lvk:S.lvk,plan:S.plan});window.__fpass=()=>{S.us[S.cu].passed=1};

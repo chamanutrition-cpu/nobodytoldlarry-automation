@@ -3,7 +3,7 @@ import os,sys
 H=os.path.dirname(os.path.abspath(__file__))
 exec(open(os.path.join(H,'full_run.py')).read().split('async def run')[0])
 SHOT=os.environ.get('SHOT')
-SEED="""(()=>{const S=JSON.parse(localStorage.ec_state),d=new Date(Date.now()-864e5).toISOString().slice(0,10);S.onb=1;S.helloSkip=1;S.phrases=[{id:'a',p:'Sorry for the delay',m:'Sorry this is late',box:1,due:d}];S.warmDay='2099-01-01';
+SEED="""(()=>{const S=JSON.parse(localStorage.ec_state),D=new Date(Date.now()-864e5),d=D.getFullYear()+'-'+String(D.getMonth()+1).padStart(2,'0')+'-'+String(D.getDate()).padStart(2,'0');S.onb=1;S.helloSkip=1;S.phrases=[{id:'a',p:'Sorry for the delay',m:'Sorry this is late',box:1,due:d}];S.warmDay='2099-01-01';
 S.mistakes=[{said:'comfortable',better:'KUMF-ter-bul (stress first)',type:'pronunciation',date:d},{said:'I am agree with you',better:'I agree with you.',type:'grammar',date:d,seen:1},{said:'yesterday i go to the store',better:'Yesterday I went to the store.',type:'grammar',date:d,box:1,due:d,seen:2},{said:'people speaks very fast',better:'People speak very fast.',type:'grammar',date:d,seen:3},{said:'hello there friend',better:'Hello there, friend!',type:'grammar',date:d,seen:4}];localStorage.ec_state=JSON.stringify(S)})()"""
 async def run():
     async with async_playwright() as p:

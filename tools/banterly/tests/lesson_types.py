@@ -8,7 +8,7 @@ JS = r"""([id,d])=>{const out=[];__u2set(id,d);
  for(let i=0;i<5;i++){const P=__plan(i),bad=[];u2Lesson(i);const LS=__ls();LS.q.forEach((q,n)=>{LS.i=n;try{__rq()}catch(e){bad.push(q.t+' threw '+e.message);return}
    const b=document.getElementById('lBody');if(b.scrollWidth>b.clientWidth+1)bad.push(q.t+' wider than the phone');if(/undefined|\bNaN\b/.test(b.innerText))bad.push(q.t+' shows undefined');
    if(q.t==='gap'&&(new Set(q.o.map(x=>x.toLowerCase())).size!==3||!q.o.every(x=>x.length>1)))bad.push('gap options '+JSON.stringify(q.o));
-   if(q.t==='spot'&&q.right.toLowerCase()===q.wrong.toLowerCase())bad.push('spot same word');if(q.t==='match'&&q.ids.length<4)bad.push('match '+q.ids.length);
+   if(q.t==='spot'&&q.right.toLowerCase()===q.wrong.toLowerCase())bad.push('spot same word');if(q.t==='match'&&!(q.ids&&q.ids.length>=4))bad.push('match '+JSON.stringify(q).slice(0,200));
    if(q.t==='judge'&&!q.text)bad.push('judge empty')});
   out.push({id,i,T:P.T,sig:LS.q.map(q=>q.t+(q.mem?'*':'')+(q.chat?'~':'')).join(','),last:LS.q[LS.q.length-1].t,n:LS.q.length,rest:P.rest.length,bad})}
  return out}"""
