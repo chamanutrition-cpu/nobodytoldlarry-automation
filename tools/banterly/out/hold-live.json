@@ -1,5 +1,5 @@
 {
- "ready": 7.188334703445435,
+ "ready": 11.861916780471802,
  "heard_while_up": 0,
  "mic_down": {
   "on": true,
@@ -16,9 +16,9 @@
    false
   ]
  },
- "answer_after": 8.405551433563232,
+ "answer_after": 2.0208957195281982,
  "heard": [
-  "I wake up at 6:00, and I drive to work. And in the evening, I cook dinner for my family. I wake up at 6:00, and I drive to-"
+  "I wake up at 6:00, and I drive to work. And in the evening, I cook dinner for my family. I wake up at 6:00, and I drive to work. And in the eve-"
  ],
  "events": [
   [
@@ -26,87 +26,89 @@
    "wait|false|hint: Hold the button while you speak. Let go when you finish."
   ],
   [
-   700,
+   600,
    "talk|false|hint: Hold the button while you speak. Let go when you finish."
   ],
   [
-   850,
+   751,
    "talk|false|ai: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day?"
   ],
   [
-   950,
+   800,
    "talk|true|ai: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day?"
+  ],
+  [
+   1000,
+   "talk|false|ai: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day?"
+  ],
+  [
+   1100,
+   "talk|true|ai: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day?"
+  ],
+  [
+   1400,
+   "talk|false|ai: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day?"
   ],
   [
    1450,
-   "talk|false|ai: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day?"
+   "talk|true|ai: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day?"
   ],
   [
-   1500,
-   "talk|true|ai: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day?"
+   1800,
+   "talk|false|ai: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day?"
   ],
   [
    1850,
-   "talk|false|ai: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day?"
-  ],
-  [
-   1950,
    "talk|true|ai: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day?"
   ],
   [
-   2650,
+   2200,
    "talk|false|ai: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day?"
   ],
   [
-   3500,
+   3400,
    "talk|true|ai: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day?"
   ],
   [
-   4700,
+   5000,
    "talk|false|ai: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day?"
   ],
   [
-   5100,
+   5400,
    "talk|true|ai: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day?"
   ],
   [
-   6300,
+   6600,
    "talk|false|ai: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day?"
   ],
   [
-   7200,
+   9800,
+   "talk|true|ai: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day?"
+  ],
+  [
+   10200,
+   "talk|false|ai: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day?"
+  ],
+  [
+   11850,
    "you|false|ai: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day?"
   ],
   [
-   9500,
-   "talk|true|ai: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day?"
-  ],
-  [
-   9900,
-   "talk|false|ai: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day?"
-  ],
-  [
-   10800,
-   "you|false|ai: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day?"
-  ],
-  [
-   12250,
+   16908,
    "hold|false|ai: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day?"
   ],
   [
-   22450,
+   27150,
    "think|false|ai: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day?"
   ],
   [
-   31350,
-   "talk|true|ai: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day? / me: I wake up at 6:00, and I drive to work. And in the evening, I cook dinner for my family. I wake up at 6:00, and I drive to-"
+   29650,
+   "talk|true|ai: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day? / me: I wake up at 6:00, and I drive to work. And in the evening, I cook dinner for my family. I wake up at 6:00, and I drive to work. And in the eve-"
   ],
   [
-   32250,
-   "talk|true|ai: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day? / me: I wake up at 6:00, and I drive to work. And in the evening, I cook dinner for my family. I wake up at 6:00, and I drive to- / ai: Oh, so you drive to work, then cook dinner for your family. Where do you need English the most?"
+   30350,
+   "talk|true|ai: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day? / me: I wake up at 6:00, and I drive to work. And in the evening, I cook dinner for my family. I wake up at 6:00, and I drive to work. And in the eve- / ai: Oh, so you wake up early and cook dinner at home. Where do you need English the most?"
   ]
  ],
- "problems": [
-  "slow or no answer after letting go"
- ]
+ "problems": []
 }
