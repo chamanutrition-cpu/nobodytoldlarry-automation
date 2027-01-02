@@ -1,0 +1,100 @@
+{
+ "ready": 1.0949337482452393,
+ "heard_while_up": 0,
+ "mic_down": {
+  "on": true,
+  "lock": false,
+  "mic": [
+   true
+  ]
+ },
+ "spoke_during_hold": 0,
+ "mic_up": {
+  "on": false,
+  "lock": false,
+  "mic": [
+   false
+  ]
+ },
+ "answer_after": 2.0519585609436035,
+ "heard": [
+  "..."
+ ],
+ "events": [
+  [
+   50,
+   "wait|false|hint: Hold the button while you speak. Let go when you finish."
+  ],
+  [
+   700,
+   "talk|false|hint: Hold the button while you speak. Let go when you finish."
+  ],
+  [
+   800,
+   "talk|false|ai: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day?"
+  ],
+  [
+   900,
+   "talk|true|ai: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day?"
+  ],
+  [
+   1100,
+   "you|false|ai: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day?"
+  ],
+  [
+   1200,
+   "talk|true|ai: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day?"
+  ],
+  [
+   1900,
+   "you|false|ai: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day?"
+  ],
+  [
+   2000,
+   "talk|true|ai: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day?"
+  ],
+  [
+   3100,
+   "you|false|ai: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day?"
+  ],
+  [
+   3500,
+   "talk|true|ai: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day?"
+  ],
+  [
+   5100,
+   "you|false|ai: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day?"
+  ],
+  [
+   5500,
+   "talk|true|ai: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day?"
+  ],
+  [
+   6700,
+   "you|false|ai: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day?"
+  ],
+  [
+   6750,
+   "hold|false|ai: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day?"
+  ],
+  [
+   9500,
+   "talk|true|ai: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day?"
+  ],
+  [
+   10700,
+   "you|false|ai: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day?"
+  ],
+  [
+   19450,
+   "talk|true|ai: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day? / me: ..."
+  ],
+  [
+   20250,
+   "talk|true|ai: Hi! I'm Lumbli. Hold the big button when you speak, and let go when you finish. So, what do you usually do on a normal day? / me: ... / ai: Take your time. You could say: I usually go to work, or I usually study."
+  ]
+ ],
+ "problems": [
+  "words not heard"
+ ]
+}
