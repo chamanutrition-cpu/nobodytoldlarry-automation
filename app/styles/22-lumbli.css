@@ -53,7 +53,6 @@ button.main:disabled,.main:disabled{background:#F1E3D8!important;color:#7A7282!i
 .u2sc .sl.me{align-self:flex-end;background:#CF3A10!important;color:#fff!important;border-radius:20px 20px 4px 20px!important}
 .u2sc .sl.me b{color:#FFE9DF!important}.u2sc .sl.me span,.u2sc .sl.me span *{color:#fff!important}.u2sc .sl.me .hl,.u2sc .sl.me mark{background:rgba(255,255,255,.2)!important}
 .u2sc .sl.me.on{border-color:#17142B!important;background:#CF3A10!important}.u2sc .sl.good{border-color:#0E7F5B!important}.u2sc .sl.weak{border-color:#17142B!important}
-#call .clog .me,#call .clog>div.me{background:#CF3A10!important}
 /* page tops on Review, Talk, Me, Read, Listen */
 .view:not(#v-home) .unit,.bhero,#v-progress>.card:first-of-type,.warmb{background:#fff!important;color:var(--ink)!important;box-shadow:0 1px 2px rgba(80,40,20,.05)!important;border-radius:20px!important;min-height:0!important}
 .view:not(#v-home) .unit::after,.bhero::after{display:none!important}
@@ -137,7 +136,6 @@ button.main:disabled,.main:disabled{background:#F1E3D8!important;color:#7A7282!i
 body,main,.view,.wrap{background-color:transparent}html,html:root body{background:#FFF7F0!important}
 /* one plain card for the phrase to say, one calm dark screen for calls */
 .hpin{display:none!important}.lph.hang,.lph{border:2px solid var(--line)!important;box-shadow:none!important;border-radius:20px!important;background:#fff!important}.lph.hang::before,.lph.hang::after{display:none!important}
-#call{background:#17142B!important}
 #v-home #unitCard.unit{overflow:hidden!important}
 /* room under the phone's status bar, where iOS blurs the page */
 header.top{padding-top:calc(22px + env(safe-area-inset-top))!important}
@@ -163,11 +161,6 @@ header.top{padding-top:calc(22px + env(safe-area-inset-top))!important}
 /* question box */
 .askbox{position:fixed;inset:0;z-index:200;display:grid;place-items:end center;padding:20px 16px calc(20px + env(safe-area-inset-bottom));background:rgba(23,20,43,.45)}
 .askbox .card{width:100%;max-width:480px;padding:24px 20px 12px!important;margin:0!important}.askbox h2{margin:0 0 6px;font-size:22px!important}.askbox p{margin:0 0 18px;font-size:17px;line-height:1.45;color:var(--ink2)}
-/* the call screen is dark: every box on it must be dark too */
-#call #u2Ph{background:rgba(255,255,255,.1)!important;border:0!important;border-radius:16px!important;color:#fff!important;font-weight:600!important}#call #u2Ph *{color:#fff!important}#call #u2Ph .small{color:#D9D5E6!important}
-#call .helpp{background:#26213F!important;border:0!important;border-radius:24px 24px 0 0!important;opacity:1!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;z-index:5}
-#call .helpp .warms button,#call .helpp .warms>*{background:#3A3458!important;border:0!important;border-radius:16px!important;color:#fff!important}#call .helpp .warms *{color:#fff!important}#call .helpp .warms small,#call .helpp .warms .small,#call .helpp .warms span{color:#D9D5E6!important}
-#call .helpp .muted{color:#D9D5E6!important}#call #helpAsk{background:#CF3A10!important;color:#fff!important;opacity:1!important}
 /* warm tint instead of cold grey, everywhere */
 .uci .ico,.nerv button,.warms button,.warms>*,.fcard .num,textarea,input:not([type=checkbox]):not([type=range]){background:#FFF7F0!important}
 .nerv button.on,.nerv button[aria-pressed=true]{background:#FFE9DF!important;outline:2px solid #CF3A10}
@@ -179,8 +172,6 @@ header.top{padding-top:calc(22px + env(safe-area-inset-top))!important}
 .bhero>div:last-child{padding-top:14px}
 .bigplay2{display:flex!important;align-items:center!important;justify-content:center!important;text-align:center}.bigplay2 .ic{flex:none;display:block}
 .u2sc .sl.me.good span::after{content:"\00a0✓"!important}
-#call #helpWho,#call #helpWarm,#call #helpRes{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
-#call #callAv{border:0!important;background:none!important;box-shadow:none!important}
 #v-words .unit.unit.scncard,#v-words .unit.unit{display:none!important}
 .xpfloat{display:none!important}
 #sheet .in>#shGo{position:sticky;bottom:0;z-index:2;box-shadow:0 0 0 12px #fff!important}

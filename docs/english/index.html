@@ -147,14 +147,6 @@ table{border-collapse:collapse;width:100%;font-size:15px;}td,th{padding:9px 6px;
 .mli{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line);}.q{padding:14px 0;border-top:1px solid var(--line);}.q .opts{display:grid;gap:8px;margin-top:10px;}.q .opts button{justify-content:flex-start;text-align:left;font-weight:500;}.q .opts button.sel{background:var(--blue);color:#fff;}
 #toast{position:fixed;left:12px;right:12px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:50;padding:14px 16px;font-size:15px;max-width:560px;margin:0 auto;display:flex;gap:10px;align-items:center;}
 
-#call{position:fixed;z-index:60;left:0;right:0;bottom:0;display:flex;flex-direction:column;}
-#call.full{top:0;padding-top:env(safe-area-inset-top);}
-#call.dock{height:min(42vh,300px);border-radius:24px 24px 0 0;box-shadow:0 -8px 30px #0004;}
-#call .chead{display:flex;align-items:center;border-bottom:1px solid var(--line);}
-#call .av{width:54px;height:54px;border-radius:50%;font-size:22px;background-size:cover;background-position:center;}
-#call .chead button{min-height:44px;padding:8px 12px;}#call .chead>div{min-width:0;}#callName,#callStatus{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.helpfab{white-space:nowrap;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:4;min-height:48px;padding:10px 20px;border-radius:999px;border:0;background:#FEF3C7;color:#92400E;font-weight:800;box-shadow:0 4px 14px #0002;}#call.dock .helpfab{display:none;}#call.full .clog{padding-bottom:calc(84px + env(safe-area-inset-bottom));}
-.clog{flex:1;overflow-y:auto;padding:14px 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;max-width:760px;width:100%;margin:0 auto;}
 .bub{max-width:85%;padding:10px 14px;border-radius:18px;font-size:17px;line-height:1.45;}
 .bub.ai{background:var(--sky);align-self:flex-start;border-bottom-left-radius:6px;}
 .bub.me{background:var(--blue);color:#fff;align-self:flex-end;border-bottom-right-radius:6px;}
@@ -162,7 +154,6 @@ table{border-collapse:collapse;width:100%;font-size:15px;}td,th{padding:9px 6px;
 .bub.sum a{color:inherit;font-weight:700;}
 body.calling{overflow:hidden;}
 body.docked{padding-bottom:calc(min(42vh,300px) + 20px);}
-.clog .hint{color:var(--muted);font-size:15px;text-align:center;margin:auto 0;}
 
 #done{position:fixed;inset:0;z-index:40;overflow-y:auto;padding:calc(18px + env(safe-area-inset-top)) 0 calc(150px + env(safe-area-inset-bottom));}
 .dhero{text-align:center;padding:18px 0 6px;}.dhero .dico{font-size:64px;line-height:1;}.dhero h2{font-size:28px;margin:10px 0 4px;}
@@ -253,7 +244,6 @@ nav.tabs a[aria-current=page] svg{border-radius:12px;box-sizing:content-box;}
 .warms{display:flex;flex-direction:column;gap:8px;}.warm{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:0;border-radius:14px;padding:10px 14px;min-height:0;box-shadow:none;}.warm b{font-size:16px;}.warm span{font-size:13px;color:var(--muted);font-weight:500;}
 .qrrow{display:flex;align-items:center;justify-content:center;gap:22px;margin:6px 0 10px;}.qrrow .bigplay2{margin:0;width:84px;height:84px;font-size:34px;}
 .qtimer{position:relative;width:76px;height:76px;}.qtimer svg{width:76px;height:76px;}.qtimer b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 26px Bricolage Grotesque,system-ui,sans-serif;color:var(--ink);}
-.helpp{position:absolute;left:0;right:0;bottom:0;max-height:72%;overflow-y:auto;background:var(--card);border-radius:24px 24px 0 0;box-shadow:0 -10px 30px #0002;padding:18px 18px calc(18px + env(safe-area-inset-bottom));z-index:5;}
 .cmp{border-radius:20px;padding:14px;margin-top:14px;}.cmpT{margin:0 0 10px;font-weight:700;font-size:15px;}.cmprow{display:flex;gap:8px;margin-bottom:10px;}.cbtn{flex:1;min-height:46px;padding:8px;border-radius:14px;border:0;font-weight:700;}.cbtn:disabled{opacity:.4;}.crec.recing{background:var(--red,#EF4444);box-shadow:0 5px 0 #B91C1C;}.cmsg{margin:8px 0 0;text-align:center;font-size:14px;color:var(--muted);}
 .card .cmp{box-shadow:none;padding:0;margin-top:8px;}.futrow{display:flex;gap:12px;align-items:center;}.futrow .fe{font-size:40px;width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,#FEF3C7,#FDE68A);display:flex;align-items:center;justify-content:center;flex:none;}
 .nerv{display:flex;gap:6px;margin:8px 0 4px;}.nerv button{flex:1;min-height:56px;padding:4px;border-radius:14px;border:2px solid transparent;font-size:24px;display:flex;flex-direction:column;align-items:center;box-shadow:none;}.nerv button span{font-size:11px;color:var(--muted);font-weight:700;}.nerv button.on{border-color:var(--pri);background:#FFE7DC;}
@@ -405,7 +395,6 @@ nav.tabs svg{width:26px;height:26px;stroke-width:2.2;}
 
 
 .u2chip{border-color:#FFD2C4!important;}
-#u2Ph{background:var(--tint)!important;border-color:#FFD2C4!important;}
 .lfoot{border-top:0!important;}
 
 
@@ -460,11 +449,8 @@ nav.tabs svg{width:26px;height:26px;stroke-width:2.2;}
 #path .prow.lock .pi::after{border-color:#E5DDD7;}
 .tcall{padding:0;overflow:hidden;}.tcall .tpic{height:140px;background:#F4E9DF center/cover no-repeat;}.tcall .tbody{padding:14px 16px 16px;}
 .tcall small{color:#B93A22;font-weight:800;letter-spacing:.04em;}.tcall b{display:block;font:800 20px Bricolage Grotesque,system-ui,sans-serif;margin:2px 0 4px;}.tcall p{margin:0 0 12px;color:var(--muted);}
-#callAv.listen{animation:ring 1.6s infinite;}
 @keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,107,74,.55)}70%{box-shadow:0 0 0 18px rgba(255,107,74,0)}100%{box-shadow:0 0 0 0 rgba(255,107,74,0)}}
-#callAv.playing svg{animation:bhop .7s infinite;}
-.ctime{display:block;font:700 12px Figtree,system-ui;color:var(--muted);}#callName{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-@media (prefers-reduced-motion:reduce){.stars span{transform:none;}#callAv.listen,#callAv.playing svg{animation:none;}}
+@media (prefers-reduced-motion:reduce){.stars span{transform:none;}}
 .linkbtn{display:block;margin:6px auto 12px;background:none;border:0;font:800 15px Figtree,system-ui;min-height:44px;}
 #u2Show:disabled{opacity:.5;}
 .fin{padding-bottom:110px;}
@@ -494,14 +480,6 @@ nav.tabs a[aria-current=page]{background:#FFF0EA;}
 
 
 .chip{border-radius:999px!important;}
-
-
-#call .chead{flex-wrap:wrap;gap:8px;padding:14px 16px 10px!important;background:transparent!important;border:0!important;}
-#call .chead>div[style*="flex:1"]{flex:1 1 calc(100% - 76px)!important;min-width:0;}#call .chead #callSpk{margin-left:auto;}
-#call .chead .ghost{width:46px;height:46px;padding:0!important;border-radius:50%!important;display:inline-flex;align-items:center;justify-content:center;}
-#call #callEnd{border-radius:999px!important;padding:0 22px!important;height:46px;}
-#callAv{width:58px!important;height:58px!important;border-radius:50%!important;}
-.clog .b,.clog .msg,.clog>div{border-radius:20px!important;}
 @media (prefers-reduced-motion:reduce){.view:not(.hide){animation:none;}}
 /* Lumbli design tokens (Look A). Change colours, depth and motion here.
    --ink text and dark surfaces · --vio progress and selection · --bty Lumbli coral · --ok right · --bad wrong
@@ -628,21 +606,7 @@ nav.tabs a[aria-current=page]::after{content:"";position:absolute;bottom:4px;lef
 
 .dfoot{border-top:1px solid var(--line)!important;}
 #toast{color:#fff!important;border-radius:20px!important;box-shadow:0 20px 50px rgba(23,20,43,.3)!important;animation:b7sheet .4s var(--spring);}
-
-#call{background:radial-gradient(120% 70% at 50% 0%,#2B2550 0%,var(--ink) 60%)!important;color:#fff!important;}
-#call *{border-color:rgba(255,255,255,.12);}
-#call .chead,#call .chead *{color:#fff!important;}
-#call .chead .ghost{background:rgba(255,255,255,.1)!important;border:0!important;color:#fff!important;}
-#call #callEnd{background:var(--bad)!important;box-shadow:none!important;color:#fff!important;}
-#callStatus,#call .small,#call .muted{color:#F0AB97!important;}
-#callAv{background:rgba(255,255,255,.06)!important;box-shadow:0 0 0 6px rgba(255,94,58,.14)!important;transition:box-shadow .3s;}
-#callAv.playing{animation:b7ring 1.4s ease-in-out infinite!important;}
-#callAv.listen{box-shadow:0 0 0 6px rgba(183,58,23,.35)!important;}
 @keyframes b7ring{0%,100%{box-shadow:0 0 0 6px rgba(255,94,58,.25),0 0 0 14px rgba(255,94,58,.08)}50%{box-shadow:0 0 0 10px rgba(255,94,58,.32),0 0 0 22px rgba(255,94,58,.05)}}
-#call .clog>div,#call .clog .b,#call .clog .msg{background:rgba(255,255,255,.07)!important;color:#FFEDE6!important;border:0!important;}
-#call .clog .me,#call .clog>div.me{background:var(--vio)!important;color:#fff!important;}
-#call .clog .hint,#call .clog .heard{color:#F0AB97!important;}
-#call .main{background:#fff!important;color:var(--ink)!important;}
 
 .onbin h1{font-size:30px!important;}
 .onbback{color:var(--ink)!important;}
@@ -656,10 +620,7 @@ nav.tabs a[aria-current=page]::after{content:"";position:absolute;bottom:4px;lef
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
 .bigplay2,#u2Play,.gistpic .bigplay2{background:rgba(255,255,255,.92)!important;color:var(--ink)!important;border-radius:50%!important;box-shadow:0 10px 30px rgba(23,20,43,.25)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);}
 .bigplay2 .ic,#u2Play .ic{width:44%;height:44%;}
-#call .warm,#call [id*=help]{background:rgba(255,255,255,.12)!important;color:#fff!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:none!important;}
 .unit,#unitCard,#call{--inkhero:#1C1842;}
-
-#callHelp.helpfab{background:rgba(255,255,255,.12)!important;color:#fff!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:0 10px 30px rgba(0,0,0,.25)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}
 .ghost.sm{border-radius:99px!important;}
 .mic{border:0!important;}
 .mic.rec,.mic.on,.mic.listening{background:var(--ink)!important;box-shadow:0 0 0 10px rgba(183,58,23,.18)!important;}
@@ -689,7 +650,6 @@ nav.tabs a[aria-current=page]::after{content:"";position:absolute;bottom:4px;lef
 #rpSheet .rpin{width:100%;max-width:560px;border-radius:28px 28px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom));animation:b7sheet .4s var(--spring);}
 #rpSheet textarea{margin:10px 0 6px;min-height:110px;border-radius:16px;font:17px Figtree,system-ui;}
 .rpbtn{width:42px!important;height:42px!important;min-height:42px!important;padding:0!important;border-radius:50%!important;color:var(--muted)!important;flex:none;}
-#call .rpbtn{background:rgba(255,255,255,.1)!important;border:0!important;color:#fff!important;}
 .lhead{display:flex;align-items:center;gap:12px;}
 
 #goalCard .goal{grid-template-columns:76px minmax(0,1fr)!important;align-items:center;}
@@ -1286,7 +1246,6 @@ button.main:disabled,.main:disabled{background:#F1E3D8!important;color:#7A7282!i
 .u2sc .sl.me{align-self:flex-end;background:#CF3A10!important;color:#fff!important;border-radius:20px 20px 4px 20px!important}
 .u2sc .sl.me b{color:#FFE9DF!important}.u2sc .sl.me span,.u2sc .sl.me span *{color:#fff!important}.u2sc .sl.me .hl,.u2sc .sl.me mark{background:rgba(255,255,255,.2)!important}
 .u2sc .sl.me.on{border-color:#17142B!important;background:#CF3A10!important}.u2sc .sl.good{border-color:#0E7F5B!important}.u2sc .sl.weak{border-color:#17142B!important}
-#call .clog .me,#call .clog>div.me{background:#CF3A10!important}
 /* page tops on Review, Talk, Me, Read, Listen */
 .view:not(#v-home) .unit,.bhero,#v-progress>.card:first-of-type,.warmb{background:#fff!important;color:var(--ink)!important;box-shadow:0 1px 2px rgba(80,40,20,.05)!important;border-radius:20px!important;min-height:0!important}
 .view:not(#v-home) .unit::after,.bhero::after{display:none!important}
@@ -1370,7 +1329,6 @@ button.main:disabled,.main:disabled{background:#F1E3D8!important;color:#7A7282!i
 body,main,.view,.wrap{background-color:transparent}html,html:root body{background:#FFF7F0!important}
 /* one plain card for the phrase to say, one calm dark screen for calls */
 .hpin{display:none!important}.lph.hang,.lph{border:2px solid var(--line)!important;box-shadow:none!important;border-radius:20px!important;background:#fff!important}.lph.hang::before,.lph.hang::after{display:none!important}
-#call{background:#17142B!important}
 #v-home #unitCard.unit{overflow:hidden!important}
 /* room under the phone's status bar, where iOS blurs the page */
 header.top{padding-top:calc(22px + env(safe-area-inset-top))!important}
@@ -1396,11 +1354,6 @@ header.top{padding-top:calc(22px + env(safe-area-inset-top))!important}
 /* question box */
 .askbox{position:fixed;inset:0;z-index:200;display:grid;place-items:end center;padding:20px 16px calc(20px + env(safe-area-inset-bottom));background:rgba(23,20,43,.45)}
 .askbox .card{width:100%;max-width:480px;padding:24px 20px 12px!important;margin:0!important}.askbox h2{margin:0 0 6px;font-size:22px!important}.askbox p{margin:0 0 18px;font-size:17px;line-height:1.45;color:var(--ink2)}
-/* the call screen is dark: every box on it must be dark too */
-#call #u2Ph{background:rgba(255,255,255,.1)!important;border:0!important;border-radius:16px!important;color:#fff!important;font-weight:600!important}#call #u2Ph *{color:#fff!important}#call #u2Ph .small{color:#D9D5E6!important}
-#call .helpp{background:#26213F!important;border:0!important;border-radius:24px 24px 0 0!important;opacity:1!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;z-index:5}
-#call .helpp .warms button,#call .helpp .warms>*{background:#3A3458!important;border:0!important;border-radius:16px!important;color:#fff!important}#call .helpp .warms *{color:#fff!important}#call .helpp .warms small,#call .helpp .warms .small,#call .helpp .warms span{color:#D9D5E6!important}
-#call .helpp .muted{color:#D9D5E6!important}#call #helpAsk{background:#CF3A10!important;color:#fff!important;opacity:1!important}
 /* warm tint instead of cold grey, everywhere */
 .uci .ico,.nerv button,.warms button,.warms>*,.fcard .num,textarea,input:not([type=checkbox]):not([type=range]){background:#FFF7F0!important}
 .nerv button.on,.nerv button[aria-pressed=true]{background:#FFE9DF!important;outline:2px solid #CF3A10}
@@ -1412,8 +1365,6 @@ header.top{padding-top:calc(22px + env(safe-area-inset-top))!important}
 .bhero>div:last-child{padding-top:14px}
 .bigplay2{display:flex!important;align-items:center!important;justify-content:center!important;text-align:center}.bigplay2 .ic{flex:none;display:block}
 .u2sc .sl.me.good span::after{content:"\00a0✓"!important}
-#call #helpWho,#call #helpWarm,#call #helpRes{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
-#call #callAv{border:0!important;background:none!important;box-shadow:none!important}
 #v-words .unit.unit.scncard,#v-words .unit.unit{display:none!important}
 .xpfloat{display:none!important}
 #sheet .in>#shGo{position:sticky;bottom:0;z-index:2;box-shadow:0 0 0 12px #fff!important}
@@ -1439,6 +1390,70 @@ header.top{padding-top:calc(22px + env(safe-area-inset-top))!important}
 .u2sit.tl>p{margin:0 0 12px}.tlb{background:#FFF1E8;border-radius:16px;padding:12px 14px}.tlb small{display:block;font-weight:700;color:#7E2912;margin-bottom:6px}.tlp{display:inline-flex;gap:8px;align-items:center;min-height:46px;padding:8px 18px;border-radius:999px;border:0;background:#CF3A10;color:#fff;font-weight:700;font-size:17px}.tl.call .tlp:not(.on){background:#1C7C54}.tlp.on{background:#17142B}#tlTx{margin:10px 0 0;font-weight:600}.tlb .linkbtn{min-height:44px;margin-left:6px}
 @media (prefers-reduced-motion:no-preference){.tl.call .tlp:not(.on){animation:tlring 1.4s ease-in-out 3}@keyframes tlring{0%,60%,100%{transform:none}10%,30%{transform:rotate(-3deg)}20%,40%{transform:rotate(3deg)}}}
 .tlb{display:flex;flex-wrap:wrap;align-items:center;column-gap:12px}.tlb small,#tlTx{flex:0 0 100%}.tlb .linkbtn{display:inline-flex!important;width:auto!important;margin:0!important;padding:0 6px!important;align-items:center}
+/* ---------- the call screen: Lumbli in a cafe, his words below, one big button to speak ---------- */
+#call{position:fixed;z-index:60;left:0;right:0;bottom:0;display:flex;flex-direction:column;background:#FFF4EC;color:var(--ink)}
+#call.hide{display:none}
+#call.full{top:0;background:#FFD9C6}
+#call .chead{position:relative;z-index:3;display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px 8px}
+#call .ctit{flex:1;min-width:0}
+#callName{display:block;font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+#callTime{display:block;font:700 15px/1.3 "Plus Jakarta Sans",system-ui,sans-serif;color:#7A2E14;font-variant-numeric:tabular-nums}
+#callTime:empty{display:none}
+#callSpk{width:48px;height:48px;padding:0;border-radius:50%;border:0;background:rgba(255,255,255,.75);color:var(--ink);display:inline-flex;align-items:center;justify-content:center}
+#callAv{display:none}
+/* the cafe */
+#call.has-stage #bstage{margin:0;height:min(39vh,340px);align-items:flex-end;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 430 400%22 preserveAspectRatio=%22xMidYMax slice%22%3E%3Crect width=%22430%22 height=%22400%22 fill=%22%23FFD9C6%22/%3E%3Crect y=%22292%22 width=%22430%22 height=%22108%22 fill=%22%23F7BBA0%22/%3E%3Crect y=%22286%22 width=%22430%22 height=%228%22 fill=%22%23F1A688%22/%3E%3Crect x=%2226%22 y=%2298%22 width=%22132%22 height=%22158%22 rx=%2214%22 fill=%22%23fff%22/%3E%3CclipPath id=%22w%22%3E%3Crect x=%2236%22 y=%22108%22 width=%22112%22 height=%22138%22 rx=%227%22/%3E%3C/clipPath%3E%3Cg clip-path=%22url(%23w)%22%3E%3Crect x=%2236%22 y=%22108%22 width=%22112%22 height=%22138%22 fill=%22%23CFE9EA%22/%3E%3Ccircle cx=%22122%22 cy=%22138%22 r=%2213%22 fill=%22%23FFF3D0%22/%3E%3Cpath d=%22M30 246v-46h24v-26h26v40h18v-58h26v36h30v54z%22 fill=%22%239CCBCB%22/%3E%3Cpath d=%22M104 168h7v7h-7zM104 182h7v7h-7zM60 186h7v7h-7zM60 200h7v7h-7z%22 fill=%22%23E9F6F5%22/%3E%3C/g%3E%3Cpath d=%22M92 108v138M36 178h112%22 stroke=%22%23fff%22 stroke-width=%227%22/%3E%3Crect x=%2218%22 y=%22254%22 width=%22148%22 height=%2211%22 rx=%225.500%22 fill=%22%23E58C69%22/%3E%3Cpath d=%22M350 0v66%22 stroke=%22%238C3A1C%22 stroke-width=%224%22/%3E%3Cpath d=%22M312 104c0-26 17-42 38-42s38 16 38 42z%22 fill=%22%23CF3A10%22/%3E%3Cellipse cx=%22350%22 cy=%22105%22 rx=%2217%22 ry=%228%22 fill=%22%23FFF1C9%22/%3E%3Cpath d=%22M314 106h72l34 150H280z%22 fill=%22%23FFF1C9%22 opacity=%22.34%22/%3E%3Crect x=%22292%22 y=%22208%22 width=%22122%22 height=%2210%22 rx=%225%22 fill=%22%23B9683F%22/%3E%3Cpath d=%22M306 184h22v24h-22z%22 fill=%22%232F7D6B%22/%3E%3Cpath d=%22M330 176h12v32h-12z%22 fill=%22%23F2A23C%22/%3E%3Cpath d=%22M344 182h16v26h-16z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M378 190h26l-4 18h-18z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M391 190c-2-18-16-22-20-20 0 12 8 20 20 20zM391 190c0-22 12-30 18-29 2 14-4 27-18 29zM391 190c-4-20 0-32 2-36 6 10 6 24-2 36z%22 fill=%22%232F7D6B%22/%3E%3C/svg%3E") center bottom/cover no-repeat;margin-top:calc(-68px - env(safe-area-inset-top));height:calc(min(39vh,340px) + 68px)}
+#bstage .lb-call{height:min(29vh,250px);margin-bottom:10px;z-index:1}
+#bstage::after{content:"";position:absolute;z-index:2;left:0;right:0;bottom:0;height:100px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 430 104%22 preserveAspectRatio=%22xMidYMax slice%22%3E%3Cpath d=%22M0 62q215-22 430 0v42H0z%22 fill=%22%23C9743F%22/%3E%3Cpath d=%22M0 62q215-22 430 0v9q-215-22-430 0z%22 fill=%22%23E59762%22/%3E%3Cellipse cx=%2292%22 cy=%2261%22 rx=%2238%22 ry=%227%22 fill=%22%23fff%22/%3E%3Cpath d=%22M66 24h50v14c0 13-9 21-25 21s-25-8-25-21z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M116 29h6a9 9 0 0 1 0 18h-7%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%225%22/%3E%3Cellipse cx=%2291%22 cy=%2225%22 rx=%2225%22 ry=%225%22 fill=%22%238C4A2A%22/%3E%3Cpath d=%22M82 15c-4-5 4-8 0-13M98 15c-4-5 4-8 0-13%22 stroke=%22%23fff%22 stroke-width=%223.500%22 fill=%22none%22 stroke-linecap=%22round%22 opacity=%22.8%22/%3E%3Cpath d=%22M322 46h54l6 12h-66z%22 fill=%22%23FFF4EC%22/%3E%3Cpath d=%22M328 46h42v4h-42z%22 fill=%22%23CF3A10%22 opacity=%22.8%22/%3E%3C/svg%3E") center bottom/cover no-repeat}
+#bstage .ring{bottom:14%}
+/* what was said */
+#call .clog{position:relative;z-index:3;flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:18px 18px 12px;max-width:760px;width:100%;margin:0 auto;box-sizing:border-box;background:#FFF4EC}
+#call .bub{max-width:88%;font-size:17px;line-height:1.4;border-radius:20px;padding:11px 16px}
+#call .bub.ai{background:#fff;color:var(--ink);align-self:flex-start;border-bottom-left-radius:6px}
+#call .bub.ai:last-of-type{font-size:21px;font-weight:700;line-height:1.35;letter-spacing:-.01em}
+#call .bub.me{background:#CF3A10;color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
+#call .bub.sum{background:#E4F7EF;color:#0B4A35;align-self:stretch;max-width:none}#call .bub.sum a{color:inherit;font-weight:700}
+#call .bub.hint{background:none;align-self:center;text-align:center;color:#5D5870;font-size:17px;max-width:30ch;margin:auto 0}
+/* the three buttons */
+#call .cfoot{position:relative;z-index:3;flex:none;background:#fff;border-radius:28px 28px 0 0;padding:12px 22px calc(12px + env(safe-area-inset-bottom));text-align:center}
+#callStatus{margin:0 0 8px;min-height:24px;font-size:17px;font-weight:700;color:var(--ink);white-space:normal}
+#call .cbtns{display:flex;align-items:center;justify-content:space-between;max-width:360px;margin:0 auto}
+#call .cside{width:82px;border:0;background:none;padding:0;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:5px;box-shadow:none;min-height:0}
+#call .cside .cic{width:56px;height:56px;border-radius:50%;background:#FFE9DF;color:#A53414;display:flex;align-items:center;justify-content:center;font-size:24px}
+#call .cside i{font:700 14px/1.2 "Plus Jakarta Sans",system-ui,sans-serif}
+#call #callEnd .cic{background:#B3261E;color:#fff}
+#callHold{width:104px;height:104px;flex:none;border:0;border-radius:50%;padding:0;background:#CF3A10;color:#fff;display:flex;align-items:center;justify-content:center;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;transition:transform .18s var(--out),background .18s,box-shadow .18s;box-shadow:0 0 0 0 rgba(207,58,16,.25)}
+#callHold svg{pointer-events:none}
+#callHold:disabled,#call[data-turn=talk] #callHold,#call[data-turn=think] #callHold{background:#EBD9CF;color:#7A6258}
+#call[data-turn=you] #callHold{box-shadow:0 0 0 10px rgba(207,58,16,.16)}
+#call[data-turn=hold] #callHold{transform:scale(1.1);box-shadow:0 0 0 16px rgba(207,58,16,.22);background:#A52C08}
+#callHint{margin:12px 0 0;min-height:20px;font-size:15px;font-weight:600;color:#5D5870}
+#call.full #callMute{display:none}
+@media (prefers-reduced-motion:no-preference){#call[data-turn=you] #callHold{animation:holdme 1.8s ease-in-out infinite}@keyframes holdme{50%{box-shadow:0 0 0 18px rgba(207,58,16,.08)}}}
+/* the call is over, or it could not start: one clear button */
+#call.over #callHold,#call.over #callHelp,#call.over #callMute,#call.over #callHint{display:none}
+#call.over .cbtns{justify-content:center}
+#call.over #callEnd{width:100%;min-height:56px;border-radius:999px;background:#CF3A10;color:#fff;justify-content:center}#call.over #callEnd .cic{display:none}#call.over #callEnd i{font-size:18px}
+/* reading room: a small bar at the bottom, the microphone stays open */
+#call.dock{height:min(42vh,300px);border-radius:24px 24px 0 0;box-shadow:0 -8px 30px #0003;overflow:hidden}
+#call.dock #bstage,#call.dock #callHold,#call.dock #callHelp,#call.dock #callHint{display:none}
+#call.dock .chead{padding-top:12px}#call.dock #callSpk{background:#fff}
+#call.dock .bub.ai:last-of-type{font-size:17px;font-weight:500}
+#call.dock .cbtns{justify-content:center;gap:14px}
+#call.dock .cside{flex-direction:row;width:auto;justify-content:center}#call.dock .cside .cic{width:48px;height:48px}
+body.calling{overflow:hidden}body.docked{padding-bottom:calc(min(42vh,300px) + 20px)}
+#u2Ph{position:relative;z-index:3;margin:10px 14px 0;padding:10px 14px;border-radius:16px;background:#fff;color:var(--ink);font-weight:600;font-size:15px}
+/* help */
+#call .helpp{position:absolute;left:0;right:0;bottom:0;z-index:5;max-height:76%;overflow-y:auto;background:#fff;color:var(--ink);border-radius:28px 28px 0 0;box-shadow:0 -12px 40px #0003;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+#call .helpp.hide{display:none}
+@media (max-height:700px){#call.has-stage #bstage{height:calc(30vh + 68px)}#bstage .lb-call{height:23vh}#callHold{width:88px;height:88px}#call .bub.ai:last-of-type{font-size:19px}}
+/* first talk: level and plan */
+.hhold{display:flex;align-items:center;gap:10px;margin:16px 0 0;padding:12px 14px;border-radius:16px;background:#FFE9DF;color:#7A2E14;line-height:1.35;flex-wrap:wrap}
+.plv{display:flex;gap:16px;align-items:center;text-align:left}.plv h3{margin:0 0 4px}.plv p{margin:0;font-size:17px;line-height:1.4}
+.plb{flex:none;width:86px;height:86px;border-radius:24px;background:#CF3A10;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}.plb b{font-size:32px;line-height:1}.plb span{font-size:13px;font-weight:600;margin-top:5px}
+.plan h3{margin:0 0 4px}.plan p{margin:0 0 12px;font-size:17px}.plan p b{color:var(--ink)}
+.plan ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}.plan li{display:flex;gap:14px;align-items:center}.plan li img,.plno{width:72px;height:56px;border-radius:14px;object-fit:cover;flex:none;background:#FFE9DF}.plno{display:flex;align-items:center;justify-content:center;font-weight:800;color:#A53414}.plan li b{display:block;font-size:17px}.plan li span:not(.plno){font-size:15px;color:var(--muted)}
+.plsw{display:flex;gap:8px;margin:0 0 14px}.plsw button{flex:1;min-height:48px;padding:8px 10px;border-radius:14px;border:2px solid #F0D5C8;background:#fff;color:var(--ink);font-size:15px;font-weight:700;box-shadow:none}.plsw button[aria-pressed=true]{border-color:#CF3A10;background:#FFF1EA;color:#A53414}
 </style>
 </head>
 <body>
@@ -1628,10 +1643,15 @@ header.top{padding-top:calc(22px + env(safe-area-inset-top))!important}
 </main>
 
 <div id="call" class="hide" role="dialog" aria-modal="false" aria-label="Talking with your coach">
- <div class="chead"><div class="av" id="callAv">S</div><div style="flex:1;min-width:0"><b id="callName" style="font-family:Bricolage Grotesque,system-ui,sans-serif;font-size:18px">Lumbli</b> <span class="ctime" id="callTime"></span><div class="small muted" id="callStatus">Connecting…</div></div>
- <button class="ghost" id="callSpk" aria-label="Use the loud speaker">🔊</button><button class="ghost" id="callMute" aria-label="Mute my microphone">🎤</button><button class="main" id="callEnd">End</button></div>
+ <div class="chead"><div class="av" id="callAv">S</div><div class="ctit"><b id="callName">Lumbli</b><span class="ctime" id="callTime"></span></div>
+ <button class="ghost" id="callSpk" aria-label="Use the loud speaker">🔊</button></div>
  <div class="clog" id="callLog" aria-live="polite"></div>
- <button id="callHelp" class="helpfab" aria-label="Help me answer">💡 Help me answer</button>
+ <div class="cfoot" id="callFoot"><p id="callStatus" role="status">Connecting…</p>
+  <div class="cbtns"><button id="callHelp" class="cside" aria-label="Help me answer"><span class="cic">💡</span><i>Help me</i></button>
+  <button id="callMute" class="cside" aria-label="Mute my microphone"><span class="cic">🎤</span></button>
+  <button id="callHold" type="button" disabled aria-pressed="false" aria-label="Hold to speak. Or tap once to start and once to stop."><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button>
+  <button id="callEnd" class="cside"><span class="cic"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12 9c-3.9 0-7.3 1.2-9.3 3.2-.6.6-.7 1.5-.2 2.200l1.500 2c.5.6 1.300.8 2 .5l2.300-1c.6-.300 1-.900 1-1.500v-1.300c.9-.200 1.800-.300 2.700-.300s1.800.1 2.700.300v1.300c0 .6.400 1.200 1 1.500l2.300 1c.7.300 1.500.1 2-.5l1.500-2c.500-.7.400-1.600-.200-2.200C19.300 10.200 15.900 9 12 9z"/></svg></span><i id="callEndT">End</i></button></div>
+  <p id="callHint" aria-hidden="true">Hold and speak</p></div>
  <div class="helpp hide" id="helpP" role="dialog" aria-label="Help me answer"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><b style="font:800 19px Bricolage Grotesque,system-ui,sans-serif">Stuck? Try one of these</b><button class="ghost" id="helpX" aria-label="Close" style="min-height:40px;padding:6px 12px">✕</button></div>
  <button class="main wide" id="helpAsk" style="margin:10px 0 12px"><span>💡 Ask <span id="helpWho">Lumbli</span> for 2 example answers</span></button>
  <p class="small muted" style="margin:6px 0">Phrases for this practice</p><div class="warms" id="helpWarm"></div>
@@ -1922,7 +1942,7 @@ function spkKick(){aSess('auto');aSess('play-and-record');$$('audio').forEach(a=
 function spkReset(){aSess('playback');aSess('auto')}
 const callEl=$('#call');
 const callStatus=t=>$('#callStatus').textContent=t;
-function setEnd(t){$('#callEnd').textContent=t;$('#callHelp').classList.toggle('hide',t!=='End');if(t!=='End')$('#helpP').classList.add('hide');$('#callEnd').classList.toggle('main',t==='End');$('#callMute').classList.toggle('hide',t!=='End')}
+function setEnd(t){const live=t==='End';$('#callEndT').textContent=t;callEl.classList.toggle('over',!live);if(!live)$('#helpP').classList.add('hide')}
 function bubble(cls,html){if(cls!=='hint')$$('#callLog .bub.hint').forEach(h=>h.remove());const d=document.createElement('div');d.className='bub '+cls;d.innerHTML=html;$('#callLog').appendChild(d);$('#callLog').scrollTop=1e9;return d}
 function bantySvg(z,m){m=m||'happy';const h=Math.round(z*420/380),talk=m==='talk',oops=m==='oops',party=m==='party';
 const mo=talk?'M196 222 Q222 214 238 228 Q240 262 216 264 Q194 262 196 222 Z':'M166 214 Q222 204 258 222 Q246 276 202 270 Q168 262 166 214 Z',tg=talk?'M202 252 Q218 244 234 252 Q228 264 214 264 Q204 262 202 252 Z':'M184 258 Q212 236 242 252 Q230 272 202 270 Q190 266 184 258 Z';
@@ -1944,9 +1964,9 @@ let callGo=false;
 async function startCall(who,opt={}){window.blog&&blog('call','start '+(opt.title||opt.u2||''));who='sam';if((call&&!call.done)||callGo)return;callGo=true;let tk=null;try{tk=await acTicket(opt.first?'hello':'coach')}finally{callGo=false}if(!tk){acNoSheet(acWhy);return}const {sec:tkSec,...tkS}=tk;stopReading();stopAll();
  if(!window.ElevenLabsClient&&window.loadEL)await loadEL();
  const c=COACH[who],C=window.ElevenLabsClient&&window.ElevenLabsClient.Conversation;call={who,opt,t0:0,notes:null,heard:'',done:false,warm:opt.warm||warmFor(opt.title||'')};$('#u2Ph')&&$('#u2Ph').remove();if(opt.u2){call.u2set=new Set();const d=document.createElement('div');d.id='u2Ph';$('#callLog').before(d);u2PhBar(call)}$('#helpP').classList.add('hide');
- avatar($('#callAv'),who);$('#callName').textContent=c.n+(opt.reading?' · Reading':opt.title?' · '+opt.title.replace(/^Mission: /,''):'');$('#callLog').innerHTML='';
+ avatar($('#callAv'),who);$('#callName').textContent=opt.first?'Your first talk':c.n+(opt.reading?' · Reading':opt.title?' · '+opt.title.replace(/^Mission: /,''):'');$('#callLog').innerHTML='';
  callEl.className=opt.reading?'dock':'full';document.body.classList.toggle('calling',!opt.reading);document.body.classList.toggle('docked',!!opt.reading);setEnd('End');
- if(!opt.reading)bubble('hint','<span class="hint">Talk normally. Your words appear in blue — exactly what '+c.n+' heard. Stuck? Tap 💡. '+(opt.first?'This talk ends by itself after 2 minutes.':'Say <b>"wrap up"</b> to finish and save your fixes.')+'</span>');
+ if(!opt.reading)bubble('hint','<span class="hint">Hold the button while you speak. Let go when you finish.'+(opt.first?'':' Say <b>"wrap up"</b> to end and save your fixes.')+'</span>');
  if(!C){callStatus('Voice could not load. Check your internet and try again.');setEnd('Close');call.done=true;return}
  callStatus('Connecting… allow the microphone if asked');
  aSess('play-and-record');try{gumHold=await navigator.mediaDevices.getUserMedia({audio:true})}
@@ -1957,11 +1977,11 @@ async function startCall(who,opt={}){window.blog&&blog('call','start '+(opt.titl
   clientTools:{save_session_notes:p=>{if(me.applied)return 'Already saved.';me.notes=p;me.closing=true;try{conv&&conv.setMicMuted(true)}catch(e){};me.applied=applyNotes(p,me.who,dkey());save();
    if(call===me){callStatus('Notes saved ✓ · '+c.n+' is finishing up');summary(me.applied)}
    me.capT=setTimeout(()=>autoEnd(me),90000);return 'Saved in the app. Now give your short spoken recap and goodbye, then end the call.'}},
-  onMessage:m=>{if(call!==me||!m.message)return;const mine=(m.role||m.source)==='user';if(mine&&me.sent&&m.message.trim()===me.sent.trim())return;bubble(mine?'me':'ai',(mine?'<span class="heard">🎧 '+c.n+' heard</span>':'')+esc(m.message));if(mine){me.words=(me.words||0)+wcount(m.message);if(/[a-z]/i.test(m.message)&&!/^\W*wrap up\W*$/i.test(m.message))me.turns=(me.turns||0)+1}if(mine&&me.opt.u2){u2Used(m.message).forEach(i=>me.u2set.add(i));u2PhBar(me)}if(mine&&me.opt.reading){me.heard+=' '+m.message;liveMark(me.heard)}},
-  onModeChange:({mode})=>{if(call!==me)return;if(mode==='speaking'){clearTimeout(me.pendT);if(!me.kicked){me.kicked=1;setTimeout(spkKick,150)}me.spoke=true;if(me.closing){me.saidBye=true;clearTimeout(me.idleT)}}else{if(me.spoke&&me.pending){clearTimeout(me.pendT);me.pendT=setTimeout(sendPending,1800)}if(me.closing){clearTimeout(me.idleT);me.idleT=setTimeout(()=>autoEnd(me),me.saidBye?6000:15000)}}$('#callAv').classList.toggle('playing',mode==='speaking');$('#callAv').classList.toggle('listen',mode!=='speaking'&&!me.closing);callStatus(me.closing?(mode==='speaking'?c.n+' is wrapping up…':'Notes saved ✓'):mode==='speaking'?c.n+' is talking…':'Your turn — go ahead')},
+  onMessage:m=>{if(call!==me||!m.message)return;const mine=(m.role||m.source)==='user';if(mine&&me.sent&&m.message.trim()===me.sent.trim())return;bubble(mine?'me':'ai',(mine?'':'')+esc(m.message));if(mine){me.words=(me.words||0)+wcount(m.message);if(/[a-z]/i.test(m.message)&&!/^\W*wrap up\W*$/i.test(m.message))me.turns=(me.turns||0)+1}if(mine&&me.opt.u2){u2Used(m.message).forEach(i=>me.u2set.add(i));u2PhBar(me)}if(mine&&me.opt.reading){me.heard+=' '+m.message;liveMark(me.heard)}},
+  onModeChange:({mode})=>{if(call!==me)return;holdTurn(me,mode);if(mode==='speaking'){clearTimeout(me.pendT);if(!me.kicked){me.kicked=1;setTimeout(spkKick,150)}me.spoke=true;if(me.closing){me.saidBye=true;clearTimeout(me.idleT)}}else{if(me.spoke&&me.pending){clearTimeout(me.pendT);me.pendT=setTimeout(sendPending,1800)}if(me.closing){clearTimeout(me.idleT);me.idleT=setTimeout(()=>autoEnd(me),me.saidBye?6000:15000)}}$('#callAv').classList.toggle('playing',mode==='speaking');$('#callAv').classList.toggle('listen',mode!=='speaking'&&!me.closing);callStatus(me.closing?(mode==='speaking'?c.n+' is wrapping up…':'Notes saved ✓'):mode==='speaking'?c.n+' is talking…':'Your turn')},
   onDisconnect:()=>finishCall(me),
   onError:(msg)=>{if(call!==me)return;const s=String(msg||'');callStatus(/not available|quota|credit|limit/i.test(s)?c.n+" can't answer right now: your Lumbli is busy right now. Please try again a little later.":'Connection problem'+(s?': '+s.slice(0,120):'')+'. Tap End and try again.')}});
-  me.t0=Date.now();if(opt.first)helloClock(me);else acClock(me,tkSec);setTimeout(()=>{try{gumHold&&gumHold.getTracks().forEach(t=>t.stop())}catch(e){}gumHold=null;spkKick()},400);setTimeout(()=>{if(!me.spoke)sendPending()},12000);if(S.name)try{conv.sendContextualUpdate('APP: The learner\'s first name is '+S.name+'.')}catch(e){}if(futOf()&&!opt.first&&!S.need)try{conv.sendContextualUpdate('APP: The learner\'s goal: to '+futOf().g+'. When it fits, choose scenes, topics and examples that help with this goal.')}catch(e){}{const mt=!opt.first&&!opt.reading&&!opt.u2&&!/test|fix my/i.test(opt.title||'')?mxForCall():'';if(mt)try{conv.sendContextualUpdate(mt)}catch(e){}}if(S.need&&!opt.first)try{conv.sendContextualUpdate('APP: The learner said they need English most for: '+S.need+'. When it fits, use situations like this.')}catch(e){}if(ctx)try{conv.sendContextualUpdate(ctx)}catch(e){}
+  me.t0=Date.now();holdReady(me);if(opt.first)helloClock(me);else acClock(me,tkSec);setTimeout(()=>{try{gumHold&&gumHold.getTracks().forEach(t=>t.stop())}catch(e){}gumHold=null;spkKick()},400);setTimeout(()=>{if(!me.spoke)sendPending()},12000);if(S.name)try{conv.sendContextualUpdate('APP: The learner\'s first name is '+S.name+'.')}catch(e){}if(futOf()&&!opt.first&&!S.need)try{conv.sendContextualUpdate('APP: The learner\'s goal: to '+futOf().g+'. When it fits, choose scenes, topics and examples that help with this goal.')}catch(e){}{const mt=!opt.first&&!opt.reading&&!opt.u2&&!/test|fix my/i.test(opt.title||'')?mxForCall():'';if(mt)try{conv.sendContextualUpdate(mt)}catch(e){}}if(S.need&&!opt.first)try{conv.sendContextualUpdate('APP: The learner said they need English most for: '+S.need+'. When it fits, use situations like this.')}catch(e){}if(ctx)try{conv.sendContextualUpdate(ctx)}catch(e){}
   try{wake=await navigator.wakeLock?.request('screen')}catch(e){}
   if(me.done){try{conv.endSession()}catch(e){}}
  }catch(e){try{gumHold&&gumHold.getTracks().forEach(t=>t.stop())}catch(_){}gumHold=null;spkReset();conv=null;callStatus('Could not connect. Check your internet and try again.');setEnd('Close');me.done=true;if(acOn())acCall('end')}}
@@ -1991,8 +2011,8 @@ function showDone(me,r,mins){const c=COACH[me.who],m=Math.max(1,Math.round(mins)
  if(me.opt.first)helloDone(me,r,mins);$('#dPrac').textContent=me.opt.first?'Start lesson 1':'Practice new phrases';$('#dClose').textContent=me.opt.first?'Later':'Done';
  if(me.u2res)$('#doneBody').firstElementChild.insertAdjacentHTML('afterend',u2ResHtml(me));nervWire('dNerv',n=>{const b=me.opt.nb||null;S.nerves=S.nerves||[];const k=me.t0||Date.now(),x=S.nerves.find(v=>v.id===k);if(x)x.a=n;else S.nerves.push({id:k,d:dkey(),b,a:n});save();$('#dNerveMsg').textContent=b&&n<b?'Calmer by '+(b-n)+' 😌 Speaking is how nerves go down.':b&&n>b?'That\'s okay. Hard talks get easier each time you repeat them.':(nervTrend()||'Saved. Watch this number go down over the weeks.')});
  $('#dPrac').classList.toggle('hide',!me.opt.first);$('#dClose').className=(me.opt.first?'ghost':'main')+' wide';if(!me.opt.first&&r&&(r.added||r.fixes))$('#doneBody').insertAdjacentHTML('beforeend','<p class="small muted center" id="dTom">You will practice these tomorrow, in a short review.</p>');callEl.className='hide';document.body.classList.remove('calling','docked');$('#done').classList.remove('hide');$('#done').scrollTop=0}
-$('#dClose').onclick=()=>{closeCall()};
-$('#dPrac').onclick=()=>{const f=call&&call.opt.first;closeCall();if(f){setTab('#home');S.warmDay=dkey();$('#goLesson').click();return}wTab='rev';if(tabNow()==='#words')renderWords();else setTab('#words')};
+$('#dClose').onclick=()=>{const f=call&&call.opt.first;closeCall();if(f)planGo()};
+$('#dPrac').onclick=()=>{const f=call&&call.opt.first;closeCall();if(f){setTab('#home');S.warmDay=dkey();planGo().then(()=>$('#goLesson').click());return}wTab='rev';if(tabNow()==='#words')renderWords();else setTab('#words')};
 function autoEnd(me){if(me.done||call!==me||!conv)return;const c=conv;try{c.endSession()}catch(e){}finishCall(me)}
 function closeCall(){if(call&&!call.done){try{conv&&conv.endSession()}catch(e){}try{finishCall(call)}catch(e){}}try{gumHold&&gumHold.getTracks().forEach(t=>t.stop())}catch(e){}gumHold=null;callEl.className='hide';$('#done').classList.add('hide');document.body.classList.remove('calling','docked');call=null;renderHome()}
 $('#callSpk').onclick=()=>{spkKick();callStatus('Speaker on 🔊 — if it is still quiet, turn up the volume buttons');};
@@ -2000,7 +2020,7 @@ $('#callHelp').onclick=()=>{const p=$('#helpP');p.classList.toggle('hide');if(!p
 $('#helpX').onclick=()=>$('#helpP').classList.add('hide');
 $('#helpAsk').onclick=()=>{$('#helpP').classList.add('hide');if(!call||call.done||!conv)return;const t='APP: The learner tapped Help. Give two short example answers they could say to your last question, then wait for them to try.';call.sent=t;try{conv.sendUserMessage(t)}catch(e){};callStatus(COACH[call.who].n+' is giving you ideas…')};
 $('#callEnd').onclick=async()=>{if(call&&!call.done&&conv&&!call.notes&&!call.endAsked&&call.t0&&Date.now()-call.t0>60000){const me=call;me.endAsked=true;me.closing=true;try{conv.sendContextualUpdate('APP: The learner tapped End. Save the session notes now with save_session_notes, then say a one-sentence goodbye and end the call.')}catch(e){}callStatus('Saving your fixes… tap End again to stop now');setEnd('End');me.endT=setTimeout(()=>autoEnd(me),20000);return}if(call&&!call.done&&conv){const c=conv;$('#callEnd').disabled=true;try{await c.endSession()}catch(e){}$('#callEnd').disabled=false;finishCall(call)}else if(call&&!call.done&&!conv){call.done=true;closeCall()}else closeCall()};
-$('#callMute').onclick=()=>{if(!conv)return;const m=$('#callMute').dataset.m!=='1';try{conv.setMicMuted(m)}catch(e){}$('#callMute').dataset.m=m?'1':'';$('#callMute').textContent=m?'🔇':'🎤';callStatus(m?'Your microphone is off':'Listening… go ahead')};
+$('#callMute').onclick=()=>{if(!conv)return;const m=$('#callMute').dataset.m!=='1';try{conv.setMicMuted(m)}catch(e){}$('#callMute').dataset.m=m?'1':'';$('#callMute .cic').textContent=m?'🔇':'🎤';callStatus(m?'Your microphone is off':'Listening… go ahead')};
 $('#callLog').addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeCall()});
 $('#rSam').onclick=()=>{if(cur){$('#dOut').textContent='';$$('#rText .w').forEach(w=>w.classList.remove('hit','miss'));startCall('sam',{reading:cur});setTimeout(()=>{const r=$('#rTitle').getBoundingClientRect();scrollBy({top:r.top-100,behavior:'smooth'})},60)}};
 
@@ -3106,13 +3126,13 @@ function u2RenderX(q,B){if(q.t==='tp'){tpRender(q,B);return true}if(u2RenderY(q,
 window.__u2set=(id,d)=>{U2=u2FixData(id,d);U2.id=id;U2RE=U2.P.map(u2Re);S.cu=id};window.__plan=i=>u2Plan(i);
 /* ---------- first hello: a guided 2-minute call on day one. The time limit is also set on the server (210 seconds). ---------- */
 const HELLO_AGENT='agent_0801mamdcwc7f0prx2sv62eq3j41',HELLO_SEC=120,HELLO_MAX=3;
-const HELLOQ=[['What do you usually do on a normal day?','On a normal day, I…'],['Where do you need English the most?','I need English at…'],['What is the hardest moment for you?','It’s hard for me when…']];
+const HELLOQ=[['What do you usually do on a normal day?','On a normal day, I…'],['Where do you need English the most?','I need English at…'],['Tell me about one time you spoke English there.','One day, I…']];
 function helloLeft(){return !S.hello&&(S.helloN||0)<HELLO_MAX}
 function helloHtml(small){return `<div class="hpic" role="img" aria-label="Lumbli with a cup of coffee"></div><div class="hbody"><b>${small?'Your first chat with Lumbli':'Start here: say hello to Lumbli'}</b><p>A real talk in English. 2 minutes. Mistakes are welcome.</p><button class="main wide" data-hello="open">🎙 Say hello</button>${small?'':'<button class="linkbtn" data-hello="skip">Not now</button>'}</div>`}
 function helloCard(){const V=$('#v-home');let c=$('#helloCard');if(!helloLeft()||S.helloSkip){c&&c.remove();return}if(!c){c=document.createElement('div');c.id='helloCard';c.className='card hcard';c.innerHTML=helloHtml();V.prepend(c)}}
 function helloTalk(){const a=$('#todayCall');let c=$('#helloTalk');if(!helloLeft()){c&&c.remove();return}if(a&&!c){c=document.createElement('div');c.id='helloTalk';c.className='card hcard';c.innerHTML=helloHtml(1);a.before(c)}}
 function helloOpen(){let s=$('#helloSh'),nb=0;if(s)s.remove();s=document.createElement('div');s.id='helloSh';s.className='sheet';s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');s.setAttribute('aria-labelledby','helloT');
- s.innerHTML=`<div class="in"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2 id="helloT" style="margin:0">Lumbli will ask 3 easy questions</h2><button class="ghost" data-hello="close" aria-label="Close" style="min-height:44px;padding:8px 12px">✕</button></div><ol class="hqs">${HELLOQ.map(q=>`<li><b>${esc(q[0])}</b><span>You can start with: “${esc(q[1])}”</span></li>`).join('')}</ol><p class="small" style="margin:16px 0 0"><b>How nervous do you feel right now?</b> <span class="muted">(optional)</span></p>${nervHtml('helloNerv')}<p class="small muted center" style="margin:14px 0 0">Your phone will ask to use the microphone. Tap Allow.</p><button class="main wide" id="helloGo" style="margin-top:12px">Start my 2-minute talk</button></div>`;
+ s.innerHTML=`<div class="in"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2 id="helloT" style="margin:0">Let’s talk for 2 minutes</h2><button class="ghost" data-hello="close" aria-label="Close" style="min-height:44px;padding:8px 12px">✕</button></div><p style="margin:6px 0 0">Lumbli asks 3 questions. Then you get your level and your plan.</p><ol class="hqs">${HELLOQ.map(q=>`<li><b>${esc(q[0])}</b><span>Start with: “${esc(q[1])}”</span></li>`).join('')}</ol><p class="small" style="margin:16px 0 0"><b>How nervous do you feel right now?</b> <span class="muted">(optional)</span></p>${nervHtml('helloNerv')}<p class="hhold"><span aria-hidden="true">🎙</span><b>Hold the button while you speak.</b> Let go when you finish.</p><button class="main wide" id="helloGo" style="margin-top:12px">Start my 2-minute talk</button></div>`;
  document.body.appendChild(s);s.onclick=e=>{if(e.target===s)s.remove()};nervWire('helloNerv',n=>{nb=n});
  $('#helloGo').onclick=()=>{s.remove();S.helloN=(S.helloN||0)+1;save();startCall('sam',{first:1,title:'First hello',nb})};$('#helloGo').focus()}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-hello]');if(!b)return;const k=b.dataset.hello;if(k==='open')helloOpen();else if(k==='close')$('#helloSh').remove();else{S.helloSkip=1;save();helloCard();toast('You can find it in Talk any time.',3500)}});
@@ -3122,14 +3142,38 @@ function helloClock(me){const live=()=>call===me&&!me.done&&conv,at=(s,f)=>setTi
   at(HELLO_SEC+8,()=>{if(me.closing)return;me.sent='APP: Time is up. End now.';try{conv.sendUserMessage(me.sent)}catch(e){}}),
   at(HELLO_SEC+60,()=>autoEnd(me))]}
 function helloTime(me){const l=Math.max(0,HELLO_SEC-Math.floor((Date.now()-me.t0)/1000));return l?Math.floor(l/60)+':'+String(l%60).padStart(2,'0')+' left':'Finishing…'}
-function helloFinish(me,mins){(me.clock||[]).forEach(clearTimeout);if(mins>=.6&&(me.words||0)>=5){S.hello=dkey();const t=String(val(me.notes,'topic')||'').trim();if(t&&!/^everyday conversation$/i.test(t))S.need=t.slice(0,80)}save()}
-function helloDone(me,r,mins){const fx=(r&&r.fx||[]).slice(0,3),ok=!!S.hello,ph=r&&r.ph[0];
+function helloFinish(me,mins){(me.clock||[]).forEach(clearTimeout);if(mins>=.6&&(me.words||0)>=5){S.hello=dkey();const t=String(val(me.notes,'topic')||'').trim();if(t&&!/^everyday conversation$/i.test(t))S.need=t.slice(0,80);planMake(me)}save()}
+/* ---- the level (with a reason) and a plan from the learner's own words ---- */
+const PLAN={B1:{work:[1,3,4],interview:[2,1,39],phone:[13,31,35],doctor:[16,19,17],home:[26,27,28],shopping:[25,22,31],food:[8,7,6],travel:[11,12,13],friends:[6,7,9],money:[22,21,23]},B2:{work:[19,20,17],interview:[16,35,1],phone:[33,25,9],home:[32,21,26],shopping:[33,34,25],food:[8,6,7],travel:[25,6,9],friends:[1,3,5],money:[34,32,35]},A2:{work:[16],interview:[16],phone:[18],doctor:[18,17],home:[3],shopping:[6],food:[9],travel:[7],friends:[10],money:[6]},A1:{work:[10],phone:[19],doctor:[17,18],home:[8],shopping:[12],food:[11],travel:[14],friends:[20],money:[12]}};
+const planNew=()=>!Object.values(S.us||{}).some(u=>u&&((u.l||0)>0||u.story||u.passed));
+/* A1 and A2 learners keep the order of the course, because each unit uses the one before it. From B1, the units that fit the learner come first */
+function planUnits(lv,th){const id=n=>lv.toLowerCase()+'-'+String(n).padStart(2,'0'),w=((PLAN[lv]||{})[th]||[]).map(id),base=[1,2,3].map(id),low=lv[0]==='A';return (low?[...new Set([base[0],base[1],...w])].slice(0,3):[...new Set([...w,...base])].slice(0,3)).filter(i=>AVAIL[i])}
+function planMake(me){const n=me.notes||{},est=(String(val(n,'level_estimate')||'').match(/[ABC][12]/)||[])[0]||'',ok=est&&(me.words||0)>=25,own=S.lvk||'B1';
+ S.plan={lv:ok?est:own,est:ok?est:'',own,why:ok?String(val(n,'level_reason')||'').trim().slice(0,160):'',th:String(val(n,'theme')||'').trim().toLowerCase(),new:planNew()}}
+function planRows(lv){const L=cList(),th=S.plan.th;return planUnits(lv,th).map((i,k)=>{const x=L.find(u=>u.id===i)||{t:'',d:''},num=+i.split('-')[1],pic=uPic(i,1);return `<li>${pic?`<img src="${pic}" alt="">`:`<span class="plno">${k+1}</span>`}<div><b>${esc(x.t)}</b><span>${k?(lv[0]==='A'&&num>3?'Unit '+num+', for your goal':'After that'):'You start here'}</span></div></li>`}).join('')}
+const LVW={A1:'Beginner',A2:'Basic',B1:'Middle',B2:'Strong',C1:'Very strong'};
+function planHtml(){const p=S.plan;if(!p)return '';const two=p.est&&p.est!==p.own&&p.new;
+ return `<div class="card plv"><div class="plb"><b>${p.lv}</b><span>${LVW[p.lv]||''}</span></div><div><h3>${p.est?'Your speaking level':'Your level'}</h3><p id="plWhy">${p.est?esc(p.why||'This is from how you spoke in this talk.'):'You spoke only a little, so Lumbli keeps the level you chose.'}</p></div></div>
+ ${p.new?`<div class="card plan"><h3>Your plan</h3><p class="muted">You need English for: <b>${esc(S.need||'everyday conversation')}</b></p>${two?`<div class="plsw" role="group" aria-label="Where to start"><button data-plv="${p.est}" aria-pressed="true">Start at ${p.est}</button><button data-plv="${p.own}" aria-pressed="false">Start at ${p.own}, my choice</button></div>`:''}<ol id="plRows">${planRows(p.lv)}</ol></div>`:''}`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-plv]');if(!b||!S.plan)return;S.plan.lv=b.dataset.plv;save();$$('[data-plv]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('.plb b').textContent=S.plan.est;$('#plRows').innerHTML=planRows(S.plan.lv)});
+/* start the plan: only for people who have not started the course yet */
+async function planGo(){const p=S.plan;if(!p||!p.new||p.on||!planNew())return;p.on=1;p.u=planUnits(p.lv,p.th);S.lvk=p.lv;save();if(p.u[0]&&p.u[0]!==S.cu&&AVAIL[p.u[0]]){await cLoad(p.u[0]);renderHome()}}
+/* after a unit of the plan comes the next one of the plan, then the rest of the level from the start */
+function planNext(){const p=S.plan;if(!p||!p.on||!p.u||p.lv[0]==='A')return '';const open=i=>AVAIL[i]&&!(S.us[i]||{}).passed,n=p.u.find(open);if(n)return n;if(!p.u.includes(S.cu))return '';return (cList().find(x=>x.lv===p.lv&&open(x.id))||{}).id||''}
+function helloDone(me,r,mins){if(ok0(me))return helloPlan(me,r);const fx=(r&&r.fx||[]).slice(0,3),ok=!!S.hello,ph=r&&r.ph[0];
  $('#doneBody').innerHTML=`<div class="dhero pop">${bantySvg(110,ok?'party':'happy')}<h2>${ok?'You did it!':'Good start!'}</h2><p class="muted">${ok?'You had a real conversation in English.':'That was short. You can try again any time.'}</p></div>
  ${me.words?`<div class="card hwords"><b>${me.words} words</b><span>That is how much English you just said.</span></div>`:''}
  ${fx.length?`<h3 style="margin-top:18px">Say it like this next time</h3>${fx.map(m=>fixCard(m)).join('')}`:ok&&r?'<div class="card">Lumbli heard no clear mistakes in this talk.</div>':''}
  ${ph?`<div class="card"><h3>A phrase for you</h3><div class="ph-row"><button class="hear sm" data-say="${esc(ph.p)}" aria-label="Hear it">🔊</button><div style="flex:1"><b>${esc(ph.p)}</b><div class="small muted">${esc(ph.m||'')}</div></div></div></div>`:''}
  ${S.need?`<div class="card"><b>Lumbli will remember where you need English most:</b><br>${esc(S.need.charAt(0).toUpperCase()+S.need.slice(1))}</div>`:''}
  <div class="card" id="dNerve"><b>How nervous do you feel now?</b>${me.opt.nb?`<span class="small muted"> · before the talk: ${me.opt.nb}/5</span>`:''}${nervHtml('dNerv')}<p class="small muted" id="dNerveMsg" style="margin:4px 0 0"></p></div>`}
+
+const ok0=me=>!!(S.hello&&S.plan&&me.notes);
+function helloPlan(me,r){const fx=(r&&r.fx||[]).slice(0,2),ph=r&&r.ph[0];
+ $('#doneBody').innerHTML=`<div class="dhero pop"><img class="fincheer" src="img/banty/cheer.webp" alt=""><h2>You did it!</h2><p class="muted">You had a real talk in English. You said ${me.words} words.</p></div>${planHtml()}
+ ${fx.length?`<h3 style="margin-top:22px">Say it like this next time</h3>${fx.map(m=>fixCard(m)).join('')}`:'<div class="card">Lumbli heard no clear mistakes in this talk.</div>'}
+ ${ph?`<div class="card"><h3>A phrase for you</h3><div class="ph-row"><button class="hear sm" data-say="${esc(ph.p)}" aria-label="Hear it">🔊</button><div style="flex:1"><b>${esc(ph.p)}</b><div class="small muted">${esc(ph.m||'')}</div></div></div></div>`:''}
+ <div class="card" id="dNerve"><b>How nervous do you feel now?</b>${me.opt.nb?`<span class="small muted"> Before the talk: ${me.opt.nb}/5</span>`:''}${nervHtml('dNerv')}<p class="small muted" id="dNerveMsg" style="margin:4px 0 0"></p></div>`}
 /* ---------- my mistakes come back: say the right sentence out loud, a few days apart, until it is yours ---------- */
 const MXDAY=3,MXDONE=4; /* at most 3 a day, never on the day of the mistake; 4 good days in a row of practice = fixed */
 let MX=null,mxOff=false;
@@ -3297,7 +3341,7 @@ const TURNT={A1:[10,8,45],A2:[15,14,50],B1:[25,28,60],B2:[30,38,70],C1:[35,48,80
 const turnT=()=>TURNT[U2.lv]||TURNT.B1;
 /* two old phrases, remembered from their meaning: one from the last lesson, one from longer ago */
 function warmQ(i){const pick=[],add=o=>{if(o&&pick.length<2&&!pick.some(x=>x.p===o.p))pick.push(o)},mine=n=>{const L=U2.lessons[n];return shuffle(L.ph).map(j=>({p:U2.P[j].p,m:U2.P[j].m,re:U2RE[j]}))};
- const own=new Set(U2.P.map(P=>core(P.p).toLowerCase())),old=(S.phrases||[]).filter(x=>x.p&&x.m&&!own.has(x.p.toLowerCase())).sort((a,b)=>String(a.due||'').localeCompare(String(b.due||''))||(a.seen||0)-(b.seen||0));
+ const own=new Set(U2.P.map(P=>core(P.p).toLowerCase())),old=(S.phrases||[]).filter(x=>x.p&&x.m&&!(x.due>dkey())&&!own.has(x.p.toLowerCase())).sort((a,b)=>String(a.due||'').localeCompare(String(b.due||''))||(a.seen||0)-(b.seen||0));
  if(i>0)add(mine(i-1)[0]);if(old.length)add({p:old[0].p,m:old[0].m});for(let n=Math.max(0,i-2);n>=0&&pick.length<2&&i>1;n--)add(mine(n)[0]);if(old.length>1)add({p:old[1].p,m:old[1].m});if(i>0)add(mine(i-1)[1]);
  return pick.map((x,k)=>Object.assign({t:'warm',k,n:pick.length},x))}
 const u2Plan0=u2Plan;
@@ -3498,7 +3542,7 @@ const U2BASE=U2,AVAIL={'b1-01':1};let CMAP=null,CSEL=null;
 function cList(){const o=[];if(!CMAP)return o;['A1','A2','B1','B2','C1','C2'].forEach(lv=>{const L=CMAP.levels[lv];if(L)L.chapters.forEach(ch=>ch.units.forEach(x=>o.push({id:x.id,t:x.t,d:x.d,lv,chn:ch.n,cht:ch.t})))});return o}
 function cUse(id,d){U2=d?u2FixData(id,d):U2BASE;if(d)U2.pk=['../course/audio/'+id+'a','../course/audio/'+id+'b','../course/turn/'+id];S.us=S.us||{};S.us[id]=S.us[id]||{l:0,story:0,tasks:{},sec:0};S.u2=S.us[id];S.cu=id;setTimeout(()=>{try{if(tabNow()==='#talk')todayCall()}catch(e){}},0);U2RE=U2.P.map(u2Re);u2CallBack();u2CheckBack();try{if(tabNow()==='#home'||!tabNow())$('#todayCall')&&todayCall()}catch(e){}U2PB.forEach(r=>{if(r[0].startsWith('call_')){const c=(U2.calls||[]).find(x=>x.k===r[0].slice(5));if(c)r[2]='Lumbli call: '+c.t+(c.k==='mission'?' (mission)':'')}});save()}
 async function cLoad(id){if(id==='b1-01'){try{const r=await fetch('course/units/b1-01.json',{cache:'no-cache'});if(r.ok){cUse(id,await r.json());return true}}catch(e){}cUse(id);return true}try{const r=await fetch('course/units/'+id+'.json',{cache:'no-cache'});if(!r.ok)return false;cUse(id,await r.json());return true}catch(e){return false}}
-async function cAdvance(){if(!S.u2||!S.u2.passed)return;const L=cList(),i=L.findIndex(x=>x.id===S.cu);for(let j=i+1;j<L.length;j++)if(AVAIL[L[j].id]){if(!(S.us[L[j].id]||{}).passed){await cLoad(L[j].id);return}}}
+async function cAdvance(){if(!S.u2||!S.u2.passed)return;const pn=planNext();if(pn){await cLoad(pn);return}const L=cList(),i=L.findIndex(x=>x.id===S.cu);for(let j=i+1;j<L.length;j++)if(AVAIL[L[j].id]){if(!(S.us[L[j].id]||{}).passed){await cLoad(L[j].id);return}}}
 async function cStart(k){let want={A1:'a1-01',A2:'a2-01',B1:'b1-01','B1+':'b1-01',B2:'b2-01',C1:'c1-01',C2:'c2-01'}[k];if(want&&!AVAIL[want]){const pre=want.slice(0,3);want=Object.keys(AVAIL).filter(i=>i.startsWith(pre)).sort()[0]||null}if(want&&AVAIL[want]&&want!==S.cu){await cLoad(want);renderHome()}}
 async function cSwitch(id){if(id===S.cu){scrollTo({top:0,behavior:'smooth'});return}if(!AVAIL[id])return toast('This unit is coming soon.',2500);if(await cLoad(id)){renderHome();scrollTo({top:0,behavior:'smooth'});toast('Unit '+(+id.split('-')[1])+' is ready',2000)}else toast('Could not load the unit. Check your internet.',3000)}
 const LVSAY={A1:['cheer','Hi! Can I get a small coffee, please?','First words for everyday life'],A2:['bell','Sorry I\'m late, the bus didn\'t come.','Simple talk about your day'],B1:['phone','Could we push the meeting to Monday?','Work, plans and real problems'],B2:['think','That\'s a fair point, but I see it differently.','Opinions and longer talks'],C1:['read','Let me play devil\'s advocate for a second.','Natural, flexible English'],C2:['trophy','It\'s not what she said, it\'s how she said it.','Sound like a native speaker']};
@@ -3627,6 +3671,28 @@ function acDelete(){const s=acSheet('Delete everything?','<p>This deletes your a
 /* first screen: people with an account sign in here */
 const bringUI0=bringUI;bringUI=function(){bringUI0();const m=$('#onbBring');if(!m)return;const put=()=>{if(!acOn()||!m.isConnected||$('#acHave'))return;m.insertAdjacentHTML('afterbegin','<button class="ghost wide" id="acHave">I have an account</button>');const old=$('#brGo');if(old)old.classList.add('hide');$('#acHave').onclick=()=>acLogin(()=>{if(S.onb){const O=$('#onb');O.classList.add('hide','done');document.body.style.overflow='';renderHome();renderHeader()}})};put();ACC.ready.then(put)};
 ACC.ready=Promise.race([fetch('server.json',{cache:'no-cache'}),new Promise((_,n)=>setTimeout(n,4000))]).then(r=>r.ok?r.json():null).then(j=>{if(!j||!/^https:\/\//.test(j.url||'')||!j.key||(location.hostname==='localhost'&&!/sb\.test/.test(j.url)))return;ACC.url=j.url;ACC.key=j.key;acCard();if(ACC.s)acCall('me').then(acCard);if(acIn())acPull()}).catch(()=>{});
+/* ---------- hold to speak: in a call, Lumbli hears you only while you hold the button (or after one quick tap, until the next tap) ---------- */
+const HT={on:false,lock:false,tr:[],st:'',t:0,beat:null,tail:null,back:null};
+const holdMode=()=>!!(call&&!call.done&&!call.opt.reading);
+function holdMic(on){HT.on=on;HT.tr=HT.tr.filter(t=>t.readyState!=='ended');HT.tr.forEach(t=>{try{t.enabled=on}catch(e){}})}
+/* every microphone the voice library opens during a call starts closed; silence keeps flowing, so Lumbli knows when you stopped */
+try{const md=navigator.mediaDevices,g0=md.getUserMedia.bind(md);md.getUserMedia=async c=>{const s=await g0(c);if(holdMode())s.getAudioTracks().forEach(t=>{HT.tr.push(t);t.enabled=HT.on});return s}}catch(e){}
+function holdUI(st){HT.st=st;const b=$('#callHold');callEl.dataset.turn=st;b.disabled=st==='wait'||st==='off';b.setAttribute('aria-pressed',HT.on);$('#callHint').textContent=st==='hold'?(HT.lock?'Tap when you finish':'Let go when you finish'):st==='talk'||st==='think'?' ':st==='wait'||st==='off'?' ':'Hold and speak'}
+function holdOn(){if(!holdMode()||HT.on)return;clearTimeout(HT.tail);clearTimeout(HT.back);HT.lock=false;HT.t=Date.now();holdMic(true);holdUI('hold');callStatus('I\'m listening…');window.haptic&&haptic('tap');
+ const beat=()=>{try{conv&&conv.sendUserActivity&&conv.sendUserActivity()}catch(e){}};beat();clearInterval(HT.beat);HT.beat=setInterval(beat,1000)}
+function holdOff(quiet){if(!HT.on)return;clearInterval(HT.beat);HT.lock=false;clearTimeout(HT.tail);HT.tail=setTimeout(()=>holdMic(false),250);HT.on=false;if(quiet)return;holdUI('think');callStatus('Lumbli is thinking…');clearTimeout(HT.back);HT.back=setTimeout(()=>{if(HT.st==='think'&&holdMode()){holdUI('you');callStatus('I did not hear you. Hold and speak again.')}},9000)}
+function holdReady(me){if(call===me&&holdMode()&&HT.st==='wait')holdUI('talk')}
+function holdTurn(me,mode){if(!holdMode())return;if(me.closing){holdOff(true);holdUI('off');return}clearTimeout(HT.back);if(mode==='speaking'){if(HT.on)holdOff(true);holdUI('talk')}else if(!HT.on)holdUI('you')}
+{const b=$('#callHold');let id=null;
+ b.addEventListener('pointerdown',e=>{if(b.disabled)return;e.preventDefault();if(HT.on&&HT.lock){holdOff();return}id=e.pointerId;try{b.setPointerCapture(id)}catch(x){}holdOn()});
+ const up=e=>{if(id===null||e.pointerId!==id)return;id=null;if(!HT.on)return;if(Date.now()-HT.t<350&&e.type==='pointerup'){HT.lock=true;holdUI('hold');return}holdOff()};
+ b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('contextmenu',e=>e.preventDefault());['touchstart','selectstart'].forEach(n=>b.addEventListener(n,e=>e.preventDefault(),{passive:false}));
+ /* keyboard and screen readers: one press starts, the next one stops */
+ b.addEventListener('click',e=>{if(e.detail!==0||b.disabled)return;if(HT.on)holdOff();else{holdOn();HT.lock=true;holdUI('hold')}});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&HT.on)holdOff()})}
+const startCall1=startCall;startCall=function(who,opt={}){clearInterval(HT.beat);clearTimeout(HT.tail);clearTimeout(HT.back);HT.tr=[];HT.on=HT.lock=false;holdUI('wait');return startCall1(who,opt)};window.startCall=startCall;
+const finishCall1=finishCall;finishCall=function(me){clearInterval(HT.beat);clearTimeout(HT.back);HT.on=HT.lock=false;HT.tr=[];holdUI('off');return finishCall1(me)};window.finishCall=finishCall;
+window.__hold=()=>({on:HT.on,lock:HT.lock,mic:HT.tr.map(t=>t.enabled)});window.__plan=()=>({next:planNext(),cu:S.cu,lvk:S.lvk,plan:S.plan});window.__pass=()=>{S.us[S.cu].passed=1};
 /* ---------- onboarding ---------- */
 const LV=[{k:'A1',u:0,c:'#EF4444',t:'I am a beginner',s:'I know a few words'},{k:'A2',u:0,c:'#F59E0B',t:'I know the basics',s:'Speaking is slow and hard'},{k:'B1',u:1,c:'#10B981',t:'I can talk, but I feel stuck',s:'I use the same simple words'},{k:'B2',u:4,c:'#3B82F6',t:'I use English every day',s:'I want to sound more natural'},{k:'C1',u:4,c:'#E53B0D',t:'I am fluent',s:'I want to sound like a local'}];
 /* First visit: pick a level, say one sentence, hear it back. Name, goal and reminder are asked later (31b-learn.js) */
@@ -3642,8 +3708,8 @@ function onboard(step=0,pick={}){if(pick.edit||pick.only)return onbOld(step,pick
    if(!r||!r.spoke||r.dur<.8){T.textContent=r?'I could not hear you. Try again, a bit louder.':'Please allow the microphone, then tap again.';return}pick.rec=r;pick.wave=wave;onboard(2,pick)}}
  if(step===2){const r=pick.rec,w=pick.wave||[],k=17,b=Array.from({length:k},(_,i)=>{const a=w.slice(Math.floor(i*w.length/k),Math.floor((i+1)*w.length/k));return a.length?Math.max(...a):0}),mx=Math.max(...b,.02),sec=Math.max(1,Math.round(r.dur-(r.measured?1.3:0)));
   I.innerHTML=`<div class="onbtop"><button class="onbback" aria-label="Back">‹</button></div><h1>That was you, in English</h1><p class="obp">Tap play and listen.</p><div class="obvoice"><button id="obPlay" aria-label="Play your sentence"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></button><svg width="190" height="48" viewBox="0 0 190 48" aria-hidden="true">${b.map((v,i)=>{const h=Math.max(5,v/mx*40);return `<path d="M${4+i*11} ${24-h/2}v${h}" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`}).join('')}</svg></div><p class="obsec">${sec} second${sec===1?'':'s'} of English</p><img class="obcheer" src="img/banty/cheer.webp" alt="Lumbli jumps with joy"><div class="card obkeep"><h2>Keep this as your day 1 voice?</h2><p>In 30 days, you can hear the difference. It stays on your phone, and you can delete it any time in Voice diary.</p><button class="linkbtn wide" id="obNo">Start without keeping it</button></div>`;
-  I.querySelector('.onbback').onclick=()=>onboard(1,pick);$('#obPlay').onclick=()=>playBlob(r.blob);addSpeak(sec);N.textContent='Keep it and start';$('#obNo').onclick=fin;
-  N.onclick=async()=>{N.disabled=true;try{await VDB.put({id:'v'+Date.now(),t:Date.now(),d:dkey(),w:'day1',p:'Day 1: my first sentence',dur:r.dur,blob:r.blob});S.day1=dkey()}catch(e){toast('Your phone could not save the recording.',4000)}N.disabled=false;fin()}}}
+  I.querySelector('.onbback').onclick=()=>onboard(1,pick);$('#obPlay').onclick=()=>playBlob(r.blob);addSpeak(sec);N.textContent='Keep it and start';const talk2=()=>{fin();if(helloLeft())setTimeout(helloOpen,350)};$('#obNo').onclick=talk2;
+  N.onclick=async()=>{N.disabled=true;try{await VDB.put({id:'v'+Date.now(),t:Date.now(),d:dkey(),w:'day1',p:'Day 1: my first sentence',dur:r.dur,blob:r.blob});S.day1=dkey()}catch(e){toast('Your phone could not save the recording.',4000)}N.disabled=false;talk2()}}}
 function onbOld(step=0,pick={}){const O=$('#onb'),I=$('#onbIn');O.classList.remove('hide');document.body.style.overflow='hidden';
  if(step===0){I.innerHTML=`<div class="wd" style="${wd('onboard')}"></div><h1>Speak English like you live here.</h1><p class="muted" style="font-size:18px">For people who know the basics but feel stuck. Short daily lessons, then real conversations with your AI coach, Lumbli.</p><div class="row" style="margin-top:18px;flex-wrap:nowrap">${bantySvg(72,'happy')}<p class="small muted" style="margin:0">From "I can get by" to fluent, step by step.</p></div><label class="small muted" for="onbName" style="display:block;margin-top:18px">What should Lumbli call you? (optional)</label><input id="onbName" maxlength="20" autocomplete="given-name" placeholder="Your first name" style="width:100%;margin-top:6px;font-size:18px;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--panel2);color:var(--ink)">${pick.edit||S.onb?'':'<div id="onbBring" style="margin-top:18px"></div>'}`;bringUI();$('#onbName').value=S.name||'';$('#onbBtn').textContent=pick.edit?'Continue':'Get started';$('#onbBtn').onclick=()=>{pick.name=$('#onbName').value.replace(/[<>"]/g,'').trim().slice(0,20);onboard(pick.edit?2:1,pick)}}
  if(step===1){I.innerHTML=`<h1 style="margin-top:6px">Where are you now?</h1><p class="muted">We start you at the right unit. You can change it later.</p>${LV.map((l,i)=>`<button class="lvopt" data-i="${i}"><span class="lvb" style="background:${l.c}">${l.k}</span><span><b>${l.t}</b><span>${l.s}</span></span></button>`).join('')}`;

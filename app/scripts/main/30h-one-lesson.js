@@ -4,7 +4,7 @@ const TURNT={A1:[10,8,45],A2:[15,14,50],B1:[25,28,60],B2:[30,38,70],C1:[35,48,80
 const turnT=()=>TURNT[U2.lv]||TURNT.B1;
 /* two old phrases, remembered from their meaning: one from the last lesson, one from longer ago */
 function warmQ(i){const pick=[],add=o=>{if(o&&pick.length<2&&!pick.some(x=>x.p===o.p))pick.push(o)},mine=n=>{const L=U2.lessons[n];return shuffle(L.ph).map(j=>({p:U2.P[j].p,m:U2.P[j].m,re:U2RE[j]}))};
- const own=new Set(U2.P.map(P=>core(P.p).toLowerCase())),old=(S.phrases||[]).filter(x=>x.p&&x.m&&!own.has(x.p.toLowerCase())).sort((a,b)=>String(a.due||'').localeCompare(String(b.due||''))||(a.seen||0)-(b.seen||0));
+ const own=new Set(U2.P.map(P=>core(P.p).toLowerCase())),old=(S.phrases||[]).filter(x=>x.p&&x.m&&!(x.due>dkey())&&!own.has(x.p.toLowerCase())).sort((a,b)=>String(a.due||'').localeCompare(String(b.due||''))||(a.seen||0)-(b.seen||0));
  if(i>0)add(mine(i-1)[0]);if(old.length)add({p:old[0].p,m:old[0].m});for(let n=Math.max(0,i-2);n>=0&&pick.length<2&&i>1;n--)add(mine(n)[0]);if(old.length>1)add({p:old[1].p,m:old[1].m});if(i>0)add(mine(i-1)[1]);
  return pick.map((x,k)=>Object.assign({t:'warm',k,n:pick.length},x))}
 const u2Plan0=u2Plan;
