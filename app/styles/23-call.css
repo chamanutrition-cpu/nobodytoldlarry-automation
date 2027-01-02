@@ -1,7 +1,7 @@
 /* ---------- the call screen: Lumbli in a cafe, his words below, one big button to speak ---------- */
 #call{position:fixed;z-index:60;left:0;right:0;bottom:0;display:flex;flex-direction:column;background:#FFF4EC;color:var(--ink)}
 #call.hide{display:none}
-#call.full{top:0;background:#FFD9C6}
+#call.full{top:0}
 #call .chead{position:relative;z-index:3;display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px 8px}
 #call .ctit{flex:1;min-width:0}
 #callName{display:block;font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
@@ -14,6 +14,7 @@
 #bstage .lb-call{height:min(29vh,250px);margin-bottom:10px;z-index:1}
 #bstage::after{content:"";position:absolute;z-index:2;left:0;right:0;bottom:0;height:100px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 430 104%22 preserveAspectRatio=%22xMidYMax slice%22%3E%3Cpath d=%22M0 62q215-22 430 0v42H0z%22 fill=%22%23C9743F%22/%3E%3Cpath d=%22M0 62q215-22 430 0v9q-215-22-430 0z%22 fill=%22%23E59762%22/%3E%3Cellipse cx=%2292%22 cy=%2261%22 rx=%2238%22 ry=%227%22 fill=%22%23fff%22/%3E%3Cpath d=%22M66 24h50v14c0 13-9 21-25 21s-25-8-25-21z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M116 29h6a9 9 0 0 1 0 18h-7%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%225%22/%3E%3Cellipse cx=%2291%22 cy=%2225%22 rx=%2225%22 ry=%225%22 fill=%22%238C4A2A%22/%3E%3Cpath d=%22M82 15c-4-5 4-8 0-13M98 15c-4-5 4-8 0-13%22 stroke=%22%23fff%22 stroke-width=%223.500%22 fill=%22none%22 stroke-linecap=%22round%22 opacity=%22.8%22/%3E%3Cpath d=%22M322 46h54l6 12h-66z%22 fill=%22%23FFF4EC%22/%3E%3Cpath d=%22M328 46h42v4h-42z%22 fill=%22%23CF3A10%22 opacity=%22.8%22/%3E%3C/svg%3E") center bottom/cover no-repeat}
 #bstage .ring{bottom:14%}
+#bstage::before{content:"";position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(#FFD9C6 55%,rgba(255,217,198,0))}
 /* what was said */
 #call .clog{position:relative;z-index:3;flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:18px 18px 12px;max-width:760px;width:100%;margin:0 auto;box-sizing:border-box;background:#FFF4EC}
 #call .bub{max-width:88%;font-size:17px;line-height:1.4;border-radius:20px;padding:11px 16px}
